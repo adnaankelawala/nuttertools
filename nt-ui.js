@@ -45,7 +45,9 @@
     'label:has(+ :is(#pageThemeSelect,#appThemeSelect,#genThemeSelect,#screenSizeSelect,#genSizeSelect)),' +
     '.settings-row:has(> :is(#pageThemeSelect,#appThemeSelect,#screenSizeSelect)){display:none!important}' +
     '}' +
-    '@media screen and (min-width:900px){html body ' + W + '{width:100%!important;max-width:1280px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important;padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important}}' +
+    '@media screen and (min-width:900px){html body ' + W + '{width:100%!important;max-width:1280px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important;padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important}' +
+    /* the wrapper has no padding here, so the sticky totals must not be pulled up over the back button */
+    'html body .app>.sticky-total-bar{margin:0 0 20px!important;border-radius:16px!important}}' +
     /* phones: nested cards give up side space so the details keep their width */
     '@media screen and (max-width:600px){' +
     'html body:not(.nopad){padding:8px!important}' +
