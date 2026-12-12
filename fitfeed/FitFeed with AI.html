@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FitFeed with AI</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%230d9488%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2322c55e%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22translate%286.4%206.4%29%20scale%28.8%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2024v16M20%2018v28M44%2018v28M52%2024v16M20%2032h24%22/%3E%3C/g%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;-webkit-tap-highlight-color:transparent}
+
+/* =========================================
+   NEUMORPHISM THEME TOKENS
+   ========================================= */
+:root, body.page-theme-light{
+  --bg-page:#e6ecf5;
+  --text-page:#1e293b;
+  --card-bg:#e6ecf5;
+  --inner-card:#e6ecf5;
+  --elevated-bg:#e6ecf5;
+  --input-bg:#e6ecf5;
+  --canvas-stage:#dce3ee;
+
+  --neu-out:9px 9px 18px #c3ccd9,-9px -9px 18px #ffffff;
+  --neu-out-sm:4px 4px 9px #c3ccd9,-4px -4px 9px #ffffff;
+  --neu-in:inset 4px 4px 9px #c3ccd9,inset -4px -4px 9px #ffffff;
+  --neu-in-sm:inset 2px 2px 5px #c3ccd9,inset -2px -2px 5px #ffffff;
+
+  --border-color:rgba(255,255,255,.45);
+  --border-strong:rgba(15,23,42,.12);
+  --border-dashed:rgba(15,23,42,.16);
+
+  --muted-text:#475569;
+  --byline-text:#64748b;
+  --heading-color:#0284c7;
+  --primary-color:#0284c7;
+  --accent:#0284c7;
+  --accent-2:#4f46e5;
+  --accent-glow:rgba(2,132,199,.22);
+
+  --accordion-head-bg:#dfe6f0;
+  --input-disabled:#dce3ee;
+  --btn-sign-bg:#e6ecf5;
+  --btn-top-sec-bg:#e6ecf5;
+  --btn-top-sec-hover:#e6ecf5;
+  --theme-box-bg:#e6ecf5;
+  --theme-box-border:rgba(255,255,255,.45);
+  --theme-icon-color:#0284c7;
+
+  --table-header-bg:#dfe6f0;
+  --table-row-hover:rgba(2,132,199,.06);
+  --table-border:rgba(15,23,42,.08);
+
+  --success:#16a34a;
+  --danger:#dc2626;
+  --warning:#d97706;
+  --purple:#7c3aed;
+  color-scheme:light;
+}
+
+body.page-theme-dark{
+  --bg-page:#1b1f27;
+  --text-page:#f1f5f9;
+  --card-bg:#1b1f27;
+  --inner-card:#1b1f27;
+  --elevated-bg:#1b1f27;
+  --input-bg:#1b1f27;
+  --canvas-stage:#15181f;
+
+  --neu-out:9px 9px 18px #111419,-9px -9px 18px #252a35;
+  --neu-out-sm:4px 4px 9px #111419,-4px -4px 9px #252a35;
+  --neu-in:inset 4px 4px 9px #111419,inset -4px -4px 9px #252a35;
+  --neu-in-sm:inset 2px 2px 5px #111419,inset -2px -2px 5px #252a35;
+
+  --border-color:rgba(255,255,255,.04);
+  --border-strong:rgba(255,255,255,.09);
+  --border-dashed:rgba(255,255,255,.14);
+
+  --muted-text:#94a3b8;
+  --byline-text:#94a3b8;
+  --heading-color:#38bdf8;
+  --primary-color:#38bdf8;
+  --accent:#38bdf8;
+  --accent-2:#818cf8;
+  --accent-glow:rgba(56,189,248,.25);
+
+  --accordion-head-bg:#181c24;
+  --input-disabled:#15181f;
+  --btn-sign-bg:#1b1f27;
+  --btn-top-sec-bg:#1b1f27;
+  --btn-top-sec-hover:#1b1f27;
+  --theme-box-bg:#1b1f27;
+  --theme-box-border:rgba(255,255,255,.04);
+  --theme-icon-color:#38bdf8;
+
+  --table-header-bg:#181c24;
+  --table-row-hover:rgba(56,189,248,.06);
+  --table-border:rgba(255,255,255,.06);
+
+  --success:#4ade80;
+  --danger:#f87171;
+  --warning:#fbbf24;
+  --purple:#8b5cf6;
+  color-scheme:dark;
+}
+
+body.page-theme-black{
+  --bg-page:#12151c;
+  --text-page:#f8fafc;
+  --card-bg:#12151c;
+  --inner-card:#12151c;
+  --elevated-bg:#12151c;
+  --input-bg:#12151c;
+  --canvas-stage:#0d1016;
+
+  --neu-out:9px 9px 18px #080a0e,-9px -9px 18px #1c202a;
+  --neu-out-sm:4px 4px 9px #080a0e,-4px -4px 9px #1c202a;
+  --neu-in:inset 4px 4px 9px #080a0e,inset -4px -4px 9px #1c202a;
+  --neu-in-sm:inset 2px 2px 5px #080a0e,inset -2px -2px 5px #1c202a;
+
+  --border-color:rgba(255,255,255,.04);
+  --border-strong:rgba(255,255,255,.09);
+  --border-dashed:rgba(255,255,255,.12);
+
+  --muted-text:#94a3b8;
+  --byline-text:#94a3b8;
+  --heading-color:#38bdf8;
+  --primary-color:#38bdf8;
+  --accent:#38bdf8;
+  --accent-2:#818cf8;
+  --accent-glow:rgba(56,189,248,.25);
+
+  --accordion-head-bg:#101319;
+  --input-disabled:#0d1016;
+  --btn-sign-bg:#12151c;
+  --btn-top-sec-bg:#12151c;
+  --btn-top-sec-hover:#12151c;
+  --theme-box-bg:#12151c;
+  --theme-box-border:rgba(255,255,255,.04);
+  --theme-icon-color:#38bdf8;
+
+  --table-header-bg:#101319;
+  --table-row-hover:rgba(56,189,248,.07);
+  --table-border:rgba(255,255,255,.05);
+
+  --success:#4ade80;
+  --danger:#f87171;
+  --warning:#fbbf24;
+  --purple:#8b5cf6;
+  color-scheme:dark;
+}
+
+body{background:var(--bg-page);color:var(--text-page);margin:0;padding:0;min-height:100vh;transition:background-color .25s,color .25s}
+
+.app{max-width:900px;margin:0 auto;padding:16px;position:relative;transition:max-width .25s}
+@media(min-width:640px){.app{padding:24px}}
+@media(min-width:900px){.app{max-width:1100px}}
+@media(min-width:1300px){.app{max-width:1400px}}
+@media(min-width:1800px){.app{max-width:1600px}}
+
+body.screen-size-compact .app{max-width:650px!important}
+body.screen-size-standard .app{max-width:900px!important}
+body.screen-size-wide .app{max-width:1100px!important}
+body.screen-size-xl .app{max-width:1300px!important}
+body.screen-size-fullhd .app{max-width:1600px!important}
+@media(max-width:899px){body[class*="screen-size-"] .app{max-width:100%!important}}
+
+/* =========================================
+   HEADER & SETTINGS
+   ========================================= */
+.header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px;position:relative}
+.header h1{font-size:1.7rem;letter-spacing:.4px;margin:0;color:var(--heading-color);line-height:1.2;font-weight:800}
+@media(min-width:640px){.header h1{font-size:1.9rem}}
+.header .by-line{font-size:.72rem;color:var(--muted-text);margin-top:5px;font-weight:600}
+.header-controls{display:flex;align-items:center;gap:10px;flex-shrink:0}
+
+.status-badge{
+  padding:7px 12px;border-radius:99px;font-size:.66rem;font-weight:800;
+  letter-spacing:.45px;text-transform:uppercase;display:inline-flex;align-items:center;gap:5px;
+  background:var(--card-bg);box-shadow:var(--neu-in-sm);border:1px solid var(--border-color);
+}
+.status-badge.saved{color:var(--success)}
+.status-badge.unsaved{color:var(--danger)}
+.status-badge.unchanged{color:var(--muted-text)}
+@media(max-width:520px){.status-badge{display:none}}
+
+.gear{
+  width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--theme-box-bg);border:1px solid var(--border-color);
+  border-radius:12px;cursor:pointer;box-shadow:var(--neu-out-sm);
+  transition:all .15s ease;flex-shrink:0;
+}
+.gear:hover{transform:translateY(-1px);border-color:var(--border-strong)}
+.gear:active,.gear.active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.gear svg{width:20px;height:20px;fill:none;stroke:var(--theme-icon-color);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:transform .35s}
+.gear.active svg{transform:rotate(45deg)}
+
+.settings-panel{
+  position:absolute;top:62px;right:0;width:330px;max-width:calc(100vw - 32px);
+  max-height:80vh;overflow-y:auto;background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:24px;padding:18px;box-shadow:var(--neu-out);z-index:999;display:none;
+}
+.settings-panel.show{display:block;animation:spFade .15s}
+@keyframes spFade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.settings-panel-title{
+  font-size:.76rem;font-weight:800;color:var(--heading-color);text-transform:uppercase;
+  letter-spacing:.6px;margin-bottom:14px;padding-bottom:10px;
+  border-bottom:1px dashed var(--border-dashed);display:flex;justify-content:space-between;align-items:center;
+}
+.settings-panel-close{
+  background:var(--btn-top-sec-bg);border:1px solid var(--border-color);color:var(--muted-text);
+  cursor:pointer;font-size:1.1rem;width:30px;height:30px;border-radius:9px;
+  display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--neu-out-sm);
+  transition:all .15s;
+}
+.settings-panel-close:hover{color:var(--danger)}
+.settings-panel-close:active{box-shadow:var(--neu-in-sm);transform:scale(.95)}
+.settings-row{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.settings-label{font-size:.68rem;font-weight:700;color:var(--muted-text);text-transform:uppercase;letter-spacing:.4px}
+.settings-select{
+  width:100%;background:var(--input-bg);border:none;box-shadow:var(--neu-in-sm);
+  color:var(--heading-color);font-weight:700;height:40px;padding:6px 12px;
+  border-radius:10px;font-size:.85rem;outline:none;cursor:pointer;
+}
+.settings-select:focus{box-shadow:var(--neu-in-sm),0 0 0 2px var(--accent-glow)}
+
+.settings-actions{
+  display:none;justify-content:flex-end;align-items:center;gap:10px;
+  margin-top:14px;padding-top:14px;border-top:1px dashed var(--border-dashed);
+}
+.settings-actions.show{display:flex}
+.settings-save-btn{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border:none;
+  padding:9px 18px;border-radius:10px;font-size:.82rem;font-weight:700;cursor:pointer;
+  white-space:nowrap;font-family:inherit;transition:all .15s;box-shadow:var(--neu-out-sm);
+}
+.settings-save-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.settings-save-btn:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.settings-save-btn.saved-flash{background:linear-gradient(135deg,#22c55e,#15803d)!important}
+.settings-reset-btn{
+  background:var(--btn-top-sec-bg);color:var(--muted-text);border:1px solid var(--border-color);
+  padding:9px 16px;border-radius:10px;font-size:.8rem;font-weight:700;cursor:pointer;
+  font-family:inherit;transition:all .15s;box-shadow:var(--neu-out-sm);
+}
+.settings-reset-btn:hover{color:var(--danger);transform:translateY(-1px)}
+.settings-reset-btn:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.settings-reset-btn.hidden{display:none!important}
+
+/* =========================================
+   STICKY BAR
+   ========================================= */
+.sticky-bar{
+  position:sticky;top:10px;z-index:40;
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:16px;padding:10px 14px;margin-bottom:18px;
+  display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.76rem;font-weight:700;
+  align-items:center;overflow:hidden;box-shadow:var(--neu-out-sm);
+}
+.sticky-bar .item{color:var(--muted-text);display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
+.sticky-bar .item b{color:var(--heading-color)}
+.sticky-bar .item.active b{color:var(--success)}
+.sticky-bar .item.offline b{color:var(--warning)}
+
+/* =========================================
+   MAIN GRID & SECTION CARDS
+   ========================================= */
+.main-grid{display:grid;grid-template-columns:1fr;gap:20px}
+
+.section-card{
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:14px;
+  min-width:0;box-shadow:var(--neu-out);
+}
+@media(min-width:640px){.section-card{padding:20px;border-radius:24px}}
+.section-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.section-header h2{font-size:.92rem;font-weight:800;color:var(--text-page);margin:0;letter-spacing:.2px}
+.step-num{
+  width:24px;height:24px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;font-size:.7rem;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:var(--neu-out-sm);
+}
+.section-sub{font-size:.68rem;color:var(--muted-text);font-weight:600}
+.header-actions-right{margin-left:auto;display:inline-flex;gap:8px;align-items:center;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+.btn{
+  padding:10px 15px;border-radius:11px;font-size:.84rem;font-weight:700;cursor:pointer;
+  border:1px solid var(--border-color);display:inline-flex;align-items:center;justify-content:center;
+  gap:6px;font-family:inherit;transition:all .15s;white-space:nowrap;
+  background:var(--btn-top-sec-bg);color:var(--text-page);box-shadow:var(--neu-out-sm);
+}
+.btn:hover{color:var(--accent);transform:translateY(-1px)}
+.btn:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+
+.btn-main{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
+  width:100%;height:46px;border:none;border-radius:12px;font-weight:800;font-size:.88rem;
+  cursor:pointer;font-family:inherit;transition:all .15s;
+  box-shadow:var(--neu-out-sm),0 4px 12px var(--accent-glow);
+}
+.btn-main:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-main:active{box-shadow:var(--neu-in-sm);transform:scale(.98)}
+
+.btn-secondary{
+  background:var(--btn-top-sec-bg);color:var(--heading-color);
+  border:1px dashed var(--accent);padding:10px 14px;border-radius:11px;
+  font-weight:700;font-size:.8rem;cursor:pointer;width:100%;margin-top:4px;
+  font-family:inherit;transition:all .15s;box-shadow:var(--neu-out-sm);
+}
+.btn-secondary:hover{transform:translateY(-1px)}
+.btn-secondary:active{box-shadow:var(--neu-in-sm);transform:scale(.98)}
+
+.btn-top-secondary{
+  background:var(--btn-top-sec-bg);color:var(--text-page);
+  border:1px solid var(--border-color);padding:8px 14px;border-radius:10px;
+  font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s;
+  box-shadow:var(--neu-out-sm);
+}
+.btn-top-secondary:hover{color:var(--accent);transform:translateY(-1px)}
+.btn-top-secondary:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+
+.btn-danger-solid{
+  background:var(--btn-top-sec-bg);color:var(--danger);
+  border:1px solid var(--border-color);padding:9px 14px;border-radius:10px;
+  font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s;
+  box-shadow:var(--neu-out-sm);
+}
+.btn-danger-solid:hover{transform:translateY(-1px)}
+.btn-danger-solid:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+
+/* SAVE PREF BAR */
+.save-pref-bar{
+  display:none;justify-content:flex-end;align-items:center;gap:10px;
+  margin-top:8px;padding-top:14px;border-top:1px dashed var(--border-dashed);
+}
+.save-pref-bar.show{display:flex}
+.btn-save-pref-action{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border:none;
+  padding:10px 18px;border-radius:11px;font-size:.82rem;font-weight:700;cursor:pointer;
+  white-space:nowrap;font-family:inherit;transition:all .15s;
+  box-shadow:var(--neu-out-sm),0 4px 12px var(--accent-glow);
+}
+.btn-save-pref-action:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-save-pref-action:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.btn-save-pref-action.saved-flash{background:linear-gradient(135deg,#22c55e,#15803d)!important}
+.btn-reset-pref{
+  background:var(--btn-top-sec-bg);color:var(--muted-text);border:1px solid var(--border-color);
+  padding:10px 16px;border-radius:11px;font-size:.8rem;font-weight:700;cursor:pointer;
+  font-family:inherit;transition:all .15s;box-shadow:var(--neu-out-sm);
+}
+.btn-reset-pref:hover{color:var(--danger);transform:translateY(-1px)}
+.btn-reset-pref:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.btn-reset-pref.hidden{display:none!important}
+
+/* =========================================
+   ACCORDIONS
+   ========================================= */
+.official-accordion{
+  background:var(--inner-card);border:1px solid var(--border-color);
+  border-radius:18px;overflow:hidden;margin-bottom:4px;
+  box-shadow:var(--neu-out-sm);
+}
+.official-accordion-header{
+  padding:12px 16px;display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;user-select:none;background:var(--accordion-head-bg);transition:opacity .15s;
+}
+.official-accordion-header:hover{opacity:.9}
+.official-accordion-header span:first-child{font-size:.78rem;font-weight:800;color:var(--heading-color);letter-spacing:.4px;text-transform:uppercase}
+.official-accordion-arrow{font-size:.72rem;color:var(--muted-text);transition:transform .2s}
+.official-accordion-body{padding:16px;display:none;border-top:1px solid var(--table-border)}
+.official-accordion-body.open{display:block;animation:spFade .18s}
+
+/* =========================================
+   SUNKEN FORMS & INPUTS
+   ========================================= */
+.form-group{margin-bottom:14px;min-width:0}
+.form-group:last-child{margin-bottom:0}
+label{display:block;font-size:.7rem;color:var(--muted-text);margin-bottom:5px;text-transform:uppercase;font-weight:700;letter-spacing:.4px;padding-left:2px}
+
+input,select,textarea{
+  width:100%;background:var(--input-bg);border:1px solid transparent;color:inherit;
+  padding:8px 12px;border-radius:11px;outline:none;font-size:.88rem;height:42px;
+  box-shadow:var(--neu-in-sm);transition:border-color .18s,box-shadow .18s;font-family:inherit;
+}
+textarea{resize:vertical;min-height:76px;height:auto;line-height:1.45;padding:10px 12px}
+input::placeholder,textarea::placeholder{color:var(--muted-text);opacity:.65}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--accent);box-shadow:var(--neu-in-sm),0 0 0 2px var(--accent-glow);
+}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.grid-2>.form-group{margin-bottom:0}
+.grid-2>label{display:flex;align-items:center;min-height:18px}
+@media(max-width:420px){.grid-2{grid-template-columns:1fr}.grid-2>.form-group{margin-bottom:0}}
+
+/* =========================================
+   FILE LIST (SUNKEN WELL + RAISED ITEMS)
+   ========================================= */
+.file-list{
+  display:flex;flex-direction:column;gap:10px;max-height:320px;overflow-y:auto;
+  padding:10px;border-radius:16px;background:var(--canvas-stage);box-shadow:var(--neu-in);
+}
+.file-item{
+  display:flex;align-items:center;gap:10px;background:var(--inner-card);
+  border:1px solid var(--border-color);border-radius:14px;padding:11px 13px;
+  box-shadow:var(--neu-out-sm);
+}
+.file-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.file-name{font-size:.82rem;font-weight:700;color:var(--text-page);word-break:break-all;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.file-meta{font-size:.68rem;color:var(--muted-text);font-weight:600;line-height:1.45}
+.file-meta b{color:var(--heading-color)}
+.file-meta.warn{color:var(--warning)}
+.file-item-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+
+.file-icon-btn{
+  background:var(--btn-top-sec-bg);border:1px solid var(--border-color);color:var(--muted-text);
+  width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:.84rem;
+  display:inline-flex;align-items:center;justify-content:center;padding:0;
+  font-family:inherit;transition:all .15s;box-shadow:var(--neu-out-sm);
+}
+.file-icon-btn:hover{color:var(--accent);transform:translateY(-1px)}
+.file-icon-btn:active{box-shadow:var(--neu-in-sm);transform:scale(.95)}
+
+.file-unlink-btn{
+  background:var(--btn-top-sec-bg);border:1px solid var(--border-color);color:var(--danger);
+  padding:7px 11px;font-size:.72rem;font-weight:700;border-radius:9px;cursor:pointer;
+  transition:all .15s;font-family:inherit;white-space:nowrap;box-shadow:var(--neu-out-sm);
+}
+.file-unlink-btn:hover{transform:translateY(-1px)}
+.file-unlink-btn:active{box-shadow:var(--neu-in-sm);transform:scale(.96)}
+.file-unlink-btn.grant{color:var(--warning)}
+
+.file-badge{font-size:.58rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;padding:3px 8px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
+.file-badge.live{background:rgba(16,185,129,.14);color:var(--success);border-color:rgba(16,185,129,.42)}
+.file-badge.locked{background:rgba(245,158,11,.14);color:var(--warning);border-color:rgba(245,158,11,.42)}
+.file-badge.error{background:rgba(239,68,68,.14);color:var(--danger);border-color:rgba(239,68,68,.42)}
+.file-badge.session{background:var(--inner-card);color:var(--muted-text);border-color:var(--border-strong)}
+
+.empty-state{
+  padding:22px 14px;text-align:center;color:var(--muted-text);font-size:.78rem;
+  border:1px dashed var(--border-dashed);border-radius:12px;line-height:1.5;
+}
+.empty-state .es-icon{font-size:1.8rem;margin-bottom:8px;opacity:.65}
+.empty-state .es-title{font-size:.86rem;font-weight:700;color:var(--text-page);margin-bottom:5px}
+.empty-state .es-sub{font-size:.75rem;color:var(--muted-text)}
+
+.sync-note{font-size:.7rem;color:var(--muted-text);display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding-left:2px}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#10b981;flex-shrink:0;box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+
+/* =========================================
+   RECENT LOG & TABLE (SUNKEN STAGE WELL)
+   ========================================= */
+.recent-log-sub{margin-top:8px;padding-top:16px;border-top:1px dashed var(--border-dashed);display:flex;flex-direction:column;gap:12px}
+.recent-log-header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.recent-log-header h3{font-size:.84rem;font-weight:800;color:var(--heading-color);margin:0;letter-spacing:.2px}
+.daily-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.daily-controls label{font-size:.68rem;color:var(--muted-text);font-weight:800;text-transform:uppercase;letter-spacing:.4px;margin:0}
+.daily-controls input[type="date"]{width:auto;height:36px;padding:4px 12px;font-size:.8rem;font-weight:700}
+.daily-more-wrap{text-align:center;margin-top:4px}
+
+.history-table-wrap{
+  border:1px solid var(--border-color);border-radius:16px;overflow:auto;max-height:460px;
+  background:var(--canvas-stage);box-shadow:var(--neu-in);-webkit-overflow-scrolling:touch;
+}
+.history-table{width:100%;border-collapse:collapse;font-size:.78rem;min-width:520px}
+.history-table th{
+  background:var(--table-header-bg);color:var(--muted-text);font-size:.62rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.4px;padding:10px 9px;text-align:left;
+  border-bottom:1px solid var(--table-border);position:sticky;top:0;z-index:2;white-space:nowrap;
+}
+.history-table th.num{text-align:right}
+.history-table td{padding:9px 9px;border-bottom:1px dashed var(--table-border);vertical-align:middle}
+.history-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+.history-table tr:hover{background:var(--table-row-hover)}
+.history-table .date-cell{font-weight:600;line-height:1.15;min-width:100px}
+.history-table .date-cell .time-sub{font-size:.66rem;color:var(--muted-text);font-weight:700;margin-top:2px}
+.history-table .date-cell .note-sub{font-size:.68rem;color:var(--muted-text);font-weight:500;font-style:italic;margin-top:3px;white-space:normal;word-break:break-word;line-height:1.25;max-width:200px;opacity:.85}
+.history-table .set-cell{font-weight:800;color:var(--primary-color);text-align:center}
+.history-table .weight-cell{font-weight:700}
+.history-table .volume-cell{font-weight:700;color:var(--heading-color)}
+.history-table .bp-cell{font-weight:600;font-size:.72rem;color:var(--muted-text);white-space:nowrap}
+.history-table .ex-cell{font-weight:700}
+
+.history-table tr.warmup-row td{background:rgba(245,158,11,.06)}
+.history-table tr.warmup-row:hover td{background:rgba(245,158,11,.1)}
+.history-table tr.warmup-row td:first-child{box-shadow:inset 3px 0 0 var(--warning)}
+.history-table tr.warmup-row .set-cell{color:var(--warning)}
+
+.history-table tr.group-date td{background:var(--table-header-bg);font-weight:800;color:var(--heading-color);font-size:.68rem;text-transform:uppercase;letter-spacing:.3px;padding:7px 10px}
+
+.mode-tag{display:inline-block;font-size:.55rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:1px 6px;border-radius:99px;vertical-align:middle;white-space:nowrap;line-height:1.4}
+.mode-tag.total{background:rgba(2,132,199,.14);color:var(--accent);border:1px solid rgba(2,132,199,.38)}
+.mode-tag.each{background:rgba(245,158,11,.16);color:var(--warning);border:1px solid rgba(245,158,11,.42)}
+
+.weight-stack{display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px;line-height:1.15}
+.weight-stack .w-num{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.weight-stack .mode-tag{margin:0}
+
+/* =========================================
+   DYNAMIC ROWS
+   ========================================= */
+.dyn-list{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.dyn-row{display:flex;gap:8px;align-items:stretch;width:100%;min-width:0}
+.dyn-row input{flex:1;min-width:0;height:40px;padding:6px 12px;font-size:.84rem}
+.dyn-row input.dyn-label{flex:1 1 40%}
+.dyn-row input.dyn-value{flex:1 1 60%}
+.dyn-remove{
+  flex:0 0 40px;width:40px;height:40px;border-radius:10px;
+  border:1px solid var(--border-color);background:var(--btn-top-sec-bg);
+  color:var(--danger);font-size:1.05rem;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:inherit;transition:all .15s;padding:0;box-shadow:var(--neu-out-sm);
+}
+.dyn-remove:hover{transform:translateY(-1px)}
+.dyn-remove:active{box-shadow:var(--neu-in-sm);transform:scale(.95)}
+
+/* =========================================
+   PAYLOAD OUTPUT
+   ========================================= */
+.output-section{margin-top:8px;padding-top:16px;border-top:1px dashed var(--border-dashed)}
+.section-label{font-size:.72rem;font-weight:800;color:var(--heading-color);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:10px}
+.export-actions-row{display:flex;gap:12px;margin-bottom:12px}
+.export-actions-row .btn-action{
+  flex:1;min-width:0;color:#fff;border:none;height:44px;padding:0 14px;
+  border-radius:12px;font-weight:800;font-size:.84rem;cursor:pointer;
+  font-family:inherit;transition:all .15s;box-shadow:var(--neu-out-sm);
+}
+.export-actions-row .btn-action.share{background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:var(--neu-out-sm),0 4px 12px rgba(139,92,246,.24)}
+.export-actions-row .btn-action.download{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:var(--neu-out-sm),0 4px 12px rgba(34,197,94,.24)}
+.export-actions-row .btn-action:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.export-actions-row .btn-action:active{box-shadow:var(--neu-in-sm);transform:scale(.98)}
+.ai-output-box{
+  background:var(--canvas-stage);border:1px solid var(--border-color);
+  border-radius:16px;padding:14px;box-shadow:var(--neu-in);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.74rem;
+  max-height:240px;overflow-y:auto;white-space:pre-wrap;word-break:break-all;
+  line-height:1.5;color:var(--text-page);
+}
+
+/* =========================================
+   TOASTS & BUSY OVERLAY
+   ========================================= */
+#toastHost{position:fixed;z-index:2147483000;display:flex;flex-direction:column;gap:8px;pointer-events:none;left:12px;right:12px;bottom:14px;align-items:stretch}
+@media(min-width:520px){#toastHost{left:50%;right:auto;bottom:22px;transform:translateX(-50%);align-items:center;max-width:min(340px,calc(100vw - 32px))}}
+.toast{
+  pointer-events:auto;background:var(--card-bg);color:var(--text-page);
+  border:1px solid var(--border-color);border-left:4px solid var(--muted-text);
+  padding:11px 16px;border-radius:14px;font-size:.84rem;font-weight:700;
+  box-shadow:var(--neu-out);animation:toastIn .22s ease;
+}
+.toast.ok{border-left-color:var(--success);color:var(--success)}
+.toast.warn{border-left-color:var(--warning);color:var(--warning)}
+.toast.bad{border-left-color:var(--danger);color:var(--danger)}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.busy-overlay{
+  position:fixed;inset:0;background:rgba(10,14,22,.6);
+  z-index:2147482000;display:none;align-items:center;justify-content:center;
+  padding:20px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.busy-overlay.show{display:flex;animation:spFade .15s}
+.busy-card{
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:24px;padding:24px;min-width:280px;text-align:center;
+  box-shadow:var(--neu-out);
+}
+.busy-title{font-size:.96rem;font-weight:800;color:var(--heading-color);margin-bottom:6px}
+.busy-msg{font-size:.78rem;color:var(--muted-text);font-weight:600}
+
+.hidden{display:none!important}
+</style>
+</head>
+<body class="page-theme-light">
+
+<div class="app">
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <h1>FitFeed with AI</h1>
+      <div class="by-line">by Adnaan Kelawala</div>
+    </div>
+    <div class="header-controls">
+      <div class="status-badge unchanged" id="statusBadge"><span>●</span><span id="statusText">UNCHANGED</span></div>
+      <div class="gear" id="settingsBtn" onclick="toggleSettingsPanel(event)" title="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </div>
+    </div>
+    <div class="settings-panel" id="settingsPanel">
+      <div class="settings-panel-title"><span>⚙️ Settings</span><button class="settings-panel-close" onclick="closeSettingsPanel()">×</button></div>
+      <div class="settings-row"><label class="settings-label">🎨 Page Theme</label>
+        <select id="pageThemeSelect" class="settings-select" onchange="onSettingChange('pageTheme', this.value)">
+          <option value="light">Light</option><option value="dark">Dark</option><option value="black">Black</option>
+        </select></div>
+      <div class="settings-row"><label class="settings-label">📐 Screen Size</label>
+        <select id="screenSizeSelect" class="settings-select" onchange="onSettingChange('screenSize', this.value)">
+          <option value="auto">Auto</option>
+          <option value="compact">Compact</option>
+          <option value="standard">Standard</option>
+          <option value="wide">Wide</option>
+          <option value="xl">Extra Wide</option>
+          <option value="fullhd">Full HD</option>
+        </select></div>
+      <div class="settings-actions" id="settingsActions">
+        <button class="settings-reset-btn hidden" id="settingsResetBtn" onclick="resetSettings()">↺ Reset</button>
+        <button class="settings-save-btn" id="btnSaveSettings" onclick="saveSettings()">💾 Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY BAR -->
+  <div class="sticky-bar" id="stickyBar">
+    <span id="stickyBarContent" style="display:contents"></span>
+  </div>
+
+  <div class="main-grid">
+    <!-- BLOCK 1: FILES -->
+    <div class="section-card">
+      <div class="section-header">
+        <span class="step-num">1</span>
+        <h2>Linked Files</h2>
+        <span class="section-sub" id="fileCountBadge">0 files</span>
+        <div class="header-actions-right">
+          <button class="btn-top-secondary" onclick="manualRefresh()">🔄 Refresh</button>
+          <button class="btn-top-secondary" onclick="unlinkAllFiles()">🔓 Unlink All</button>
+        </div>
+      </div>
+      <div style="font-size:.76rem;color:var(--muted-text);line-height:1.5">
+        Link your FitFeed workout log files (.json). Files are <b>read live from disk</b> every time you refresh or generate the payload — no stale cached copies are kept.
+      </div>
+      <button class="btn-main" onclick="linkSheetFile()">🔗 Link Files</button>
+      <input type="file" id="sheetLinkFileInput" accept=".json,.txt" multiple style="display:none" onchange="handleSheetLinkFile(event)">
+      <div class="sync-note" id="syncNote"><span class="sync-dot"></span><span id="syncNoteText">Not synced yet</span></div>
+      <div class="file-list" id="fileListContainer"></div>
+
+      <!-- RECENT LOG TABLE -->
+      <div class="recent-log-sub">
+        <div class="recent-log-header">
+          <h3>📅 Recent Log</h3>
+          <span class="section-sub" id="dailyCount">0 sets</span>
+        </div>
+        <div class="daily-controls">
+          <label>Filter by date</label>
+          <input type="date" id="dailyDate" onchange="onDailyDateChange()">
+          <button class="btn-top-secondary" style="padding:6px 12px;font-size:.75rem" onclick="clearDailyFilter()">Clear</button>
+        </div>
+        <div class="history-table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Body Part</th>
+                <th>Exercise</th>
+                <th style="text-align:center">Set</th>
+                <th class="num">Weight</th>
+                <th class="num">Reps</th>
+                <th class="num">Volume</th>
+                <th class="num">RPE</th>
+                <th style="text-align:right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="dailyBody"></tbody>
+          </table>
+        </div>
+        <div class="daily-more-wrap" id="dailyMoreWrap" style="display:none">
+          <button class="btn-top-secondary" id="btnDailyMore" style="padding:8px 16px;font-size:.78rem" onclick="toggleDailyShowAll()">Show All ▾</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCK 2: AI COACH -->
+    <div class="section-card">
+      <div class="section-header">
+        <span class="step-num">2</span>
+        <h2>AI Coach & Data Exporter</h2>
+      </div>
+      <div style="font-size:.76rem;color:var(--muted-text);line-height:1.5;margin-bottom:4px">Configure your profiles, timeline, and instructions, then compile your dataset including exact workout timings.</div>
+
+      <!-- PHYSICAL PROFILE -->
+      <div class="official-accordion">
+        <div class="official-accordion-header" onclick="toggleAccordion('physical')">
+          <span>🧬 Physical Profile</span>
+          <span class="official-accordion-arrow" id="arr-physical">▲</span>
+        </div>
+        <div class="official-accordion-body open" id="body-physical">
+          <div class="grid-2">
+            <div class="form-group">
+              <label>⚖️ Weight</label>
+              <input type="text" id="aiFixedWeight" placeholder="e.g., 70 kg" oninput="onFormChanged()">
+            </div>
+            <div class="form-group">
+              <label>📏 Height</label>
+              <input type="text" id="aiFixedHeight" placeholder="e.g., 180 cm" oninput="onFormChanged()">
+            </div>
+          </div>
+          <div class="dyn-list" id="aiPhysicalRows" style="margin-top:12px"></div>
+          <button type="button" class="btn-secondary" onclick="addPhysicalRow()">+ Add Physical Field</button>
+        </div>
+      </div>
+
+      <!-- TRAINING PROFILE & TIMELINE -->
+      <div class="official-accordion">
+        <div class="official-accordion-header" onclick="toggleAccordion('training')">
+          <span>🏋️ Training Profile & Timeline</span>
+          <span class="official-accordion-arrow" id="arr-training">▲</span>
+        </div>
+        <div class="official-accordion-body open" id="body-training">
+          <div class="form-group">
+            <label>Data Start Date</label>
+            <input type="date" id="aiDataStart" onchange="onFormChanged()">
+            <div style="font-size:.66rem;color:var(--muted-text);margin-top:5px;font-style:italic">Logs read from this date.</div>
+          </div>
+          <div class="form-group">
+            <label>Program Start Date</label>
+            <input type="date" id="aiProgramStart" onchange="onFormChanged()">
+            <div style="font-size:.66rem;color:var(--muted-text);margin-top:5px;font-style:italic">Current routine start.</div>
+          </div>
+          <div class="form-group">
+            <label>Workout Routine</label>
+            <input type="text" id="aiRoutine" placeholder="e.g., PPL / Upper-Lower" oninput="onFormChanged()">
+          </div>
+          <div class="form-group">
+            <label>Performance Goal</label>
+            <input type="text" id="aiGoal" placeholder="e.g., Strength / Hypertrophy" oninput="onFormChanged()">
+          </div>
+          <div class="dyn-list" id="aiTrainingRows"></div>
+          <button type="button" class="btn-secondary" onclick="addTrainingRow()">+ Add Training Preference</button>
+        </div>
+      </div>
+
+      <!-- INSTRUCTIONS -->
+      <div class="official-accordion">
+        <div class="official-accordion-header" onclick="toggleAccordion('instructions')">
+          <span>📝 Instructions</span>
+          <span class="official-accordion-arrow" id="arr-instructions">▲</span>
+        </div>
+        <div class="official-accordion-body open" id="body-instructions">
+          <div class="form-group">
+            <label>Preset Instructions</label>
+            <select id="aiInstructionPreset" onchange="onInstructionPresetChange()">
+              <option value="">— Select a preset or write custom below —</option>
+              <option value="progressive">Progressive Overload Focus</option>
+              <option value="variety">Variety &amp; New Exercises Focus</option>
+              <option value="hypertrophy">Hypertrophy / Muscle Gain Focus</option>
+              <option value="fatloss">Fat Loss &amp; Definition Focus</option>
+              <option value="endurance">Endurance &amp; Conditioning Focus</option>
+              <option value="deload">Injury Rehab / Deload Focus</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Instruction Details</label>
+            <textarea id="aiInstructions" placeholder="Write specific directions for your AI…" oninput="onInstructionsInput()"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAVE / RESET BAR -->
+      <div class="save-pref-bar" id="aiSaveBar">
+        <button class="btn-reset-pref hidden" id="aiResetBtn" onclick="resetAIForm()">↺ Reset</button>
+        <button class="btn-save-pref-action" id="aiSaveBtn" onclick="saveAIForm()">💾 Save Configuration</button>
+      </div>
+
+      <!-- COMPILED PAYLOAD -->
+      <div class="output-section">
+        <span class="section-label">📦 Compiled JSON Payload</span>
+        <button class="btn-main" onclick="generateAIPayload()" style="margin-bottom:12px">Generate JSON Summary</button>
+        <div class="export-actions-row">
+          <button class="btn-action share" onclick="shareAIPayload()">📤 Share</button>
+          <button class="btn-action download" onclick="downloadAIPayload()">📥 Download File</button>
+        </div>
+        <div class="ai-output-box" id="aiOutputBox">Click "Generate JSON Summary" to compile your profile and workout history with exact timings. Files are re-read from disk at that moment.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="busy-overlay" id="busyOverlay">
+  <div class="busy-card"><div class="busy-title" id="busyTitle">Working…</div><div class="busy-msg" id="busyMsg">Please wait</div></div>
+</div>
+<div id="toastHost"></div>
+
+<script>
+const DB_NAME = 'fitfeed_ai_tool_db';
+const DB_VERSION = 2;
+const AI_PREFS_KEY = 'fitfeed_ai_saved_prefs_v8';
+const SETTINGS_KEY = 'fitfeed_ai_settings_v3';
+
+const supportsFS = (typeof window !== 'undefined') && (typeof window.showOpenFilePicker === 'function');
+
+let linkedFiles = [];
+let allEntries = [];
+let lastSyncAt = null;
+let syncInFlight = null;
+
+let dailyShowAll = false;
+let dailyFilterDate = '';
+const DAILY_INITIAL_LIMIT = 100;
+
+const DEFAULT_SETTINGS = { pageTheme: 'light', screenSize: 'auto' };
+let settings = { ...DEFAULT_SETTINGS };
+let savedSettings = { ...DEFAULT_SETTINGS };
+
+let physicalRows = [];
+let trainingRows = [];
+
+const AI_INSTRUCTION_PRESETS = {
+  progressive: "Build my next session around progressive overload. Use the same exercises I've been doing recently and suggest specific weights and reps that push me slightly harder than my last session based on actual logged RPE and performance.",
+  variety: "Suggest a fresh session that includes at least two exercises I haven't done in the last 14 days. Mix in variety while keeping the training focus aligned with my routine and goal.",
+  hypertrophy: "Focus strictly on hypertrophy principles: 6-12 rep ranges, targeting close to failure (RPE 8-10), ensuring optimal volume across major muscle groups.",
+  fatloss: "Prioritize metabolic pacing and sustaining strength output while in a caloric deficit. Recommend maintenance or slight progression on compound lifts.",
+  endurance: "Emphasize muscular endurance, shorter rest periods, higher rep counts, and circuit-style integration where applicable.",
+  deload: "Incorporate active recovery and reduced intensity (RPE 6-7, lower volume) to allow full connective tissue and muscular recuperation."
+};
+
+function safeStorage(){
+  const mem = {};
+  return {
+    getItem: k => { try { return localStorage.getItem(k); } catch(e){ return mem[k] || null; } },
+    setItem: (k,v) => { try { localStorage.setItem(k,v); } catch(e){ mem[k] = String(v); } },
+    removeItem: k => { try { localStorage.removeItem(k); } catch(e){ delete mem[k]; } }
+  };
+}
+const store = safeStorage();
+
+function toast(msg, type){
+  const host = document.getElementById('toastHost');
+  if(!host) return;
+  const el = document.createElement('div');
+  el.className = 'toast ' + (type || '');
+  el.textContent = msg;
+  host.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2600);
+}
+
+function showBusy(title, msg){
+  document.getElementById('busyTitle').textContent = title;
+  document.getElementById('busyMsg').textContent = msg;
+  document.getElementById('busyOverlay').classList.add('show');
+}
+function hideBusy(){ document.getElementById('busyOverlay').classList.remove('show'); }
+
+function escapeHtml(str){
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function fmtTs(ms){
+  try { return new Date(ms).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}); }
+  catch(e){ return ''; }
+}
+
+function fmtDateShort(d){
+  if(!d) return '—';
+  const p = String(d).split('-');
+  if(p.length !== 3) return d;
+  return p[2] + '/' + p[1] + '/' + p[0].slice(2);
+}
+
+function todayStr(){ return new Date().toISOString().split('T')[0]; }
+
+function toNum(v){ const n = parseFloat(v); return isNaN(n) ? 0 : n; }
+
+function weightMultiplier(e){ return (e && e.weightMode === 'each') ? 2 : 1; }
+function entryVolume(e){ return toNum(e.weight) * toNum(e.reps) * weightMultiplier(e); }
+
+function compareDailyEntries(a, b){
+  const d = (b.date || '').localeCompare(a.date || '');
+  if(d !== 0) return d;
+  const aHasTime = !!a.time, bHasTime = !!b.time;
+  if(aHasTime && bHasTime){
+    const t = a.time.localeCompare(b.time);
+    if(t !== 0) return t;
+    const bp = (a.bodyPart || '').localeCompare(b.bodyPart || '');
+    if(bp !== 0) return bp;
+    const ex = (a.exercise || '').localeCompare(b.exercise || '');
+    if(ex !== 0) return ex;
+    return (a.setNumber || 0) - (b.setNumber || 0);
+  }
+  if(aHasTime && !bHasTime) return -1;
+  if(!aHasTime && bHasTime) return 1;
+  const bp = (a.bodyPart || '').localeCompare(b.bodyPart || '');
+  if(bp !== 0) return bp;
+  const ex = (a.exercise || '').localeCompare(b.exercise || '');
+  if(ex !== 0) return ex;
+  return (a.setNumber || 0) - (b.setNumber || 0);
+}
+
+function weightStackHTML(e){
+  if(!e || !e.weightMode) return `<span class="weight-stack"><span class="w-num">${e.weight}</span></span>`;
+  const modeTag = e.weightMode === 'each'
+    ? '<span class="mode-tag each">Each</span>'
+    : '<span class="mode-tag total">Total</span>';
+  return `<span class="weight-stack"><span class="w-num">${e.weight}</span>${modeTag}</span>`;
+}
+
+function openDb(){
+  return new Promise((res, rej) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if(!db.objectStoreNames.contains('files')) db.createObjectStore('files', { keyPath: 'id' });
+      if(db.objectStoreNames.contains('entries')) db.deleteObjectStore('entries');
+    };
+    req.onsuccess = e => res(e.target.result);
+    req.onerror = e => rej(e.target.error);
+  });
+}
+
+async function persistHandleRecord(rec){
+  try {
+    const db = await openDb();
+    await new Promise((res, rej) => {
+      const tx = db.transaction('files', 'readwrite');
+      tx.objectStore('files').put({ id: rec.id, name: rec.name, handle: rec.handle, linkedAt: rec.linkedAt });
+      tx.oncomplete = res;
+      tx.onerror = () => rej(tx.error);
+      tx.onabort = () => rej(tx.error);
+    });
+    return true;
+  } catch(e){
+    console.warn('Handle could not be persisted (session-only):', e);
+    rec.sessionOnly = true;
+    return false;
+  }
+}
+
+async function deleteHandleRecord(fileId){
+  try {
+    const db = await openDb();
+    await new Promise((res, rej) => {
+      const tx = db.transaction('files', 'readwrite');
+      tx.objectStore('files').delete(fileId);
+      tx.oncomplete = res;
+      tx.onerror = () => rej(tx.error);
+    });
+  } catch(e){ }
+}
+
+async function clearHandleRecords(){
+  try {
+    const db = await openDb();
+    await new Promise((res, rej) => {
+      const tx = db.transaction('files', 'readwrite');
+      tx.objectStore('files').clear();
+      tx.oncomplete = res;
+      tx.onerror = () => rej(tx.error);
+    });
+  } catch(e){ }
+}
+
+async function readRecordEntries(rec, { interactive = false } = {}){
+  let file;
+
+  if(rec.kind === 'handle' && rec.handle){
+    let perm = 'granted';
+    try {
+      if(typeof rec.handle.queryPermission === 'function'){
+        perm = await rec.handle.queryPermission({ mode: 'read' });
+      }
+    } catch(e){ perm = 'granted'; }
+
+    if(perm !== 'granted'){
+      if(interactive && typeof rec.handle.requestPermission === 'function'){
+        try { perm = await rec.handle.requestPermission({ mode: 'read' }); }
+        catch(e){ perm = 'denied'; }
+      }
+      if(perm !== 'granted'){
+        const err = new Error('Read permission required');
+        err.code = 'permission';
+        throw err;
+      }
+    }
+
+    file = await rec.handle.getFile();
+  } else if(rec.file){
+    file = rec.file;
+  } else {
+    const err = new Error('File source unavailable');
+    err.code = 'missing';
+    throw err;
+  }
+
+  const text = await file.text();
+  let json;
+  try { json = JSON.parse(text); }
+  catch(e){
+    const err = new Error('Not valid JSON');
+    err.code = 'parse';
+    throw err;
+  }
+
+  const entries = Array.isArray(json.entries) ? json.entries : [];
+
+  rec.size = file.size;
+  rec.lastModified = file.lastModified;
+  rec.entryCount = entries.length;
+  rec.status = 'ok';
+  rec.error = null;
+
+  return entries.map(en => ({
+    fileId: rec.id,
+    fileName: rec.name,
+    date: en.date,
+    time: en.time || '',
+    bodyPart: en.bodyPart,
+    exercise: en.exercise,
+    setNumber: en.setNumber,
+    weight: en.weight,
+    reps: en.reps,
+    weightMode: en.weightMode,
+    rpe: en.rpe,
+    isWarmup: en.isWarmup,
+    notes: en.notes
+  }));
+}
+
+async function doRefresh({ interactive = false } = {}){
+  const collected = [];
+  const changed = [];
+
+  for(const rec of linkedFiles){
+    const prevModified = rec.lastModified;
+    try {
+      const entries = await readRecordEntries(rec, { interactive });
+      entries.forEach(e => collected.push(e));
+
+      if(rec._syncedOnce && prevModified != null && rec.lastModified != null && prevModified !== rec.lastModified){
+        rec.updatedAt = Date.now();
+        changed.push(rec.name);
+      }
+      rec._syncedOnce = true;
+      rec.status = 'ok';
+    } catch(err){
+      rec.status = (err && err.code === 'permission') ? 'permission'
+                 : (err && err.code === 'missing')    ? 'missing'
+                 : 'error';
+      rec.error = (err && err.message) || 'Read failed';
+    }
+  }
+
+  allEntries = collected;
+  lastSyncAt = Date.now();
+  renderFileList();
+  renderSyncNote();
+  renderStickyBar();
+  renderRecentLog();
+
+  return { entries: allEntries, changed };
+}
+
+async function refreshAllFiles(opts = {}){
+  if(syncInFlight) return syncInFlight;
+  syncInFlight = doRefresh(opts).finally(() => { syncInFlight = null; });
+  return syncInFlight;
+}
+
+async function manualRefresh(){
+  if(!linkedFiles.length){ toast('No files linked yet', 'warn'); return; }
+  showBusy('Refreshing', 'Re-reading linked files from disk…');
+  try {
+    const res = await refreshAllFiles({ interactive: true });
+    if(res.changed.length){
+      toast('Updated from disk: ' + res.changed.join(', '), 'ok');
+    } else {
+      const needPerm = linkedFiles.filter(f => f.status === 'permission').length;
+      if(needPerm) toast(needPerm + ' file(s) need access permission', 'warn');
+      else toast('Files are up to date', 'ok');
+    }
+  } catch(e){
+    console.error(e);
+    toast('Refresh failed', 'bad');
+  } finally {
+    hideBusy();
+  }
+}
+
+async function loadStorageData(){
+  if(supportsFS){
+    try {
+      const db = await openDb();
+      const rows = await new Promise((res, rej) => {
+        const tx = db.transaction('files', 'readonly');
+        const r = tx.objectStore('files').getAll();
+        r.onsuccess = () => res(r.result || []);
+        r.onerror = () => rej(r.error);
+      });
+
+      linkedFiles = rows
+        .filter(r => r && r.handle)
+        .map(r => ({
+          id: r.id,
+          name: r.name || (r.handle && r.handle.name) || 'linked-file.json',
+          handle: r.handle,
+          kind: 'handle',
+          linkedAt: r.linkedAt || new Date().toISOString(),
+          entryCount: null,
+          lastModified: null,
+          size: null,
+          status: 'unknown',
+          _syncedOnce: false
+        }));
+    } catch(e){
+      console.error('Could not restore file handles:', e);
+      linkedFiles = [];
+    }
+  } else {
+    linkedFiles = [];
+  }
+
+  await refreshAllFiles({ interactive: false });
+}
+
+async function linkSheetFile(){
+  if(supportsFS){
+    let handles = [];
+    try {
+      handles = await window.showOpenFilePicker({
+        multiple: true,
+        types: [{ description: 'FitFeed workout logs', accept: { 'application/json': ['.json', '.txt'] } }],
+        excludeAcceptAllOption: false
+      });
+    } catch(e){
+      if(e && e.name !== 'AbortError') console.warn(e);
+      return;
+    }
+    if(!handles || !handles.length) return;
+
+    showBusy('Linking Files', 'Reading live from disk…');
+    try {
+      for(const h of handles){
+        const rec = {
+          id: 'file_' + Math.random().toString(36).slice(2, 9),
+          name: h.name || 'workout-log.json',
+          handle: h,
+          kind: 'handle',
+          linkedAt: new Date().toISOString(),
+          entryCount: null,
+          lastModified: null,
+          size: null,
+          status: 'unknown',
+          _syncedOnce: false
+        };
+        linkedFiles.push(rec);
+        await persistHandleRecord(rec);
+      }
+      await refreshAllFiles({ interactive: true });
+      const okCount = linkedFiles.filter(f => f.status === 'ok').length;
+      if(okCount) toast(okCount + ' file(s) linked — live disk sync active', 'ok');
+      else toast('Files linked but could not be read', 'warn');
+    } catch(e){
+      console.error(e);
+      toast('Error linking files', 'bad');
+    } finally {
+      hideBusy();
+    }
+  } else {
+    document.getElementById('sheetLinkFileInput').click();
+  }
+}
+
+async function handleSheetLinkFile(event){
+  const files = Array.from(event.target.files || []);
+  event.target.value = '';
+  if(!files.length) return;
+
+  showBusy('Linking Files', 'Reading files…');
+  try {
+    for(const f of files){
+      linkedFiles.push({
+        id: 'file_' + Math.random().toString(36).slice(2, 9),
+        name: f.name,
+        file: f,
+        kind: 'file',
+        linkedAt: new Date().toISOString(),
+        entryCount: null,
+        lastModified: f.lastModified,
+        size: f.size,
+        status: 'unknown',
+        sessionOnly: true,
+        _syncedOnce: false
+      });
+    }
+    await refreshAllFiles({ interactive: true });
+    toast('Files linked — session only, re-link after reload', 'warn');
+  } catch(e){
+    console.error(e);
+    toast('Error linking files', 'bad');
+  } finally {
+    hideBusy();
+  }
+}
+
+async function unlinkOneFile(fileId){
+  const rec = linkedFiles.find(f => f.id === fileId);
+  if(!rec) return;
+  if(!confirm('Unlink "' + rec.name + '"?')) return;
+
+  showBusy('Unlinking', 'Removing file link…');
+  try {
+    await deleteHandleRecord(fileId);
+    linkedFiles = linkedFiles.filter(f => f.id !== fileId);
+    await refreshAllFiles({ interactive: false });
+    toast('File unlinked', 'warn');
+  } catch(e){
+    console.error(e);
+  } finally {
+    hideBusy();
+  }
+}
+
+async function unlinkAllFiles(){
+  if(!linkedFiles.length){ toast('Nothing to unlink', 'warn'); return; }
+  if(!confirm('Unlink all files?')) return;
+
+  showBusy('Clearing', 'Removing all file links…');
+  try {
+    await clearHandleRecords();
+    linkedFiles = [];
+    allEntries = [];
+    await refreshAllFiles({ interactive: false });
+    toast('All files unlinked', 'warn');
+  } catch(e){
+    console.error(e);
+  } finally {
+    hideBusy();
+  }
+}
+
+async function grantFileAccess(fileId){
+  const rec = linkedFiles.find(f => f.id === fileId);
+  if(!rec) return;
+  showBusy('Requesting access', 'Waiting for permission…');
+  try {
+    await refreshAllFiles({ interactive: true });
+    if(rec.status === 'ok') toast('Access granted — file synced', 'ok');
+    else toast('Access not granted', 'warn');
+  } finally {
+    hideBusy();
+  }
+}
+
+function computeStickyStats(){
+  const liveFiles = linkedFiles.filter(f => f.status === 'ok');
+  const isLive = liveFiles.length > 0;
+  const hasFiles = linkedFiles.length > 0;
+  let lastDate = '';
+  let setCount = 0;
+  if(allEntries.length){
+    let maxDate = '';
+    for(const e of allEntries){
+      if(e.date && e.date > maxDate) maxDate = e.date;
+    }
+    lastDate = maxDate;
+    setCount = allEntries.filter(e => e.date === lastDate).length;
+  }
+  return { isLive, hasFiles, lastDate, setCount, totalEntries: allEntries.length };
+}
+
+function renderStickyBar(){
+  const content = document.getElementById('stickyBarContent');
+  if(!content) return;
+
+  const s = computeStickyStats();
+  let fileStatus, fileClass, fileEmoji;
+  if(!s.hasFiles){
+    fileEmoji = '⚪'; fileStatus = 'NO FILE'; fileClass = '';
+  } else if(s.isLive){
+    fileEmoji = '🟢'; fileStatus = 'LIVE'; fileClass = 'active';
+  } else {
+    fileEmoji = '🔴'; fileStatus = 'OFFLINE'; fileClass = 'offline';
+  }
+
+  content.innerHTML = `
+    <span class="item ${fileClass}">${fileEmoji} File: <b>${fileStatus}</b></span>
+    <span class="item">📅 Last: <b>${s.lastDate ? fmtDateShort(s.lastDate) : '—'}</b></span>
+    <span class="item active">📊 Sets: <b>${s.setCount}</b></span>
+  `;
+}
+
+function onDailyDateChange(){
+  dailyFilterDate = document.getElementById('dailyDate').value || '';
+  dailyShowAll = false;
+  renderRecentLog();
+}
+function clearDailyFilter(){
+  const el = document.getElementById('dailyDate');
+  if(el) el.value = '';
+  dailyFilterDate = '';
+  dailyShowAll = false;
+  renderRecentLog();
+}
+function toggleDailyShowAll(){
+  dailyShowAll = !dailyShowAll;
+  renderRecentLog();
+}
+
+function renderRecentLog(){
+  const body = document.getElementById('dailyBody');
+  const countBadge = document.getElementById('dailyCount');
+  const moreWrap = document.getElementById('dailyMoreWrap');
+  const moreBtn = document.getElementById('btnDailyMore');
+  if(!body) return;
+
+  let source = allEntries;
+  if(dailyFilterDate) source = source.filter(e => e.date === dailyFilterDate);
+  const total = source.length;
+
+  if(countBadge){
+    countBadge.textContent = dailyFilterDate
+      ? `${total} sets · ${fmtDateShort(dailyFilterDate)}`
+      : `${total} sets`;
+  }
+
+  if(!total){
+    const msg = dailyFilterDate
+      ? `No entries for ${fmtDateShort(dailyFilterDate)}.`
+      : (linkedFiles.length ? 'No entries read from linked files.' : 'Link a file to see recent log.');
+    body.innerHTML = `<tr><td colspan="9" style="text-align:center;color:var(--muted-text);padding:20px;font-style:italic">${escapeHtml(msg)}</td></tr>`;
+    if(moreWrap) moreWrap.style.display = 'none';
+    return;
+  }
+
+  const sorted = source.slice().sort(compareDailyEntries);
+  const displayed = dailyShowAll ? sorted : sorted.slice(0, DAILY_INITIAL_LIMIT);
+
+  if(total > DAILY_INITIAL_LIMIT){
+    if(moreWrap) moreWrap.style.display = '';
+    if(moreBtn) moreBtn.textContent = dailyShowAll
+      ? `Show First ${DAILY_INITIAL_LIMIT} ▴`
+      : `Show All (${total}) ▾`;
+  } else {
+    if(moreWrap) moreWrap.style.display = 'none';
+  }
+
+  const byDate = {};
+  displayed.forEach(e => { (byDate[e.date] = byDate[e.date] || []).push(e); });
+  const dates = Object.keys(byDate).sort().reverse();
+  const today = todayStr();
+
+  let html = '';
+  dates.forEach(date => {
+    const dayEntries = byDate[date].slice().sort(compareDailyEntries);
+    const dayVol = dayEntries.reduce((a, e) => a + entryVolume(e), 0);
+    const isToday = date === today;
+    html += `<tr class="group-date"><td colspan="9">📅 ${fmtDateShort(date)}${isToday ? ' · Today' : ''} · ${dayEntries.length} set${dayEntries.length > 1 ? 's' : ''} · ${dayVol.toFixed(0)}</td></tr>`;
+    dayEntries.forEach(e => {
+      const warmCls = e.isWarmup ? 'warmup-row' : '';
+      const timeLine = e.time ? `<div class="time-sub">⏱ ${escapeHtml(e.time)}</div>` : '';
+      const noteLine = e.notes ? `<div class="note-sub">${escapeHtml(e.notes)}</div>` : '';
+      html += `<tr class="${warmCls}">
+        <td class="date-cell">${fmtDateShort(e.date)}${timeLine}${noteLine}</td>
+        <td class="bp-cell">${escapeHtml(e.bodyPart || '')}</td>
+        <td class="ex-cell">${escapeHtml(e.exercise || '')}</td>
+        <td class="set-cell">${e.setNumber || ''}</td>
+        <td class="num weight-cell">${weightStackHTML(e)}</td>
+        <td class="num">${e.reps || 0}</td>
+        <td class="num volume-cell">${entryVolume(e).toFixed(0)}</td>
+        <td class="num">${e.rpe || '-'}</td>
+        <td></td>
+      </tr>`;
+    });
+  });
+  body.innerHTML = html;
+}
+
+function renderSyncNote(){
+  const el = document.getElementById('syncNoteText');
+  const dot = document.querySelector('#syncNote .sync-dot');
+  if(!el) return;
+  if(!linkedFiles.length){
+    if(dot) dot.style.background = '#94a3b8';
+    el.textContent = 'Not synced yet';
+    return;
+  }
+  if(dot) dot.style.background = '#10b981';
+  const total = allEntries.length;
+  el.textContent = 'Live from disk · ' + total + ' entries · last read ' + (lastSyncAt ? fmtTs(lastSyncAt) : '—');
+}
+
+function renderFileList(){
+  const container = document.getElementById('fileListContainer');
+  const badge = document.getElementById('fileCountBadge');
+  if(badge) badge.textContent = linkedFiles.length + (linkedFiles.length === 1 ? ' file' : ' files');
+
+  if(!linkedFiles.length){
+    container.innerHTML = `<div class="empty-state">
+      <div class="es-icon">📁</div>
+      <div class="es-title">No files linked yet</div>
+      <div class="es-sub">Click <b>🔗 Link Files</b> above. Linked files are re-read from disk on every generate.</div>
+    </div>`;
+    return;
+  }
+
+  container.innerHTML = linkedFiles.map(f => {
+    let statusBadge = '';
+    let meta = '';
+
+    if(f.status === 'ok'){
+      statusBadge = '<span class="file-badge live">● Live</span>';
+      meta = '<b>' + (f.entryCount ?? 0) + '</b> entries · read from disk' +
+             (f.lastModified ? ' · file modified ' + fmtTs(f.lastModified) : '');
+    } else if(f.status === 'permission'){
+      statusBadge = '<span class="file-badge locked">🔐 Access needed</span>';
+      meta = 'Permission required to read the latest version';
+    } else if(f.status === 'error' || f.status === 'missing'){
+      statusBadge = '<span class="file-badge error">⚠︎ Unreadable</span>';
+      meta = escapeHtml(f.error || 'Could not read file');
+    } else {
+      statusBadge = '<span class="file-badge session">Reading…</span>';
+      meta = 'Reading from source…';
+    }
+
+    if(f.sessionOnly){
+      statusBadge += ' <span class="file-badge session">Session</span>';
+    }
+
+    const action = (f.status === 'permission')
+      ? `<button class="file-unlink-btn grant" onclick="grantFileAccess('${f.id}')">🔐 Grant</button>`
+      : `<button class="file-icon-btn" onclick="manualRefresh()" title="Re-read from disk">🔄</button>`;
+
+    return `<div class="file-item">
+      <div class="file-info">
+        <div class="file-name">${escapeHtml(f.name)} ${statusBadge}</div>
+        <div class="file-meta${(f.status === 'error' || f.status === 'permission') ? ' warn' : ''}">${meta}</div>
+      </div>
+      <div class="file-item-actions">
+        ${action}
+        <button class="file-unlink-btn" onclick="unlinkOneFile('${f.id}')">🔓 Unlink</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setFormStatus(state){
+  const badge = document.getElementById('statusBadge');
+  const txt = document.getElementById('statusText');
+  if(!badge) return;
+  badge.className = 'status-badge ' + state;
+  txt.textContent = state === 'saved' ? 'SAVED' : state === 'unsaved' ? 'UNSAVED' : 'UNCHANGED';
+}
+
+function toggleAccordion(key){
+  const body = document.getElementById('body-' + key);
+  const arrow = document.getElementById('arr-' + key);
+  if(!body) return;
+  const open = !body.classList.contains('open');
+  body.classList.toggle('open', open);
+  if(arrow) arrow.textContent = open ? '▲' : '▼';
+}
+
+function renderPhysicalRows(){
+  const container = document.getElementById('aiPhysicalRows');
+  container.innerHTML = physicalRows.map((r, idx) => `
+    <div class="dyn-row">
+      <input type="text" class="dyn-label" placeholder="Metric" value="${escapeHtml(r.label)}" oninput="updateDynRow('physical', ${idx}, 'label', this.value)">
+      <input type="text" class="dyn-value" placeholder="Value" value="${escapeHtml(r.value)}" oninput="updateDynRow('physical', ${idx}, 'value', this.value)">
+      <button type="button" class="dyn-remove" onclick="removeDynRow('physical', ${idx})" title="Remove">×</button>
+    </div>
+  `).join('');
+}
+
+function renderTrainingRows(){
+  const container = document.getElementById('aiTrainingRows');
+  container.innerHTML = trainingRows.map((r, idx) => `
+    <div class="dyn-row">
+      <input type="text" class="dyn-label" placeholder="Preference Name" value="${escapeHtml(r.label)}" oninput="updateDynRow('training', ${idx}, 'label', this.value)">
+      <input type="text" class="dyn-value" placeholder="Setting / Value" value="${escapeHtml(r.value)}" oninput="updateDynRow('training', ${idx}, 'value', this.value)">
+      <button type="button" class="dyn-remove" onclick="removeDynRow('training', ${idx})" title="Remove">×</button>
+    </div>
+  `).join('');
+}
+
+function addPhysicalRow(){
+  physicalRows.push({ id: 'pr_' + Math.random().toString(36).slice(2,9), label: '', value: '' });
+  renderPhysicalRows();
+  onFormChanged();
+  setTimeout(() => {
+    const rows = document.querySelectorAll('#aiPhysicalRows .dyn-row');
+    const last = rows[rows.length - 1];
+    if(last) last.querySelector('.dyn-label').focus();
+  }, 40);
+}
+
+function addTrainingRow(){
+  trainingRows.push({ id: 'tr_' + Math.random().toString(36).slice(2,9), label: '', value: '' });
+  renderTrainingRows();
+  onFormChanged();
+  setTimeout(() => {
+    const rows = document.querySelectorAll('#aiTrainingRows .dyn-row');
+    const last = rows[rows.length - 1];
+    if(last) last.querySelector('.dyn-label').focus();
+  }, 40);
+}
+
+function removeDynRow(type, idx){
+  if(type === 'physical'){ physicalRows.splice(idx, 1); renderPhysicalRows(); }
+  else { trainingRows.splice(idx, 1); renderTrainingRows(); }
+  onFormChanged();
+}
+
+function updateDynRow(type, idx, field, val){
+  if(type === 'physical') physicalRows[idx][field] = val;
+  else trainingRows[idx][field] = val;
+  onFormChanged();
+}
+
+function onInstructionPresetChange(){
+  const preset = document.getElementById('aiInstructionPreset').value;
+  if(preset && AI_INSTRUCTION_PRESETS[preset]){
+    document.getElementById('aiInstructions').value = AI_INSTRUCTION_PRESETS[preset];
+    onFormChanged();
+  }
+}
+
+function onInstructionsInput(){
+  document.getElementById('aiInstructionPreset').value = '';
+  onFormChanged();
+}
+
+function onFormChanged(){
+  const bar = document.getElementById('aiSaveBar');
+  bar.classList.add('show');
+  document.getElementById('aiResetBtn').classList.remove('hidden');
+  setFormStatus('unsaved');
+}
+
+function saveAIForm(){
+  const data = {
+    routine: document.getElementById('aiRoutine').value,
+    goal: document.getElementById('aiGoal').value,
+    dataStart: document.getElementById('aiDataStart').value,
+    programStart: document.getElementById('aiProgramStart').value,
+    instructions: document.getElementById('aiInstructions').value,
+    fixedWeight: document.getElementById('aiFixedWeight').value,
+    fixedHeight: document.getElementById('aiFixedHeight').value,
+    physicalRows,
+    trainingRows
+  };
+  store.setItem(AI_PREFS_KEY, JSON.stringify(data));
+
+  const b = document.getElementById('aiSaveBtn');
+  b.textContent = 'Saved ✓';
+  b.classList.add('saved-flash');
+  setFormStatus('saved');
+  toast('AI configuration saved!', 'ok');
+
+  setTimeout(() => {
+    b.textContent = '💾 Save Configuration';
+    b.classList.remove('saved-flash');
+    document.getElementById('aiSaveBar').classList.remove('show');
+    document.getElementById('aiResetBtn').classList.add('hidden');
+  }, 1100);
+}
+
+function resetAIForm(){
+  document.getElementById('aiRoutine').value = '';
+  document.getElementById('aiGoal').value = '';
+  document.getElementById('aiProgramStart').value = '';
+  const d = new Date(); d.setDate(d.getDate() - 30);
+  document.getElementById('aiDataStart').value = d.toISOString().split('T')[0];
+  document.getElementById('aiInstructions').value = '';
+  document.getElementById('aiInstructionPreset').value = '';
+  document.getElementById('aiFixedWeight').value = '';
+  document.getElementById('aiFixedHeight').value = '';
+  physicalRows = [];
+  trainingRows = [];
+  renderPhysicalRows();
+  renderTrainingRows();
+
+  document.getElementById('aiSaveBar').classList.add('show');
+  document.getElementById('aiResetBtn').classList.add('hidden');
+  setFormStatus('unsaved');
+  toast('Reset to defaults — press 💾 Save Configuration to keep it', 'warn');
+}
+
+function loadAIForm(){
+  const saved = store.getItem(AI_PREFS_KEY);
+  let fixedWeight = '';
+  let fixedHeight = '';
+
+  if(saved){
+    try {
+      const data = JSON.parse(saved);
+      document.getElementById('aiRoutine').value = data.routine || '';
+      document.getElementById('aiGoal').value = data.goal || '';
+      document.getElementById('aiDataStart').value = data.dataStart || '';
+      document.getElementById('aiProgramStart').value = data.programStart || '';
+      document.getElementById('aiInstructions').value = data.instructions || '';
+
+      fixedWeight = data.fixedWeight || '';
+      fixedHeight = data.fixedHeight || '';
+
+      if(Array.isArray(data.physicalRows)){
+        const extras = [];
+        data.physicalRows.forEach(r => {
+          const lbl = (r.label || '').trim().toLowerCase();
+          if(lbl === 'weight' && !fixedWeight){ fixedWeight = r.value || ''; }
+          else if(lbl === 'height' && !fixedHeight){ fixedHeight = r.value || ''; }
+          else if((r.label || '').trim()){ extras.push({ id: r.id || 'pr_' + Math.random().toString(36).slice(2,9), label: r.label, value: r.value || '' }); }
+        });
+        physicalRows = extras;
+      }
+      if(Array.isArray(data.trainingRows)) trainingRows = data.trainingRows;
+    } catch(e){ console.warn(e); }
+    setFormStatus('saved');
+  } else {
+    const d = new Date(); d.setDate(d.getDate() - 30);
+    document.getElementById('aiDataStart').value = d.toISOString().split('T')[0];
+    setFormStatus('unchanged');
+  }
+
+  document.getElementById('aiFixedWeight').value = fixedWeight;
+  document.getElementById('aiFixedHeight').value = fixedHeight;
+
+  document.getElementById('aiSaveBar').classList.remove('show');
+  document.getElementById('aiResetBtn').classList.add('hidden');
+
+  renderPhysicalRows();
+  renderTrainingRows();
+}
+
+function compileAIObject(){
+  const routine = document.getElementById('aiRoutine').value;
+  const goal = document.getElementById('aiGoal').value;
+  const dataStart = document.getElementById('aiDataStart').value;
+  const programStart = document.getElementById('aiProgramStart').value;
+  const instructions = document.getElementById('aiInstructions').value;
+  const weight = document.getElementById('aiFixedWeight').value;
+  const height = document.getElementById('aiFixedHeight').value;
+
+  const filteredEntries = allEntries.filter(e => !dataStart || e.date >= dataStart);
+
+  return {
+    context: "FitFeed Workout Intelligence Export with Timings",
+    profile: {
+      weight: weight || undefined,
+      height: height || undefined,
+      routine,
+      goal,
+      currentProgramStartDate: programStart,
+      physicalMetrics: physicalRows.filter(r => (r.label || '').trim()),
+      trainingPreferences: trainingRows.filter(r => (r.label || '').trim())
+    },
+    parameters: {
+      dataStartDate: dataStart,
+      totalEntriesIncluded: filteredEntries.length,
+      sourceReadAt: lastSyncAt ? new Date(lastSyncAt).toISOString() : null,
+      sourceFiles: linkedFiles.map(f => ({
+        name: f.name,
+        entries: f.entryCount ?? 0,
+        fileModified: f.lastModified ? new Date(f.lastModified).toISOString() : null,
+        status: f.status
+      }))
+    },
+    instructions: instructions,
+    workoutLogs: filteredEntries
+  };
+}
+
+function buildPayloadText(){
+  return JSON.stringify(compileAIObject(), null, 2);
+}
+
+async function generateAIPayload(){
+  if(!linkedFiles.length){
+    toast('Link at least one file first', 'warn');
+    return;
+  }
+  showBusy('Compiling', 'Re-reading files from disk…');
+  try {
+    const res = await refreshAllFiles({ interactive: true });
+
+    if(res.changed.length) toast('Detected updates in: ' + res.changed.join(', '), 'ok');
+
+    const needPerm = linkedFiles.filter(f => f.status === 'permission').length;
+    if(needPerm){
+      toast(needPerm + ' file(s) skipped — grant access and retry', 'warn');
+    }
+
+    const text = buildPayloadText();
+    document.getElementById('aiOutputBox').textContent = text;
+
+    if(!needPerm) toast('JSON payload generated from live file data', 'ok');
+  } catch(e){
+    console.error(e);
+    toast('Could not read files', 'bad');
+  } finally {
+    hideBusy();
+  }
+}
+
+function aiExportFileName(){
+  return 'FitFeed_AI_Timings_Export_' + new Date().toISOString().split('T')[0] + '.json';
+}
+
+function legacyCopy(text){
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch(e){ return false; }
+}
+
+async function shareAIPayload(){
+  if(!linkedFiles.length){ toast('Link a file first', 'warn'); return; }
+
+  showBusy('Preparing', 'Re-reading files from disk…');
+  let text = '';
+  try {
+    await refreshAllFiles({ interactive: true });
+    text = buildPayloadText();
+    document.getElementById('aiOutputBox').textContent = text;
+  } catch(e){
+    console.error(e);
+  } finally {
+    hideBusy();
+  }
+
+  if(!text || !text.trim()){ toast('Nothing to share yet.', 'warn'); return; }
+
+  let copied = false;
+  try {
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } else {
+      copied = legacyCopy(text);
+    }
+  } catch(e){ copied = false; }
+
+  if(copied) toast('📋 Copied to clipboard', 'ok');
+
+  if(navigator.share){
+    try {
+      await navigator.share({
+        title: 'FitFeed AI Workout Context with Timings',
+        text: text
+      });
+      return;
+    } catch(err){
+      if(err && err.name === 'AbortError') return;
+      console.warn('Native share failed:', err);
+    }
+  }
+
+  if(!copied){
+    toast('Sharing unsupported — downloading file instead.', 'warn');
+    downloadAIPayload();
+  }
+}
+
+async function downloadAIPayload(){
+  if(!linkedFiles.length){ toast('Link a file first', 'warn'); return; }
+
+  showBusy('Preparing', 'Re-reading files from disk…');
+  let text = '';
+  try {
+    await refreshAllFiles({ interactive: true });
+    text = buildPayloadText();
+    document.getElementById('aiOutputBox').textContent = text;
+  } catch(e){
+    console.error(e);
+  } finally {
+    hideBusy();
+  }
+
+  try {
+    const blob = new Blob([text], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = aiExportFileName();
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+    toast('JSON file downloaded!', 'ok');
+  } catch(e){
+    console.error(e);
+    toast('Download failed. Try Share instead.', 'bad');
+  }
+}
+
+function applyScreenSize(){
+  document.body.classList.remove('screen-size-compact','screen-size-standard','screen-size-wide','screen-size-xl','screen-size-fullhd');
+  if(window.innerWidth < 900) return;
+  const s = settings.screenSize;
+  if(s && s !== 'auto') document.body.classList.add('screen-size-' + s);
+}
+
+function applyTheme(theme){
+  document.body.classList.remove('page-theme-light','page-theme-dark','page-theme-black');
+  document.body.classList.add('page-theme-' + (theme || 'light'));
+}
+
+function onSettingChange(key, val){
+  settings[key] = val;
+  if(key === 'pageTheme') applyTheme(val);
+  if(key === 'screenSize') applyScreenSize();
+  document.getElementById('settingsActions').classList.add('show');
+  document.getElementById('settingsResetBtn').classList.remove('hidden');
+}
+
+function saveSettings(){
+  savedSettings = { ...settings };
+  store.setItem(SETTINGS_KEY, JSON.stringify(savedSettings));
+  const b = document.getElementById('btnSaveSettings');
+  b.textContent = 'Saved ✓';
+  b.classList.add('saved-flash');
+  setTimeout(() => {
+    b.textContent = '💾 Save';
+    b.classList.remove('saved-flash');
+    document.getElementById('settingsActions').classList.remove('show');
+    document.getElementById('settingsResetBtn').classList.add('hidden');
+  }, 1100);
+  toast('Settings saved', 'ok');
+}
+
+function resetSettings(){
+  settings = { ...DEFAULT_SETTINGS };
+  applyTheme(settings.pageTheme);
+  applyScreenSize();
+  document.getElementById('pageThemeSelect').value = settings.pageTheme;
+  document.getElementById('screenSizeSelect').value = settings.screenSize;
+  document.getElementById('settingsActions').classList.add('show');
+  document.getElementById('settingsResetBtn').classList.add('hidden');
+  toast('Reset to defaults — press 💾 Save to keep', 'warn');
+}
+
+function loadSettings(){
+  try {
+    const raw = store.getItem(SETTINGS_KEY);
+    if(raw){
+      savedSettings = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    }
+  } catch(e){}
+  settings = { ...savedSettings };
+  applyTheme(settings.pageTheme);
+  applyScreenSize();
+  document.getElementById('pageThemeSelect').value = settings.pageTheme;
+  document.getElementById('screenSizeSelect').value = settings.screenSize;
+}
+
+function toggleSettingsPanel(e){
+  if(e) e.stopPropagation();
+  const p = document.getElementById('settingsPanel');
+  const b = document.getElementById('settingsBtn');
+  const open = p.classList.toggle('show');
+  b.classList.toggle('active', open);
+}
+function closeSettingsPanel(){
+  document.getElementById('settingsPanel').classList.remove('show');
+  document.getElementById('settingsBtn').classList.remove('active');
+}
+document.addEventListener('click', e => {
+  const p = document.getElementById('settingsPanel');
+  const b = document.getElementById('settingsBtn');
+  if(p.classList.contains('show') && !p.contains(e.target) && !b.contains(e.target)) closeSettingsPanel();
+});
+
+let _focusTimer = null;
+function scheduleAutoRefresh(){
+  clearTimeout(_focusTimer);
+  _focusTimer = setTimeout(async () => {
+    if(!linkedFiles.length) return;
+    const res = await refreshAllFiles({ interactive: false });
+    if(res.changed.length) toast('File changed on disk — refreshed: ' + res.changed.join(', '), 'ok');
+  }, 350);
+}
+window.addEventListener('focus', scheduleAutoRefresh);
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'visible') scheduleAutoRefresh();
+});
+
+let _rt;
+window.addEventListener('resize', () => { clearTimeout(_rt); _rt = setTimeout(applyScreenSize, 100); });
+
+window.addEventListener('DOMContentLoaded', async () => {
+  loadSettings();
+  loadAIForm();
+  setFormStatus('unchanged');
+
+  if(!supportsFS){
+    toast('Tip: Chrome/Edge give live disk sync. This browser is session-only.', 'warn');
+  }
+
+  await loadStorageData();
+
+  const needPerm = linkedFiles.filter(f => f.status === 'permission').length;
+  if(needPerm) toast(needPerm + ' linked file(s) need access — tap 🔐 Grant', 'warn');
+});
+</script>
+</body>
+</html>

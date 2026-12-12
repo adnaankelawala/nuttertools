@@ -1,0 +1,3410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FitFeed — Workout Log</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%230d9488%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2322c55e%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22translate%286.4%206.4%29%20scale%28.8%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2024v16M20%2018v28M44%2018v28M52%2024v16M20%2032h24%22/%3E%3C/g%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;-webkit-tap-highlight-color:transparent}
+
+/* =========================================
+   NEUMORPHISM THEME TOKENS
+   ========================================= */
+:root, body.page-theme-light{
+  --bg-page:#e6ecf5;
+  --card-bg:#e6ecf5;
+  --inner-card:#e6ecf5;
+  --elevated-bg:#e6ecf5;
+  --input-bg:#e6ecf5;
+  --btn-sec-bg:#e6ecf5;
+  --btn-sec-hover:#e6ecf5;
+  --canvas-stage:#dce3ee;
+  --table-header-bg:#dfe6f0;
+  --table-row-hover:rgba(2,132,199,.06);
+  --table-border:rgba(15,23,42,.08);
+
+  --neu-out:9px 9px 18px #c3ccd9,-9px -9px 18px #ffffff;
+  --neu-out-sm:4px 4px 9px #c3ccd9,-4px -4px 9px #ffffff;
+  --neu-in:inset 4px 4px 9px #c3ccd9,inset -4px -4px 9px #ffffff;
+  --neu-in-sm:inset 2px 2px 5px #c3ccd9,inset -2px -2px 5px #ffffff;
+
+  --border-color:rgba(255,255,255,.45);
+  --border-strong:rgba(15,23,42,.12);
+  --border-dashed:rgba(15,23,42,.16);
+
+  --text-page:#1e293b;
+  --muted-text:#475569;
+  --text-sub:#64748b;
+  --heading-color:#0284c7;
+  --primary-color:#0284c7;
+  --accent:#0284c7;
+  --accent-2:#4f46e5;
+  --accent-glow:rgba(2,132,199,.22);
+  --accent-text:#ffffff;
+  --success:#16a34a;
+  --danger:#dc2626;
+  --warning:#d97706;
+
+  --theme-box-bg:#e6ecf5;
+  --theme-box-border:rgba(255,255,255,.45);
+  --theme-icon-color:#0284c7;
+  color-scheme:light;
+}
+
+body.page-theme-dark{
+  --bg-page:#1b1f27;
+  --card-bg:#1b1f27;
+  --inner-card:#1b1f27;
+  --elevated-bg:#1b1f27;
+  --input-bg:#1b1f27;
+  --btn-sec-bg:#1b1f27;
+  --btn-sec-hover:#1b1f27;
+  --canvas-stage:#15181f;
+  --table-header-bg:#181c24;
+  --table-row-hover:rgba(56,189,248,.06);
+  --table-border:rgba(255,255,255,.06);
+
+  --neu-out:9px 9px 18px #111419,-9px -9px 18px #252a35;
+  --neu-out-sm:4px 4px 9px #111419,-4px -4px 9px #252a35;
+  --neu-in:inset 4px 4px 9px #111419,inset -4px -4px 9px #252a35;
+  --neu-in-sm:inset 2px 2px 5px #111419,inset -2px -2px 5px #252a35;
+
+  --border-color:rgba(255,255,255,.04);
+  --border-strong:rgba(255,255,255,.09);
+  --border-dashed:rgba(255,255,255,.14);
+
+  --text-page:#f1f5f9;
+  --muted-text:#94a3b8;
+  --text-sub:#64748b;
+  --heading-color:#38bdf8;
+  --primary-color:#38bdf8;
+  --accent:#38bdf8;
+  --accent-2:#818cf8;
+  --accent-glow:rgba(56,189,248,.25);
+  --accent-text:#030712;
+  --success:#4ade80;
+  --danger:#f87171;
+  --warning:#fbbf24;
+
+  --theme-box-bg:#1b1f27;
+  --theme-box-border:rgba(255,255,255,.04);
+  --theme-icon-color:#38bdf8;
+  color-scheme:dark;
+}
+
+body.page-theme-black{
+  --bg-page:#12151c;
+  --card-bg:#12151c;
+  --inner-card:#12151c;
+  --elevated-bg:#12151c;
+  --input-bg:#12151c;
+  --btn-sec-bg:#12151c;
+  --btn-sec-hover:#12151c;
+  --canvas-stage:#0d1016;
+  --table-header-bg:#101319;
+  --table-row-hover:rgba(56,189,248,.07);
+  --table-border:rgba(255,255,255,.05);
+
+  --neu-out:9px 9px 18px #080a0e,-9px -9px 18px #1c202a;
+  --neu-out-sm:4px 4px 9px #080a0e,-4px -4px 9px #1c202a;
+  --neu-in:inset 4px 4px 9px #080a0e,inset -4px -4px 9px #1c202a;
+  --neu-in-sm:inset 2px 2px 5px #080a0e,inset -2px -2px 5px #1c202a;
+
+  --border-color:rgba(255,255,255,.04);
+  --border-strong:rgba(255,255,255,.09);
+  --border-dashed:rgba(255,255,255,.12);
+
+  --text-page:#f8fafc;
+  --muted-text:#94a3b8;
+  --text-sub:#64748b;
+  --heading-color:#38bdf8;
+  --primary-color:#38bdf8;
+  --accent:#38bdf8;
+  --accent-2:#818cf8;
+  --accent-glow:rgba(56,189,248,.25);
+  --accent-text:#030712;
+  --success:#4ade80;
+  --danger:#f87171;
+  --warning:#fbbf24;
+
+  --theme-box-bg:#12151c;
+  --theme-box-border:rgba(255,255,255,.04);
+  --theme-icon-color:#38bdf8;
+  color-scheme:dark;
+}
+
+body{background:var(--bg-page);color:var(--text-page);margin:0;padding:0;min-height:100vh;transition:background-color .25s,color .25s}
+.app{max-width:900px;margin:0 auto;padding:16px;position:relative;transition:max-width .25s}
+@media(min-width:640px){.app{padding:24px}}
+
+body.screen-size-compact .app{max-width:650px!important}
+body.screen-size-standard .app{max-width:900px!important}
+body.screen-size-wide .app{max-width:1100px!important}
+body.screen-size-xl .app{max-width:1300px!important}
+body.screen-size-fullhd .app{max-width:1600px!important}
+@media(max-width:899px){body[class*="screen-size-"] .app{max-width:100%!important}}
+
+/* =========================================
+   HEADER & SETTINGS TRIGGER
+   ========================================= */
+.header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px;position:relative}
+.header h1{font-size:1.7rem;letter-spacing:.4px;margin:0;color:var(--heading-color);line-height:1.2;font-weight:800}
+@media(min-width:640px){.header h1{font-size:1.9rem}}
+.header .by-line{font-size:.72rem;color:var(--muted-text);margin-top:5px;font-weight:600}
+.header-controls{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.gear{
+  width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--theme-box-bg);border:1px solid var(--border-color);
+  border-radius:12px;cursor:pointer;box-shadow:var(--neu-out-sm);
+  transition:all .15s ease;flex-shrink:0;
+}
+.gear:hover{transform:translateY(-1px);border-color:var(--border-strong)}
+.gear:active,.gear.active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.gear svg{width:20px;height:20px;fill:none;stroke:var(--theme-icon-color);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:transform .2s}
+.gear.active svg{transform:rotate(45deg)}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+.btn{
+  padding:10px 16px;border-radius:11px;font-size:.85rem;font-weight:700;cursor:pointer;
+  border:1px solid var(--border-color);display:inline-flex;align-items:center;justify-content:center;
+  gap:6px;transition:all .15s ease;font-family:inherit;white-space:nowrap;
+  background:var(--btn-sec-bg);color:var(--text-page);box-shadow:var(--neu-out-sm);
+}
+.btn:hover:not(:disabled){color:var(--accent);transform:translateY(-1px)}
+.btn:active:not(:disabled){box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;border:none;box-shadow:var(--neu-out-sm),0 4px 12px var(--accent-glow);
+}
+.btn-primary:hover:not(:disabled){color:#fff;filter:brightness(1.06)}
+.btn-primary:active:not(:disabled){box-shadow:var(--neu-in-sm)}
+
+.btn-secondary{background:var(--btn-sec-bg);color:var(--text-page);border:1px solid var(--border-color)}
+.btn-ghost{background:var(--btn-sec-bg);color:var(--muted-text);border:1px solid var(--border-color)}
+.btn-ghost:hover:not(:disabled){color:var(--danger)}
+.btn-block{width:100%}
+
+/* =========================================
+   STATUS BADGE
+   ========================================= */
+.status-badge{
+  padding:7px 12px;border-radius:99px;font-size:.66rem;font-weight:800;
+  letter-spacing:.45px;text-transform:uppercase;display:inline-flex;align-items:center;gap:5px;
+  background:var(--card-bg);box-shadow:var(--neu-in-sm);border:1px solid var(--border-color);
+}
+.status-badge.saved{color:var(--success)}
+.status-badge.unsaved{color:var(--danger)}
+.status-badge.unchanged{color:var(--muted-text)}
+
+/* =========================================
+   SETTINGS PANEL (NEUMORPHIC SHELL)
+   ========================================= */
+.settings-panel{
+  position:absolute;top:62px;right:0;width:320px;max-width:calc(100vw - 32px);
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:24px;padding:18px;box-shadow:var(--neu-out);z-index:100;display:none;
+}
+.settings-panel.show{display:block;animation:fadeIn .15s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.settings-panel-title{
+  font-size:.74rem;font-weight:800;color:var(--heading-color);text-transform:uppercase;
+  letter-spacing:.6px;margin-bottom:14px;padding-bottom:10px;
+  border-bottom:1px dashed var(--border-dashed);display:flex;justify-content:space-between;align-items:center;
+}
+.settings-close{
+  background:var(--btn-sec-bg);border:1px solid var(--border-color);color:var(--muted-text);
+  cursor:pointer;font-size:1.1rem;width:30px;height:30px;border-radius:9px;
+  display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--neu-out-sm);
+  transition:all .15s;
+}
+.settings-close:hover{color:var(--danger)}
+.settings-close:active{box-shadow:var(--neu-in-sm);transform:scale(.95)}
+.settings-row{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.settings-label{font-size:.66rem;font-weight:700;color:var(--muted-text);text-transform:uppercase;letter-spacing:.4px}
+.settings-select{
+  width:100%;background:var(--input-bg);border:none;box-shadow:var(--neu-in-sm);
+  color:var(--heading-color);font-weight:700;height:40px;padding:6px 12px;
+  border-radius:10px;font-size:.85rem;outline:none;cursor:pointer;
+}
+
+.settings-switch{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;-webkit-user-select:none;padding:2px 0}
+.settings-switch input{display:none}
+.settings-switch-slider{
+  position:relative;width:50px;height:28px;background:var(--input-bg);
+  box-shadow:var(--neu-in-sm);border-radius:14px;transition:background .22s;flex-shrink:0;
+}
+.settings-switch-slider::before{
+  content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;
+  background:var(--card-bg);box-shadow:var(--neu-out-sm);border-radius:50%;
+  transition:transform .22s cubic-bezier(.4,1.6,.6,1);
+}
+.settings-switch input:checked + .settings-switch-slider{background:rgba(34,197,94,.22)}
+.settings-switch input:checked + .settings-switch-slider::before{
+  transform:translateX(22px);background:var(--success);
+}
+.settings-switch-text{font-size:.7rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted-text);transition:color .2s}
+.settings-switch input:checked ~ .settings-switch-text{color:var(--success)}
+
+.settings-actions{
+  display:none;justify-content:flex-end;align-items:center;gap:10px;
+  margin-top:14px;padding-top:14px;border-top:1px dashed var(--border-dashed);
+}
+.settings-actions.show{display:flex}
+.settings-save-btn{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border:none;
+  padding:9px 18px;border-radius:10px;font-size:.82rem;font-weight:700;cursor:pointer;
+  font-family:inherit;transition:all .15s;white-space:nowrap;box-shadow:var(--neu-out-sm);
+}
+.settings-save-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.settings-save-btn:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.settings-save-btn.saved-flash{background:linear-gradient(135deg,#22c55e,#15803d)!important}
+.settings-reset-btn{
+  background:var(--btn-sec-bg);color:var(--muted-text);border:1px solid var(--border-color);
+  padding:9px 16px;border-radius:10px;font-size:.8rem;font-weight:700;cursor:pointer;
+  font-family:inherit;transition:all .15s;box-shadow:var(--neu-out-sm);
+}
+.settings-reset-btn:hover{color:var(--danger);transform:translateY(-1px)}
+.settings-reset-btn:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.settings-reset-btn.hidden{display:none!important}
+
+.settings-file-section{border-top:1px dashed var(--border-dashed);padding-top:12px;margin-top:12px}
+.file-header{display:flex;align-items:flex-start;gap:6px;cursor:pointer;user-select:none;padding:4px 2px}
+.file-heading{font-size:.66rem;font-weight:800;color:var(--muted-text);text-transform:uppercase;letter-spacing:.4px;flex-shrink:0;padding-top:2px}
+.file-name-inline{font-size:.74rem;font-weight:700;color:var(--heading-color);flex:1;min-width:0;word-break:break-all;line-height:1.3}
+.file-name-inline.empty{color:var(--muted-text);font-style:italic;font-weight:500}
+.file-arrow{font-size:.72rem;color:var(--muted-text);transition:transform .22s;flex-shrink:0;padding-top:1px}
+.file-arrow.open{transform:rotate(180deg)}
+.file-body{display:none;margin-top:10px;animation:fadeIn .15s}
+.file-body.open{display:block}
+.file-btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.file-btn-row .btn{flex:1;min-width:0;padding:10px 8px;font-size:.78rem;font-weight:800;letter-spacing:.2px}
+.btn-link-file{
+  background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:none;
+  box-shadow:var(--neu-out-sm);
+}
+.btn-link-file:hover:not(:disabled){color:#fff;filter:brightness(1.06)}
+.btn-unlink-file{background:var(--btn-sec-bg);color:var(--danger);border:1px solid var(--border-color)}
+.btn-unlink-file:hover:not(:disabled){color:var(--danger)}
+.btn-fresh-file{background:var(--btn-sec-bg);color:var(--warning);border:1px solid var(--border-color)}
+.btn-fresh-file:hover:not(:disabled){color:var(--warning)}
+.btn-export-range{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border:none;
+}
+.btn-export-range:hover:not(:disabled){color:#fff;filter:brightness(1.06)}
+
+.file-range-row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.file-range-field{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px}
+.file-range-field label{font-size:.6rem;font-weight:800;color:var(--muted-text);text-transform:uppercase;letter-spacing:.4px;padding-left:3px}
+.file-range-field input[type="date"]{height:38px;font-size:.8rem;padding:4px 10px;font-weight:700;width:100%}
+.file-range-hint{font-size:.64rem;color:var(--muted-text);font-weight:600;margin-top:6px;padding-left:3px;font-style:italic}
+
+.smart-export-wrap{
+  margin-top:12px;border-radius:16px;
+  background:var(--inner-card);border:1px solid var(--border-color);
+  box-shadow:var(--neu-in-sm);
+  transition:border-color .2s;overflow:hidden;
+}
+.smart-export-wrap.mode-structure{border-color:rgba(74,222,128,.35)}
+.smart-export-header{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 12px;cursor:pointer;user-select:none;transition:opacity .15s;
+}
+.smart-export-header:hover{opacity:.88}
+.smart-export-label{
+  font-size:.66rem;font-weight:800;color:var(--muted-text);
+  text-transform:uppercase;letter-spacing:.45px;
+  display:inline-flex;align-items:center;gap:5px;flex:1;min-width:0;
+}
+.smart-export-badge{
+  font-size:.56rem;font-weight:800;letter-spacing:.4px;
+  text-transform:uppercase;padding:3px 8px;border-radius:99px;
+  background:var(--card-bg);box-shadow:var(--neu-out-sm);
+  color:var(--muted-text);line-height:1.3;flex-shrink:0;
+}
+.smart-export-wrap.mode-structure .smart-export-badge{color:var(--success)}
+.smart-export-arrow{font-size:.72rem;color:var(--muted-text);transition:transform .22s;flex-shrink:0;line-height:1}
+.smart-export-arrow.open{transform:rotate(180deg)}
+.smart-export-body{display:none;padding:0 12px 12px;animation:fadeIn .15s}
+.smart-export-body.open{display:block}
+.smart-export-mode-block{margin-top:12px;animation:fadeIn .2s}
+.smart-export-seg{
+  display:inline-flex;border-radius:12px;padding:4px;gap:4px;
+  background:var(--elevated-bg);box-shadow:var(--neu-in-sm);height:42px;width:100%;
+}
+.smart-export-seg button{
+  flex:1;background:transparent;border:none;color:var(--muted-text);
+  font-size:.72rem;font-weight:800;padding:0 8px;cursor:pointer;border-radius:9px;
+  font-family:inherit;transition:all .18s ease;
+  height:100%;letter-spacing:.3px;white-space:nowrap;
+}
+.smart-export-seg button.active{
+  background:var(--elevated-bg);color:var(--accent);box-shadow:var(--neu-out-sm);
+}
+.smart-export-seg button[data-mode="structure"].active{color:var(--success)}
+.smart-export-hint{
+  font-size:.62rem;color:var(--muted-text);font-weight:600;
+  margin-top:8px;line-height:1.4;padding-left:2px;font-style:italic;transition:color .2s;
+}
+.smart-export-wrap.mode-structure .smart-export-hint{color:var(--success);font-style:normal;font-weight:700}
+
+.file-or-divider{
+  display:flex;align-items:center;gap:10px;
+  margin:12px 0 10px;color:var(--muted-text);
+  font-size:.62rem;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;
+}
+.file-or-divider::before,.file-or-divider::after{content:'';flex:1;height:1px;background:var(--border-dashed)}
+.file-or-divider span{padding:0 2px;opacity:.85}
+
+/* =========================================
+   STICKY BAR
+   ========================================= */
+.sticky-bar{
+  position:sticky;top:10px;z-index:40;
+  background:var(--card-bg);
+  border:1px solid var(--border-color);
+  border-radius:16px;
+  box-shadow:var(--neu-out-sm);
+  padding:10px 14px;
+  margin-bottom:18px;
+  display:flex;flex-wrap:wrap;gap:6px 16px;
+  font-size:.76rem;font-weight:700;align-items:center;
+  overflow:hidden;
+}
+.sticky-bar .item{color:var(--muted-text);display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
+.sticky-bar .item b{color:var(--heading-color)}
+.sticky-bar .item.active b{color:var(--success)}
+
+.save-indicator{
+  margin-left:auto;display:inline-flex;align-items:center;
+  padding:4px 12px;border-radius:99px;
+  font-size:.68rem;font-weight:800;letter-spacing:.3px;
+  background:var(--card-bg);box-shadow:var(--neu-in-sm);
+  border:1px solid var(--border-color);
+  color:var(--muted-text);font-variant-numeric:tabular-nums;
+  transition:all .2s;white-space:nowrap;flex-shrink:0;
+}
+.save-indicator.hidden{display:none}
+.save-indicator.saving{color:var(--warning)}
+.save-indicator.saved{color:var(--success)}
+.save-indicator.error{color:var(--danger)}
+
+.save-progress-line{
+  position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:transparent;pointer-events:none;opacity:0;
+  transition:opacity .3s ease;z-index:1;
+}
+.save-progress-line.show{opacity:1}
+.save-progress-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--accent),var(--success));
+  transition:width .12s linear;border-radius:0 2px 2px 0;
+  box-shadow:0 0 8px rgba(16,185,129,.5);
+}
+.save-progress-line.done .save-progress-fill{background:var(--success);box-shadow:none}
+.save-progress-line.error .save-progress-fill{background:var(--danger)}
+
+/* =========================================
+   MAIN SECTIONS (NEUMORPHIC SHELLS)
+   ========================================= */
+.section{
+  background:var(--card-bg);
+  border:1px solid var(--border-color);
+  border-radius:22px;
+  padding:16px;
+  margin-bottom:20px;
+  box-shadow:var(--neu-out);
+}
+@media(min-width:640px){.section{padding:20px;border-radius:24px}}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.section-header h2{font-size:.92rem;font-weight:800;color:var(--text-page);margin:0;letter-spacing:.2px}
+.step-num{
+  width:24px;height:24px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;font-size:.7rem;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:var(--neu-out-sm);
+}
+.section-sub{font-size:.68rem;color:var(--muted-text);font-weight:600}
+.header-actions-right{margin-left:auto;display:inline-flex;gap:8px;align-items:center;flex-shrink:0}
+
+.edit-mode-btn{
+  min-width:36px;height:36px;border-radius:10px;
+  background:var(--btn-sec-bg);border:1px solid var(--border-color);
+  color:var(--muted-text);font-size:1rem;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:all .15s;font-family:inherit;padding:0 10px;white-space:nowrap;gap:5px;flex-shrink:0;
+  box-shadow:var(--neu-out-sm);
+}
+.edit-mode-btn:hover{color:var(--accent);transform:translateY(-1px)}
+.edit-mode-btn:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.edit-mode-btn.active{
+  background:linear-gradient(135deg,#22c55e,#15803d);border:none;color:#fff;
+  font-size:.74rem;font-weight:800;letter-spacing:.35px;padding:0 14px;
+  box-shadow:var(--neu-out-sm);
+}
+.edit-mode-btn.active:hover{color:#fff;filter:brightness(1.06)}
+
+.collapse-btn{
+  width:34px;height:34px;border-radius:10px;
+  background:var(--btn-sec-bg);border:1px solid var(--border-color);
+  color:var(--muted-text);font-size:.85rem;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:all .15s;font-family:inherit;padding:0;flex-shrink:0;
+  box-shadow:var(--neu-out-sm);
+}
+.collapse-btn:hover{color:var(--accent);transform:translateY(-1px)}
+.collapse-btn:active{box-shadow:var(--neu-in-sm);transform:scale(.96)}
+
+/* =========================================
+   CHIPS & EDIT LIST
+   ========================================= */
+.chip-row{display:flex;flex-wrap:wrap;gap:10px}
+.chip{
+  padding:9px 16px;border-radius:99px;
+  border:1px solid var(--border-color);
+  background:var(--btn-sec-bg);color:var(--text-page);
+  font-size:.82rem;font-weight:700;cursor:pointer;
+  transition:all .15s ease;display:inline-flex;align-items:center;gap:6px;font-family:inherit;
+  box-shadow:var(--neu-out-sm);
+}
+.chip:hover{color:var(--accent);transform:translateY(-1px)}
+.chip:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.chip.active{
+  box-shadow:var(--neu-in);color:var(--accent);
+  border-color:var(--accent);transform:none;
+}
+.chip-add{
+  padding:9px 16px;border-radius:99px;
+  border:1px dashed var(--accent);
+  background:var(--btn-sec-bg);color:var(--accent);
+  font-size:.8rem;font-weight:700;cursor:pointer;
+  transition:all .15s;font-family:inherit;box-shadow:var(--neu-out-sm);
+}
+.chip-add:hover{transform:translateY(-1px)}
+.chip-add:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+
+#btnAddExercise{margin-top:14px}
+
+.edit-list{display:flex;flex-direction:column;gap:10px;width:100%}
+.edit-row{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;
+  background:var(--inner-card);border:1px solid var(--border-color);
+  border-radius:14px;box-shadow:var(--neu-out-sm);
+  transition:box-shadow .18s,border-color .18s,opacity .18s,transform .22s cubic-bezier(.2,.7,.3,1);
+}
+.edit-row input{
+  flex:1;min-width:0;border:none;background:var(--input-bg);
+  box-shadow:var(--neu-in-sm);border-radius:9px;height:38px;
+  padding:0 12px;font-size:.86rem;font-weight:600;color:var(--text-page);
+  outline:none;font-family:inherit;
+}
+.edit-row input:focus{box-shadow:var(--neu-in-sm),0 0 0 2px var(--accent-glow)}
+
+.drag-handle{
+  width:24px;height:34px;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--muted-text);opacity:.5;font-size:1.05rem;letter-spacing:-1px;
+  cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;
+  flex-shrink:0;transition:opacity .15s,color .15s;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1;
+}
+.drag-handle:hover{opacity:.9;color:var(--accent)}
+.drag-handle:active{cursor:grabbing}
+.edit-row.dragging{
+  opacity:.96;box-shadow:var(--neu-out);border-color:var(--accent);
+  z-index:10;position:relative;cursor:grabbing;transition:none;
+}
+
+.edit-x{
+  width:34px;height:34px;border-radius:9px;border:1px solid var(--border-color);
+  background:var(--btn-sec-bg);color:var(--danger);font-size:1rem;line-height:1;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  padding:0;flex-shrink:0;font-family:inherit;transition:all .15s;
+  box-shadow:var(--neu-out-sm);
+}
+.edit-x:hover{transform:translateY(-1px)}
+.edit-x:active{box-shadow:var(--neu-in-sm);transform:scale(.95)}
+
+/* =========================================
+   EXERCISE SEARCH & GRID
+   ========================================= */
+.ex-search-wrap{position:relative;display:flex;align-items:center;margin-bottom:12px}
+.ex-search-icon{position:absolute;left:14px;font-size:.85rem;opacity:.65;pointer-events:none;line-height:1}
+.ex-search-input{
+  width:100%;height:44px;padding:0 42px 0 40px;border-radius:12px;
+  background:var(--input-bg);border:1px solid transparent;box-shadow:var(--neu-in-sm);
+  font-size:.86rem;font-weight:600;color:var(--text-page);outline:none;
+  transition:box-shadow .15s,border-color .15s;
+}
+.ex-search-input::placeholder{color:var(--muted-text);font-weight:500}
+.ex-search-input:focus{border-color:var(--accent);box-shadow:var(--neu-in-sm),0 0 0 2px var(--accent-glow)}
+.ex-search-clear{
+  position:absolute;right:7px;width:30px;height:30px;border-radius:8px;border:none;
+  background:transparent;color:var(--muted-text);cursor:pointer;font-size:.95rem;
+  display:none;align-items:center;justify-content:center;padding:0;font-family:inherit;line-height:1;
+}
+.ex-search-clear.show{display:inline-flex}
+.ex-search-clear:hover{color:var(--danger)}
+.ex-search-meta{font-size:.68rem;color:var(--muted-text);font-weight:700;margin:-4px 0 10px 4px}
+
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:10px}
+@media(min-width:640px){.ex-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}}
+.ex-tile{
+  padding:12px 14px;background:var(--inner-card);border:1px solid var(--border-color);
+  border-radius:16px;cursor:pointer;transition:all .15s ease;position:relative;
+  display:flex;flex-direction:column;gap:4px;text-align:left;font-family:inherit;
+  box-shadow:var(--neu-out-sm);
+}
+.ex-tile:hover{transform:translateY(-1px);border-color:var(--border-strong)}
+.ex-tile:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.ex-tile.active{
+  box-shadow:var(--neu-in);border-color:var(--accent);transform:none;
+}
+.ex-tile.active .ex-name{color:var(--accent)}
+.ex-tile .ex-name{font-weight:700;font-size:.84rem;color:var(--text-page);line-height:1.25}
+.ex-tile .ex-last{font-size:.66rem;color:var(--muted-text);font-weight:600}
+.ex-tile mark{background:rgba(245,158,11,.28);color:inherit;border-radius:3px;padding:0 2px}
+
+/* =========================================
+   SUNKEN STAT WELLS & INPUTS
+   ========================================= */
+.exercise-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin-bottom:14px}
+.ex-stat{
+  background:var(--inner-card);border:1px solid var(--border-color);
+  border-radius:14px;padding:9px 11px;box-shadow:var(--neu-in-sm);
+}
+.ex-stat .lbl{font-size:.6rem;color:var(--muted-text);text-transform:uppercase;font-weight:800;letter-spacing:.4px;margin-bottom:2px}
+.ex-stat .val{font-size:.94rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.15}
+.ex-stat .sub{font-size:.62rem;color:var(--muted-text);margin-top:2px}
+
+.form-top{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px}
+@media(min-width:520px){.form-top{grid-template-columns:190px}}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group label{font-size:.66rem;font-weight:700;color:var(--muted-text);text-transform:uppercase;letter-spacing:.4px;padding-left:2px}
+
+input,select,textarea{
+  background:var(--input-bg);border:1px solid transparent;color:inherit;
+  padding:8px 12px;border-radius:10px;font-size:.86rem;outline:none;
+  height:40px;font-family:inherit;width:100%;
+  box-shadow:var(--neu-in-sm);transition:box-shadow .15s,border-color .15s;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--accent);box-shadow:var(--neu-in-sm),0 0 0 2px var(--accent-glow);
+}
+input[type="number"]{-moz-appearance:textfield}
+input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+/* =========================================
+   TRACK TIME BAR
+   ========================================= */
+.track-time-inline{
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:10px 14px;
+  background:var(--inner-card);border:1px solid var(--border-color);
+  border-radius:14px;flex-wrap:wrap;box-shadow:var(--neu-in-sm);
+}
+.tt-icon{font-size:1.05rem;flex-shrink:0;line-height:1}
+.time-toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;flex-shrink:0;user-select:none;font-size:.72rem;font-weight:800;color:var(--muted-text);text-transform:uppercase;letter-spacing:.4px}
+.time-toggle input{display:none}
+.time-toggle-slider{
+  position:relative;width:40px;height:22px;background:var(--input-bg);
+  box-shadow:var(--neu-in-sm);border-radius:11px;transition:background .2s;flex-shrink:0;
+}
+.time-toggle-slider::before{
+  content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;
+  background:var(--card-bg);border-radius:50%;
+  transition:transform .22s cubic-bezier(.4,1.6,.6,1);box-shadow:var(--neu-out-sm);
+}
+.time-toggle input:checked + .time-toggle-slider{background:rgba(34,197,94,.22)}
+.time-toggle input:checked + .time-toggle-slider::before{transform:translateX(18px);background:var(--success)}
+.time-toggle input:checked ~ .time-toggle-text{color:var(--success)}
+
+.time-mode-seg{
+  display:inline-flex;border-radius:11px;padding:3px;gap:4px;
+  background:var(--elevated-bg);box-shadow:var(--neu-in-sm);flex-shrink:0;height:38px;
+  transition:opacity .2s;
+}
+.time-mode-seg button{
+  background:transparent;border:none;color:var(--muted-text);
+  font-size:.76rem;font-weight:700;padding:0 14px;cursor:pointer;border-radius:8px;
+  font-family:inherit;transition:all .18s ease;height:100%;
+}
+.time-mode-seg button.active{
+  background:var(--elevated-bg);color:var(--accent);box-shadow:var(--neu-out-sm);
+}
+.time-manual-input{
+  flex:1;min-width:96px;max-width:130px;height:38px;font-size:.95rem;font-weight:800;
+  text-align:center;font-variant-numeric:tabular-nums;letter-spacing:1px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.time-manual-input::placeholder{font-weight:600;letter-spacing:.5px;color:var(--muted-text)}
+.time-manual-input.hidden{display:none}
+
+.track-time-inline.time-disabled .time-mode-seg,
+.track-time-inline.time-disabled .time-manual-input{opacity:.35;pointer-events:none}
+
+/* =========================================
+   SET ENTRY CARD
+   ========================================= */
+.set-card{
+  background:var(--inner-card);border:1px solid var(--border-color);
+  border-radius:18px;padding:16px;margin-bottom:14px;
+  box-shadow:var(--neu-out-sm);transition:border-color .15s,background .15s;
+}
+.set-card.warmup{border-color:rgba(245,158,11,.45)}
+.set-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.set-badge{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
+  font-size:.72rem;font-weight:800;padding:7px 14px;border-radius:99px;
+  letter-spacing:.3px;line-height:1;box-shadow:var(--neu-out-sm);
+}
+.set-card.warmup .set-badge{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.set-head .ex-hint{font-size:.7rem;color:var(--muted-text);font-weight:600;font-style:italic;text-align:right;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.form-block{margin-bottom:12px}
+.form-block:last-child{margin-bottom:0}
+.block-label-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding:0 2px}
+.block-label{font-size:.66rem;font-weight:800;color:var(--muted-text);text-transform:uppercase;letter-spacing:.5px}
+
+.seg-toggle{
+  display:inline-flex;border-radius:10px;padding:3px;gap:3px;
+  background:var(--elevated-bg);box-shadow:var(--neu-in-sm);height:34px;flex-shrink:0;
+}
+.seg-toggle button{
+  background:transparent;border:none;color:var(--muted-text);
+  font-size:.68rem;font-weight:800;padding:0 12px;cursor:pointer;border-radius:7px;
+  font-family:inherit;letter-spacing:.4px;text-transform:uppercase;
+  transition:all .18s ease;height:100%;line-height:1;
+}
+.seg-toggle button.active{
+  background:var(--elevated-bg);color:var(--accent);box-shadow:var(--neu-out-sm);
+}
+.seg-toggle button[data-mode="each"].active{color:var(--warning)}
+
+.block-input-wrap{
+  display:flex;align-items:center;gap:8px;
+  background:var(--input-bg);border:1px solid transparent;box-shadow:var(--neu-in-sm);
+  border-radius:12px;padding:0 14px;height:54px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.block-input-wrap:focus-within{
+  border-color:var(--accent);box-shadow:var(--neu-in-sm),0 0 0 2px var(--accent-glow);
+}
+.block-input-wrap input{
+  flex:1;min-width:0;border:none;background:transparent;box-shadow:none;
+  height:100%;padding:0;font-size:1.35rem;font-weight:800;
+  outline:none;color:inherit;text-align:left;
+  font-variant-numeric:tabular-nums;letter-spacing:.3px;
+}
+.block-input-wrap input:focus{box-shadow:none;border-color:transparent}
+.block-input-wrap input::placeholder{color:var(--muted-text);opacity:.55;font-weight:700}
+.block-unit{font-size:.78rem;font-weight:800;color:var(--muted-text);flex-shrink:0;text-transform:uppercase;letter-spacing:.4px}
+.block-unit.doubled{color:var(--warning)}
+
+.dual-row{display:flex;gap:10px;margin-bottom:12px}
+.dual-row .set-field{
+  flex:1 1 0;min-width:0;display:flex;align-items:center;gap:6px;
+  background:var(--input-bg);border:1px solid transparent;box-shadow:var(--neu-in-sm);
+  border-radius:12px;padding:0 14px;height:50px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.dual-row .set-field:focus-within{
+  border-color:var(--accent);box-shadow:var(--neu-in-sm),0 0 0 2px var(--accent-glow);
+}
+.dual-row .set-field-label{
+  font-size:.66rem;font-weight:800;color:var(--muted-text);
+  text-transform:uppercase;letter-spacing:.4px;flex-shrink:0;
+}
+.dual-row .set-field input{
+  flex:1;min-width:0;border:none;background:transparent;box-shadow:none;
+  height:100%;padding:0;font-size:1.05rem;font-weight:800;
+  outline:none;color:inherit;text-align:right;width:100%;
+  font-variant-numeric:tabular-nums;
+}
+.dual-row .set-field input:focus{box-shadow:none}
+.dual-row .set-field input::placeholder{color:var(--muted-text);opacity:.5}
+
+.set-row{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.set-row:last-child{margin-bottom:0}
+.set-row .set-field{
+  flex:1 1 0;min-width:0;display:flex;align-items:center;gap:6px;
+  background:var(--input-bg);border:1px solid transparent;box-shadow:var(--neu-in-sm);
+  border-radius:12px;padding:0 14px;height:50px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.set-row .set-field:focus-within{
+  border-color:var(--accent);box-shadow:var(--neu-in-sm),0 0 0 2px var(--accent-glow);
+}
+.set-row .set-field.notes-field input{text-align:left;font-weight:600;font-size:.9rem}
+.set-row .set-field input{
+  flex:1;min-width:0;border:none;background:transparent;box-shadow:none;
+  height:100%;padding:0;font-size:1rem;font-weight:700;outline:none;color:inherit;
+}
+.set-row .set-field input:focus{box-shadow:none}
+
+.warmup-label{
+  display:inline-flex;align-items:center;gap:10px;padding:0 16px;height:46px;
+  background:var(--btn-sec-bg);border:1px solid var(--border-color);border-radius:12px;
+  cursor:pointer;font-size:.82rem;font-weight:700;color:var(--muted-text);
+  transition:all .15s;user-select:none;width:100%;justify-content:flex-start;
+  box-shadow:var(--neu-out-sm);
+}
+.warmup-label:hover{transform:translateY(-1px)}
+.warmup-label.active{
+  box-shadow:var(--neu-in-sm);border-color:rgba(245,158,11,.5);color:var(--warning);transform:none;
+}
+.warmup-label input[type="checkbox"]{
+  width:18px;height:18px;accent-color:var(--warning);cursor:pointer;
+  margin:0;padding:0;border-radius:4px;flex-shrink:0;box-shadow:none;
+}
+
+.save-bar{display:flex;gap:10px;margin-top:14px;align-items:stretch}
+.btn-clear-set{
+  flex:0 0 52px;background:var(--btn-sec-bg);border:1px solid var(--border-color);
+  color:var(--muted-text);border-radius:12px;font-size:1.05rem;cursor:pointer;
+  font-family:inherit;display:inline-flex;align-items:center;justify-content:center;
+  padding:0;transition:all .15s;box-shadow:var(--neu-out-sm);
+}
+.btn-clear-set:hover{color:var(--danger);transform:translateY(-1px)}
+.btn-clear-set:active{box-shadow:var(--neu-in-sm);transform:scale(.95)}
+.btn-save-set{
+  flex:1;padding:15px 16px;font-size:.95rem;font-weight:800;letter-spacing:.3px;
+  background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:none;border-radius:12px;
+  cursor:pointer;box-shadow:var(--neu-out-sm),0 4px 14px rgba(34,197,94,.28);
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:inherit;transition:all .15s;
+}
+.btn-save-set:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-save-set:active{box-shadow:var(--neu-in-sm);transform:scale(.98)}
+.btn-save-set.hidden{display:none}
+
+/* =========================================
+   HISTORY & RECENT LOG TABLES (SUNKEN WELLS)
+   ========================================= */
+.history-block{margin-top:18px;padding-top:16px;border-top:1px dashed var(--border-dashed)}
+.history-header{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.history-header h3{font-size:.86rem;font-weight:800;color:var(--heading-color);margin:0;letter-spacing:.2px}
+.history-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.72rem;color:var(--muted-text);font-weight:600;margin-bottom:10px;padding-left:2px}
+.history-stats b{color:var(--heading-color)}
+.history-table-wrap{
+  border:1px solid var(--border-color);border-radius:16px;overflow:auto;max-height:460px;
+  background:var(--canvas-stage);box-shadow:var(--neu-in);-webkit-overflow-scrolling:touch;
+}
+.history-table{width:100%;border-collapse:collapse;font-size:.78rem;min-width:520px}
+.history-table th{
+  background:var(--table-header-bg);color:var(--muted-text);font-size:.62rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.45px;padding:10px 9px;text-align:left;
+  border-bottom:1px solid var(--table-border);position:sticky;top:0;z-index:2;white-space:nowrap;
+}
+.history-table th.num{text-align:right}
+.history-table td{padding:9px 9px;border-bottom:1px dashed var(--table-border);vertical-align:middle}
+.history-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+.history-table tr:hover{background:var(--table-row-hover)}
+.history-table .date-cell{font-weight:600;line-height:1.15;min-width:100px}
+.history-table .date-cell .time-sub{font-size:.66rem;color:var(--muted-text);font-weight:700;margin-top:2px}
+.history-table .date-cell .note-sub{font-size:.68rem;color:var(--muted-text);font-weight:500;font-style:italic;margin-top:3px;white-space:normal;word-break:break-word;line-height:1.25;max-width:200px;opacity:.85}
+.history-table .set-cell{font-weight:800;color:var(--primary-color);text-align:center}
+.history-table .weight-cell{font-weight:700}
+.history-table .volume-cell{font-weight:700;color:var(--heading-color)}
+.history-table .bp-cell{font-weight:600;font-size:.72rem;color:var(--muted-text);white-space:nowrap}
+.history-table .ex-cell{font-weight:700}
+.history-table .actions{display:flex;gap:6px;justify-content:flex-end}
+
+.history-table tr.warmup-row td{background:rgba(245,158,11,.06)}
+.history-table tr.warmup-row:hover td{background:rgba(245,158,11,.1)}
+.history-table tr.warmup-row td:first-child{box-shadow:inset 3px 0 0 var(--warning)}
+.history-table tr.warmup-row .set-cell{color:var(--warning)}
+
+body.no-warmup-highlight .history-table tr.warmup-row td{
+  background:transparent!important;box-shadow:none!important;
+}
+body.no-warmup-highlight .history-table tr.warmup-row:hover td{
+  background:var(--table-row-hover)!important;
+}
+body.no-warmup-highlight .history-table tr.warmup-row td:first-child{box-shadow:none!important}
+body.no-warmup-highlight .history-table tr.warmup-row .set-cell{color:var(--primary-color)}
+
+.icon-btn{
+  background:var(--btn-sec-bg);border:1px solid var(--border-color);border-radius:8px;
+  width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:.8rem;color:var(--text-page);transition:all .15s;padding:0;
+  font-family:inherit;box-shadow:var(--neu-out-sm);
+}
+.icon-btn:hover{color:var(--accent);transform:translateY(-1px)}
+.icon-btn:active{box-shadow:var(--neu-in-sm);transform:scale(.94)}
+.icon-btn.danger:hover{color:var(--danger)}
+
+.mode-tag{
+  display:inline-block;font-size:.55rem;font-weight:800;letter-spacing:.4px;
+  text-transform:uppercase;padding:1px 6px;border-radius:99px;
+  vertical-align:middle;white-space:nowrap;line-height:1.4;
+}
+.mode-tag.total{background:rgba(2,132,199,.14);color:var(--accent);border:1px solid rgba(2,132,199,.38)}
+.mode-tag.each{background:rgba(245,158,11,.16);color:var(--warning);border:1px solid rgba(245,158,11,.42)}
+
+.weight-stack{display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px;line-height:1.15}
+.weight-stack .w-num{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.weight-stack .mode-tag{margin:0}
+
+.history-table tr.group-date td{
+  background:var(--table-header-bg);font-weight:800;color:var(--heading-color);
+  font-size:.68rem;text-transform:uppercase;letter-spacing:.35px;padding:7px 10px;
+}
+
+/* =========================================
+   RANGE BAR & SEGMENTED TRACK
+   ========================================= */
+.range-bar{
+  display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:18px;padding:10px 14px;box-shadow:var(--neu-out-sm);
+}
+.range-bar .range-label{font-size:.68rem;font-weight:800;color:var(--muted-text);text-transform:uppercase;letter-spacing:.45px;flex-shrink:0}
+.range-seg{
+  display:inline-flex;border-radius:12px;padding:4px;gap:4px;
+  background:var(--elevated-bg);box-shadow:var(--neu-in-sm);height:40px;flex:1;min-width:200px;
+}
+.range-seg button{
+  flex:1;background:transparent;border:none;color:var(--muted-text);
+  font-size:.78rem;font-weight:800;padding:0 8px;cursor:pointer;border-radius:9px;
+  font-family:inherit;transition:all .18s ease;height:100%;letter-spacing:.3px;
+}
+.range-seg button.active{
+  background:var(--elevated-bg);color:var(--accent);box-shadow:var(--neu-out-sm);
+}
+
+.btn-scope-toggle{
+  background:var(--btn-sec-bg);color:var(--muted-text);border:1px solid var(--border-color);
+  padding:7px 12px;font-size:.72rem;font-weight:800;border-radius:10px;cursor:pointer;
+  font-family:inherit;transition:all .15s;letter-spacing:.3px;white-space:nowrap;
+  box-shadow:var(--neu-out-sm);
+}
+.btn-scope-toggle:hover{color:var(--accent);transform:translateY(-1px)}
+.btn-scope-toggle:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.btn-scope-toggle.active{
+  box-shadow:var(--neu-in-sm);color:var(--accent);border-color:var(--accent);transform:none;
+}
+
+.daily-controls{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.daily-controls label{font-size:.68rem;color:var(--muted-text);font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.daily-controls input[type="date"]{width:auto;height:38px;padding:4px 12px;font-size:.82rem;font-weight:700}
+.daily-more-wrap{text-align:center;margin-top:12px}
+
+/* =========================================
+   IN VIEW STATS & EMPTY STATES
+   ========================================= */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:12px}
+.stat-pill{
+  background:var(--inner-card);border:1px solid var(--border-color);
+  border-radius:16px;padding:12px;box-shadow:var(--neu-in-sm);
+}
+.stat-pill .lbl{font-size:.6rem;color:var(--muted-text);text-transform:uppercase;font-weight:800;letter-spacing:.45px;margin-bottom:4px}
+.stat-pill .val{font-size:1.2rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
+.stat-pill .sub{font-size:.64rem;color:var(--muted-text);margin-top:3px}
+
+.empty-hint{
+  font-size:.76rem;color:var(--muted-text);font-style:italic;text-align:center;
+  padding:18px 12px;border:1px dashed var(--border-dashed);border-radius:14px;
+  background:var(--inner-card);box-shadow:var(--neu-in-sm);
+}
+.empty-big{
+  padding:28px 18px;text-align:center;border:1px dashed var(--border-dashed);
+  border-radius:18px;background:var(--inner-card);box-shadow:var(--neu-in);
+}
+.empty-big .eb-icon{font-size:2rem;margin-bottom:8px;opacity:.75}
+.empty-big .eb-title{font-size:.88rem;font-weight:800;color:var(--text-page);margin-bottom:4px}
+.empty-big .eb-sub{font-size:.75rem;color:var(--muted-text);margin-bottom:14px;line-height:1.45}
+.empty-big .eb-btn{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border:none;
+  padding:10px 20px;border-radius:11px;font-size:.84rem;font-weight:700;cursor:pointer;
+  font-family:inherit;display:inline-flex;align-items:center;gap:6px;transition:all .15s;
+  box-shadow:var(--neu-out-sm);
+}
+.empty-big .eb-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.empty-big .eb-btn:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+
+/* =========================================
+   TOASTS
+   ========================================= */
+#toastHost{position:fixed;z-index:2147483000;display:flex;flex-direction:column;gap:8px;pointer-events:none;left:12px;right:12px;bottom:14px;align-items:stretch}
+@media(min-width:520px){#toastHost{left:50%;right:auto;bottom:22px;transform:translateX(-50%);align-items:center;max-width:min(360px,calc(100vw - 32px))}}
+.toast{
+  pointer-events:auto;background:var(--card-bg);color:var(--text-page);
+  border:1px solid var(--border-color);border-left:4px solid var(--muted-text);
+  padding:11px 16px;border-radius:14px;font-size:.82rem;font-weight:700;
+  box-shadow:var(--neu-out);animation:toastIn .22s ease;
+}
+.toast.ok{border-left-color:var(--success);color:var(--success)}
+.toast.warn{border-left-color:var(--warning);color:var(--warning)}
+.toast.bad{border-left-color:var(--danger);color:var(--danger)}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* =========================================
+   MODALS & ENTRY EDITOR
+   ========================================= */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(10,14,22,.62);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  z-index:2000;display:none;align-items:center;justify-content:center;padding:16px;
+}
+.modal-backdrop.show{display:flex}
+.modal{
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:26px;max-width:420px;width:100%;padding:22px;
+  box-shadow:var(--neu-out);
+}
+.modal-title{font-size:.94rem;font-weight:800;color:var(--heading-color);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.modal-close{
+  background:var(--btn-sec-bg);border:1px solid var(--border-color);color:var(--muted-text);
+  font-size:1.2rem;cursor:pointer;width:32px;height:32px;border-radius:9px;
+  display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--neu-out-sm);
+}
+.modal-close:hover{color:var(--danger)}
+.modal-close:active{box-shadow:var(--neu-in-sm);transform:scale(.95)}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:18px}
+
+.modal.entry-editor{max-width:540px;max-height:calc(100vh - 32px);overflow-y:auto}
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.editor-grid .ed-full{grid-column:1/-1}
+@media(max-width:430px){.editor-grid{grid-template-columns:1fr}}
+.ed-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ed-field label{font-size:.64rem;font-weight:800;color:var(--muted-text);text-transform:uppercase;letter-spacing:.4px;padding-left:2px}
+.ed-field input,.ed-field select{height:42px;font-size:.9rem;font-weight:600;width:100%;min-width:0}
+.ed-weight-row{display:flex;gap:8px}
+.ed-weight-row input{flex:1;min-width:0}
+.ed-weight-row select{flex:0 0 88px;font-weight:800;color:var(--primary-color);cursor:pointer}
+.ed-warmup{
+  display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 14px;
+  border:1px solid var(--border-color);border-radius:12px;
+  background:var(--btn-sec-bg);cursor:pointer;font-size:.84rem;font-weight:700;
+  color:var(--muted-text);transition:all .15s;user-select:none;-webkit-user-select:none;width:100%;
+  box-shadow:var(--neu-out-sm);
+}
+.ed-warmup input[type="checkbox"]{width:18px;height:18px;min-width:18px;accent-color:var(--warning);margin:0;padding:0;flex-shrink:0;box-shadow:none}
+.ed-warmup.active{box-shadow:var(--neu-in-sm);border-color:rgba(245,158,11,.5);color:var(--warning)}
+.ed-delete-btn{
+  background:var(--btn-sec-bg);color:var(--danger);border:1px solid var(--border-color);
+  padding:10px 14px;border-radius:11px;font-size:.82rem;font-weight:800;cursor:pointer;
+  font-family:inherit;transition:all .15s;box-shadow:var(--neu-out-sm);
+}
+.ed-delete-btn:hover{transform:translateY(-1px)}
+.ed-delete-btn:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.ed-hint{font-size:.62rem;color:var(--warning);font-weight:700;font-style:italic;line-height:1.2}
+
+/* =========================================
+   BUSY OVERLAY
+   ========================================= */
+.busy-overlay{
+  position:fixed;inset:0;background:rgba(10,14,22,.6);
+  z-index:2147482000;display:none;align-items:center;justify-content:center;
+  padding:20px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.busy-overlay.show{display:flex;animation:fadeIn .15s}
+.busy-card{
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:24px;padding:24px;
+  min-width:280px;max-width:min(440px,100%);
+  box-shadow:var(--neu-out);text-align:center;
+}
+.busy-title{font-size:.96rem;font-weight:800;color:var(--heading-color);margin-bottom:8px;letter-spacing:.2px}
+.busy-msg{font-size:.78rem;color:var(--muted-text);font-weight:600;margin-bottom:14px;min-height:1.2em;font-variant-numeric:tabular-nums}
+.busy-bar{height:10px;background:var(--input-bg);box-shadow:var(--neu-in-sm);border-radius:999px;overflow:hidden;padding:2px}
+.busy-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .18s ease-out;border-radius:999px}
+.busy-pct{font-size:.7rem;color:var(--muted-text);font-weight:800;margin-top:9px;font-variant-numeric:tabular-nums;letter-spacing:.4px}
+</style>
+</head>
+<body class="page-theme-light">
+
+<div class="app">
+  <div class="header">
+    <div>
+      <h1 id="uiAppTitle">FitFeed</h1>
+      <div class="by-line">by Adnaan Kelawala</div>
+    </div>
+    <div class="header-controls">
+      <div class="status-badge unchanged" id="statusBadge"><span>●</span><span id="statusText">UNCHANGED</span></div>
+      <div class="gear" id="settingsBtn" onclick="toggleSettingsPanel(event)" title="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </div>
+    </div>
+    <div class="settings-panel" id="settingsPanel">
+      <div class="settings-panel-title"><span>⚙️ Settings</span><button class="settings-close" onclick="closeSettingsPanel()">×</button></div>
+      <div class="settings-row"><label class="settings-label">🎨 Page Theme</label>
+        <select id="pageThemeSelect" class="settings-select" onchange="onSettingChange('pageTheme', this.value)">
+          <option value="light">Light</option><option value="dark">Dark</option><option value="black">Black</option>
+        </select></div>
+      <div class="settings-row"><label class="settings-label">⚖️ Weight Units</label>
+        <select id="unitsSelect" class="settings-select" onchange="onSettingChange('units', this.value)">
+          <option value="kg">Kilograms (kg)</option><option value="lb">Pounds (lb)</option>
+        </select></div>
+      <div class="settings-row"><label class="settings-label">📐 Screen Size</label>
+        <select id="screenSizeSelect" class="settings-select" onchange="onSettingChange('screenSize', this.value)">
+          <option value="auto">Auto</option>
+          <option value="compact">Compact</option>
+          <option value="standard">Standard</option>
+          <option value="wide">Wide</option>
+          <option value="xl">Extra Wide</option>
+          <option value="fullhd">Full HD</option>
+        </select></div>
+      <div class="settings-row">
+        <label class="settings-label">🔥 Highlight Warmup Sets in Table</label>
+        <label class="settings-switch">
+          <input type="checkbox" id="highlightWarmupToggle" checked onchange="onHighlightWarmupChange()">
+          <span class="settings-switch-slider"></span>
+          <span class="settings-switch-text" id="highlightWarmupText">ON</span>
+        </label>
+      </div>
+      <div class="settings-actions" id="settingsActions">
+        <button class="settings-reset-btn" id="settingsResetBtn" onclick="resetSettings()">↺ Reset</button>
+        <button class="settings-save-btn" id="btnSaveSettings" onclick="saveSettings()">💾 Save</button>
+      </div>
+      <div class="settings-file-section">
+        <div class="file-header" onclick="toggleFileSection()">
+          <span class="file-heading">📁 File</span>
+          <span class="file-name-inline empty" id="filePillName">No file linked</span>
+          <span class="file-arrow" id="fileArrow">▾</span>
+        </div>
+        <div class="file-body" id="fileBody">
+          <div class="file-btn-row">
+            <button class="btn btn-link-file" onclick="importFile()">🔗 Link File</button>
+            <button class="btn btn-unlink-file" onclick="clearFile()">🔓 Unlink File</button>
+          </div>
+          <div class="smart-export-wrap" id="smartExportWrap">
+            <div class="smart-export-header" onclick="toggleSmartExportSection()">
+              <span class="smart-export-label">🧠 Smart Export</span>
+              <span class="smart-export-badge" id="smartExportBadge">Data Only</span>
+              <span class="smart-export-arrow" id="smartExportArrow">▾</span>
+            </div>
+            <div class="smart-export-body" id="smartExportBody">
+              <div class="file-range-row">
+                <div class="file-range-field">
+                  <label>From</label>
+                  <input type="date" id="fileFromDate" onchange="updateFileRangeButtons()">
+                </div>
+                <div class="file-range-field">
+                  <label>To</label>
+                  <input type="date" id="fileToDate" onchange="updateFileRangeButtons()">
+                </div>
+              </div>
+              <div class="file-range-hint" id="fileRangeHint">Pick a range to export</div>
+              <div class="smart-export-mode-block" id="smartExportModeBlock" style="display:none">
+                <div class="smart-export-seg" id="smartExportSeg">
+                  <button type="button" data-mode="data" onclick="setSmartExportMode('data')">Data Only</button>
+                  <button type="button" data-mode="structure" onclick="setSmartExportMode('structure')">Preserve Labels</button>
+                </div>
+                <div class="smart-export-hint" id="smartExportHint">
+                  📦 Exports only entries in range — body parts &amp; exercises are trimmed to what was used.
+                </div>
+              </div>
+              <div class="file-or-divider" id="fileOrDivider"><span>OR</span></div>
+              <div class="file-btn-row" id="fileFreshRow">
+                <button class="btn btn-fresh-file" id="btnFreshExport" onclick="exportFreshFile()">🆕 Export Fresh Labeled File</button>
+              </div>
+              <div class="file-btn-row" id="fileRangeRow" style="display:none">
+                <button class="btn btn-export-range" id="btnExportRange" onclick="exportRangeFile()">📤 Export Range</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sticky-bar" id="stickyBar">
+    <span id="stickyBarContent" style="display:contents"></span>
+    <span class="save-indicator hidden" id="stickySaveStatus" role="status" aria-live="polite">
+      <span id="stickySaveText">Saving…</span>
+    </span>
+    <div class="save-progress-line" id="saveProgressLine" aria-hidden="true">
+      <div class="save-progress-fill" id="saveProgressFill"></div>
+    </div>
+  </div>
+
+  <div class="range-bar">
+    <span class="range-label">Range</span>
+    <div class="range-seg" id="rangeSeg">
+      <button type="button" data-days="7" onclick="setRange(7)">7d</button>
+      <button type="button" data-days="30" onclick="setRange(30)">30d</button>
+      <button type="button" data-days="90" onclick="setRange(90)">90d</button>
+      <button type="button" data-days="365" onclick="setRange(365)">1y</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="step-num">1</span>
+      <h2>Body Part</h2>
+      <span class="section-sub" id="bpCount"></span>
+      <button class="edit-mode-btn" id="btnEditBP" onclick="toggleEditBodyParts()" title="Edit body parts">✎</button>
+    </div>
+    <div class="chip-row" id="bodyPartChips"></div>
+  </div>
+
+  <div class="section" id="exerciseSection" style="display:none">
+    <div class="section-header">
+      <span class="step-num">2</span>
+      <h2 id="exerciseTitle">Exercises</h2>
+      <span class="section-sub" id="exerciseCount"></span>
+      <button class="edit-mode-btn" id="btnEditEX" onclick="toggleEditExercises()" title="Edit exercises">✎</button>
+    </div>
+    <div class="ex-search-wrap" id="exSearchWrap" style="display:none">
+      <span class="ex-search-icon">🔍</span>
+      <input type="text" id="exSearchInput" class="ex-search-input"
+        placeholder="Search exercises…" autocomplete="off" spellcheck="false"
+        oninput="onExerciseSearch()"
+        onkeydown="if(event.key==='Escape'){event.preventDefault();clearExerciseSearch();}">
+      <button type="button" class="ex-search-clear" id="exSearchClear" onclick="clearExerciseSearch()" title="Clear search">✕</button>
+    </div>
+    <div class="ex-search-meta" id="exSearchMeta" style="display:none"></div>
+    <div class="ex-grid" id="exerciseGrid"></div>
+    <button class="chip-add btn-block" id="btnAddExercise" style="width:100%;justify-content:center;display:none">+ Add Exercise</button>
+  </div>
+
+  <div class="section" id="entrySection" style="display:none">
+    <div class="section-header">
+      <span class="step-num">3</span>
+      <h2 id="entryTitle">Log Entry</h2>
+    </div>
+    <div class="exercise-summary" id="exerciseSummary"></div>
+    <div class="form-top">
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="entryDate">
+      </div>
+    </div>
+    <div class="track-time-inline" id="trackTimeRow">
+      <span class="tt-icon" title="Track Time">⏱</span>
+      <label class="time-toggle" title="When off, time is not recorded">
+        <input type="checkbox" id="timeEnabledToggle" checked onchange="onTimeEnabledChange()">
+        <span class="time-toggle-slider"></span>
+        <span class="time-toggle-text">Time</span>
+      </label>
+      <div class="time-mode-seg" id="timeModeSeg">
+        <button type="button" data-mode="auto" onclick="setTimeMode('auto')">Auto</button>
+        <button type="button" data-mode="manual" onclick="setTimeMode('manual')">Manual</button>
+      </div>
+      <input type="text" id="manualTimeInput" class="time-manual-input hidden"
+        inputmode="numeric" autocomplete="off" spellcheck="false"
+        maxlength="5" placeholder="HH:MM" enterkeyhint="done"
+        oninput="onManualTimeInput()" onblur="onManualTimeBlur()"
+        onkeydown="if(event.key==='Enter'){event.preventDefault();event.target.blur();}">
+    </div>
+    <div class="set-card" id="singleSetCard">
+      <div class="set-head">
+        <span class="set-badge" id="setNumberBadge">Set 1</span>
+        <span class="ex-hint" id="lastEntryHint"></span>
+      </div>
+      <div class="form-block">
+        <div class="block-label-row">
+          <span class="block-label">Weight</span>
+          <div class="seg-toggle" id="weightModeToggle">
+            <button type="button" data-mode="each" class="active" onclick="setWeightMode('each')">Each</button>
+            <button type="button" data-mode="total" onclick="setWeightMode('total')">Total</button>
+          </div>
+        </div>
+        <div class="block-input-wrap">
+          <input type="number" id="singleWeight" min="0" step="0.5" placeholder="0" inputmode="decimal"
+            oninput="onSetFormInput()"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();saveSetAndFile();}">
+          <span class="block-unit" id="weightUnitSuffix">kg</span>
+        </div>
+      </div>
+      <div class="dual-row">
+        <label class="set-field">
+          <span class="set-field-label">Reps</span>
+          <input type="number" id="singleReps" min="0" step="1" placeholder="0" inputmode="numeric"
+            oninput="onSetFormInput()"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();saveSetAndFile();}">
+        </label>
+        <label class="set-field">
+          <span class="set-field-label">RPE</span>
+          <input type="number" id="singleRpe" min="0" max="10" step="0.5" placeholder="-"
+            oninput="onSetFormInput()"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();saveSetAndFile();}">
+        </label>
+      </div>
+      <div class="set-row">
+        <label class="warmup-label" id="warmupLabel">
+          <input type="checkbox" id="singleWarmup" onchange="onWarmupChange()">
+          <span>Warmup Set</span>
+        </label>
+      </div>
+      <div class="set-row">
+        <label class="set-field notes-field">
+          <input type="text" id="singleNotes" placeholder="Notes (optional)"
+            oninput="onSetFormInput()"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();saveSetAndFile();}">
+        </label>
+      </div>
+      <div class="save-bar">
+        <button class="btn-clear-set" id="btnClearSet" onclick="clearSetFormAndFocus()" title="Clear form">✕</button>
+        <button class="btn-save-set" id="btnSaveSet" onclick="saveSetAndFile()">💾 Save Set</button>
+      </div>
+    </div>
+    <div class="history-block">
+      <div class="history-header">
+        <h3 id="historyTitle">📊 History</h3>
+        <button class="btn-scope-toggle" id="btnHistoryScope" onclick="toggleHistoryScope()" title="Toggle range vs all time">All Time</button>
+        <button class="btn btn-secondary" id="btnToggleHistory" style="padding:6px 12px;font-size:.75rem">Show More ▾</button>
+        <div class="header-actions-right">
+          <button class="edit-mode-btn" id="btnEditHistory" onclick="toggleEditHistory()" title="Edit entries">✎</button>
+          <button class="collapse-btn" data-expand-toggle="history" onclick="toggleExpand('history')">▾</button>
+        </div>
+      </div>
+      <div data-expand-key="history">
+        <div class="history-stats" id="historyStats"></div>
+        <div class="history-table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th style="text-align:center">Set</th>
+                <th class="num">Weight</th>
+                <th class="num">Reps</th>
+                <th class="num">Volume</th>
+                <th class="num">RPE</th>
+                <th style="text-align:right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h2>📅 Recent Log</h2>
+      <span class="section-sub" id="dailyCount"></span>
+      <div class="header-actions-right">
+        <button class="edit-mode-btn" id="btnEditDaily" onclick="toggleEditDaily()" title="Edit entries">✎</button>
+        <button class="collapse-btn" data-expand-toggle="daily" onclick="toggleExpand('daily')">▾</button>
+      </div>
+    </div>
+    <div data-expand-key="daily">
+      <div class="daily-controls">
+        <label>Filter by date</label>
+        <input type="date" id="dailyDate" onchange="onDailyDateChange()">
+        <button class="btn btn-secondary" style="padding:6px 12px;font-size:.75rem" onclick="clearDailyFilter()">Clear</button>
+      </div>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Body Part</th>
+              <th>Exercise</th>
+              <th style="text-align:center">Set</th>
+              <th class="num">Weight</th>
+              <th class="num">Reps</th>
+              <th class="num">Volume</th>
+              <th class="num">RPE</th>
+              <th style="text-align:right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="dailyBody"></tbody>
+        </table>
+      </div>
+      <div class="daily-more-wrap" id="dailyMoreWrap" style="display:none">
+        <button class="btn btn-secondary" id="btnDailyMore" style="padding:8px 16px;font-size:.78rem" onclick="toggleDailyShowAll()">Show All ▾</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h2>📈 In View</h2>
+      <span class="section-sub" id="statsRangeLabel"></span>
+    </div>
+    <div class="stats-grid" id="statsGrid"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="nameModal">
+  <div class="modal">
+    <div class="modal-title"><span id="nameModalTitle">Add</span><button class="modal-close" onclick="closeNameModal()">×</button></div>
+    <input type="text" id="nameModalInput" placeholder="Type name…" style="width:100%;height:44px;font-size:.92rem">
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeNameModal()">Cancel</button>
+      <button class="btn btn-primary" id="nameModalConfirm">Add</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ENTRY EDITOR MODAL ============ -->
+<div class="modal-backdrop" id="entryEditorModal" onclick="if(event.target===this)closeEntryEditor()">
+  <div class="modal entry-editor" onkeydown="onEntryEditorKeydown(event)">
+    <div class="modal-title">
+      <span id="entryEditorTitle">Edit Entry</span>
+      <button class="modal-close" onclick="closeEntryEditor()">×</button>
+    </div>
+    <div class="editor-grid">
+      <div class="ed-field">
+        <label>📅 Date</label>
+        <input type="date" id="edDate">
+      </div>
+      <div class="ed-field">
+        <label>⏱ Time</label>
+        <input type="text" id="edTime" placeholder="HH:MM" inputmode="numeric"
+          autocomplete="off" spellcheck="false" maxlength="5"
+          oninput="onEditorTimeInput(this)"
+          onblur="this.value = normalizeTimeStr(this.value,'')">
+      </div>
+      <div class="ed-field">
+        <label>🎯 Body Part</label>
+        <select id="edBodyPart" onchange="onEditorBpChange()"></select>
+      </div>
+      <div class="ed-field">
+        <label>🏋️ Exercise</label>
+        <select id="edExercise"></select>
+        <span class="ed-hint" id="edExerciseHint" style="display:none">No exercises for this body part</span>
+      </div>
+      <div class="ed-field">
+        <label>#️⃣ Set Number</label>
+        <input type="number" id="edSet" min="1" step="1" inputmode="numeric">
+      </div>
+      <div class="ed-field">
+        <label>⚖️ Weight (<span id="edUnit">kg</span>)</label>
+        <div class="ed-weight-row">
+          <input type="number" id="edWeight" min="0" step="0.5" inputmode="decimal">
+          <select id="edWeightMode" title="Each (×2) / Total (×1)">
+            <option value="each">Each</option>
+            <option value="total">Total</option>
+          </select>
+        </div>
+      </div>
+      <div class="ed-field">
+        <label>🔁 Reps</label>
+        <input type="number" id="edReps" min="0" step="1" inputmode="numeric">
+      </div>
+      <div class="ed-field">
+        <label>💯 RPE</label>
+        <input type="number" id="edRpe" min="0" max="10" step="0.5">
+      </div>
+      <div class="ed-field ed-full">
+        <label>📝 Notes</label>
+        <input type="text" id="edNotes" placeholder="Notes (optional)">
+      </div>
+      <div class="ed-full">
+        <label class="ed-warmup" id="edWarmupLabel">
+          <input type="checkbox" id="edWarmup" onchange="document.getElementById('edWarmupLabel').classList.toggle('active', this.checked)">
+          <span>🔥 Warmup Set</span>
+        </label>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="ed-delete-btn" onclick="deleteEntryFromEditor()">🗑 Delete</button>
+      <div style="flex:1"></div>
+      <button class="btn btn-secondary" onclick="closeEntryEditor()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveEntryEditor()">💾 Save</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="importInput" accept=".json,application/json" style="display:none">
+
+<div class="busy-overlay" id="busyOverlay" aria-live="polite" aria-busy="true">
+  <div class="busy-card">
+    <div class="busy-title" id="busyTitle">Working…</div>
+    <div class="busy-msg" id="busyMsg">Please wait</div>
+    <div class="busy-bar"><div class="busy-bar-fill" id="busyBarFill"></div></div>
+    <div class="busy-pct" id="busyPct">0%</div>
+  </div>
+</div>
+
+<div id="toastHost" aria-live="polite"></div>
+
+<script>
+const CFG = {
+  LEGACY_STORAGE_KEY: 'fitfeed_state_v4',
+  PREFS_KEY: 'fitfeed_prefs_v4',
+  EXPAND_KEY: 'fitfeed_expand_v4',
+  FILE_SECTION_KEY: 'fitfeed_filesection_v4',
+  SMART_EXPORT_KEY: 'fitfeed_smartexport_v4',
+  HISTORY_INITIAL_LIMIT: 20,
+  HISTORY_INCREMENT: 50,
+  DAILY_INITIAL_LIMIT: 100,
+  DEFAULT_RANGE_DAYS: 30,
+  FILE_SAVE_DEBOUNCE_MS: 800,
+  FILE_SAVE_MAX_WAIT_MS: 8000,
+  IMPORT_WRITE_CHUNK: 100000,
+  IMPORT_NORM_CHUNK: 50000,
+  YIELD_EVERY_WRITES: 10,
+  SAVE_WRITE_BATCH: 5000,
+  SAVE_YIELD_EVERY: 2,
+  ALLTIME_HISTORY_CAP: 1000
+};
+const DEFAULT_PREFS = {
+  pageTheme:'light', units:'kg', screenSize:'auto',
+  timeEnabled:true, weightMode:'each', rangeDays:30,
+  smartExport:'data',
+  highlightWarmup:true
+};
+const APP_VERSION = '2.16';
+
+const State = {
+  bodyParts: [],
+  exerciseLibrary: {},
+  lastByExercise: {},
+  rangeDays: CFG.DEFAULT_RANGE_DAYS,
+  rangeEntries: [],
+  rangeStats: {
+    totalSets: 0, totalVolume: 0, totalReps: 0,
+    sessions: new Set(),
+    perExercise: {},
+    setCounts: {},
+    dailyCounts: {}
+  },
+  historyAllTime: false,
+  historyAllEntries: null,
+  dailyEditMode: false,
+  editorEntryId: null,
+  selectedBodyPart: null,
+  selectedExercise: null,
+  exerciseSearch: '',
+  formDate: '',
+  historyLimit: CFG.HISTORY_INITIAL_LIMIT,
+  dailyShowAll: false,
+  dailyFilterDate: '',
+  historyEditMode: false,
+  editingBodyParts: false,
+  editingExercises: false,
+  timeMode: 'auto',
+  manualTime: '',
+  setFormDirty: true,
+  weightMode: 'each',
+  expandState: { history: true, daily: true },
+  fileSectionExpanded: false,
+  smartExportExpanded: true,
+  prefs: Object.assign({}, DEFAULT_PREFS),
+  fileState: 'unchanged',
+  fileHandle: null,
+  pendingHandle: null,
+  fileName: '',
+  _relinking: false,
+  _autoRelinkArmed: false,
+  dbReady: false,
+  _busyCount: 0
+};
+
+const SaveQueue = {
+  inProgress: false, dirtyAgain: false,
+  currentSave: 0, totalSaves: 0,
+  done: 0, total: 0, status: 'idle',
+  _savedTimer: null, _errorTimer: null
+};
+
+const $ = id => document.getElementById(id);
+const uid = p => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const todayStr = () => new Date().toISOString().split('T')[0];
+function daysAgoStr(n){ const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().split('T')[0]; }
+function addDaysStr(dateStr, days){ const d = new Date(dateStr + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().split('T')[0]; }
+function daysBetween(a, b){ const da = new Date(a + 'T00:00:00Z'); const db = new Date(b + 'T00:00:00Z'); return Math.round((db - da) / 86400000); }
+function rangeFrom(){ return daysAgoStr(State.rangeDays - 1); }
+function rangeTo(){ return todayStr(); }
+function isDateInRange(date){ if(!date) return false; return date >= rangeFrom() && date <= rangeTo(); }
+function fmtDate(d){ if(!d) return '-'; const p = String(d).split('-'); if(p.length!==3) return d; return p[2]+'/'+p[1]+'/'+p[0].slice(2); }
+
+const WEEKDAY_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const WEEKDAY_SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function weekdayName(dateStr){
+  if(!dateStr) return '';
+  const d = new Date(String(dateStr) + 'T00:00:00');
+  if(isNaN(d.getTime())) return '';
+  return WEEKDAY_NAMES[d.getDay()];
+}
+function weekdayShort(dateStr){
+  if(!dateStr) return '';
+  const d = new Date(String(dateStr) + 'T00:00:00');
+  if(isNaN(d.getTime())) return '';
+  return WEEKDAY_SHORT[d.getDay()];
+}
+function groupDateLabel(dateStr){
+  const wd = weekdayName(dateStr);
+  const isToday = dateStr === todayStr();
+  let out = fmtDate(dateStr);
+  if(wd) out += ' · ' + wd;
+  if(isToday) out += ' · Today';
+  return out;
+}
+
+function nowHM(){ const d = new Date(); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
+function toNum(v){ const n = parseFloat(v); return isNaN(n) ? 0 : n; }
+const fmtNum = n => Number(n || 0).toLocaleString();
+
+function highlightMatch(text, q){
+  if(!q) return esc(text);
+  const lower = text.toLowerCase();
+  const idx = lower.indexOf(q);
+  if(idx === -1) return esc(text);
+  return esc(text.slice(0, idx)) + '<mark>' + esc(text.slice(idx, idx + q.length)) + '</mark>' + esc(text.slice(idx + q.length));
+}
+function normalizeWeightMode(v){ const s = String(v == null ? '' : v).trim().toLowerCase(); return s === 'each' ? 'each' : 'total'; }
+function weightMultiplier(e){ return (e && e.weightMode === 'each') ? 2 : 1; }
+function entryVolume(e){ return toNum(e.weight) * toNum(e.reps) * weightMultiplier(e); }
+function entryEffWeight(e){ return toNum(e.weight) * weightMultiplier(e); }
+function modeTagHTML(e){
+  if(!e || !e.weightMode) return '';
+  return e.weightMode === 'each' ? '<span class="mode-tag each">Each</span>' : '<span class="mode-tag total">Total</span>';
+}
+function weightStackHTML(e, unit){
+  return `<span class="weight-stack"><span class="w-num">${e.weight} ${unit}</span>${modeTagHTML(e)}</span>`;
+}
+
+function compareDailyEntries(a, b){
+  const d = (b.date || '').localeCompare(a.date || '');
+  if(d !== 0) return d;
+  const aHasTime = !!a.time, bHasTime = !!b.time;
+  if(aHasTime && bHasTime){
+    const t = a.time.localeCompare(b.time);
+    if(t !== 0) return t;
+    const bp = (a.bodyPart || '').localeCompare(b.bodyPart || '');
+    if(bp !== 0) return bp;
+    const ex = (a.exercise || '').localeCompare(b.exercise || '');
+    if(ex !== 0) return ex;
+    return (a.setNumber || 0) - (b.setNumber || 0);
+  }
+  if(aHasTime && !bHasTime) return -1;
+  if(!aHasTime && bHasTime) return 1;
+  const bp = (a.bodyPart || '').localeCompare(b.bodyPart || '');
+  if(bp !== 0) return bp;
+  const ex = (a.exercise || '').localeCompare(b.exercise || '');
+  if(ex !== 0) return ex;
+  return (a.setNumber || 0) - (b.setNumber || 0);
+}
+
+function safeStorage(){
+  const mem = {};
+  return {
+    getItem: k => { try { return localStorage.getItem(k); } catch(e){ return mem[k] ?? null; } },
+    setItem: (k,v) => { try { localStorage.setItem(k,v); } catch(e){ mem[k] = String(v); } },
+    removeItem: k => { try { localStorage.removeItem(k); } catch(e){ delete mem[k]; } }
+  };
+}
+const store = safeStorage();
+
+function yieldFrame(){
+  return new Promise(resolve => {
+    if(typeof requestAnimationFrame === 'function') requestAnimationFrame(() => setTimeout(resolve, 0));
+    else setTimeout(resolve, 0);
+  });
+}
+function yieldQuick(){ return new Promise(resolve => setTimeout(resolve, 0)); }
+function yieldToUI(){ return yieldFrame(); }
+
+function showBusy(title, msg){
+  State._busyCount++;
+  const ov = $('busyOverlay'); if(!ov) return;
+  if(title && $('busyTitle')) $('busyTitle').textContent = title;
+  if(msg != null && $('busyMsg')) $('busyMsg').textContent = msg;
+  if($('busyBarFill')) $('busyBarFill').style.width = '0%';
+  if($('busyPct')) $('busyPct').textContent = '0%';
+  ov.classList.add('show');
+}
+function updateBusy(msg, done, total){
+  if(msg != null && $('busyMsg')) $('busyMsg').textContent = msg;
+  if(typeof done === 'number' && typeof total === 'number' && total > 0){
+    const pct = Math.min(100, Math.max(0, Math.round((done / total) * 100)));
+    if($('busyBarFill')) $('busyBarFill').style.width = pct + '%';
+    if($('busyPct')) $('busyPct').textContent = pct + '%';
+  }
+}
+function hideBusy(){
+  State._busyCount = Math.max(0, State._busyCount - 1);
+  if(State._busyCount > 0) return;
+  const ov = $('busyOverlay'); if(ov) ov.classList.remove('show');
+}
+function forceHideBusy(){ State._busyCount = 0; const ov = $('busyOverlay'); if(ov) ov.classList.remove('show'); }
+
+function setSaveStatusIdle(){
+  SaveQueue.status = 'idle'; SaveQueue.currentSave = 0; SaveQueue.totalSaves = 0; SaveQueue.done = 0; SaveQueue.total = 0;
+  const el = $('stickySaveStatus'), line = $('saveProgressLine'), fill = $('saveProgressFill');
+  if(el){ el.classList.remove('saving','saved','error'); el.classList.add('hidden'); }
+  if(line) line.classList.remove('show','done','error');
+  if(fill) fill.style.width = '0%';
+}
+function renderSaveIndicator(){
+  const el = $('stickySaveStatus'), fill = $('saveProgressFill'), text = $('stickySaveText');
+  if(!el) return;
+  const cs = SaveQueue.currentSave, ts = SaveQueue.totalSaves, done = SaveQueue.done, total = SaveQueue.total;
+  let textStr;
+  if(ts > 1) textStr = `Saving ${cs}/${ts}`;
+  else if(total > 0){ const pct = Math.min(100, Math.max(0, Math.round((done / total) * 100))); textStr = `Saving ${pct}%`; }
+  else if(done > 0) textStr = `Saving ${fmtNum(done)}…`;
+  else textStr = 'Saving…';
+  if(text) text.textContent = textStr;
+  let overallPct;
+  if(ts > 1){ const currentPct = total > 0 ? (done / total) : (done > 0 ? 0.6 : 0.05); overallPct = ((cs - 1 + currentPct) / ts) * 100; }
+  else overallPct = total > 0 ? (done / total) * 100 : (done > 0 ? 60 : 5);
+  if(fill) fill.style.width = Math.min(100, Math.max(0, overallPct)) + '%';
+}
+function setSaveStatusSaving(done, total){
+  SaveQueue.status = 'saving'; SaveQueue.done = done || 0; SaveQueue.total = total || 0;
+  const el = $('stickySaveStatus'), line = $('saveProgressLine');
+  if(el){ el.classList.remove('hidden','saved','error'); el.classList.add('saving'); }
+  if(line){ line.classList.add('show'); line.classList.remove('done','error'); }
+  renderSaveIndicator();
+}
+function setSaveStatusSaved(){
+  SaveQueue.status = 'saved';
+  const el = $('stickySaveStatus'), line = $('saveProgressLine'), fill = $('saveProgressFill'), text = $('stickySaveText');
+  if(el){ el.classList.remove('hidden','saving','error'); el.classList.add('saved'); }
+  if(line){ line.classList.add('show','done'); line.classList.remove('error'); }
+  if(fill) fill.style.width = '100%';
+  if(text) text.textContent = 'Saved';
+  if(SaveQueue._savedTimer) clearTimeout(SaveQueue._savedTimer);
+  SaveQueue._savedTimer = setTimeout(() => { if(SaveQueue.status === 'saved') setSaveStatusIdle(); }, 1600);
+}
+function setSaveStatusError(msg){
+  SaveQueue.status = 'error';
+  const el = $('stickySaveStatus'), line = $('saveProgressLine'), fill = $('saveProgressFill'), text = $('stickySaveText');
+  if(el){ el.classList.remove('hidden','saving','saved'); el.classList.add('error'); }
+  if(line){ line.classList.add('show','error'); line.classList.remove('done'); }
+  if(fill) fill.style.width = '100%';
+  if(text) text.textContent = msg || 'Save failed';
+  if(SaveQueue._errorTimer) clearTimeout(SaveQueue._errorTimer);
+  SaveQueue._errorTimer = setTimeout(() => { if(SaveQueue.status === 'error') setSaveStatusIdle(); }, 4000);
+}
+
+const IDB_NAME = 'fitfeed_idb';
+const IDB_VERSION = 2;
+const IDB_HANDLES = 'handles';
+const IDB_ENTRIES = 'entries';
+const IDB_META = 'meta';
+const IDB_HANDLE_KEY = 'logfile';
+const META_BODY_PARTS = 'bodyParts';
+const META_LIBRARY = 'exerciseLibrary';
+const META_FILE_NAME = 'fileName';
+const META_LAST_BY_EX = 'lastByExercise';
+
+let _dbPromise = null;
+function idbOpen(){
+  if(_dbPromise) return _dbPromise;
+  _dbPromise = new Promise((res, rej) => {
+    const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if(!db.objectStoreNames.contains(IDB_HANDLES)) db.createObjectStore(IDB_HANDLES);
+      if(!db.objectStoreNames.contains(IDB_ENTRIES)){
+        const s = db.createObjectStore(IDB_ENTRIES, { keyPath: 'id' });
+        s.createIndex('by_date', 'date', { unique: false });
+        s.createIndex('by_exercise', ['bodyPart', 'exercise'], { unique: false });
+        s.createIndex('by_date_exercise', ['date', 'bodyPart', 'exercise'], { unique: false });
+      }
+      if(!db.objectStoreNames.contains(IDB_META)) db.createObjectStore(IDB_META, { keyPath: 'key' });
+    };
+    req.onsuccess = () => res(req.result);
+    req.onerror = () => rej(req.error);
+  });
+  return _dbPromise;
+}
+async function idbTx(storeName, mode, fn){
+  const db = await idbOpen();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(storeName, mode);
+    let result;
+    try { result = fn(tx.objectStore(storeName), tx); } catch(e){ rej(e); return; }
+    tx.oncomplete = () => res(result);
+    tx.onerror = () => rej(tx.error);
+    tx.onabort = () => rej(tx.error || new Error('tx aborted'));
+  });
+}
+async function idbSetHandle(val){ try { return await idbTx(IDB_HANDLES, 'readwrite', s => { s.put(val, IDB_HANDLE_KEY); return true; }); } catch(e){ return false; } }
+async function idbGetHandle(){
+  try { const db = await idbOpen(); return await new Promise((res, rej) => { const tx = db.transaction(IDB_HANDLES, 'readonly'); const r = tx.objectStore(IDB_HANDLES).get(IDB_HANDLE_KEY); r.onsuccess = () => res(r.result || null); r.onerror = () => rej(r.error); }); } catch(e){ return null; }
+}
+async function idbDelHandle(){ try { return await idbTx(IDB_HANDLES, 'readwrite', s => { s.delete(IDB_HANDLE_KEY); return true; }); } catch(e){ return false; } }
+async function idbPutEntry(entry){ try { return await idbTx(IDB_ENTRIES, 'readwrite', s => { s.put(entry); return true; }); } catch(e){ console.warn(e); return false; } }
+async function idbDeleteEntryById(id){ try { return await idbTx(IDB_ENTRIES, 'readwrite', s => { s.delete(id); return true; }); } catch(e){ return false; } }
+
+async function idbBulkPutEntries(entries, opts){
+  if(!entries || !entries.length) return true;
+  const chunkSize       = (opts && opts.chunkSize)       || CFG.IMPORT_WRITE_CHUNK;
+  const yieldEveryChunk = (opts && opts.yieldEveryChunks) || CFG.YIELD_EVERY_WRITES;
+  const onProgress      = (opts && typeof opts.onProgress === 'function') ? opts.onProgress : null;
+  const total = entries.length;
+  const db = await idbOpen();
+  let ci = 0;
+  try {
+    for(let i = 0; i < total; i += chunkSize){
+      const end = Math.min(i + chunkSize, total);
+      const chunk = entries.slice(i, end);
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_ENTRIES, 'readwrite');
+        const store = tx.objectStore(IDB_ENTRIES);
+        for(let j = 0; j < chunk.length; j++) store.put(chunk[j]);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error || new Error('bulk tx aborted'));
+      });
+      ci++;
+      if(onProgress) onProgress(end, total);
+      if(end < total && ci % yieldEveryChunk === 0) await yieldQuick();
+    }
+    return true;
+  } catch(e){
+    console.warn('idbBulkPutEntries failed', e);
+    return false;
+  }
+}
+
+async function idbClearAllEntries(){ try { return await idbTx(IDB_ENTRIES, 'readwrite', s => { s.clear(); return true; }); } catch(e){ return false; } }
+
+async function idbLoadEntriesInRange(fromDate, toDate){
+  try { const db = await idbOpen(); return await new Promise((res, rej) => { const tx = db.transaction(IDB_ENTRIES, 'readonly'); const idx = tx.objectStore(IDB_ENTRIES).index('by_date'); const range = IDBKeyRange.bound(fromDate, toDate); const r = idx.getAll(range); r.onsuccess = () => res(r.result || []); r.onerror = () => rej(r.error); }); } catch(e){ console.warn('idbLoadEntriesInRange', e); return []; }
+}
+async function idbLoadEntriesForExercise(bodyPart, exercise, limit){
+  try { const db = await idbOpen(); return await new Promise((res, rej) => { const tx = db.transaction(IDB_ENTRIES, 'readonly'); const idx = tx.objectStore(IDB_ENTRIES).index('by_exercise'); const range = IDBKeyRange.only([bodyPart, exercise]); const req = idx.openCursor(range, 'prev'); const arr = []; req.onsuccess = (ev) => { const cur = ev.target.result; if(cur){ arr.push(cur.value); if(limit && arr.length >= limit){ res(arr); return; } cur.continue(); } else res(arr); }; req.onerror = () => rej(req.error); }); } catch(e){ console.warn('idbLoadEntriesForExercise', e); return []; }
+}
+async function idbCountDateExercise(date, bodyPart, exercise){
+  try { const db = await idbOpen(); return await new Promise((res, rej) => { const tx = db.transaction(IDB_ENTRIES, 'readonly'); const idx = tx.objectStore(IDB_ENTRIES).index('by_date_exercise'); const range = IDBKeyRange.only([date, bodyPart, exercise]); const req = idx.count(range); req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error); }); } catch(e){ return 0; }
+}
+async function idbCountAllEntries(){
+  try { const db = await idbOpen(); return await new Promise((res, rej) => { const tx = db.transaction(IDB_ENTRIES, 'readonly'); const r = tx.objectStore(IDB_ENTRIES).count(); r.onsuccess = () => res(r.result || 0); r.onerror = () => rej(r.error); }); } catch(e){ return 0; }
+}
+async function idbLoadAllEntries(){
+  try { const db = await idbOpen(); return await new Promise((res, rej) => { const tx = db.transaction(IDB_ENTRIES, 'readonly'); const r = tx.objectStore(IDB_ENTRIES).getAll(); r.onsuccess = () => res(r.result || []); r.onerror = () => rej(r.error); }); } catch(e){ console.warn('idbLoadAllEntries', e); return []; }
+}
+async function* iterateEntryBatchesByKey(batchSize){
+  const db = await idbOpen();
+  const BATCH = batchSize || CFG.SAVE_WRITE_BATCH;
+  let lastKey = null;
+  while(true){
+    const batch = await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_ENTRIES, 'readonly');
+      const store = tx.objectStore(IDB_ENTRIES);
+      const req = lastKey ? store.getAll(IDBKeyRange.lowerBound(lastKey, true), BATCH) : store.getAll(null, BATCH);
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror  = () => reject(req.error);
+    });
+    if(!batch.length) return;
+    yield batch;
+    if(batch.length < BATCH) return;
+    lastKey = batch[batch.length - 1].id;
+  }
+}
+async function idbGetDateBounds(){
+  try {
+    const db = await idbOpen();
+    const min = await new Promise((res, rej) => { const tx = db.transaction(IDB_ENTRIES, 'readonly'); const idx = tx.objectStore(IDB_ENTRIES).index('by_date'); const r = idx.openCursor(null, 'next'); r.onsuccess = (ev) => { const c = ev.target.result; res(c ? c.value.date : null); }; r.onerror = () => rej(r.error); });
+    const max = await new Promise((res, rej) => { const tx = db.transaction(IDB_ENTRIES, 'readonly'); const idx = tx.objectStore(IDB_ENTRIES).index('by_date'); const r = idx.openCursor(null, 'prev'); r.onsuccess = (ev) => { const c = ev.target.result; res(c ? c.value.date : null); }; r.onerror = () => rej(r.error); });
+    return { min, max };
+  } catch(e){ console.warn('idbGetDateBounds', e); return { min: null, max: null }; }
+}
+
+async function idbCascadeRenameBodyPart(oldName, newName){
+  try {
+    const db = await idbOpen();
+    const ids = await new Promise((res, rej) => { const tx = db.transaction(IDB_ENTRIES, 'readonly'); const idx = tx.objectStore(IDB_ENTRIES).index('by_exercise'); const range = IDBKeyRange.bound([oldName], [oldName, '\uffff']); const req = idx.openCursor(range); const arr = []; req.onsuccess = (ev) => { const cur = ev.target.result; if(cur){ arr.push(cur.value.id); cur.continue(); } else res(arr); }; req.onerror = () => rej(req.error); });
+    if(!ids.length) return 0;
+    const CHUNK = 5000;
+    for(let i = 0; i < ids.length; i += CHUNK){
+      const slice = ids.slice(i, i + CHUNK);
+      await new Promise((res, rej) => {
+        const tx = db.transaction(IDB_ENTRIES, 'readwrite');
+        const store = tx.objectStore(IDB_ENTRIES);
+        slice.forEach(id => { const g = store.get(id); g.onsuccess = () => { const rec = g.result; if(rec){ rec.bodyPart = newName; store.put(rec); } }; });
+        tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error || new Error('cascade aborted'));
+      });
+      if(i + CHUNK < ids.length) await yieldQuick();
+    }
+    return ids.length;
+  } catch(e){ console.warn('idbCascadeRenameBodyPart', e); return 0; }
+}
+async function idbCascadeRenameExercise(bodyPart, oldName, newName){
+  try {
+    const db = await idbOpen();
+    const ids = await new Promise((res, rej) => { const tx = db.transaction(IDB_ENTRIES, 'readonly'); const idx = tx.objectStore(IDB_ENTRIES).index('by_exercise'); const range = IDBKeyRange.only([bodyPart, oldName]); const req = idx.openCursor(range); const arr = []; req.onsuccess = (ev) => { const cur = ev.target.result; if(cur){ arr.push(cur.value.id); cur.continue(); } else res(arr); }; req.onerror = () => rej(req.error); });
+    if(!ids.length) return 0;
+    const CHUNK = 5000;
+    for(let i = 0; i < ids.length; i += CHUNK){
+      const slice = ids.slice(i, i + CHUNK);
+      await new Promise((res, rej) => {
+        const tx = db.transaction(IDB_ENTRIES, 'readwrite');
+        const store = tx.objectStore(IDB_ENTRIES);
+        slice.forEach(id => { const g = store.get(id); g.onsuccess = () => { const rec = g.result; if(rec){ rec.exercise = newName; store.put(rec); } }; });
+        tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error || new Error('cascade aborted'));
+      });
+      if(i + CHUNK < ids.length) await yieldQuick();
+    }
+    return ids.length;
+  } catch(e){ console.warn('idbCascadeRenameExercise', e); return 0; }
+}
+async function idbPutMeta(key, value){ try { return await idbTx(IDB_META, 'readwrite', s => { s.put({ key, value }); return true; }); } catch(e){ return false; } }
+async function idbGetMeta(key){
+  try { const db = await idbOpen(); return await new Promise((res, rej) => { const tx = db.transaction(IDB_META, 'readonly'); const r = tx.objectStore(IDB_META).get(key); r.onsuccess = () => res(r.result ? r.result.value : null); r.onerror = () => rej(r.error); }); } catch(e){ return null; }
+}
+
+function persistEntry(entry){ idbPutEntry(entry).catch(()=>{}); }
+function persistDeleteEntry(id){ idbDeleteEntryById(id).catch(()=>{}); }
+
+let _metaSaveTimer = null;
+function saveMeta(){
+  clearTimeout(_metaSaveTimer);
+  _metaSaveTimer = setTimeout(() => {
+    idbPutMeta(META_BODY_PARTS, State.bodyParts).catch(()=>{});
+    idbPutMeta(META_LIBRARY, State.exerciseLibrary).catch(()=>{});
+    idbPutMeta(META_FILE_NAME, State.fileName || '').catch(()=>{});
+    idbPutMeta(META_LAST_BY_EX, State.lastByExercise).catch(()=>{});
+  }, 150);
+}
+function saveLocal(){ saveMeta(); }
+
+function updateLastByExercise(entry){
+  const key = entry.bodyPart + '::' + entry.exercise;
+  const cur = State.lastByExercise[key];
+  if(!cur || entry.date > cur.date || (entry.date === cur.date && entry.setNumber > cur.setNumber)){
+    State.lastByExercise[key] = { date: entry.date, setNumber: entry.setNumber, weight: entry.weight, reps: entry.reps, weightMode: entry.weightMode };
+    idbPutMeta(META_LAST_BY_EX, State.lastByExercise).catch(()=>{});
+  }
+}
+async function recomputeLastForExercise(bodyPart, exercise){
+  const key = bodyPart + '::' + exercise;
+  try {
+    const arr = await idbLoadEntriesForExercise(bodyPart, exercise, 1);
+    if(arr.length){ const last = arr[0]; State.lastByExercise[key] = { date: last.date, setNumber: last.setNumber, weight: last.weight, reps: last.reps, weightMode: last.weightMode }; }
+    else delete State.lastByExercise[key];
+    idbPutMeta(META_LAST_BY_EX, State.lastByExercise).catch(()=>{});
+  } catch(e){ console.warn(e); }
+}
+
+async function loadRangeEntries(){
+  const from = rangeFrom(); const to = rangeTo();
+  const raw = await idbLoadEntriesInRange(from, to);
+  State.rangeEntries = raw.map(normalizeEntry).filter(Boolean);
+  computeRangeStats();
+}
+function computeRangeStats(){
+  const s = { totalSets: 0, totalVolume: 0, totalReps: 0, sessions: new Set(), perExercise: {}, setCounts: {}, dailyCounts: {} };
+  const entries = State.rangeEntries;
+  for(let i = 0; i < entries.length; i++){
+    const e = entries[i];
+    const vol = entryVolume(e);
+    s.totalSets++; s.totalVolume += vol; s.totalReps += e.reps; s.sessions.add(e.date);
+    const key = e.bodyPart + '::' + e.exercise;
+    let pe = s.perExercise[key];
+    if(!pe){ pe = s.perExercise[key] = { sessions: new Set(), sets: 0, volume: 0, bestWeight: 0, bestE1rm: 0 }; }
+    pe.sessions.add(e.date); pe.sets++; pe.volume += vol;
+    if(e.weight > pe.bestWeight) pe.bestWeight = e.weight;
+    if(e.reps > 0 && e.weight > 0){ const e1 = entryEffWeight(e) * (1 + e.reps / 30); if(e1 > pe.bestE1rm) pe.bestE1rm = e1; }
+    const skey = e.date + '|' + e.bodyPart + '|' + e.exercise;
+    s.setCounts[skey] = (s.setCounts[skey] || 0) + 1;
+    s.dailyCounts[e.date] = (s.dailyCounts[e.date] || 0) + 1;
+  }
+  State.rangeStats = s;
+}
+async function setRange(days){
+  State.rangeDays = days; State.prefs.rangeDays = days; savePrefs();
+  document.querySelectorAll('#rangeSeg button').forEach(b => { b.classList.toggle('active', parseInt(b.getAttribute('data-days'), 10) === days); });
+  State.dailyShowAll = false; State.historyLimit = CFG.HISTORY_INITIAL_LIMIT;
+  await loadRangeEntries(); scheduleRender();
+}
+
+function savePrefs(){ store.setItem(CFG.PREFS_KEY, JSON.stringify(State.prefs)); }
+function loadPrefs(){
+  try {
+    const raw = store.getItem(CFG.PREFS_KEY);
+    if(raw) State.prefs = Object.assign({}, DEFAULT_PREFS, JSON.parse(raw));
+    if(typeof State.prefs.timeEnabled !== 'boolean') State.prefs.timeEnabled = true;
+    if(typeof State.prefs.highlightWarmup !== 'boolean') State.prefs.highlightWarmup = true;
+    State.prefs.weightMode = (State.prefs.weightMode === 'total') ? 'total' : 'each';
+    State.prefs.smartExport = (State.prefs.smartExport === 'structure') ? 'structure' : 'data';
+    const rd = parseInt(State.prefs.rangeDays, 10);
+    if([7, 30, 90, 365].includes(rd)) State.prefs.rangeDays = rd; else State.prefs.rangeDays = DEFAULT_PREFS.rangeDays;
+  } catch(e){ State.prefs.weightMode = 'each'; State.prefs.rangeDays = DEFAULT_PREFS.rangeDays; State.prefs.smartExport = 'data'; State.prefs.highlightWarmup = true; }
+}
+function loadExpandState(){
+  try {
+    const raw = store.getItem(CFG.EXPAND_KEY);
+    if(raw) State.expandState = Object.assign({ history:true, daily:true }, JSON.parse(raw));
+    const fs = store.getItem(CFG.FILE_SECTION_KEY); State.fileSectionExpanded = fs === 'true';
+    const se = store.getItem(CFG.SMART_EXPORT_KEY); State.smartExportExpanded = (se === 'false') ? false : true;
+  } catch(e){ State.fileSectionExpanded = false; State.smartExportExpanded = true; }
+}
+function saveExpandState(){ store.setItem(CFG.EXPAND_KEY, JSON.stringify(State.expandState)); }
+
+function toast(msg, type){
+  const host = $('toastHost'); if(!host) return;
+  const el = document.createElement('div');
+  el.className = 'toast' + (type ? ' ' + type : '');
+  el.textContent = msg;
+  host.appendChild(el);
+  setTimeout(() => { el.style.transition = 'opacity .25s, transform .25s'; el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; setTimeout(() => el.remove(), 260); }, 2200);
+}
+
+function enableDragSort(container, itemSelector, onReorder){
+  if(!container || container._dragSortEnabled) return;
+  container._dragSortEnabled = true;
+  container.addEventListener('pointerdown', (e) => {
+    if(e.button !== undefined && e.button !== 0) return;
+    const handle = e.target.closest('.drag-handle'); if(!handle) return;
+    const item = handle.closest(itemSelector); if(!item) return;
+    e.preventDefault();
+    const startIndex = Array.from(container.querySelectorAll(itemSelector)).indexOf(item);
+    const itemRect0 = item.getBoundingClientRect();
+    const pointerOffsetY = e.clientY - itemRect0.top;
+    const startPointerY = e.clientY;
+    let dragging = false;
+    const applyTransform = (pointerY) => { const prev = item.style.transform; item.style.transform = ''; const naturalTop = item.getBoundingClientRect().top; const targetTop = pointerY - pointerOffsetY; item.style.transform = `translateY(${targetTop - naturalTop}px)`; };
+    const onMove = (ev) => {
+      const dy = ev.clientY - startPointerY;
+      if(!dragging && Math.abs(dy) < 5) return;
+      if(!dragging){ dragging = true; item.classList.add('dragging'); document.body.style.userSelect = 'none'; document.body.style.webkitUserSelect = 'none'; }
+      applyTransform(ev.clientY);
+      const allItems = Array.from(container.querySelectorAll(itemSelector));
+      const curIdx = allItems.indexOf(item);
+      let targetIndex = curIdx;
+      for(let i = curIdx + 1; i < allItems.length; i++){ const r = allItems[i].getBoundingClientRect(); if(ev.clientY > r.top + r.height / 2){ targetIndex = i; } else break; }
+      if(targetIndex === curIdx){ for(let i = curIdx - 1; i >= 0; i--){ const r = allItems[i].getBoundingClientRect(); if(ev.clientY < r.top + r.height / 2){ targetIndex = i; } else break; } }
+      if(targetIndex !== curIdx){
+        if(targetIndex > curIdx){ const ref = allItems[targetIndex].nextSibling; container.insertBefore(item, ref); }
+        else { container.insertBefore(item, allItems[targetIndex]); }
+        applyTransform(ev.clientY);
+      }
+    };
+    const finish = () => {
+      window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', finish); window.removeEventListener('pointercancel', finish);
+      document.body.style.userSelect = ''; document.body.style.webkitUserSelect = '';
+      if(!dragging) return;
+      item.classList.remove('dragging'); item.style.transform = '';
+      const allItems = Array.from(container.querySelectorAll(itemSelector));
+      const newIndex = allItems.indexOf(item);
+      if(newIndex !== -1 && newIndex !== startIndex) onReorder(startIndex, newIndex);
+    };
+    window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', finish); window.addEventListener('pointercancel', finish);
+  });
+}
+async function reorderBodyPart(from, to){
+  if(from === to) return;
+  await commitBodyPartInputs();
+  if(from < 0 || from >= State.bodyParts.length) return;
+  if(to < 0 || to >= State.bodyParts.length) return;
+  const arr = State.bodyParts;
+  const [item] = arr.splice(from, 1); arr.splice(to, 0, item);
+  markDirty(); renderBodyParts(); renderStickyBar();
+}
+async function reorderExercise(from, to){
+  if(from === to) return;
+  await commitExerciseInputs();
+  const bp = State.selectedBodyPart; if(!bp) return;
+  const arr = State.exerciseLibrary[bp] || [];
+  if(from < 0 || from >= arr.length) return;
+  if(to < 0 || to >= arr.length) return;
+  const [item] = arr.splice(from, 1); arr.splice(to, 0, item);
+  markDirty(); renderExercises();
+}
+
+let _renderScheduled = false;
+function scheduleRender(){
+  if(_renderScheduled) return;
+  _renderScheduled = true;
+  requestAnimationFrame(() => { _renderScheduled = false; renderVisible(); });
+}
+function renderVisible(){
+  renderBodyParts(); renderExercises(); renderExerciseSummary(); renderStickyBar();
+  updateSetBadge(); updateLastEntryHint(); renderStats(); renderHistory(); renderDailyTable(); renderRangeLabel();
+}
+function renderRangeLabel(){ const el = $('statsRangeLabel'); if(el) el.textContent = `Last ${State.rangeDays} days`; }
+
+function toggleExpand(key){
+  State.expandState[key] = !State.expandState[key]; saveExpandState(); applyExpandState();
+  if(State.expandState[key]){ if(key === 'history') renderHistory(); else if(key === 'daily') renderDailyTable(); }
+}
+function applyExpandState(){
+  document.querySelectorAll('[data-expand-key]').forEach(el => { const k = el.getAttribute('data-expand-key'); el.style.display = State.expandState[k] ? '' : 'none'; });
+  document.querySelectorAll('[data-expand-toggle]').forEach(btn => { const k = btn.getAttribute('data-expand-toggle'); btn.textContent = State.expandState[k] ? '▾' : '▸'; });
+}
+function toggleFileSection(){
+  State.fileSectionExpanded = !State.fileSectionExpanded;
+  store.setItem(CFG.FILE_SECTION_KEY, State.fileSectionExpanded ? 'true' : 'false');
+  applyFileSectionState();
+}
+function applyFileSectionState(){
+  const body = $('fileBody'), arrow = $('fileArrow');
+  if(State.fileSectionExpanded){ body.classList.add('open'); arrow.classList.add('open'); }
+  else { body.classList.remove('open'); arrow.classList.remove('open'); }
+  updateFileRangeButtons(); syncSmartExportUI(); applySmartExportState();
+}
+function toggleSmartExportSection(){
+  State.smartExportExpanded = !State.smartExportExpanded;
+  store.setItem(CFG.SMART_EXPORT_KEY, State.smartExportExpanded ? 'true' : 'false');
+  applySmartExportState();
+}
+function applySmartExportState(){
+  const body = $('smartExportBody'), arrow = $('smartExportArrow');
+  if(!body) return;
+  if(State.smartExportExpanded){ body.classList.add('open'); if(arrow) arrow.classList.add('open'); }
+  else { body.classList.remove('open'); if(arrow) arrow.classList.remove('open'); }
+}
+function applyScreenSize(){
+  document.body.classList.remove('screen-size-compact','screen-size-standard','screen-size-wide','screen-size-xl','screen-size-fullhd');
+  if(window.innerWidth < 900) return;
+  const s = State.prefs.screenSize;
+  if(s && s !== 'auto') document.body.classList.add('screen-size-' + s);
+}
+function onHighlightWarmupChange(){
+  const on = $('highlightWarmupToggle').checked;
+  State.prefs.highlightWarmup = on; applyWarmupHighlight(); showSettingsActions();
+  toast(on ? '🔥 Warmup sets will be highlighted' : 'Warmup sets will look like normal rows', on ? 'ok' : 'warn');
+}
+function applyWarmupHighlight(){
+  const on = State.prefs.highlightWarmup !== false;
+  document.body.classList.toggle('no-warmup-highlight', !on);
+  const cb = $('highlightWarmupToggle'); if(cb) cb.checked = on;
+  const t = $('highlightWarmupText'); if(t) t.textContent = on ? 'ON' : 'OFF';
+}
+function setSmartExportMode(mode){
+  const next = (mode === 'structure') ? 'structure' : 'data';
+  if(State.prefs.smartExport === next){ syncSmartExportUI(); return; }
+  State.prefs.smartExport = next; savePrefs(); syncSmartExportUI();
+  toast(next === 'structure' ? '🧠 Preserve Labels ON — body parts & exercises stay intact' : '📦 Data Only — export trimmed to what was used', 'ok');
+}
+function syncSmartExportUI(){
+  const mode = State.prefs.smartExport === 'structure' ? 'structure' : 'data';
+  const seg = $('smartExportSeg'), wrap = $('smartExportWrap'), badge = $('smartExportBadge'), hint = $('smartExportHint');
+  if(seg){ seg.querySelectorAll('button').forEach(b => { b.classList.toggle('active', b.getAttribute('data-mode') === mode); }); }
+  if(wrap){ wrap.classList.toggle('mode-structure', mode === 'structure'); }
+  if(badge){ badge.textContent = mode === 'structure' ? 'Preserve Labels' : 'Data Only'; }
+  if(hint){
+    hint.innerHTML = mode === 'structure'
+      ? '🧠 Keeps <b>every body part &amp; exercise name</b> intact — even ones with no entries in the selected range.'
+      : '📦 Exports only the entries in range — body parts &amp; exercises are trimmed to what was actually used.';
+  }
+}
+function onSettingChange(key, value){
+  State.prefs[key] = value;
+  if(key === 'pageTheme') applyTheme(value);
+  if(key === 'screenSize') applyScreenSize();
+  if(key === 'units'){ updateWeightUnitSuffix(); scheduleRender(); }
+  showSettingsActions();
+}
+function showSettingsActions(){ $('settingsActions').classList.add('show'); $('settingsResetBtn').classList.remove('hidden'); }
+function saveSettings(){
+  savePrefs();
+  const b = $('btnSaveSettings');
+  b.textContent = 'Saved ✓'; b.classList.add('saved-flash');
+  setTimeout(() => { b.textContent = '💾 Save'; b.classList.remove('saved-flash'); $('settingsActions').classList.remove('show'); $('settingsResetBtn').classList.add('hidden'); }, 1100);
+  toast('Settings saved','ok');
+}
+function resetSettings(){
+  State.prefs.pageTheme = DEFAULT_PREFS.pageTheme;
+  State.prefs.units = DEFAULT_PREFS.units;
+  State.prefs.screenSize = DEFAULT_PREFS.screenSize;
+  State.prefs.timeEnabled = DEFAULT_PREFS.timeEnabled;
+  State.prefs.weightMode = DEFAULT_PREFS.weightMode;
+  State.prefs.smartExport = DEFAULT_PREFS.smartExport;
+  State.prefs.highlightWarmup = DEFAULT_PREFS.highlightWarmup;
+  State.weightMode = DEFAULT_PREFS.weightMode;
+  applyTheme(State.prefs.pageTheme); applyScreenSize();
+  $('pageThemeSelect').value = State.prefs.pageTheme;
+  $('unitsSelect').value = State.prefs.units;
+  $('screenSizeSelect').value = State.prefs.screenSize;
+  syncTimeToggleUI(); syncWeightModeUI(); syncSmartExportUI(); applyWarmupHighlight(); updateWeightUnitSuffix(); scheduleRender();
+  $('settingsActions').classList.add('show'); $('settingsResetBtn').classList.add('hidden');
+  toast('Reset to defaults — press Save to keep','warn');
+}
+function applyTheme(v){
+  document.body.classList.remove('page-theme-light','page-theme-dark','page-theme-black');
+  document.body.classList.add('page-theme-' + v);
+}
+function setFileState(s){
+  State.fileState = s;
+  const badge = $('statusBadge'), txt = $('statusText');
+  badge.className = 'status-badge ' + s;
+  txt.textContent = s === 'saved' ? 'SAVED' : s === 'unsaved' ? 'UNSAVED' : 'UNCHANGED';
+}
+function markDirty(){ if(State.fileState !== 'unsaved') setFileState('unsaved'); saveMeta(); }
+function updateFilePill(){
+  const name = $('filePillName');
+  if(State.fileName){ name.textContent = State.fileName; name.classList.remove('empty'); }
+  else { name.textContent = 'No file linked'; name.classList.add('empty'); }
+}
+
+async function tryAutoRelink(){
+  if(!State.pendingHandle || State.fileHandle) return false;
+  if(State._relinking) return false;
+  State._relinking = true;
+  try {
+    const perm = await State.pendingHandle.requestPermission({ mode: 'readwrite' });
+    if(perm === 'granted'){ State.fileHandle = State.pendingHandle; State.pendingHandle = null; State.fileName = State.fileHandle.name || State.fileName; updateFilePill(); saveMeta(); return true; }
+  } catch(e){}
+  finally { State._relinking = false; }
+  return false;
+}
+function armAutoRelink(){
+  if(State._autoRelinkArmed) return;
+  if(!State.pendingHandle) return;
+  State._autoRelinkArmed = true;
+  const handler = async () => {
+    document.removeEventListener('pointerdown', handler, true);
+    document.removeEventListener('keydown', handler, true);
+    State._autoRelinkArmed = false;
+    await tryAutoRelink();
+  };
+  document.addEventListener('pointerdown', handler, true);
+  document.addEventListener('keydown', handler, true);
+}
+async function restoreFileHandle(){
+  if(!State.fileName){ updateFilePill(); return; }
+  if(!window.showOpenFilePicker){ updateFilePill(); return; }
+  let handle = null;
+  try { handle = await idbGetHandle(); } catch(e){}
+  if(!handle){ updateFilePill(); return; }
+  try {
+    const perm = await handle.queryPermission({ mode: 'readwrite' });
+    State.fileName = handle.name || State.fileName;
+    if(perm === 'granted'){ State.fileHandle = handle; State.pendingHandle = null; }
+    else { State.fileHandle = null; State.pendingHandle = handle; armAutoRelink(); }
+  } catch(e){ State.pendingHandle = handle; armAutoRelink(); }
+  updateFilePill();
+}
+
+function normalizeEntry(e){
+  if(!e || typeof e !== 'object') return null;
+  return {
+    id: e.id || uid('e'),
+    date: e.date || todayStr(),
+    time: e.time || '',
+    bodyPart: e.bodyPart || 'Other',
+    exercise: e.exercise || 'Unknown',
+    setNumber: parseInt(e.setNumber) || 1,
+    weight: parseFloat(e.weight) || 0,
+    reps: parseInt(e.reps) || 0,
+    weightMode: normalizeWeightMode(e.weightMode),
+    rpe: e.rpe || '',
+    isWarmup: !!e.isWarmup,
+    notes: e.notes || ''
+  };
+}
+
+async function streamWriteToHandle(handle, opts){
+  const onProgress = (opts && typeof opts.onProgress === 'function') ? opts.onProgress : null;
+  const total      = (opts && opts.total) || 0;
+  const w = await handle.createWritable();
+  const header = { app: 'FitFeed', version: APP_VERSION, savedAt: new Date().toISOString(), bodyParts: State.bodyParts, exerciseLibrary: State.exerciseLibrary };
+  const headerJson = JSON.stringify(header, null, 2);
+  const headerWithoutClose = headerJson.slice(0, headerJson.lastIndexOf('}')).trimEnd();
+  await w.write(headerWithoutClose + ',\n  "entries": [\n');
+  let first = true, written = 0, ci = 0;
+  const YIELD_EVERY = CFG.SAVE_YIELD_EVERY;
+  for await (const batch of iterateEntryBatchesByKey(CFG.SAVE_WRITE_BATCH)){
+    const parts = [];
+    if(!first) parts.push(',');
+    for(let i = 0; i < batch.length; i++){ if(i > 0) parts.push(','); parts.push(JSON.stringify(batch[i])); }
+    first = false;
+    try { await w.write(parts.join('')); }
+    catch(err){ try { await w.abort(); } catch(e){} throw err; }
+    written += batch.length; ci++;
+    if(onProgress) onProgress(written, total);
+    if(ci % YIELD_EVERY === 0) await yieldFrame(); else await yieldQuick();
+  }
+  await w.write('\n  ]\n}');
+  await w.close();
+}
+async function buildPayloadBlobStreamed(onProgress, totalHint){
+  const parts = [];
+  const header = { app: 'FitFeed', version: APP_VERSION, savedAt: new Date().toISOString(), bodyParts: State.bodyParts, exerciseLibrary: State.exerciseLibrary };
+  const headerJson = JSON.stringify(header, null, 2);
+  const headerWithoutClose = headerJson.slice(0, headerJson.lastIndexOf('}')).trimEnd();
+  parts.push(headerWithoutClose + ',\n  "entries": [\n');
+  const total = totalHint || 0;
+  let first = true, written = 0, ci = 0;
+  const YIELD_EVERY = CFG.SAVE_YIELD_EVERY;
+  for await (const batch of iterateEntryBatchesByKey(CFG.SAVE_WRITE_BATCH)){
+    const batchParts = [];
+    if(!first) batchParts.push(',');
+    for(let i = 0; i < batch.length; i++){ if(i > 0) batchParts.push(','); batchParts.push(JSON.stringify(batch[i])); }
+    first = false; parts.push(batchParts.join(''));
+    written += batch.length; ci++;
+    if(typeof onProgress === 'function') onProgress(written, total);
+    if(ci % YIELD_EVERY === 0) await yieldFrame(); else await yieldQuick();
+  }
+  parts.push('\n  ]\n}');
+  return new Blob(parts, { type: 'application/json;charset=utf-8' });
+}
+
+let _fileSaveTimer = null;
+let _fileSaveMaxTimer = null;
+function scheduleFileSave(){
+  clearTimeout(_fileSaveTimer);
+  _fileSaveTimer = setTimeout(() => { clearTimeout(_fileSaveMaxTimer); _fileSaveMaxTimer = null; runBackgroundSave().catch(err => console.warn('background save failed:', err)); }, CFG.FILE_SAVE_DEBOUNCE_MS);
+  if(!_fileSaveMaxTimer){
+    _fileSaveMaxTimer = setTimeout(() => { clearTimeout(_fileSaveTimer); _fileSaveTimer = null; _fileSaveMaxTimer = null; runBackgroundSave().catch(err => console.warn('background save failed:', err)); }, CFG.FILE_SAVE_MAX_WAIT_MS);
+  }
+}
+async function runBackgroundSave(){
+  if(SaveQueue.inProgress){ SaveQueue.dirtyAgain = true; SaveQueue.totalSaves++; renderSaveIndicator(); return; }
+  SaveQueue.inProgress = true; SaveQueue.dirtyAgain = false;
+  if(SaveQueue.currentSave === 0){ SaveQueue.currentSave = 1; SaveQueue.totalSaves = 1; }
+  else { SaveQueue.currentSave++; if(SaveQueue.totalSaves < SaveQueue.currentSave) SaveQueue.totalSaves = SaveQueue.currentSave; }
+  setSaveStatusSaving(0, 0);
+  let ok = true, errMsg = null;
+  try { await performFileWrite('sticky'); }
+  catch(err){ console.warn('Background save failed:', err); ok = false; errMsg = (err && err.name === 'NotAllowedError') ? 'Permission needed' : 'Save failed'; State.fileHandle = null; }
+  SaveQueue.inProgress = false;
+  if(ok && SaveQueue.dirtyAgain){ SaveQueue.dirtyAgain = false; runBackgroundSave().catch(err => console.warn('chained save failed:', err)); return; }
+  SaveQueue.currentSave = 0; SaveQueue.totalSaves = 0; SaveQueue.dirtyAgain = false;
+  if(ok){ setFileState('saved'); setSaveStatusSaved(); } else { setSaveStatusError(errMsg); }
+}
+async function performFileWrite(reportMode){
+  if(State.pendingHandle && !State.fileHandle) await tryAutoRelink();
+  const baseName = (State.fileName && State.fileName.replace(/\.json$/i, '')) || `FitFeed_${todayStr()}`;
+  const suggestedName = baseName + '.json';
+  if(State.fileHandle){
+    const total = await idbCountAllEntries();
+    if(reportMode === 'sticky') setSaveStatusSaving(0, total);
+    await streamWriteToHandle(State.fileHandle, { total, onProgress: (n, t) => { if(reportMode === 'sticky') setSaveStatusSaving(n, t); } });
+    return;
+  }
+  if(window.showSaveFilePicker){
+    let handle;
+    try { handle = await window.showSaveFilePicker({ suggestedName, types: [{ description:'FitFeed JSON Log', accept: {'application/json':['.json']} }] }); }
+    catch(err){ if(err && err.name === 'AbortError') return; throw err; }
+    State.fileHandle = handle; State.fileName = handle.name || suggestedName; State.pendingHandle = null;
+    try { await idbSetHandle(handle); } catch(e){}
+    saveMeta(); updateFilePill();
+    const total = await idbCountAllEntries();
+    if(reportMode === 'sticky') setSaveStatusSaving(0, total);
+    await streamWriteToHandle(handle, { total, onProgress: (n, t) => { if(reportMode === 'sticky') setSaveStatusSaving(n, t); } });
+    return;
+  }
+  const total = await idbCountAllEntries();
+  if(reportMode === 'sticky') setSaveStatusSaving(0, total);
+  const blob = await buildPayloadBlobStreamed((n, t) => { if(reportMode === 'sticky') setSaveStatusSaving(n, t); }, total);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = suggestedName;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => { try { URL.revokeObjectURL(a.href); } catch(e){} }, 2000);
+  State.fileName = suggestedName; updateFilePill();
+}
+async function saveToFile(){
+  if(SaveQueue.inProgress){ SaveQueue.dirtyAgain = true; SaveQueue.totalSaves++; renderSaveIndicator(); toast('Save already running — queued another','warn'); return false; }
+  SaveQueue.inProgress = true; SaveQueue.dirtyAgain = false;
+  if(SaveQueue.currentSave === 0){ SaveQueue.currentSave = 1; SaveQueue.totalSaves = 1; }
+  showBusy('Saving…', 'Writing to file…'); await yieldToUI();
+  try {
+    await performFileWrite('none');
+    if(!SaveQueue.dirtyAgain){ setFileState('saved'); setSaveStatusSaved(); }
+    toast('Saved to file','ok'); return true;
+  } catch(err){ console.warn('Explicit save failed:', err); toast('Save failed','bad'); return false; }
+  finally {
+    forceHideBusy(); SaveQueue.inProgress = false;
+    if(SaveQueue.dirtyAgain){ SaveQueue.dirtyAgain = false; runBackgroundSave().catch(err => console.warn('chained save failed:', err)); }
+    else { SaveQueue.currentSave = 0; SaveQueue.totalSaves = 0; }
+  }
+}
+
+async function importFile(){
+  if(window.showOpenFilePicker){
+    try {
+      const [handle] = await window.showOpenFilePicker({ types: [{ description:'FitFeed JSON Log', accept: {'application/json':['.json']} }], multiple: false });
+      State.fileHandle = handle; State.pendingHandle = null; State.fileName = handle.name || '';
+      try { await idbSetHandle(handle); } catch(e){}
+      await idbPutMeta(META_FILE_NAME, State.fileName); updateFilePill();
+      showBusy('Importing…', 'Reading file…'); await yieldToUI();
+      let text;
+      try { text = await (await handle.getFile()).text(); }
+      catch(e){ forceHideBusy(); toast('Failed to read file','bad'); return; }
+      await processImported(text);
+      return;
+    } catch(err){ if(err && err.name === 'AbortError') return; }
+  }
+  const inp = $('importInput'); inp.value = ''; inp.click();
+}
+function handleImportInput(e){
+  const f = e.target.files[0]; if(!f) return;
+  State.fileName = f.name;
+  idbPutMeta(META_FILE_NAME, f.name).catch(()=>{}); updateFilePill();
+  const r = new FileReader();
+  showBusy('Importing…', `Reading ${f.name}…`);
+  r.onload = async ev => { try { await processImported(ev.target.result); } finally { e.target.value = ''; } };
+  r.onerror = () => { forceHideBusy(); toast('Failed to read file','bad'); e.target.value = ''; };
+  r.readAsText(f);
+}
+
+async function processImported(text){
+  const t0 = performance.now();
+  try {
+    showBusy('Importing…', 'Parsing JSON…');
+    await yieldToUI();
+
+    let payload;
+    try { payload = JSON.parse(text); }
+    catch(parseErr){ throw new Error('Invalid JSON file'); }
+    if(!payload || typeof payload !== 'object') throw new Error('Root must be an object');
+    if(!Array.isArray(payload.bodyParts) && !Array.isArray(payload.entries)) throw new Error('Not a FitFeed JSON file');
+
+    const ibp = Array.isArray(payload.bodyParts) ? payload.bodyParts : [];
+    const ilib = (payload.exerciseLibrary && typeof payload.exerciseLibrary === 'object') ? payload.exerciseLibrary : {};
+    const rawEntries = Array.isArray(payload.entries) ? payload.entries : [];
+    const total = rawEntries.length;
+
+    updateBusy(`Preparing ${fmtNum(total)} entries…`, 0, total || 1);
+    await yieldQuick();
+
+    const NORM_CHUNK = CFG.IMPORT_NORM_CHUNK;
+    const cleanEntries = new Array(total);
+    const lastMap = {};
+    let cc = 0;
+    for(let i = 0; i < total; i += NORM_CHUNK){
+      const end = Math.min(i + NORM_CHUNK, total);
+      for(let j = i; j < end; j++){
+        const ne = normalizeEntry(rawEntries[j]);
+        if(!ne) continue;
+        cleanEntries[cc++] = ne;
+        const k = ne.bodyPart + '::' + ne.exercise;
+        const cur = lastMap[k];
+        if(!cur || ne.date > cur.date || (ne.date === cur.date && ne.setNumber > cur.setNumber)){
+          lastMap[k] = { date: ne.date, setNumber: ne.setNumber, weight: ne.weight, reps: ne.reps, weightMode: ne.weightMode };
+        }
+      }
+      updateBusy(`Preparing ${fmtNum(end)} / ${fmtNum(total)} entries…`, end, total || 1);
+      if(end < total) await yieldQuick();
+    }
+    cleanEntries.length = cc;
+
+    try { payload.entries = null; payload = null; } catch(e){}
+
+    updateBusy('Clearing old data…', 0, 1);
+    await yieldToUI();
+    await idbClearAllEntries();
+
+    updateBusy(`Saving 0 / ${fmtNum(cleanEntries.length)}…`, 0, cleanEntries.length || 1);
+    await yieldToUI();
+
+    await idbBulkPutEntries(cleanEntries, {
+      chunkSize: CFG.IMPORT_WRITE_CHUNK,
+      yieldEveryChunks: CFG.YIELD_EVERY_WRITES,
+      onProgress: (done, t) => updateBusy(`Saving ${fmtNum(done)} / ${fmtNum(t)}…`, done, t)
+    });
+
+    updateBusy('Finalizing…', cleanEntries.length, cleanEntries.length || 1);
+    await yieldToUI();
+
+    await idbPutMeta(META_BODY_PARTS, ibp);
+    await idbPutMeta(META_LIBRARY, ilib);
+    await idbPutMeta(META_FILE_NAME, State.fileName || '');
+    State.lastByExercise = lastMap;
+    await idbPutMeta(META_LAST_BY_EX, lastMap);
+
+    State.bodyParts = ibp.slice();
+    State.exerciseLibrary = JSON.parse(JSON.stringify(ilib));
+    State.bodyParts.forEach(bp => { if(!Array.isArray(State.exerciseLibrary[bp])) State.exerciseLibrary[bp] = []; });
+
+    State.selectedBodyPart = null; State.selectedExercise = null; State.exerciseSearch = '';
+    if($('exSearchInput')) $('exSearchInput').value = '';
+    State.editingBodyParts = false; State.editingExercises = false;
+    State.historyEditMode = false; State.dailyEditMode = false;
+    State.editorEntryId = null;
+    State.historyLimit = CFG.HISTORY_INITIAL_LIMIT; State.dailyShowAll = false;
+    State.historyAllTime = false; State.historyAllEntries = null;
+    $('exerciseSection').style.display = 'none';
+    $('entrySection').style.display = 'none';
+    closeEntryEditor();
+
+    await loadRangeEntries();
+
+    setFileState('saved'); updateFilePill(); renderAll(); closeSettingsPanel();
+
+    const secs = ((performance.now() - t0) / 1000).toFixed(1);
+    toast(`Imported · ${fmtNum(cleanEntries.length)} entries in ${secs}s`, 'ok');
+  } catch(err){
+    console.error(err);
+    toast('Import failed — invalid JSON file','bad');
+  } finally {
+    forceHideBusy();
+  }
+}
+
+async function clearFile(){
+  const hasData = State.rangeEntries.length || State.bodyParts.length || State.fileName;
+  const msg = hasData ? 'Unlink the current file and start fresh?\n\nThis will:\n• Unlink the current file\n• Clear ALL entries, body parts, and exercises\n\nAny unsaved changes will be lost.' : 'Start fresh?';
+  if(!confirm(msg)) return;
+
+  State.fileHandle = null; State.pendingHandle = null; State.fileName = '';
+  State.bodyParts = []; State.exerciseLibrary = {}; State.lastByExercise = {};
+  State.rangeEntries = []; State.historyAllEntries = null; State.historyAllTime = false;
+  State.selectedBodyPart = null; State.selectedExercise = null; State.exerciseSearch = '';
+  if($('exSearchInput')) $('exSearchInput').value = '';
+  State.editingBodyParts = false; State.editingExercises = false;
+  State.historyEditMode = false; State.dailyEditMode = false;
+  State.editorEntryId = null;
+  State.historyLimit = CFG.HISTORY_INITIAL_LIMIT; State.dailyShowAll = false;
+  closeEntryEditor();
+
+  showBusy('Resetting…', 'Clearing stored data…'); await yieldToUI();
+  try {
+    await idbClearAllEntries();
+    await idbPutMeta(META_BODY_PARTS, []);
+    await idbPutMeta(META_LIBRARY, {});
+    await idbPutMeta(META_FILE_NAME, '');
+    await idbPutMeta(META_LAST_BY_EX, {});
+    try { idbDelHandle(); } catch(e){}
+  } finally { hideBusy(); }
+
+  $('exerciseSection').style.display = 'none';
+  $('entrySection').style.display = 'none';
+
+  computeRangeStats(); setFileState('unchanged'); updateFilePill(); renderAll(); closeSettingsPanel();
+  toast('File unlinked — starting fresh','ok');
+}
+
+function exportFreshFile(){
+  if(!State.bodyParts.length && State.rangeEntries.length === 0){ toast('Nothing to export yet','warn'); return; }
+  const payload = { app: 'FitFeed', version: APP_VERSION, savedAt: new Date().toISOString(), exportMode: 'structure', bodyParts: State.bodyParts.slice(), exerciseLibrary: JSON.parse(JSON.stringify(State.exerciseLibrary)), entries: [] };
+  const txt = JSON.stringify(payload, null, 2);
+  const baseName = (State.fileName && State.fileName.replace(/\.json$/i, '')) || 'FitFeed';
+  const suggestedName = baseName + '_FreshLabeled_' + todayStr() + '.json';
+  const blob = new Blob([txt], { type:'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = suggestedName;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  closeSettingsPanel();
+  toast('🧠 Fresh labeled file downloaded — all labels intact','ok');
+}
+
+function updateFileRangeButtons(){
+  const fromEl = $('fileFromDate'), toEl = $('fileToDate');
+  if(!fromEl || !toEl) return;
+  const from = fromEl.value, to = toEl.value;
+  const hasRange = !!(from || to);
+  const orDivider = $('fileOrDivider'), freshRow = $('fileFreshRow'), rangeRow = $('fileRangeRow'), modeBlock = $('smartExportModeBlock');
+  if(orDivider) orDivider.style.display = hasRange ? 'none' : '';
+  if(freshRow) freshRow.style.display = hasRange ? 'none' : '';
+  if(rangeRow) rangeRow.style.display = hasRange ? '' : 'none';
+  if(modeBlock) modeBlock.style.display = hasRange ? '' : 'none';
+  const rangeBtn = $('btnExportRange'), hint = $('fileRangeHint');
+  if(hint){
+    if(!hasRange){ hint.textContent = 'Pick a range to export'; hint.style.color = ''; }
+    else {
+      if(from && to){
+        if(from > to){ hint.textContent = '"From" is after "To"'; hint.style.color = 'var(--danger)'; }
+        else { const span = daysBetween(from, to); hint.textContent = `${span} day${span===1?'':'s'} will be exported`; hint.style.color = ''; }
+      } else { hint.textContent = 'Pick both dates for a specific range'; hint.style.color = ''; }
+    }
+  }
+  if(rangeBtn){
+    if(from && to && from > to){ rangeBtn.disabled = true; }
+    else { rangeBtn.disabled = false; }
+  }
+}
+function buildExportStructure(entries){
+  const mode = State.prefs.smartExport === 'structure' ? 'structure' : 'data';
+  if(mode === 'structure'){
+    const bodyParts = State.bodyParts.slice();
+    const library = {};
+    State.bodyParts.forEach(bp => { library[bp] = Array.isArray(State.exerciseLibrary[bp]) ? State.exerciseLibrary[bp].slice() : []; });
+    entries.forEach(e => { if(!bodyParts.includes(e.bodyPart)) bodyParts.push(e.bodyPart); if(!library[e.bodyPart]) library[e.bodyPart] = []; if(!library[e.bodyPart].includes(e.exercise)) library[e.bodyPart].push(e.exercise); });
+    return { bodyParts, exerciseLibrary: library, mode };
+  }
+  const usedBp = new Set(); const usedEx = {};
+  entries.forEach(e => { usedBp.add(e.bodyPart); if(!usedEx[e.bodyPart]) usedEx[e.bodyPart] = new Set(); usedEx[e.bodyPart].add(e.exercise); });
+  const bodyParts = Array.from(usedBp);
+  const library = {};
+  bodyParts.forEach(bp => { library[bp] = Array.from(usedEx[bp] || []); });
+  return { bodyParts, exerciseLibrary: library, mode };
+}
+async function exportRangeFile(){
+  const fromEl = $('fileFromDate'), toEl = $('fileToDate'); if(!fromEl || !toEl) return;
+  let from = fromEl.value, to = toEl.value;
+  if(!from && !to){ toast('Select at least one date','warn'); return; }
+  showBusy('Exporting range…', 'Looking up dates…'); await yieldToUI();
+  try {
+    const bounds = await idbGetDateBounds();
+    if(!bounds.min && !bounds.max){ toast('No entries to export','warn'); return; }
+    if(from && !to) to = bounds.max || todayStr();
+    if(!from && to) from = bounds.min || '1970-01-01';
+    if(from > to){ toast('"From" date is after "To" date','warn'); return; }
+    updateBusy('Loading entries…', 0, 1); await yieldToUI();
+    const raw = await idbLoadEntriesInRange(from, to);
+    if(!raw.length){ toast(`No entries between ${fmtDate(from)} and ${fmtDate(to)}`,'warn'); return; }
+    const entries = raw.map(normalizeEntry).filter(Boolean);
+    updateBusy(`Building export (${fmtNum(entries.length)} entries)…`, 0, 1); await yieldToUI();
+    const { bodyParts: exportBp, exerciseLibrary: exportLib, mode } = buildExportStructure(entries);
+    const parts = [];
+    parts.push(JSON.stringify({ app: 'FitFeed', version: APP_VERSION, savedAt: new Date().toISOString(), exportRange: { from, to, count: entries.length }, exportMode: mode, bodyParts: exportBp, exerciseLibrary: exportLib }, null, 2).replace(/\}\s*$/, '') + ',\n  "entries": [\n');
+    const CHUNK = 5000;
+    let firstEntry = true;
+    for(let i = 0; i < entries.length; i += CHUNK){
+      const end = Math.min(i + CHUNK, entries.length);
+      const arr = [];
+      if(firstEntry){ firstEntry = false; } else { arr.push(','); }
+      for(let j = i; j < end; j++){ if(j > i) arr.push(','); arr.push(JSON.stringify(entries[j])); }
+      parts.push(arr.join(''));
+      updateBusy(`Building export (${fmtNum(end)} / ${fmtNum(entries.length)})…`, end, entries.length);
+      await yieldFrame();
+    }
+    parts.push('\n  ]\n}');
+    const blob = new Blob(parts, { type:'application/json;charset=utf-8' });
+    const suffix = mode === 'structure' ? '_Preserved' : '';
+    const suggestedName = `FitFeed_${from}_to_${to}${suffix}.json`;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = suggestedName;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    closeSettingsPanel();
+    const modeMsg = mode === 'structure' ? '🧠 Preserve Labels' : '📦 Data Only';
+    toast(`Exported ${fmtNum(entries.length)} entries · ${fmtDate(from)} → ${fmtDate(to)} · ${modeMsg}`,'ok');
+  } catch(e){ console.error(e); toast('Export failed','bad'); }
+  finally { forceHideBusy(); }
+}
+
+function renderStickyBar(){
+  const content = $('stickyBarContent');
+  if(!content) return;
+  content.innerHTML = `
+    <span class="item ${State.selectedBodyPart?'active':''}">🎯 <b>${State.selectedBodyPart ? esc(State.selectedBodyPart) : 'Body Part'}</b></span>
+    <span class="item ${State.selectedExercise?'active':''}">🏋️ <b>${State.selectedExercise ? esc(State.selectedExercise) : 'Exercise'}</b></span>
+    <span class="item active">📅 <b>Last ${State.rangeDays}d</b></span>
+  `;
+}
+
+function renderBodyParts(){
+  const c = $('bodyPartChips'), editBtn = $('btnEditBP');
+  editBtn.classList.toggle('active', State.editingBodyParts);
+  if(State.editingBodyParts){ editBtn.innerHTML = '💾 Save'; editBtn.title = 'Save body part changes to file'; }
+  else { editBtn.innerHTML = '✎'; editBtn.title = 'Edit body parts'; }
+
+  if(State.editingBodyParts){
+    c.className = 'edit-list';
+    c.innerHTML = State.bodyParts.map((bp, i) => {
+      return `<div class="edit-row">
+        <span class="drag-handle" title="Hold and move to reorder">⠿</span>
+        <input type="text" value="${esc(bp)}" data-bp-index="${i}"
+          onchange="renameBodyPart(${i}, this.value)"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">
+        <button class="edit-x" onmousedown="event.preventDefault()" onclick="removeBodyPartByIndex(${i})" title="Delete">×</button>
+      </div>`;
+    }).join('') + `<button class="chip-add" style="align-self:flex-start;margin-top:8px" onclick="addBodyPartInline()">+ Add</button>`;
+  } else {
+    c.className = 'chip-row';
+    if(!State.bodyParts.length){
+      c.innerHTML = `<div class="empty-big" style="width:100%">
+        <div class="eb-icon">🎯</div>
+        <div class="eb-title">No body parts yet</div>
+        <div class="eb-sub">Start by adding a body part like Chest, Back, or Legs.</div>
+        <button class="eb-btn" onclick="addBodyPartInline()">+ Add Body Part</button>
+      </div>`;
+    } else {
+      c.innerHTML = State.bodyParts.map(bp => {
+        const active = State.selectedBodyPart === bp ? 'active' : '';
+        return `<button class="chip ${active}" onclick="selectBodyPart('${esc(bp)}')">${esc(bp)}</button>`;
+      }).join('');
+    }
+  }
+  $('bpCount').textContent = State.bodyParts.length + ' parts';
+}
+async function toggleEditBodyParts(){
+  if(State.editingBodyParts){ await commitBodyPartInputs(); State.editingBodyParts = false; renderBodyParts(); markDirty(); scheduleFileSave(); return; }
+  State.editingBodyParts = true;
+  setTimeout(() => { const inp = document.querySelector('#bodyPartChips input'); if(inp){ inp.focus(); inp.select(); } }, 50);
+  renderBodyParts();
+}
+async function commitBodyPartInputs(){
+  const tasks = [];
+  document.querySelectorAll('#bodyPartChips input[data-bp-index]').forEach(inp => {
+    const i = parseInt(inp.getAttribute('data-bp-index'), 10);
+    const oldName = State.bodyParts[i];
+    const newName = (inp.value || '').trim();
+    if(!oldName || !newName || newName === oldName) return;
+    if(State.bodyParts.includes(newName)) return;
+    tasks.push(renameBodyPart(i, newName));
+  });
+  if(tasks.length) await Promise.all(tasks);
+  return tasks.length > 0;
+}
+async function renameBodyPart(index, newName){
+  const oldName = State.bodyParts[index];
+  const trimmed = (newName || '').trim();
+  if(!trimmed){ toast('Name cannot be empty','warn'); renderBodyParts(); return; }
+  if(trimmed === oldName) return;
+  if(State.bodyParts.includes(trimmed)){ toast('Already exists','warn'); renderBodyParts(); return; }
+  State.bodyParts[index] = trimmed;
+  State.exerciseLibrary[trimmed] = State.exerciseLibrary[oldName] || [];
+  delete State.exerciseLibrary[oldName];
+  Object.keys(State.lastByExercise).forEach(k => { if(k.indexOf(oldName + '::') === 0){ const newKey = trimmed + '::' + k.slice(oldName.length + 2); State.lastByExercise[newKey] = State.lastByExercise[k]; delete State.lastByExercise[k]; } });
+  State.rangeEntries.forEach(e => { if(e.bodyPart === oldName) e.bodyPart = trimmed; });
+  if(State.selectedBodyPart === oldName) State.selectedBodyPart = trimmed;
+  const count = await idbCascadeRenameBodyPart(oldName, trimmed);
+  if(count > 0) toast(`Updated ${count} historical entr${count===1?'y':'ies'}`,'ok');
+  computeRangeStats(); markDirty(); scheduleRender();
+}
+async function removeBodyPartByIndex(index){
+  await commitBodyPartInputs();
+  const bp = State.bodyParts[index]; if(!bp) return;
+  if(!confirm(`Remove body part "${bp}"?\n\nIts exercises will be removed too. Existing entries will be kept.`)) return;
+  State.bodyParts = State.bodyParts.filter((_, i) => i !== index);
+  delete State.exerciseLibrary[bp];
+  Object.keys(State.lastByExercise).forEach(k => { if(k.indexOf(bp + '::') === 0) delete State.lastByExercise[k]; });
+  if(State.selectedBodyPart === bp){ State.selectedBodyPart = null; State.selectedExercise = null; $('exerciseSection').style.display = 'none'; $('entrySection').style.display = 'none'; }
+  markDirty(); scheduleRender(); toast('Removed "' + bp + '"','warn');
+}
+function addBodyPartInline(){
+  const name = 'New Part'; let final = name; let n = 1;
+  while(State.bodyParts.includes(final)){ final = name + ' ' + (++n); }
+  State.bodyParts.push(final); State.exerciseLibrary[final] = [];
+  markDirty(); if(!State.editingBodyParts) State.editingBodyParts = true;
+  renderBodyParts();
+  setTimeout(() => { const inputs = document.querySelectorAll('#bodyPartChips input'); const last = inputs[inputs.length-1]; if(last){ last.focus(); last.select(); } }, 50);
+}
+function selectBodyPart(bp){
+  if(State.editingBodyParts) return;
+  if(State.selectedBodyPart === bp){
+    State.selectedBodyPart = null; State.selectedExercise = null;
+    $('exerciseSection').style.display = 'none'; $('entrySection').style.display = 'none';
+  } else {
+    State.selectedBodyPart = bp; State.selectedExercise = null;
+    State.editingExercises = false; State.exerciseSearch = '';
+    State.historyAllTime = false; State.historyAllEntries = null;
+    const si = $('exSearchInput'); if(si) si.value = '';
+    $('entrySection').style.display = 'none'; $('exerciseSection').style.display = '';
+  }
+  saveMeta(); renderBodyParts(); renderExercises(); renderStickyBar();
+}
+function onExerciseSearch(){ const inp = $('exSearchInput'); State.exerciseSearch = inp ? inp.value : ''; renderExercises(); }
+function clearExerciseSearch(){ State.exerciseSearch = ''; const inp = $('exSearchInput'); if(inp){ inp.value = ''; inp.focus(); } renderExercises(); }
+
+function renderExercises(){
+  const sec = $('exerciseSection');
+  if(!State.selectedBodyPart){ sec.style.display = 'none'; return; }
+  sec.style.display = '';
+  $('exerciseTitle').textContent = State.selectedBodyPart;
+  const exercises = State.exerciseLibrary[State.selectedBodyPart] || [];
+  const grid = $('exerciseGrid');
+  $('exerciseCount').textContent = exercises.length + ' exercises';
+  const editBtn = $('btnEditEX');
+  editBtn.classList.toggle('active', State.editingExercises);
+  if(State.editingExercises){ editBtn.innerHTML = '💾 Save'; editBtn.title = 'Save exercise changes to file'; }
+  else { editBtn.innerHTML = '✎'; editBtn.title = 'Edit exercises'; }
+  $('btnAddExercise').style.display = State.editingExercises ? '' : 'none';
+  const searchWrap = $('exSearchWrap'), searchInput = $('exSearchInput'), searchMeta = $('exSearchMeta'), searchClear = $('exSearchClear');
+  const showSearch = !State.editingExercises && exercises.length > 0;
+  if(searchWrap) searchWrap.style.display = showSearch ? '' : 'none';
+  if(searchInput && searchInput.value !== State.exerciseSearch){ searchInput.value = State.exerciseSearch || ''; }
+  if(searchClear){ searchClear.classList.toggle('show', !!(State.exerciseSearch || '').trim()); }
+  const unit = State.prefs.units || 'kg'; const bp = State.selectedBodyPart;
+
+  if(!exercises.length){
+    if(searchMeta) searchMeta.style.display = 'none';
+    grid.className = '';
+    if(State.editingExercises){ grid.innerHTML = `<div class="empty-hint" style="grid-column:1/-1">No exercises yet. Click "+ Add Exercise" below.</div>`; }
+    else { grid.innerHTML = `<div class="empty-big" style="width:100%"><div class="eb-icon">🏋️</div><div class="eb-title">No exercises for ${esc(bp)}</div><div class="eb-sub">Add exercises to start logging sets.</div><button class="eb-btn" onclick="promptAddExercise()">+ Add Exercise</button></div>`; }
+    return;
+  }
+  if(State.editingExercises){
+    if(searchMeta) searchMeta.style.display = 'none';
+    grid.className = 'edit-list';
+    grid.innerHTML = exercises.map((ex, i) => {
+      return `<div class="edit-row">
+        <span class="drag-handle" title="Hold and move to reorder">⠿</span>
+        <input type="text" value="${esc(ex)}" data-ex-index="${i}"
+          onchange="renameExercise(${i}, this.value)"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">
+        <button class="edit-x" onmousedown="event.preventDefault()" onclick="removeExerciseByIndex(${i})" title="Delete">×</button>
+      </div>`;
+    }).join('');
+    return;
+  }
+  const q = (State.exerciseSearch || '').trim().toLowerCase();
+  const visible = q ? exercises.filter(ex => ex.toLowerCase().includes(q)) : exercises;
+  if(searchMeta){
+    if(q){ searchMeta.style.display = ''; searchMeta.textContent = `${visible.length} of ${exercises.length} match "${State.exerciseSearch.trim()}"`; }
+    else { searchMeta.style.display = 'none'; }
+  }
+  if(!visible.length){
+    grid.className = '';
+    grid.innerHTML = `<div class="empty-big" style="width:100%"><div class="eb-icon">🔍</div><div class="eb-title">No matches found</div><div class="eb-sub">No exercise in ${esc(bp)} matches "${esc(State.exerciseSearch.trim())}".</div><button class="eb-btn" onclick="clearExerciseSearch()">✕ Clear Search</button></div>`;
+    return;
+  }
+  grid.className = 'ex-grid';
+  grid.innerHTML = visible.map(ex => {
+    const key = bp + '::' + ex;
+    const last = State.lastByExercise[key];
+    const pe = State.rangeStats.perExercise[key];
+    const setsInRange = pe ? pe.sets : 0;
+    const modeTxt = last ? (last.weightMode === 'each' ? ' · Each' : ' · Total') : '';
+    const lastTxt = last ? `${last.weight}${unit} × ${last.reps}${modeTxt} · ${fmtDate(last.date)}` : 'No entries yet';
+    const rangeTxt = setsInRange > 0 ? ` · ${setsInRange} in ${State.rangeDays}d` : '';
+    const active = State.selectedExercise === ex ? 'active' : '';
+    return `<div class="ex-tile ${active}" onclick="selectExercise('${esc(ex)}')"><div class="ex-name">${q ? highlightMatch(ex, q) : esc(ex)}</div><div class="ex-last">${esc(lastTxt)}${esc(rangeTxt)}</div></div>`;
+  }).join('');
+}
+async function toggleEditExercises(){
+  if(!State.selectedBodyPart){ toast('Select a body part first','warn'); return; }
+  if(State.editingExercises){ await commitExerciseInputs(); State.editingExercises = false; renderExercises(); markDirty(); scheduleFileSave(); return; }
+  State.editingExercises = true;
+  setTimeout(() => { const inp = document.querySelector('#exerciseGrid input'); if(inp){ inp.focus(); inp.select(); } }, 50);
+  renderExercises();
+}
+async function commitExerciseInputs(){
+  const bp = State.selectedBodyPart; if(!bp) return false;
+  const arr = State.exerciseLibrary[bp] || [];
+  const tasks = [];
+  document.querySelectorAll('#exerciseGrid input[data-ex-index]').forEach(inp => {
+    const i = parseInt(inp.getAttribute('data-ex-index'), 10);
+    const oldName = arr[i];
+    const newName = (inp.value || '').trim();
+    if(!oldName || !newName || newName === oldName) return;
+    if(arr.includes(newName)) return;
+    tasks.push(renameExercise(i, newName));
+  });
+  if(tasks.length) await Promise.all(tasks);
+  return tasks.length > 0;
+}
+async function renameExercise(index, newName){
+  const bp = State.selectedBodyPart;
+  const arr = State.exerciseLibrary[bp] || [];
+  const oldName = arr[index];
+  const trimmed = (newName || '').trim();
+  if(!trimmed){ toast('Name cannot be empty','warn'); renderExercises(); return; }
+  if(trimmed === oldName) return;
+  if(arr.includes(trimmed)){ toast('Already exists','warn'); renderExercises(); return; }
+  arr[index] = trimmed;
+  const oldKey = bp + '::' + oldName; const newKey = bp + '::' + trimmed;
+  if(State.lastByExercise[oldKey]){ State.lastByExercise[newKey] = State.lastByExercise[oldKey]; delete State.lastByExercise[oldKey]; }
+  State.rangeEntries.forEach(e => { if(e.bodyPart === bp && e.exercise === oldName) e.exercise = trimmed; });
+  if(State.selectedExercise === oldName) State.selectedExercise = trimmed;
+  const count = await idbCascadeRenameExercise(bp, oldName, trimmed);
+  if(count > 0) toast(`Updated ${count} historical entr${count===1?'y':'ies'}`,'ok');
+  State.historyAllEntries = null;
+  computeRangeStats(); markDirty(); scheduleRender();
+}
+async function removeExerciseByIndex(index){
+  await commitExerciseInputs();
+  const bp = State.selectedBodyPart;
+  const arr = State.exerciseLibrary[bp] || [];
+  const ex = arr[index]; if(!ex) return;
+  if(!confirm(`Remove exercise "${ex}"?\n\nExisting entries will be kept.`)) return;
+  State.exerciseLibrary[bp] = arr.filter((_, i) => i !== index);
+  delete State.lastByExercise[bp + '::' + ex];
+  if(State.selectedExercise === ex){ State.selectedExercise = null; $('entrySection').style.display = 'none'; }
+  if(State.historyAllTime) State.historyAllEntries = null;
+  markDirty(); scheduleRender(); toast('Removed "' + ex + '"','warn');
+}
+async function selectExercise(ex){
+  if(State.editingExercises) return;
+  if(State.selectedExercise === ex){ State.selectedExercise = null; $('entrySection').style.display = 'none'; }
+  else {
+    State.selectedExercise = ex;
+    State.historyLimit = CFG.HISTORY_INITIAL_LIMIT;
+    State.editorEntryId = null; State.historyEditMode = false;
+    State.historyAllTime = false; State.historyAllEntries = null;
+    State.formDate = todayStr(); if(!State.manualTime) State.manualTime = nowHM();
+    $('entrySection').style.display = ''; $('entryDate').value = todayStr();
+    clearSetForm(true); State.setFormDirty = true; updateSaveButtonVisibility();
+    syncTrackTimeUI(); syncTimeToggleUI(); syncWeightModeUI(); updateWeightUnitSuffix();
+    updateSetBadge(); updateLastEntryHint(); updateHistoryScopeBtn();
+    setTimeout(() => $('entrySection').scrollIntoView({behavior:'smooth', block:'start'}), 100);
+  }
+  renderExercises(); renderEntryForm(); renderStickyBar();
+}
+function promptAddExercise(){
+  if(!State.selectedBodyPart){ toast('Select a body part first','warn'); return; }
+  openNameModal('Add Exercise to ' + State.selectedBodyPart,'e.g. Cable Crossover', v => {
+    const name = v.trim();
+    if(!name){ toast('Name required','warn'); return false; }
+    if(!State.exerciseLibrary[State.selectedBodyPart]) State.exerciseLibrary[State.selectedBodyPart] = [];
+    if(State.exerciseLibrary[State.selectedBodyPart].includes(name)){ toast('Already exists','warn'); return false; }
+    State.exerciseLibrary[State.selectedBodyPart].push(name); markDirty(); renderExercises(); toast('Added "' + name + '"','ok');
+    setTimeout(() => { const inputs = document.querySelectorAll('#exerciseGrid input'); const last = inputs[inputs.length-1]; if(last){ last.focus(); last.select(); } }, 50);
+    return true;
+  });
+}
+
+function onTimeEnabledChange(){
+  const enabled = $('timeEnabledToggle').checked;
+  State.prefs.timeEnabled = enabled; savePrefs(); syncTimeToggleUI();
+  toast(enabled ? 'Time tracking ON' : 'Time tracking OFF — time will not be recorded', enabled ? 'ok' : 'warn');
+}
+function syncTimeToggleUI(){
+  const toggle = $('timeEnabledToggle'); if(!toggle) return;
+  const enabled = State.prefs.timeEnabled !== false;
+  toggle.checked = enabled;
+  const row = $('trackTimeRow'); if(row) row.classList.toggle('time-disabled', !enabled);
+}
+function setTimeMode(mode){
+  if(State.prefs.timeEnabled === false) return;
+  State.timeMode = mode; syncTrackTimeUI();
+  if(mode === 'manual'){ setTimeout(() => { const i = $('manualTimeInput'); if(i){ i.focus(); try{ i.setSelectionRange(i.value.length, i.value.length); }catch(e){} } }, 60); }
+}
+function formatTimeTyping(raw){
+  let d = String(raw == null ? '' : raw).replace(/\D/g, '').slice(0, 4);
+  if(!d) return '';
+  if(d.length === 1) return d;
+  if(d[0] > '2') return '0' + d[0] + ':' + d.slice(1);
+  if(d.length === 2) return d;
+  return d.slice(0, 2) + ':' + d.slice(2);
+}
+function normalizeTimeStr(v, fallback){
+  let d = String(v == null ? '' : v).replace(/\D/g, '');
+  if(!d) return fallback || '';
+  if(d.length > 4) d = d.slice(0, 4);
+  let h, m;
+  if(d.length <= 2){ h = parseInt(d, 10); m = 0; }
+  else { h = parseInt(d.slice(0, d.length - 2), 10); m = parseInt(d.slice(-2), 10); }
+  if(isNaN(h)) h = 0; if(isNaN(m)) m = 0;
+  h = Math.max(0, Math.min(23, h)); m = Math.max(0, Math.min(59, m));
+  return String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0');
+}
+function onManualTimeInput(){ const el = $('manualTimeInput'); const v = formatTimeTyping(el.value); if(v !== el.value){ el.value = v; try{ el.setSelectionRange(v.length, v.length); }catch(e){} } State.manualTime = el.value; }
+function onManualTimeBlur(){ const el = $('manualTimeInput'); const v = normalizeTimeStr(el.value, nowHM()); el.value = v; State.manualTime = v; }
+function syncTrackTimeUI(){
+  const seg = $('timeModeSeg');
+  seg.querySelectorAll('button').forEach(b => { b.classList.toggle('active', b.getAttribute('data-mode') === State.timeMode); });
+  const inp = $('manualTimeInput');
+  if(State.timeMode === 'manual'){ inp.classList.remove('hidden'); if(!State.manualTime) State.manualTime = nowHM(); inp.value = State.manualTime; }
+  else { inp.classList.add('hidden'); }
+}
+function setWeightMode(mode){ State.weightMode = (mode === 'total') ? 'total' : 'each'; State.prefs.weightMode = State.weightMode; savePrefs(); syncWeightModeUI(); onSetFormInput(); }
+function syncWeightModeUI(){
+  if(State.prefs.weightMode === 'total' || State.prefs.weightMode === 'each') State.weightMode = State.prefs.weightMode;
+  const toggle = $('weightModeToggle'); if(!toggle) return;
+  toggle.querySelectorAll('button').forEach(b => { b.classList.toggle('active', b.getAttribute('data-mode') === State.weightMode); });
+  updateWeightUnitSuffix();
+}
+function updateWeightUnitSuffix(){
+  const el = $('weightUnitSuffix'); if(!el) return;
+  const unit = State.prefs.units || 'kg';
+  const doubled = State.weightMode === 'each';
+  el.textContent = doubled ? `${unit} ×2` : `${unit}`;
+  el.classList.toggle('doubled', doubled);
+}
+
+function renderEntryForm(){
+  const sec = $('entrySection');
+  if(!State.selectedExercise){ sec.style.display = 'none'; return; }
+  sec.style.display = '';
+  $('entryTitle').textContent = State.selectedExercise;
+  renderExerciseSummary(); updateSetBadge(); updateLastEntryHint(); renderHistory(); updateHistoryEditBtn(); updateHistoryScopeBtn();
+  syncTimeToggleUI(); syncWeightModeUI(); updateWeightUnitSuffix();
+}
+function renderExerciseSummary(){
+  const sum = $('exerciseSummary');
+  if(!State.selectedBodyPart || !State.selectedExercise){ sum.innerHTML = ''; return; }
+  const key = State.selectedBodyPart + '::' + State.selectedExercise;
+  if(State.historyAllTime && State.historyAllEntries && State.historyAllEntries.length){
+    const entries = State.historyAllEntries;
+    let maxW = 0, maxE1 = 0, vol = 0; const days = new Set();
+    entries.forEach(e => {
+      if(e.weight > maxW) maxW = e.weight;
+      if(e.reps > 0 && e.weight > 0){ const e1 = entryEffWeight(e) * (1 + e.reps/30); if(e1 > maxE1) maxE1 = e1; }
+      vol += entryVolume(e); days.add(e.date);
+    });
+    const unit = State.prefs.units || 'kg';
+    sum.innerHTML = `<div class="ex-stat"><div class="lbl">Days</div><div class="val">${days.size}</div></div><div class="ex-stat"><div class="lbl">Sets</div><div class="val">${entries.length}</div><div class="sub">All time</div></div><div class="ex-stat"><div class="lbl">Best</div><div class="val">${maxW} ${unit}</div></div><div class="ex-stat"><div class="lbl">Est. 1RM</div><div class="val">${maxE1.toFixed(1)} ${unit}</div><div class="sub">Epley</div></div><div class="ex-stat"><div class="lbl">Volume</div><div class="val">${vol.toFixed(0)}</div><div class="sub">${unit}</div></div>`;
+    return;
+  }
+  const pe = State.rangeStats.perExercise[key];
+  if(!pe || !pe.sets){ sum.innerHTML = ''; return; }
+  const unit = State.prefs.units || 'kg';
+  sum.innerHTML = `<div class="ex-stat"><div class="lbl">Days</div><div class="val">${pe.sessions.size}</div></div><div class="ex-stat"><div class="lbl">Sets</div><div class="val">${pe.sets}</div><div class="sub">Last ${State.rangeDays}d</div></div><div class="ex-stat"><div class="lbl">Best</div><div class="val">${pe.bestWeight} ${unit}</div></div><div class="ex-stat"><div class="lbl">Est. 1RM</div><div class="val">${pe.bestE1rm.toFixed(1)} ${unit}</div><div class="sub">Epley</div></div><div class="ex-stat"><div class="lbl">Volume</div><div class="val">${pe.volume.toFixed(0)}</div><div class="sub">${unit}</div></div>`;
+}
+function getNextSetNumberSync(){
+  if(!State.selectedBodyPart || !State.selectedExercise) return 1;
+  const date = $('entryDate') ? $('entryDate').value || todayStr() : todayStr();
+  if(!isDateInRange(date)) return 1;
+  const key = date + '|' + State.selectedBodyPart + '|' + State.selectedExercise;
+  return (State.rangeStats.setCounts[key] || 0) + 1;
+}
+async function getNextSetNumberAsync(){
+  const date = $('entryDate') ? $('entryDate').value || todayStr() : todayStr();
+  const bp = State.selectedBodyPart, ex = State.selectedExercise;
+  if(!bp || !ex) return 1;
+  if(isDateInRange(date)) return getNextSetNumberSync();
+  const cnt = await idbCountDateExercise(date, bp, ex);
+  return cnt + 1;
+}
+function updateSetBadge(){ const badge = $('setNumberBadge'); if(!badge) return; badge.textContent = 'Set ' + getNextSetNumberSync(); }
+async function updateSetBadgeAsync(){ const badge = $('setNumberBadge'); if(!badge) return; const n = await getNextSetNumberAsync(); badge.textContent = 'Set ' + n; }
+function updateLastEntryHint(){
+  const hint = $('lastEntryHint');
+  if(!hint || !State.selectedBodyPart || !State.selectedExercise){ if(hint) hint.textContent=''; return; }
+  const key = State.selectedBodyPart + '::' + State.selectedExercise;
+  const last = State.lastByExercise[key];
+  if(!last){ hint.textContent = 'No previous sets'; return; }
+  const unit = State.prefs.units || 'kg';
+  const modeTxt = last.weightMode === 'each' ? ' (Each ×2)' : ' (Total)';
+  hint.textContent = `Last: ${last.weight}${unit}${modeTxt} × ${last.reps} · ${fmtDate(last.date)}`;
+}
+function onSetFormInput(){ if(!State.setFormDirty){ State.setFormDirty = true; updateSaveButtonVisibility(); } }
+function onWarmupChange(){ const checked = $('singleWarmup').checked; $('warmupLabel').classList.toggle('active', checked); $('singleSetCard').classList.toggle('warmup', checked); onSetFormInput(); }
+function updateSaveButtonVisibility(){ const btn = $('btnSaveSet'); if(!btn) return; btn.classList.toggle('hidden', !State.setFormDirty); }
+function clearSetForm(silent){
+  $('singleWeight').value = ''; $('singleReps').value = ''; $('singleRpe').value = ''; $('singleNotes').value = '';
+  $('singleWarmup').checked = false; $('warmupLabel').classList.remove('active'); $('singleSetCard').classList.remove('warmup');
+  if(!silent) toast('Form cleared','');
+}
+function clearSetFormAndFocus(){ clearSetForm(); State.setFormDirty = true; updateSaveButtonVisibility(); setTimeout(() => { const w = $('singleWeight'); if(w) w.focus(); }, 50); }
+
+async function saveSetAndFile(){
+  if(!State.selectedBodyPart || !State.selectedExercise){ toast('Select body part and exercise','warn'); return; }
+  const date = $('entryDate').value || todayStr();
+  const notes = $('singleNotes').value.trim();
+  const weight = toNum($('singleWeight').value);
+  const reps = toNum($('singleReps').value);
+  const rpe = $('singleRpe').value;
+  const isWarmup = $('singleWarmup').checked;
+  const weightMode = State.weightMode === 'total' ? 'total' : 'each';
+  if(weight <= 0 && reps <= 0){ toast('Enter weight or reps','warn'); return; }
+  let timeValue = '';
+  if(State.prefs.timeEnabled !== false){
+    if(State.timeMode === 'manual'){ const inp = $('manualTimeInput'); timeValue = normalizeTimeStr(inp ? inp.value : State.manualTime, nowHM()); State.manualTime = timeValue; if(inp) inp.value = timeValue; }
+    else { timeValue = nowHM(); }
+  }
+  const inRange = isDateInRange(date);
+  const nextNum = await getNextSetNumberAsync();
+  const newEntry = { id: uid('e'), date, time: timeValue, bodyPart: State.selectedBodyPart, exercise: State.selectedExercise, setNumber: nextNum, weight, reps, weightMode, rpe, isWarmup, notes };
+  persistEntry(newEntry); updateLastByExercise(newEntry);
+  if(inRange){ State.rangeEntries.push(newEntry); computeRangeStats(); if(State.historyAllTime) State.historyAllEntries = null; }
+  clearSetForm(true); State.setFormDirty = false; updateSaveButtonVisibility();
+  markDirty(); scheduleRender();
+  const timeMsg = timeValue ? ` ⏱${timeValue}` : '';
+  const modeMsg = weightMode === 'each' ? ' (each ×2)' : ' (total)';
+  if(inRange) toast(`Set ${nextNum} saved${modeMsg}${timeMsg}`,'ok');
+  else toast(`Set ${nextNum} saved${modeMsg} (outside current view)`,'warn');
+  if(State.fileHandle || window.showSaveFilePicker) scheduleFileSave();
+}
+
+function toggleEditHistory(){
+  State.historyEditMode = !State.historyEditMode;
+  updateHistoryEditBtn(); renderHistory();
+  toast(State.historyEditMode ? 'Edit mode ON — tap ✎ on a row to edit' : 'Edit mode OFF', State.historyEditMode ? 'ok' : '');
+}
+function updateHistoryEditBtn(){
+  const btn = $('btnEditHistory'); if(!btn) return;
+  btn.classList.toggle('active', State.historyEditMode);
+  btn.innerHTML = State.historyEditMode ? '✓ Done' : '✎';
+  btn.title = State.historyEditMode ? 'Exit edit mode' : 'Edit entries';
+}
+
+function toggleEditDaily(){
+  State.dailyEditMode = !State.dailyEditMode;
+  updateDailyEditBtn(); renderDailyTable();
+  toast(State.dailyEditMode ? 'Edit mode ON — tap ✎ on a row to edit' : 'Edit mode OFF', State.dailyEditMode ? 'ok' : '');
+}
+function updateDailyEditBtn(){
+  const btn = $('btnEditDaily'); if(!btn) return;
+  btn.classList.toggle('active', State.dailyEditMode);
+  btn.innerHTML = State.dailyEditMode ? '✓ Done' : '✎';
+  btn.title = State.dailyEditMode ? 'Exit edit mode' : 'Edit entries';
+}
+
+function updateHistoryScopeBtn(){ const btn = $('btnHistoryScope'); if(!btn) return; btn.classList.toggle('active', State.historyAllTime); btn.textContent = State.historyAllTime ? 'In Range' : 'All Time'; btn.style.display = State.selectedExercise ? '' : 'none'; }
+async function toggleHistoryScope(){
+  if(!State.selectedExercise) return;
+  State.historyAllTime = !State.historyAllTime;
+  if(State.historyAllTime){
+    const cacheKey = State.selectedBodyPart + '::' + State.selectedExercise;
+    if(!State.historyAllEntries || State.historyAllEntries._key !== cacheKey){
+      toast('Loading all-time history…','');
+      const arr = await idbLoadEntriesForExercise(State.selectedBodyPart, State.selectedExercise, CFG.ALLTIME_HISTORY_CAP);
+      State.historyAllEntries = arr.map(normalizeEntry).filter(Boolean);
+      State.historyAllEntries._key = cacheKey;
+    }
+    State.historyLimit = CFG.HISTORY_INITIAL_LIMIT;
+  } else { State.historyLimit = CFG.HISTORY_INITIAL_LIMIT; }
+  updateHistoryScopeBtn(); renderHistory(); renderExerciseSummary();
+}
+function onHistoryToggleClick(){
+  if(State.historyAllTime){
+    const all = State.historyAllEntries || [];
+    if(State.historyLimit < all.length) State.historyLimit = Math.min(State.historyLimit + CFG.HISTORY_INCREMENT, all.length);
+    else State.historyLimit = CFG.HISTORY_INITIAL_LIMIT;
+  } else {
+    const key = State.selectedBodyPart + '::' + State.selectedExercise;
+    const pe = State.rangeStats.perExercise[key];
+    const total = pe ? pe.sets : 0;
+    if(State.historyLimit < total) State.historyLimit = Math.min(State.historyLimit + CFG.HISTORY_INCREMENT, total);
+    else State.historyLimit = CFG.HISTORY_INITIAL_LIMIT;
+  }
+  renderHistory();
+}
+
+function bpOptionsHTML(selected){
+  const list = State.bodyParts.slice();
+  if(selected && !list.includes(selected)) list.unshift(selected);
+  if(!list.length) return `<option value="">— no body parts —</option>`;
+  return list.map(bp => `<option value="${esc(bp)}"${bp === selected ? ' selected' : ''}>${esc(bp)}</option>`).join('');
+}
+function exOptionsHTML(bp, selected){
+  let list = (bp && Array.isArray(State.exerciseLibrary[bp])) ? State.exerciseLibrary[bp].slice() : [];
+  if(selected && !list.includes(selected)) list.unshift(selected);
+  if(!list.length) return `<option value="">— no exercises —</option>`;
+  return list.map(ex => `<option value="${esc(ex)}"${ex === selected ? ' selected' : ''}>${esc(ex)}</option>`).join('');
+}
+
+function findEntryById(id){
+  let e = State.rangeEntries.find(x => x.id === id);
+  if(e) return e;
+  if(State.historyAllEntries) return State.historyAllEntries.find(x => x.id === id);
+  return null;
+}
+
+function openEntryEditor(id){
+  const e = findEntryById(id);
+  if(!e){ toast('Entry not found','bad'); return; }
+  State.editorEntryId = id;
+  $('entryEditorTitle').textContent = 'Edit Entry · ' + fmtDate(e.date);
+  $('edDate').value = e.date || '';
+  $('edTime').value = e.time || '';
+  $('edBodyPart').innerHTML = bpOptionsHTML(e.bodyPart);
+  $('edExercise').innerHTML = exOptionsHTML(e.bodyPart, e.exercise);
+  const exList = (Array.isArray(State.exerciseLibrary[e.bodyPart]) ? State.exerciseLibrary[e.bodyPart] : []);
+  $('edExerciseHint').style.display = exList.length ? 'none' : '';
+  $('edSet').value = e.setNumber;
+  $('edWeight').value = e.weight;
+  $('edWeightMode').value = (e.weightMode === 'total') ? 'total' : 'each';
+  $('edReps').value = e.reps;
+  $('edRpe').value = e.rpe || '';
+  $('edNotes').value = e.notes || '';
+  $('edWarmup').checked = !!e.isWarmup;
+  $('edWarmupLabel').classList.toggle('active', !!e.isWarmup);
+  $('edUnit').textContent = State.prefs.units || 'kg';
+  $('entryEditorModal').classList.add('show');
+  setTimeout(() => { const w = $('edWeight'); if(w){ w.focus(); w.select(); } }, 60);
+}
+function closeEntryEditor(){
+  State.editorEntryId = null;
+  const m = $('entryEditorModal'); if(m) m.classList.remove('show');
+}
+function onEditorBpChange(){
+  const bp = $('edBodyPart').value;
+  const cur = $('edExercise').value;
+  const list = (bp && Array.isArray(State.exerciseLibrary[bp])) ? State.exerciseLibrary[bp] : [];
+  const next = list.includes(cur) ? cur : (list[0] || '');
+  $('edExercise').innerHTML = exOptionsHTML(bp, next);
+  $('edExerciseHint').style.display = list.length ? 'none' : '';
+}
+function onEditorTimeInput(el){
+  const v = formatTimeTyping(el.value);
+  if(v !== el.value){ el.value = v; try{ el.setSelectionRange(v.length, v.length); }catch(e){} }
+}
+function onEntryEditorKeydown(ev){
+  if(ev.key === 'Escape'){ ev.preventDefault(); closeEntryEditor(); return; }
+  if(ev.key === 'Enter' && ev.target && ev.target.tagName === 'INPUT' &&
+     (ev.target.type === 'text' || ev.target.type === 'number')){
+    ev.preventDefault(); saveEntryEditor();
+  }
+}
+async function saveEntryEditor(){
+  const id = State.editorEntryId;
+  if(!id) return;
+  const e = findEntryById(id);
+  if(!e){ toast('Entry not found','bad'); closeEntryEditor(); return; }
+  const newBp = ($('edBodyPart').value || '').trim();
+  const newEx = ($('edExercise').value || '').trim();
+  if(!newBp){ toast('Please select a body part','warn'); return; }
+  if(!newEx){ toast(`"${newBp}" has no exercises to choose — add one first`,'warn'); return; }
+
+  const oldBp = e.bodyPart, oldEx = e.exercise, oldKey = oldBp + '::' + oldEx;
+  const wasInRange = isDateInRange(e.date);
+
+  const dateVal = $('edDate').value;
+  if(dateVal) e.date = dateVal;
+  e.time = normalizeTimeStr($('edTime').value, '') || '';
+  e.bodyPart = newBp; e.exercise = newEx;
+  const sn = parseInt($('edSet').value, 10); if(!isNaN(sn) && sn > 0) e.setNumber = sn;
+  e.weight = toNum($('edWeight').value);
+  e.weightMode = ($('edWeightMode').value === 'total') ? 'total' : 'each';
+  e.reps = toNum($('edReps').value);
+  e.rpe = $('edRpe').value;
+  e.notes = $('edNotes').value.trim();
+  e.isWarmup = !!$('edWarmup').checked;
+
+  if(!State.bodyParts.includes(e.bodyPart)){ State.bodyParts.push(e.bodyPart); State.exerciseLibrary[e.bodyPart] = []; }
+  if(e.exercise){
+    if(!State.exerciseLibrary[e.bodyPart]) State.exerciseLibrary[e.bodyPart] = [];
+    if(!State.exerciseLibrary[e.bodyPart].includes(e.exercise)) State.exerciseLibrary[e.bodyPart].push(e.exercise);
+  }
+
+  persistEntry(e); updateLastByExercise(e);
+  const newKey = e.bodyPart + '::' + e.exercise;
+  if(oldKey !== newKey) await recomputeLastForExercise(oldBp, oldEx);
+
+  const isInRangeNow = isDateInRange(e.date);
+  if(wasInRange !== isInRangeNow) await loadRangeEntries();
+  else if(wasInRange) computeRangeStats();
+  if(State.historyAllTime) State.historyAllEntries = null;
+
+  closeEntryEditor();
+  markDirty(); scheduleRender(); scheduleFileSave();
+  toast('Entry updated','ok');
+}
+async function deleteEntryFromEditor(){
+  const id = State.editorEntryId;
+  if(!id) return;
+  closeEntryEditor();
+  await deleteEntry(id);
+}
+async function deleteEntry(id){
+  const e = findEntryById(id); if(!e) return;
+  if(!confirm(`Delete Set ${e.setNumber} from ${fmtDate(e.date)}?`)) return;
+  State.rangeEntries = State.rangeEntries.filter(x => x.id !== id);
+  if(State.historyAllEntries){ const idx = State.historyAllEntries.findIndex(x => x.id === id); if(idx >= 0) State.historyAllEntries.splice(idx, 1); }
+  persistDeleteEntry(id);
+  const key = e.bodyPart + '::' + e.exercise;
+  const curLast = State.lastByExercise[key];
+  if(curLast && curLast.date === e.date && curLast.setNumber === e.setNumber) await recomputeLastForExercise(e.bodyPart, e.exercise);
+  computeRangeStats(); markDirty(); scheduleRender(); scheduleFileSave();
+  toast('Entry deleted','warn');
+}
+
+function renderHistory(){
+  const title = $('historyTitle'), body = $('historyBody'), stats = $('historyStats'), toggleBtn = $('btnToggleHistory');
+  if(!State.selectedExercise){ title.textContent = '📊 History'; toggleBtn.style.display = 'none'; body.innerHTML = ''; stats.innerHTML = ''; return; }
+  const scopeLbl = State.historyAllTime ? 'All time' : `Last ${State.rangeDays} days`;
+  title.textContent = `📊 History — ${State.selectedExercise} · ${scopeLbl}`;
+  let sourceEntries, totalCount;
+  if(State.historyAllTime){ sourceEntries = (State.historyAllEntries || []).slice(); totalCount = sourceEntries.length; }
+  else {
+    const key = State.selectedBodyPart + '::' + State.selectedExercise;
+    sourceEntries = State.rangeEntries.filter(e => e.bodyPart === State.selectedBodyPart && e.exercise === State.selectedExercise);
+    const pe = State.rangeStats.perExercise[key];
+    totalCount = pe ? pe.sets : 0;
+  }
+  if(totalCount > State.historyLimit){ const more = Math.min(CFG.HISTORY_INCREMENT, totalCount - State.historyLimit); toggleBtn.textContent = `Show ${more} more ▾`; toggleBtn.style.display = ''; }
+  else if(State.historyLimit > CFG.HISTORY_INITIAL_LIMIT && totalCount > CFG.HISTORY_INITIAL_LIMIT){ toggleBtn.textContent = 'Collapse ▴'; toggleBtn.style.display = ''; }
+  else { toggleBtn.style.display = 'none'; }
+  if(!State.expandState.history){ body.innerHTML = ''; stats.innerHTML = ''; return; }
+  const unit = State.prefs.units || 'kg';
+  if(State.historyAllTime){
+    const vol = sourceEntries.reduce((a,e) => a + entryVolume(e), 0);
+    const days = new Set(sourceEntries.map(e => e.date)).size;
+    stats.innerHTML = totalCount ? `<span>📅 <b>${days}</b> days</span><span>📊 <b>${totalCount}</b> sets</span><span>💪 <b>${vol.toFixed(0)} ${unit}</b></span><span style="color:var(--warning)">· All Time</span>` : '';
+  } else {
+    const key = State.selectedBodyPart + '::' + State.selectedExercise;
+    const pe = State.rangeStats.perExercise[key];
+    const vol = pe ? pe.volume : 0;
+    const days = pe ? pe.sessions.size : 0;
+    stats.innerHTML = totalCount ? `<span>📅 <b>${days}</b> days</span><span>📊 <b>${totalCount}</b> sets</span><span>💪 <b>${vol.toFixed(0)} ${unit}</b></span>` : '';
+  }
+  if(!totalCount){
+    const msg = State.historyAllTime ? 'No entries for this exercise at all.' : `No entries in the last ${State.rangeDays} days.`;
+    body.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted-text);padding:20px;font-style:italic">${esc(msg)}</td></tr>`;
+    return;
+  }
+  const all = sourceEntries.slice().sort((a,b) => {
+    const d = (b.date || '').localeCompare(a.date || '');
+    if(d !== 0) return d;
+    if(a.time && b.time){ const t = b.time.localeCompare(a.time); if(t !== 0) return t; }
+    return (b.setNumber || 0) - (a.setNumber || 0);
+  });
+  const displayed = all.slice(0, State.historyLimit);
+  const byDate = {};
+  displayed.forEach(e => { (byDate[e.date] = byDate[e.date] || []).push(e); });
+  const dates = Object.keys(byDate).sort().reverse();
+  let html = '';
+  dates.forEach(date => {
+    const dayEntries = byDate[date].sort((a,b) => a.setNumber - b.setNumber);
+    const dayVol = dayEntries.reduce((a,e) => a + entryVolume(e), 0);
+    html += `<tr class="group-date"><td colspan="7">📅 ${groupDateLabel(date)} · ${dayEntries.length} set${dayEntries.length>1?'s':''} · ${dayVol.toFixed(0)} ${unit}</td></tr>`;
+    dayEntries.forEach(e => {
+      const warmCls = e.isWarmup ? 'warmup-row' : '';
+      const timeLine = e.time ? `<div class="time-sub">⏱ ${e.time}</div>` : '';
+      const noteLine = e.notes ? `<div class="note-sub">${esc(e.notes)}</div>` : '';
+      const actionsCell = State.historyEditMode
+        ? `<div class="actions"><button class="icon-btn" onclick="openEntryEditor('${e.id}')" title="Edit">✎</button><button class="icon-btn danger" onclick="deleteEntry('${e.id}')" title="Delete">🗑</button></div>`
+        : '';
+      html += `<tr class="${warmCls}" data-id="${e.id}"><td class="date-cell">${fmtDate(e.date)}${timeLine}${noteLine}</td><td class="set-cell">${e.setNumber}</td><td class="num weight-cell">${weightStackHTML(e, unit)}</td><td class="num">${e.reps}</td><td class="num volume-cell">${entryVolume(e).toFixed(0)}</td><td class="num">${e.rpe || '-'}</td><td>${actionsCell}</td></tr>`;
+    });
+  });
+  body.innerHTML = html;
+}
+
+function onDailyDateChange(){ State.dailyFilterDate = $('dailyDate').value || ''; State.dailyShowAll = false; renderDailyTable(); }
+function clearDailyFilter(){ $('dailyDate').value = ''; State.dailyFilterDate = ''; State.dailyShowAll = false; renderDailyTable(); }
+function toggleDailyShowAll(){ State.dailyShowAll = !State.dailyShowAll; renderDailyTable(); }
+async function deleteDailyEntry(id){ await deleteEntry(id); }
+
+function renderDailyTable(){
+  const body = $('dailyBody'), moreWrap = $('dailyMoreWrap'), moreBtn = $('btnDailyMore');
+  const filterDate = State.dailyFilterDate || '';
+  let sourceEntries = State.rangeEntries;
+  if(filterDate) sourceEntries = sourceEntries.filter(e => e.date === filterDate);
+  const total = sourceEntries.length;
+  $('dailyCount').textContent = filterDate ? `${total} sets · ${fmtDate(filterDate)}` : `${total} sets · last ${State.rangeDays}d`;
+  if(!State.expandState.daily){ body.innerHTML = ''; if(moreWrap) moreWrap.style.display = 'none'; return; }
+  if(!total){
+    const msg = filterDate ? `No entries for ${fmtDate(filterDate)}.` : `No entries in the last ${State.rangeDays} days.`;
+    body.innerHTML = `<tr><td colspan="9" style="text-align:center;color:var(--muted-text);padding:20px;font-style:italic">${esc(msg)}</td></tr>`;
+    if(moreWrap) moreWrap.style.display = 'none'; return;
+  }
+  const unit = State.prefs.units || 'kg';
+  const sorted = sourceEntries.slice().sort(compareDailyEntries);
+  const displayed = State.dailyShowAll ? sorted : sorted.slice(0, CFG.DAILY_INITIAL_LIMIT);
+  if(total > CFG.DAILY_INITIAL_LIMIT){
+    if(moreWrap){ moreWrap.style.display = ''; if(moreBtn) moreBtn.textContent = State.dailyShowAll ? `Show First ${CFG.DAILY_INITIAL_LIMIT} ▴` : `Show All (${total}) ▾`; }
+  } else { if(moreWrap) moreWrap.style.display = 'none'; }
+  const byDate = {};
+  displayed.forEach(e => { (byDate[e.date] = byDate[e.date] || []).push(e); });
+  const dates = Object.keys(byDate).sort().reverse();
+  let html = '';
+  dates.forEach(date => {
+    const dayEntries = byDate[date].slice().sort(compareDailyEntries);
+    const dayVol = dayEntries.reduce((a,e) => a + entryVolume(e), 0);
+    html += `<tr class="group-date"><td colspan="9">📅 ${groupDateLabel(date)} · ${dayEntries.length} set${dayEntries.length>1?'s':''} · ${dayVol.toFixed(0)} ${unit}</td></tr>`;
+    dayEntries.forEach(e => {
+      const warmCls = e.isWarmup ? 'warmup-row' : '';
+      const timeLine = e.time ? `<div class="time-sub">⏱ ${e.time}</div>` : '';
+      const noteLine = e.notes ? `<div class="note-sub">${esc(e.notes)}</div>` : '';
+      const actionsCell = State.dailyEditMode
+        ? `<div class="actions"><button class="icon-btn" onclick="openEntryEditor('${e.id}')" title="Edit">✎</button><button class="icon-btn danger" onclick="deleteDailyEntry('${e.id}')" title="Delete">🗑</button></div>`
+        : '';
+      html += `<tr class="${warmCls}" data-id="${e.id}"><td class="date-cell">${fmtDate(e.date)}${timeLine}${noteLine}</td><td class="bp-cell">${esc(e.bodyPart)}</td><td class="ex-cell">${esc(e.exercise)}</td><td class="set-cell">${e.setNumber}</td><td class="num weight-cell">${weightStackHTML(e, unit)}</td><td class="num">${e.reps}</td><td class="num volume-cell">${entryVolume(e).toFixed(0)}</td><td class="num">${e.rpe || '-'}</td><td>${actionsCell}</td></tr>`;
+    });
+  });
+  body.innerHTML = html;
+}
+
+function renderStats(){
+  const grid = $('statsGrid');
+  const s = State.rangeStats;
+  const unit = State.prefs.units || 'kg';
+  grid.innerHTML = `<div class="stat-pill"><div class="lbl">Days</div><div class="val">${s.sessions.size}</div></div><div class="stat-pill"><div class="lbl">Sets</div><div class="val">${s.totalSets}</div></div><div class="stat-pill"><div class="lbl">Reps</div><div class="val">${s.totalReps}</div></div><div class="stat-pill"><div class="lbl">Volume</div><div class="val">${s.totalVolume.toFixed(0)}</div><div class="sub">${unit}</div></div>`;
+}
+
+function toggleSettingsPanel(e){
+  if(e) e.stopPropagation();
+  const p = $('settingsPanel'), b = $('settingsBtn');
+  const open = !p.classList.contains('show');
+  p.classList.toggle('show', open); b.classList.toggle('active', open);
+  if(open){ applyFileSectionState(); applySmartExportState(); }
+}
+function closeSettingsPanel(){ $('settingsPanel').classList.remove('show'); $('settingsBtn').classList.remove('active'); }
+document.addEventListener('click', e => {
+  const p = $('settingsPanel'), b = $('settingsBtn');
+  if(p && p.classList.contains('show') && !p.contains(e.target) && !(b && b.contains(e.target))){ p.classList.remove('show'); b.classList.remove('active'); }
+});
+
+let nameModalCb = null;
+function openNameModal(title, placeholder, cb){
+  $('nameModalTitle').textContent = title;
+  $('nameModalInput').placeholder = placeholder || 'Type name…';
+  $('nameModalInput').value = '';
+  nameModalCb = cb;
+  $('nameModal').classList.add('show');
+  setTimeout(() => $('nameModalInput').focus(), 60);
+}
+function closeNameModal(){ $('nameModal').classList.remove('show'); nameModalCb = null; }
+function confirmNameModal(){
+  if(!nameModalCb) return closeNameModal();
+  const ok = nameModalCb($('nameModalInput').value);
+  if(ok !== false) closeNameModal();
+}
+$('nameModalConfirm').addEventListener('click', confirmNameModal);
+document.addEventListener('keydown', e => {
+  if(e.key === 'Enter' && $('nameModal').classList.contains('show')){ e.preventDefault(); confirmNameModal(); }
+  if(e.key === 'Escape' && $('nameModal').classList.contains('show')) closeNameModal();
+  if(e.key === 'Escape' && $('entryEditorModal').classList.contains('show')) closeEntryEditor();
+  if((e.ctrlKey || e.metaKey) && e.key === 's'){ e.preventDefault(); saveToFile(); }
+});
+
+function renderAll(){
+  renderRangeLabel(); renderBodyParts(); renderExercises(); renderEntryForm();
+  renderStickyBar(); renderStats(); renderDailyTable();
+  applyExpandState(); applyScreenSize(); applyFileSectionState(); applySmartExportState(); syncSmartExportUI(); applyWarmupHighlight();
+  $('pageThemeSelect').value = State.prefs.pageTheme;
+  $('unitsSelect').value = State.prefs.units;
+  $('screenSizeSelect').value = State.prefs.screenSize;
+  updateFilePill(); syncTrackTimeUI(); syncTimeToggleUI(); syncWeightModeUI(); updateWeightUnitSuffix();
+  updateSaveButtonVisibility(); updateHistoryScopeBtn(); updateDailyEditBtn(); updateHistoryEditBtn();
+  document.querySelectorAll('#rangeSeg button').forEach(b => { b.classList.toggle('active', parseInt(b.getAttribute('data-days'), 10) === State.rangeDays); });
+}
+
+$('importInput').addEventListener('change', handleImportInput);
+$('btnAddExercise').addEventListener('click', promptAddExercise);
+$('btnToggleHistory').addEventListener('click', onHistoryToggleClick);
+$('entryDate').addEventListener('change', async (e) => { State.formDate = e.target.value; await updateSetBadgeAsync(); updateLastEntryHint(); });
+
+let _rt;
+window.addEventListener('resize', () => { clearTimeout(_rt); _rt = setTimeout(applyScreenSize, 100); });
+
+window.addEventListener('DOMContentLoaded', async () => {
+  loadPrefs();
+  loadExpandState();
+
+  enableDragSort($('bodyPartChips'), '.edit-row', reorderBodyPart);
+  enableDragSort($('exerciseGrid'), '.edit-row', reorderExercise);
+
+  setSaveStatusIdle();
+  syncSmartExportUI(); applySmartExportState(); applyWarmupHighlight();
+
+  let hasMeta = false;
+  try {
+    const [bodyParts, library, fileName, lastMap] = await Promise.all([
+      idbGetMeta(META_BODY_PARTS),
+      idbGetMeta(META_LIBRARY),
+      idbGetMeta(META_FILE_NAME),
+      idbGetMeta(META_LAST_BY_EX)
+    ]);
+    if(Array.isArray(bodyParts)) State.bodyParts = bodyParts;
+    if(library && typeof library === 'object') State.exerciseLibrary = library;
+    if(typeof fileName === 'string') State.fileName = fileName;
+    if(lastMap && typeof lastMap === 'object') State.lastByExercise = lastMap;
+    State.bodyParts.forEach(bp => { if(!Array.isArray(State.exerciseLibrary[bp])) State.exerciseLibrary[bp] = []; });
+    hasMeta = State.bodyParts.length > 0;
+  } catch(e){ console.warn('Meta load failed', e); }
+
+  if(!hasMeta){
+    try {
+      const raw = store.getItem(CFG.LEGACY_STORAGE_KEY);
+      if(raw){
+        const d = JSON.parse(raw);
+        const entries = Array.isArray(d.entries) ? d.entries.map(normalizeEntry).filter(Boolean) : [];
+        const bodyParts = Array.isArray(d.bodyParts) ? d.bodyParts : [];
+        const library = (d.exerciseLibrary && typeof d.exerciseLibrary === 'object') ? d.exerciseLibrary : {};
+        const fileName = typeof d.fileName === 'string' ? d.fileName : '';
+        if(entries.length){
+          showBusy('Migrating data…', `Preparing ${fmtNum(entries.length)} entries…`);
+          await yieldToUI();
+          try { await idbBulkPutEntries(entries, { onProgress: (done, t) => updateBusy(`Saving ${fmtNum(done)} / ${fmtNum(t)}…`, done, t) }); }
+          finally { hideBusy(); }
+        }
+        await idbPutMeta(META_BODY_PARTS, bodyParts);
+        await idbPutMeta(META_LIBRARY, library);
+        await idbPutMeta(META_FILE_NAME, fileName);
+        const lastMap = {};
+        entries.forEach(e => {
+          const k = e.bodyPart + '::' + e.exercise;
+          const cur = lastMap[k];
+          if(!cur || e.date > cur.date || (e.date === cur.date && e.setNumber > cur.setNumber)){ lastMap[k] = { date: e.date, setNumber: e.setNumber, weight: e.weight, reps: e.reps, weightMode: e.weightMode }; }
+        });
+        await idbPutMeta(META_LAST_BY_EX, lastMap);
+        State.bodyParts = bodyParts; State.exerciseLibrary = library; State.fileName = fileName; State.lastByExercise = lastMap;
+        State.bodyParts.forEach(bp => { if(!Array.isArray(State.exerciseLibrary[bp])) State.exerciseLibrary[bp] = []; });
+        store.removeItem(CFG.LEGACY_STORAGE_KEY);
+        toast('Data migrated to IndexedDB','ok');
+      }
+    } catch(e){ console.warn('Migration failed', e); }
+  }
+
+  State.dbReady = true;
+  State.rangeDays = State.prefs.rangeDays || CFG.DEFAULT_RANGE_DAYS;
+
+  try { await loadRangeEntries(); } catch(e){ console.warn('Range load failed', e); computeRangeStats(); }
+
+  applyTheme(State.prefs.pageTheme || 'light');
+  applyScreenSize(); applyFileSectionState(); applySmartExportState(); applyWarmupHighlight();
+  State.formDate = todayStr();
+  State.manualTime = nowHM();
+  State.setFormDirty = true;
+  State.weightMode = State.prefs.weightMode || 'each';
+  $('entryDate').value = todayStr();
+  $('dailyDate').value = '';
+
+  renderAll();
+  setFileState('unchanged');
+  await restoreFileHandle();
+  updateFilePill();
+});
+</script>
+</body>
+</html>
+
+

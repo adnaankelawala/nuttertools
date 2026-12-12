@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotoDesk Monitor</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23b91c1c%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237f1d1d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22translate%286.4%206.4%29%20scale%28.8%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2242%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2242%22%20r%3D%229%22/%3E%3Cpath%20d%3D%22M16%2042l10-16h14l8%2016M26%2026l8%2016h14M40%2026l-3-8h-7%22/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Gujarati", sans-serif; }
+
+  /* =========================================
+     DARK NEUMORPHISM (theme-mode-dark)
+     ========================================= */
+  :root, body.theme-mode-dark {
+    --bg-page: #1b1f27;
+    --card-bg: #1b1f27;
+    --inner-card: #1b1f27;
+    --elevated-bg: #1b1f27;
+    --input-bg: #1b1f27;
+    --btn-secondary-bg: #1b1f27;
+    --canvas-stage: #15181f;
+
+    /* Opposing Shadows */
+    --neu-out: 9px 9px 18px #111419, -9px -9px 18px #252a35;
+    --neu-out-sm: 4px 4px 9px #111419, -4px -4px 9px #252a35;
+    --neu-in: inset 4px 4px 9px #111419, inset -4px -4px 9px #252a35;
+    --neu-in-sm: inset 2px 2px 5px #111419, inset -2px -2px 5px #252a35;
+
+    /* Subtle Edge Definition */
+    --border-color: rgba(255, 255, 255, 0.04);
+    --border-strong: rgba(255, 255, 255, 0.09);
+    --border-dashed: rgba(255, 255, 255, 0.14);
+    --border-subtle: rgba(255, 255, 255, 0.04);
+
+    /* Typography & Accents */
+    --text-page: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-sub: #64748b;
+    --subtext: #94a3b8;
+    --text-dim: #64748b;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --accent-glow: rgba(56, 189, 248, 0.25);
+    --accent-text: #030712;
+    --success: #4ade80;
+    --danger: #f87171;
+    --warn: #fbbf24;
+    --purple: #a78bfa;
+
+    /* Aliases */
+    --btn-secondary-hover: #252a35;
+    --btn-secondary-text: #f1f5f9;
+    --note-bg: #1b1f27;
+    --badge-slate-bg: #1b1f27;
+    --drawer-bg: #1b1f27;
+    --subcard-bg: #1b1f27;
+    --input-disabled: #15181f;
+  }
+
+  /* =========================================
+     LIGHT NEUMORPHISM (theme-mode-light)
+     ========================================= */
+  body.theme-mode-light {
+    --bg-page: #e6ecf5;
+    --card-bg: #e6ecf5;
+    --inner-card: #e6ecf5;
+    --elevated-bg: #e6ecf5;
+    --input-bg: #e6ecf5;
+    --btn-secondary-bg: #e6ecf5;
+    --canvas-stage: #dce3ee;
+
+    /* Opposing Shadows */
+    --neu-out: 9px 9px 18px #c3ccd9, -9px -9px 18px #ffffff;
+    --neu-out-sm: 4px 4px 9px #c3ccd9, -4px -4px 9px #ffffff;
+    --neu-in: inset 4px 4px 9px #c3ccd9, inset -4px -4px 9px #ffffff;
+    --neu-in-sm: inset 2px 2px 5px #c3ccd9, inset -2px -2px 5px #ffffff;
+
+    /* Subtle Edge Definition */
+    --border-color: rgba(255, 255, 255, 0.45);
+    --border-strong: rgba(15, 23, 42, 0.12);
+    --border-dashed: rgba(15, 23, 42, 0.18);
+    --border-subtle: rgba(255, 255, 255, 0.45);
+
+    /* Typography & Accents */
+    --text-page: #1e293b;
+    --text-muted: #475569;
+    --text-sub: #64748b;
+    --subtext: #475569;
+    --text-dim: #64748b;
+    --accent: #0284c7;
+    --accent-2: #4f46e5;
+    --accent-glow: rgba(2, 132, 199, 0.22);
+    --accent-text: #ffffff;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warn: #d97706;
+    --purple: #7c3aed;
+
+    /* Aliases */
+    --btn-secondary-hover: #dce3ee;
+    --btn-secondary-text: #1e293b;
+    --note-bg: #e6ecf5;
+    --badge-slate-bg: #e6ecf5;
+    --drawer-bg: #e6ecf5;
+    --subcard-bg: #e6ecf5;
+    --input-disabled: #dce3ee;
+  }
+
+  /* =========================================
+     MIDNIGHT NEUMORPHISM (theme-mode-black)
+     ========================================= */
+  body.theme-mode-black {
+    --bg-page: #12141a;
+    --card-bg: #12141a;
+    --inner-card: #12141a;
+    --elevated-bg: #12141a;
+    --input-bg: #12141a;
+    --btn-secondary-bg: #12141a;
+    --canvas-stage: #0d0e13;
+
+    --neu-out: 9px 9px 18px #07080b, -9px -9px 18px #1d2029;
+    --neu-out-sm: 4px 4px 9px #07080b, -4px -4px 9px #1d2029;
+    --neu-in: inset 4px 4px 9px #07080b, inset -4px -4px 9px #1d2029;
+    --neu-in-sm: inset 2px 2px 5px #07080b, inset -2px -2px 5px #1d2029;
+
+    --border-color: rgba(255, 255, 255, 0.035);
+    --border-strong: rgba(255, 255, 255, 0.08);
+    --border-dashed: rgba(255, 255, 255, 0.12);
+    --border-subtle: rgba(255, 255, 255, 0.035);
+
+    --text-page: #f4f4f5;
+    --text-muted: #a1a1aa;
+    --text-sub: #71717a;
+    --subtext: #a1a1aa;
+    --text-dim: #71717a;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --accent-glow: rgba(56, 189, 248, 0.25);
+    --accent-text: #030712;
+    --success: #4ade80;
+    --danger: #f87171;
+    --warn: #fbbf24;
+    --purple: #a78bfa;
+
+    --btn-secondary-hover: #1d2029;
+    --btn-secondary-text: #f4f4f5;
+    --note-bg: #12141a;
+    --badge-slate-bg: #12141a;
+    --drawer-bg: #12141a;
+    --subcard-bg: #12141a;
+    --input-disabled: #0d0e13;
+  }
+
+  body {
+    background: var(--bg-page);
+    color: var(--text-page);
+    margin: 0;
+    padding: 0;
+    display: block;
+    min-height: 100vh;
+    transition: background-color .22s ease, color .22s ease;
+  }
+
+  /* Main App Shell */
+  .app {
+    width: 100%;
+    max-width: 100%;
+    background: var(--card-bg);
+    border-radius: 0;
+    padding: 14px;
+    box-shadow: none;
+    border: none;
+    margin: 0 auto;
+    transition: max-width .25s ease, border-radius .25s ease, padding .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  @media(min-width:640px){ .app { padding: 22px; } }
+  @media(min-width:900px){
+    body { padding: 28px; display: flex; justify-content: center; align-items: flex-start; }
+    .app {
+      max-width: 1100px;
+      padding: 30px 36px;
+      border-radius: 28px;
+      box-shadow: var(--neu-out);
+      border: 1px solid var(--border-color);
+    }
+  }
+  @media(min-width:1300px){ .app { max-width: 1400px; } }
+  @media(min-width:1800px){ .app { max-width: 1600px; } }
+  body.screen-size-compact .app { max-width: 680px !important; }
+  body.screen-size-standard .app { max-width: 900px !important; }
+  body.screen-size-wide .app { max-width: 1100px !important; }
+  body.screen-size-xl .app { max-width: 1300px !important; }
+  body.screen-size-fullhd .app { max-width: 1600px !important; }
+  @media(max-width:899px){ body[class*="screen-size-"] .app { max-width: 100% !important; } }
+
+  /* Sticky Summary Bar */
+  .sticky-total-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    margin: -14px -14px 16px -14px;
+    padding: 10px 16px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-strong);
+    box-shadow: var(--neu-out-sm);
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: .78rem;
+    font-weight: 700;
+    border-radius: 0;
+  }
+  @media(min-width:640px){ .sticky-total-bar { margin: -22px -22px 16px -22px; padding: 10px 18px; } }
+  @media(min-width:900px){ .sticky-total-bar { margin: -30px -36px 20px -36px; padding: 10px 24px; border-radius: 28px 28px 0 0; } }
+  .sticky-total-bar.hidden { display: none !important; }
+  .sticky-total-bar .st-item { color: var(--text-muted); display: inline-flex; gap: 4px; align-items: center; }
+  .sticky-total-bar .st-item b { color: var(--accent); font-weight: 800; }
+  .sticky-total-bar .st-item.red b { color: var(--danger); }
+  .sticky-total-bar .st-item.amber b { color: var(--warn); }
+  .sticky-total-bar .st-item.green b { color: var(--success); }
+  .sticky-total-bar .st-spacer { margin-left: auto; }
+
+  /* Header */
+  .header-box { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; gap: 12px; }
+  .header-left { text-align: left; }
+  h1 { font-size: 1.4rem; font-weight: 800; letter-spacing: .4px; margin: 0; color: var(--accent); line-height: 1.3; }
+  .by-line { font-size: .78rem; color: var(--text-muted); margin-top: 4px; font-weight: 600; letter-spacing: .3px; }
+  .header-controls-col { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0; position: relative; }
+
+  /* Raised Settings Trigger */
+  .icon-changer-box {
+    position: relative;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--btn-secondary-bg);
+    box-shadow: var(--neu-out-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-page);
+    flex-shrink: 0;
+    transition: all .18s ease;
+  }
+  .icon-changer-box:hover { color: var(--accent); transform: translateY(-1px); }
+  .icon-changer-box:active { box-shadow: var(--neu-in-sm); transform: scale(0.97); }
+  .icon-changer-box svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; transition: transform .35s ease; }
+  #settingsIconSvg { transition: transform .35s ease; }
+  .icon-changer-box:hover #settingsIconSvg { transform: rotate(45deg); }
+  .icon-changer-box.active { box-shadow: var(--neu-in-sm); color: var(--accent); border-color: var(--accent); }
+  .icon-changer-box.active #settingsIconSvg { transform: rotate(45deg); }
+
+  /* Floating Neumorphic Settings Panel */
+  .settings-panel {
+    position: absolute;
+    top: 48px;
+    right: 0;
+    width: 330px;
+    max-width: calc(100vw - 36px);
+    max-height: 80vh;
+    overflow-y: auto;
+    background: var(--elevated-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: var(--neu-out);
+    z-index: 999;
+    display: none;
+  }
+  .settings-panel.show { display: block; animation: spFade .16s ease; }
+  @keyframes spFade { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  .settings-panel-title { font-size: .8rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px dashed var(--border-dashed); display: flex; justify-content: space-between; align-items: center; }
+  .settings-panel-close {
+    background: var(--btn-secondary-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--neu-out-sm);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s ease;
+  }
+  .settings-panel-close:hover { color: var(--danger); transform: translateY(-1px); }
+  .settings-panel-close:active { box-shadow: var(--neu-in-sm); transform: scale(0.96); }
+
+  .settings-row { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+  .settings-row:last-child { margin-bottom: 0; }
+  .settings-label { font-size: .7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .4px; }
+  .settings-select {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid transparent;
+    color: var(--accent);
+    font-weight: 700;
+    height: 40px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: .84rem;
+    cursor: pointer;
+    outline: none;
+    box-shadow: var(--neu-in-sm);
+    transition: all .18s ease;
+  }
+  .settings-select:focus { border-color: var(--accent); box-shadow: var(--neu-in-sm), 0 0 0 2px var(--accent-glow); }
+  .settings-hint { font-size: .7rem; color: var(--text-muted); margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border-dashed); line-height: 1.4; }
+  .settings-section { border-top: 1px dashed var(--border-dashed); margin-top: 14px; padding-top: 12px; }
+  .settings-section-title { font-size: .68rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+  .settings-cb-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: .78rem; color: var(--text-page); }
+  .settings-cb-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; margin: 0; }
+  .settings-cb-row label { text-transform: none; letter-spacing: 0; margin: 0; font-weight: 500; cursor: pointer; font-size: .78rem; color: var(--text-page); }
+
+  .settings-actions { display: none; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-dashed); }
+  .settings-actions.show { display: flex; }
+  .settings-save-btn {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: var(--accent-text);
+    border: 1px solid var(--border-color);
+    padding: 9px 18px;
+    border-radius: 11px;
+    font-size: .82rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: .3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: var(--neu-out-sm);
+    transition: all .15s ease;
+    white-space: nowrap;
+  }
+  .settings-save-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .settings-save-btn:active { box-shadow: var(--neu-in-sm); transform: scale(0.97); }
+  .settings-save-btn.saved-flash { background: linear-gradient(135deg, #22c55e, #15803d) !important; color: #ffffff !important; }
+
+  .settings-reset-btn {
+    background: var(--btn-secondary-bg);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 9px 16px;
+    border-radius: 11px;
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: .3px;
+    box-shadow: var(--neu-out-sm);
+    transition: all .15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .settings-reset-btn:hover { color: var(--danger); transform: translateY(-1px); }
+  .settings-reset-btn:active { box-shadow: var(--neu-in-sm); transform: scale(0.97); }
+  .settings-reset-btn.hidden { display: none !important; }
+
+  /* Cards & Sections */
+  .card {
+    background: var(--inner-card);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--neu-out-sm);
+  }
+  .section-title { font-size: .82rem; text-transform: uppercase; letter-spacing: .8px; color: var(--accent); font-weight: 800; margin: 18px 0 10px; display: flex; justify-content: space-between; align-items: center; }
+
+  /* Summary Stats Grid */
+  .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; margin-top: 14px; }
+  .summary-stat {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 12px 10px;
+    box-shadow: var(--neu-out-sm);
+    transition: all .15s ease;
+  }
+  .summary-stat.clickable { cursor: pointer; }
+  .summary-stat.clickable:hover { transform: translateY(-1px); }
+  .summary-stat.clickable:active { box-shadow: var(--neu-in-sm); transform: scale(0.98); }
+  .summary-stat.active {
+    box-shadow: var(--neu-in-sm);
+    border-color: var(--accent);
+  }
+  .stat-val { font-size: 1.3rem; font-weight: 800; }
+  .stat-label { font-size: .72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; margin-top: 4px; font-weight: 700; }
+
+  /* Buttons */
+  .btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: var(--accent-text);
+    border: 1px solid var(--border-color);
+    padding: 10px 16px;
+    border-radius: 11px;
+    font-size: .88rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--neu-out-sm);
+    transition: all .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  .btn:active { box-shadow: var(--neu-in-sm); transform: scale(0.97); }
+  .btn-secondary {
+    background: var(--btn-secondary-bg);
+    color: var(--btn-secondary-text);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--neu-out-sm);
+  }
+  .btn-secondary:hover { color: var(--accent); filter: none; }
+  .btn-outline {
+    background: var(--btn-secondary-bg);
+    border: 1px dashed var(--border-dashed);
+    color: var(--text-muted);
+    box-shadow: var(--neu-out-sm);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); filter: none; }
+
+  /* Due Cards */
+  .due-card {
+    background: var(--inner-card);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 16px;
+    position: relative;
+    box-shadow: var(--neu-out-sm);
+  }
+  .due-card.alert-red { border-left: 4px solid var(--danger); }
+  .due-card.alert-yellow { border-left: 4px solid var(--warn); }
+  .due-card.alert-blue { border-left: 4px solid var(--accent); }
+
+  .vehicle-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .vehicle-name { font-size: 1.12rem; font-weight: 800; color: var(--accent); }
+  .vehicle-sub { font-size: .76rem; color: var(--text-muted); margin-top: 3px; font-weight: 500; }
+
+  /* Sunken Pill Badges */
+  .badge {
+    display: inline-block;
+    font-size: .7rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 99px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    white-space: nowrap;
+    box-shadow: var(--neu-in-sm);
+    background: var(--inner-card);
+  }
+  .badge-red { border: 1px solid var(--danger); color: var(--danger); }
+  .badge-yellow { border: 1px solid var(--warn); color: var(--warn); }
+  .badge-green { border: 1px solid var(--success); color: var(--success); }
+  .badge-slate { color: var(--text-muted); border: 1px solid var(--border-color); }
+  .badge-business { border: 1px solid var(--purple); color: var(--purple); }
+
+  /* Recessed Metadata & Custom Field Wells */
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    border-radius: 14px;
+    font-size: .76rem;
+    margin-bottom: 12px;
+    box-shadow: var(--neu-in-sm);
+  }
+  .meta-label { color: var(--text-muted); text-transform: uppercase; font-size: .68rem; font-weight: 700; display: block; margin-bottom: 2px; }
+  .meta-val { font-weight: 700; color: var(--text-page); word-break: break-word; }
+  .meta-val .meta-sub { display: block; font-weight: 500; font-size: .72rem; color: var(--text-muted); margin-top: 2px; }
+
+  .cf-block {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-size: .74rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    line-height: 1.4;
+    box-shadow: var(--neu-in-sm);
+  }
+  .cf-item { display: inline-flex; gap: 4px; align-items: baseline; max-width: 100%; }
+  .cf-label { color: var(--text-muted); font-weight: 700; text-transform: uppercase; font-size: .66rem; letter-spacing: .3px; }
+  .cf-val { color: var(--text-page); font-weight: 700; word-break: break-word; }
+
+  /* Dues List & Raised Due Items */
+  .dues-list { display: flex; flex-direction: column; gap: 12px; }
+  .due-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    box-shadow: var(--neu-out-sm);
+  }
+  .due-item-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .due-type-badge {
+    font-size: .72rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 99px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    box-shadow: var(--neu-in-sm);
+    background: var(--inner-card);
+  }
+  .due-type-expense { color: var(--danger); border: 1px solid var(--danger); }
+  .due-type-income { color: var(--success); border: 1px solid var(--success); }
+  .due-amount { font-size: 1.08rem; font-weight: 800; color: var(--text-page); }
+  .due-desc-line { font-size: .92rem; font-weight: 700; color: var(--text-page); line-height: 1.35; word-break: break-word; }
+  .due-notes-line {
+    font-size: .78rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    word-break: break-word;
+    background: var(--note-bg);
+    padding: 7px 10px;
+    border-radius: 10px;
+    border-left: 3px solid var(--accent);
+    box-shadow: var(--neu-in-sm);
+  }
+  .due-date-line { font-size: .78rem; color: var(--text-muted); }
+  .due-date-val { color: var(--text-page); font-weight: 700; margin-left: 4px; }
+  .due-status { font-size: .78rem; font-weight: 800; }
+
+  .text-red { color: var(--danger); }
+  .text-amber { color: var(--warn); }
+  .text-sky { color: var(--accent); }
+  .text-green { color: var(--success); }
+
+  /* Sunken Empty State Well */
+  .empty-state {
+    text-align: center;
+    padding: 32px 14px;
+    color: var(--text-muted);
+    font-size: .85rem;
+    font-style: italic;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--neu-in);
+    background: var(--inner-card);
+  }
+  .hidden { display: none !important; }
+
+  .import-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .import-bar-info { flex: 1; min-width: 180px; }
+  .import-bar-title { font-size: .86rem; color: var(--text-page); font-weight: 800; }
+  .import-bar-sub { font-size: .74rem; color: var(--text-muted); margin-top: 3px; }
+  .import-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .import-actions .btn { width: auto; padding: 9px 16px; font-size: .82rem; }
+
+  /* Toasts */
+  #toastHost { position: fixed; z-index: 2147483000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; left: 12px; right: 12px; bottom: 12px; align-items: stretch; }
+  @media(min-width:520px){ #toastHost { left: 50%; right: auto; bottom: 20px; transform: translateX(-50%); align-items: center; max-width: min(350px, calc(100vw - 32px)); } }
+  .toast {
+    pointer-events: auto;
+    background: var(--elevated-bg);
+    color: var(--text-page);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--text-muted);
+    padding: 11px 16px;
+    border-radius: 14px;
+    font-size: .84rem;
+    font-weight: 700;
+    box-shadow: var(--neu-out);
+    animation: toastIn .22s ease;
+  }
+  .toast.ok { border-left-color: var(--success); color: var(--success); }
+  .toast.warn { border-left-color: var(--warn); color: var(--warn); }
+  .toast.bad { border-left-color: var(--danger); color: var(--danger); }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Filter Chips */
+  .filter-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip-btn {
+    background: var(--btn-secondary-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-page);
+    padding: 7px 13px;
+    border-radius: 99px;
+    font-size: .76rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--neu-out-sm);
+    transition: all .15s ease;
+  }
+  .chip-btn:hover { color: var(--accent); transform: translateY(-1px); }
+  .chip-btn:active { box-shadow: var(--neu-in-sm); transform: scale(0.97); }
+  .chip-btn.active {
+    background: var(--elevated-bg);
+    box-shadow: var(--neu-in-sm);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+</style>
+</head>
+<body class="theme-mode-light">
+
+<div class="app">
+
+  <div class="sticky-total-bar" id="stickyTotalBar">
+    <span class="st-item red">⏰ <b id="stOverdue">0</b></span>
+    <span class="st-item amber">⚠️ <b id="stNear">0</b></span>
+    <span class="st-item">📄 <b id="stRc">0</b></span>
+    <span class="st-item">🚗 <b id="stVehicles">0</b></span>
+    <span class="st-item st-spacer" id="stFilterWrap">🔎 <b id="stFilter">All</b></span>
+  </div>
+
+  <div class="header-box">
+    <div class="header-left">
+      <h1 id="uiAppTitle">MotoDesk Monitor</h1>
+      <div class="by-line">by Adnaan Kelawala · Dealbook v2.0 native</div>
+    </div>
+
+    <div class="header-controls-col" id="headerControlsCol">
+      <div class="icon-changer-box" id="settingsBtn" title="Open Settings" onclick="toggleSettingsPanel(event)">
+        <svg id="settingsIconSvg" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </div>
+
+      <div class="settings-panel" id="settingsPanel">
+        <div class="settings-panel-title">
+          <span id="lblSettingsTitle">⚙️ Settings</span>
+          <button class="settings-panel-close" type="button" onclick="closeSettingsPanel()" title="Close">×</button>
+        </div>
+
+        <div class="settings-row">
+          <label class="settings-label" id="lblTheme">🎨 Theme</label>
+          <select id="appThemeSelect" class="settings-select" onchange="setAppTheme(this.value);notifyCosmeticChanged();">
+            <option value="light" selected>Light</option>
+            <option value="dark">Dark</option>
+            <option value="black">Black</option>
+          </select>
+        </div>
+
+        <div class="settings-row">
+          <label class="settings-label" id="lblPageLang">🌐 Page Language</label>
+          <select id="pageLangSelect" class="settings-select" onchange="changePageLanguage(this.value);notifyCosmeticChanged();">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+            <option value="gu">ગુજરાતી</option>
+          </select>
+        </div>
+
+        <div class="settings-row">
+          <label class="settings-label" id="lblScreenSize">📐 Screen Size</label>
+          <select id="screenSizeSelect" class="settings-select" onchange="changeScreenSize(this.value);notifyCosmeticChanged();">
+            <option value="auto">Current Screen (Auto)</option>
+            <option value="compact">Compact — 680px</option>
+            <option value="standard">Standard — 900px</option>
+            <option value="wide">Wide — 1100px</option>
+            <option value="xl">Extra Wide — 1300px</option>
+            <option value="fullhd">Full HD — 1600px</option>
+          </select>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title" id="lblDisplaySection">🧾 Display</div>
+          <div class="settings-cb-row">
+            <input type="checkbox" id="setStickyBar" onchange="toggleStickyBar(this.checked);notifyCosmeticChanged();" checked>
+            <label for="setStickyBar" id="lblStickyBar">Show sticky summary bar</label>
+          </div>
+          <div class="settings-cb-row">
+            <input type="checkbox" id="setSortBySeverity" onchange="toggleSortSeverity(this.checked);notifyCosmeticChanged();" checked>
+            <label for="setSortBySeverity" id="lblSortSeverity">Sort by severity (urgent first)</label>
+          </div>
+        </div>
+
+        <div class="settings-hint" id="lblSettingsHint">
+          Screen size only applies on desktop. On mobile &lt; 900px, layout stays narrow.
+        </div>
+
+        <div class="settings-actions" id="settingsActions">
+          <button type="button" class="settings-reset-btn" id="btnResetCosmetic" onclick="resetCosmeticPrefs()" title="Reset to defaults">↺ Reset</button>
+          <button type="button" class="settings-save-btn" id="btnSaveCosmetic" onclick="saveCosmeticPrefs()" title="Save UI preferences">💾 Save UI</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="import-bar">
+      <div class="import-bar-info">
+        <div class="import-bar-title" id="lblImportTitle">Import Vehicle Records</div>
+        <div class="import-bar-sub" id="lblImportSub">Select one or multiple exported .json files</div>
+      </div>
+      <div class="import-actions">
+        <input type="file" id="multiFileInput" accept=".json,application/json" multiple style="display:none;" onchange="loadFiles(event)">
+        <button class="btn btn-secondary" id="btnChooseFiles" onclick="document.getElementById('multiFileInput').click()">Choose Files</button>
+        <button class="btn btn-secondary" id="btnClearAll" onclick="clearAllRecords()">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="summaryCard" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div class="section-title" style="margin:0;" id="lblOverview">Overview</div>
+      <div class="filter-chips" id="filterChips">
+        <button class="chip-btn active" data-filter="all" onclick="setFilter('all')" id="chipAll">All</button>
+        <button class="chip-btn" data-filter="overdue" onclick="setFilter('overdue')" id="chipOverdue">Overdue</button>
+        <button class="chip-btn" data-filter="near" onclick="setFilter('near')" id="chipNear">Due Soon</button>
+        <button class="chip-btn" data-filter="rc" onclick="setFilter('rc')" id="chipRc">RC Pending</button>
+      </div>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-stat clickable" data-filter="overdue" onclick="setFilter('overdue')">
+        <div class="stat-val text-red" id="statOverdue">0</div>
+        <div class="stat-label" id="lblStatOverdue">Overdue</div>
+      </div>
+      <div class="summary-stat clickable" data-filter="near" onclick="setFilter('near')">
+        <div class="stat-val text-amber" id="statNearDue">0</div>
+        <div class="stat-label" id="lblStatNearDue">Due &le; 3 Days</div>
+      </div>
+      <div class="summary-stat clickable" data-filter="rc" onclick="setFilter('rc')">
+        <div class="stat-val text-sky" id="statRcPend">0</div>
+        <div class="stat-label" id="lblStatRcPend">RC Pending</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultsContainer">
+    <div class="empty-state" id="emptyState">No files selected. Upload your vehicle files to review due dates and RC transfers.</div>
+  </div>
+</div>
+
+<div id="toastHost" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+/* ============================================================
+   CONFIG — v2.0 native
+   ============================================================ */
+var CFG = {
+  THEME_KEY: 'motodesk_monitor_theme',
+  SIZE_KEY: 'motodesk_monitor_size',
+  LANG_KEY: 'motodesk_monitor_lang',
+  DISPLAY_KEY: 'motodesk_monitor_display',
+  DEFAULT_THEME: 'light',
+  DEFAULT_SIZE: 'auto',
+  DEFAULT_LANG: 'en',
+  MOBILE_BREAKPOINT: 900,
+  JSON_FORMAT_ID: 'motoDeskDealbook',
+  JSON_BATCH_FORMAT_ID: 'motoDeskDealbookBatch',
+  JSON_SCHEMA_VERSION: '2.0'
+};
+
+var AppState = {
+  records: [],
+  overdueCount: 0,
+  nearDueCount: 0,
+  rcCount: 0,
+  filter: 'all',
+  prefs: {
+    theme: CFG.DEFAULT_THEME,
+    size: CFG.DEFAULT_SIZE,
+    lang: CFG.DEFAULT_LANG,
+    stickyBar: true,
+    sortBySeverity: true
+  }
+};
+
+var $ = function(id){ return document.getElementById(id); };
+
+/* ============================================================
+   STORAGE
+   ============================================================ */
+var store = (function(){
+  var mem = {};
+  return {
+    get: function(k){ try { return localStorage.getItem(k); } catch(e){ return mem[k] !== undefined ? mem[k] : null; } },
+    set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){ mem[k] = String(v); } },
+    del: function(k){ try { localStorage.removeItem(k); } catch(e){ delete mem[k]; } }
+  };
+})();
+
+/* ============================================================
+   TRANSLATIONS — with v2.0 field labels
+   ============================================================ */
+var translations = {
+  en: {
+    appTitle:"MotoDesk Monitor",
+    lblSettingsTitle:"⚙️ Settings",
+    lblTheme:"🎨 Theme",
+    lblPageLang:"🌐 Page Language",
+    lblScreenSize:"📐 Screen Size",
+    lblDisplaySection:"🧾 Display",
+    lblStickyBar:"Show sticky summary bar",
+    lblSortSeverity:"Sort by severity (urgent first)",
+    lblSettingsHint:"Screen size only applies on desktop. On mobile < 900px, layout stays narrow.",
+    btnSaveUI:"💾 Save UI",
+    lblImportTitle:"Import Vehicle Records",
+    lblImportSub:"Select one or multiple exported .json files",
+    btnChooseFiles:"Choose Files",
+    btnClear:"Clear",
+    lblOverview:"Overview",
+    lblStatOverdue:"Overdue",
+    lblStatNearDue:"Due ≤ 3 Days",
+    lblStatRcPend:"RC Pending",
+    emptyState:"No files selected. Upload your vehicle files to review due dates and RC transfers.",
+    chipAll:"All", chipOverdue:"Overdue", chipNear:"Due Soon", chipRc:"RC Pending",
+    noRecordsForFilter:"No records match the selected filter.",
+    allClear:"All clear! No pending RC transfers or payment due dates found in the uploaded files.",
+    noUpcoming:"No upcoming payment deadlines.",
+    metaOdometer:"Odometer", metaSpecs:"Specs", metaSeller:"Seller", metaBuyer:"Buyer",
+    metaBusiness:"Business", metaSignatory:"Signatory", metaCustomFields:"Business Identifiers",
+    duePrefix:"Due:", overdueBy:"Overdue by", daysShort:"d", dueToday:"Due Today!", daysLeft:"d left",
+    vehicle:"Vehicle", noNumber:"No Number", regPrefix:"Reg:",
+    toastUiSaved:"UI preferences saved",
+    toastReset:"Reset to defaults",
+    toastImported:"Vehicle records imported",
+    toastNoValid:"No valid files could be imported",
+    toastCleared:"Cleared all records",
+    toastFilter:"Filter applied",
+    stVehicles:"Vehicles", stFilter:"All"
+  },
+  hi: {
+    appTitle:"MotoDesk Monitor",
+    lblSettingsTitle:"⚙️ सेटिंग्स",
+    lblTheme:"🎨 थीम",
+    lblPageLang:"🌐 पेज भाषा",
+    lblScreenSize:"📐 स्क्रीन आकार",
+    lblDisplaySection:"🧾 डिस्प्ले",
+    lblStickyBar:"स्टिकी सारांश बार दिखाएं",
+    lblSortSeverity:"गंभीरता के अनुसार क्रमबद्ध करें",
+    lblSettingsHint:"स्क्रीन आकार केवल डेस्कटॉप पर लागू होता है। मोबाइल < 900px पर लेआउट संकीर्ण रहता है।",
+    btnSaveUI:"💾 UI सहेजें",
+    lblImportTitle:"वाहन रिकॉर्ड आयात करें",
+    lblImportSub:"एक या अधिक निर्यातित .json फ़ाइलें चुनें",
+    btnChooseFiles:"फ़ाइलें चुनें",
+    btnClear:"साफ़ करें",
+    lblOverview:"अवलोकन",
+    lblStatOverdue:"अतिदेय",
+    lblStatNearDue:"देय ≤ 3 दिन",
+    lblStatRcPend:"आरसी लंबित",
+    emptyState:"कोई फ़ाइल नहीं चुनी गई। देय तिथियों और आरसी ट्रांसफर की समीक्षा के लिए वाहन फ़ाइलें अपलोड करें।",
+    chipAll:"सभी", chipOverdue:"अतिदेय", chipNear:"जल्द देय", chipRc:"आरसी लंबित",
+    noRecordsForFilter:"चयनित फ़िल्टर से मेल खाने वाला कोई रिकॉर्ड नहीं।",
+    allClear:"सब साफ! अपलोड की गई फ़ाइलों में कोई लंबित आरसी ट्रांसफर या भुगतान देय तिथि नहीं मिली।",
+    noUpcoming:"कोई आगामी भुगतान समय-सीमा नहीं।",
+    metaOdometer:"ओडोमीटर", metaSpecs:"विनिर्देश", metaSeller:"विक्रेता", metaBuyer:"खरीदार",
+    metaBusiness:"व्यवसाय", metaSignatory:"हस्ताक्षरकर्ता", metaCustomFields:"व्यवसाय पहचानकर्ता",
+    duePrefix:"देय:", overdueBy:"देय समय से अधिक", daysShort:"दि", dueToday:"आज देय!", daysLeft:"दि शेष",
+    vehicle:"वाहन", noNumber:"कोई नंबर नहीं", regPrefix:"पंजीकरण:",
+    toastUiSaved:"UI प्राथमिकताएं सहेजी गईं",
+    toastReset:"डिफ़ॉल्ट पर रीसेट किया गया",
+    toastImported:"वाहन रिकॉर्ड आयात किए गए",
+    toastNoValid:"कोई मान्य फ़ाइल आयात नहीं की जा सकी",
+    toastCleared:"सभी रिकॉर्ड साफ़ किए गए",
+    toastFilter:"फ़िल्टर लागू",
+    stVehicles:"वाहन", stFilter:"सभी"
+  },
+  gu: {
+    appTitle:"MotoDesk Monitor",
+    lblSettingsTitle:"⚙️ સેટિંગ્સ",
+    lblTheme:"🎨 થીમ",
+    lblPageLang:"🌐 પેજ ભાષા",
+    lblScreenSize:"📐 સ્ક્રીન સાઇઝ",
+    lblDisplaySection:"🧾 ડિસ્પ્લે",
+    lblStickyBar:"સ્ટિકી સારાંશ બાર બતાવો",
+    lblSortSeverity:"ગંભીરતા પ્રમાણે ગોઠવો",
+    lblSettingsHint:"સ્ક્રીન સાઇઝ ફક્ત ડેસ્કટોપ પર લાગુ થાય છે. મોબાઇલ < 900px પર લેઆઉટ સાંકડું રહે છે.",
+    btnSaveUI:"💾 UI સેવ કરો",
+    lblImportTitle:"વાહન રેકોર્ડ આયાત કરો",
+    lblImportSub:"એક અથવા વધુ નિકાસ કરેલ .json ફાઇલો પસંદ કરો",
+    btnChooseFiles:"ફાઇલો પસંદ કરો",
+    btnClear:"સાફ કરો",
+    lblOverview:"ઝલક",
+    lblStatOverdue:"મુદત વીતી",
+    lblStatNearDue:"ડ્યૂ ≤ 3 દિવસ",
+    lblStatRcPend:"RC બાકી",
+    emptyState:"કોઈ ફાઇલ પસંદ કરેલ નથી. ડ્યૂ તારીખો અને RC ટ્રાન્સફર સમીક્ષા માટે વાહન ફાઇલો અપલોડ કરો.",
+    chipAll:"બધા", chipOverdue:"મુદત વીતી", chipNear:"જલદી ડ્યૂ", chipRc:"RC બાકી",
+    noRecordsForFilter:"પસંદ કરેલ ફિલ્ટર સાથે કોઈ રેકોર્ડ મેળ ખાતો નથી.",
+    allClear:"બધું સ્પષ્ટ! અપલોડ કરેલ ફાઇલોમાં કોઈ બાકી RC ટ્રાન્સફર કે ચુકવણી ડ્યૂ તારીખ મળી નથી.",
+    noUpcoming:"કોઈ આગામી ચુકવણી સમયમર્યાદા નથી.",
+    metaOdometer:"ઓડોમીટર", metaSpecs:"સ્પેક્સ", metaSeller:"વેચનાર", metaBuyer:"ખરીદનાર",
+    metaBusiness:"વ્યવસાય", metaSignatory:"સહીકર્તા", metaCustomFields:"વ્યવસાય ઓળખકર્તા",
+    duePrefix:"ડ્યૂ:", overdueBy:"મુદત વીતી ગઈ", daysShort:"દિ", dueToday:"આજે ડ્યૂ!", daysLeft:"દિ બાકી",
+    vehicle:"વાહન", noNumber:"નંબર નથી", regPrefix:"નોંધણી:",
+    toastUiSaved:"UI પ્રેફરન્સ સેવ થયું",
+    toastReset:"ડિફોલ્ટ પર રીસેટ કર્યું",
+    toastImported:"વાહન રેકોર્ડ આયાત થયા",
+    toastNoValid:"કોઈ માન્ય ફાઇલ આયાત થઈ શકી નથી",
+    toastCleared:"બધા રેકોર્ડ સાફ કર્યા",
+    toastFilter:"ફિલ્ટર લાગુ",
+    stVehicles:"વાહન", stFilter:"બધા"
+  }
+};
+
+function t(key){
+  var lang = AppState.prefs.lang || 'en';
+  var dict = translations[lang] || translations.en;
+  return dict[key] !== undefined ? dict[key] : (translations.en[key] || key);
+}
+
+/* ============================================================
+   TOASTS
+   ============================================================ */
+function toast(msg, type){
+  var host = $('toastHost');
+  if(!host) return;
+  var el = document.createElement('div');
+  el.className = 'toast' + (type ? ' ' + type : '');
+  el.textContent = msg;
+  host.appendChild(el);
+  setTimeout(function(){
+    el.style.transition = 'opacity .25s, transform .25s';
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(8px)';
+    setTimeout(function(){ el.remove(); }, 260);
+  }, 1900);
+}
+function toastT(key, type){ toast(t(key), type || ''); }
+
+/* ============================================================
+   THEME / SIZE / LANG
+   ============================================================ */
+function setAppTheme(theme){
+  if(!theme) theme = CFG.DEFAULT_THEME;
+  document.body.classList.remove('theme-mode-light','theme-mode-dark','theme-mode-black');
+  document.body.classList.add('theme-mode-' + theme);
+  var sel = $('appThemeSelect'); if(sel) sel.value = theme;
+  AppState.prefs.theme = theme;
+}
+function changeScreenSize(size){
+  if(!size) size = CFG.DEFAULT_SIZE;
+  AppState.prefs.size = size;
+  applyScreenSize(size);
+  var sel = $('screenSizeSelect'); if(sel) sel.value = size;
+}
+function applyScreenSize(size){
+  document.body.classList.remove('screen-size-compact','screen-size-standard','screen-size-wide','screen-size-xl','screen-size-fullhd');
+  if(window.innerWidth < CFG.MOBILE_BREAKPOINT) return;
+  if(size && size !== 'auto') document.body.classList.add('screen-size-' + size);
+}
+var _resizeTimer = null;
+window.addEventListener('resize', function(){
+  clearTimeout(_resizeTimer);
+  _resizeTimer = setTimeout(function(){
+    applyScreenSize(AppState.prefs.size || CFG.DEFAULT_SIZE);
+  }, 100);
+});
+
+function changePageLanguage(lang){
+  if(!lang) lang = 'en';
+  AppState.prefs.lang = lang;
+  var sel = $('pageLangSelect'); if(sel) sel.value = lang;
+  applyPageLanguage();
+  renderDashboard();
+}
+function applyPageLanguage(){
+  var map = [
+    ['uiAppTitle','appTitle'],
+    ['lblSettingsTitle','lblSettingsTitle'],
+    ['lblTheme','lblTheme'],
+    ['lblPageLang','lblPageLang'],
+    ['lblScreenSize','lblScreenSize'],
+    ['lblDisplaySection','lblDisplaySection'],
+    ['lblStickyBar','lblStickyBar'],
+    ['lblSortSeverity','lblSortSeverity'],
+    ['lblSettingsHint','lblSettingsHint'],
+    ['lblImportTitle','lblImportTitle'],
+    ['lblImportSub','lblImportSub'],
+    ['btnChooseFiles','btnChooseFiles'],
+    ['btnClearAll','btnClear'],
+    ['lblOverview','lblOverview'],
+    ['lblStatOverdue','lblStatOverdue'],
+    ['lblStatNearDue','lblStatNearDue'],
+    ['lblStatRcPend','lblStatRcPend'],
+    ['chipAll','chipAll'],
+    ['chipOverdue','chipOverdue'],
+    ['chipNear','chipNear'],
+    ['chipRc','chipRc'],
+    ['stVehicles','stVehicles']
+  ];
+  map.forEach(function(pair){
+    var el = $(pair[0]);
+    if(el) el.textContent = t(pair[1]);
+  });
+  var saveBtn = $('btnSaveCosmetic');
+  if(saveBtn && !saveBtn.classList.contains('saved-flash')) saveBtn.textContent = t('btnSaveUI');
+}
+
+/* ============================================================
+   SETTINGS PANEL
+   ============================================================ */
+function toggleSettingsPanel(event){
+  if(event) event.stopPropagation();
+  var p = $('settingsPanel'), b = $('settingsBtn');
+  var willOpen = !p.classList.contains('show');
+  p.classList.toggle('show', willOpen);
+  if(b) b.classList.toggle('active', willOpen);
+}
+function closeSettingsPanel(){
+  var p = $('settingsPanel'), b = $('settingsBtn');
+  if(p) p.classList.remove('show');
+  if(b) b.classList.remove('active');
+}
+document.addEventListener('click', function(e){
+  var p = $('settingsPanel'), b = $('settingsBtn');
+  if(!p || !p.classList.contains('show')) return;
+  if(p.contains(e.target)) return;
+  if(b && b.contains(e.target)) return;
+  p.classList.remove('show');
+  if(b) b.classList.remove('active');
+});
+
+function notifyCosmeticChanged(){
+  showSettingsResetButton();
+  var el = $('settingsActions');
+  if(el) el.classList.add('show');
+}
+function hideSettingsActions(){
+  var el = $('settingsActions');
+  if(el) el.classList.remove('show');
+}
+function showSettingsResetButton(){
+  var bar = $('settingsActions');
+  if(!bar) return;
+  var btn = bar.querySelector('.settings-reset-btn');
+  if(btn) btn.classList.remove('hidden');
+}
+function hideSettingsResetButton(){
+  var bar = $('settingsActions');
+  if(!bar) return;
+  var btn = bar.querySelector('.settings-reset-btn');
+  if(btn) btn.classList.add('hidden');
+}
+
+function flashSaved(btnId, finalLabel){
+  var btn = $(btnId);
+  if(!btn) return;
+  btn.textContent = 'Saved ✓';
+  btn.classList.add('saved-flash');
+  setTimeout(function(){
+    btn.textContent = finalLabel;
+    btn.classList.remove('saved-flash');
+  }, 1100);
+}
+
+function saveCosmeticPrefs(){
+  AppState.prefs.theme = $('appThemeSelect').value;
+  AppState.prefs.lang  = $('pageLangSelect').value;
+  AppState.prefs.size  = $('screenSizeSelect').value;
+  AppState.prefs.stickyBar = $('setStickyBar').checked;
+  AppState.prefs.sortBySeverity = $('setSortBySeverity').checked;
+
+  store.set(CFG.THEME_KEY, AppState.prefs.theme);
+  store.set(CFG.LANG_KEY, AppState.prefs.lang);
+  store.set(CFG.SIZE_KEY, AppState.prefs.size);
+  store.set(CFG.DISPLAY_KEY, JSON.stringify({
+    stickyBar: AppState.prefs.stickyBar,
+    sortBySeverity: AppState.prefs.sortBySeverity
+  }));
+
+  flashSaved('btnSaveCosmetic', t('btnSaveUI'));
+  toastT('toastUiSaved', 'ok');
+  setTimeout(hideSettingsActions, 1150);
+}
+
+function resetCosmeticPrefs(){
+  store.del(CFG.THEME_KEY);
+  store.del(CFG.SIZE_KEY);
+  store.del(CFG.LANG_KEY);
+  store.del(CFG.DISPLAY_KEY);
+
+  AppState.prefs.theme = CFG.DEFAULT_THEME;
+  AppState.prefs.size  = CFG.DEFAULT_SIZE;
+  AppState.prefs.lang  = CFG.DEFAULT_LANG;
+  AppState.prefs.stickyBar = true;
+  AppState.prefs.sortBySeverity = true;
+
+  setAppTheme(CFG.DEFAULT_THEME);
+  changeScreenSize(CFG.DEFAULT_SIZE);
+  changePageLanguage(CFG.DEFAULT_LANG);
+  $('setStickyBar').checked = true;
+  $('setSortBySeverity').checked = true;
+  toggleStickyBar(true);
+  renderDashboard();
+
+  var btn = $('btnSaveCosmetic');
+  if(btn) btn.textContent = t('btnSaveUI');
+  notifyCosmeticChanged();
+  hideSettingsResetButton();
+  toastT('toastReset', 'warn');
+}
+
+function toggleStickyBar(v){
+  AppState.prefs.stickyBar = !!v;
+  var bar = $('stickyTotalBar');
+  if(bar) bar.classList.toggle('hidden', !v);
+}
+function toggleSortSeverity(v){
+  AppState.prefs.sortBySeverity = !!v;
+  renderDashboard();
+}
+
+/* ============================================================
+   LOAD PREFS
+   ============================================================ */
+function loadPrefs(){
+  var theme = store.get(CFG.THEME_KEY) || CFG.DEFAULT_THEME;
+  var size  = store.get(CFG.SIZE_KEY)  || CFG.DEFAULT_SIZE;
+  var lang  = store.get(CFG.LANG_KEY)  || CFG.DEFAULT_LANG;
+  var disp  = {};
+  try { disp = JSON.parse(store.get(CFG.DISPLAY_KEY) || '{}'); } catch(e){}
+
+  AppState.prefs.theme = theme;
+  AppState.prefs.size  = size;
+  AppState.prefs.lang  = lang;
+  AppState.prefs.stickyBar = disp.stickyBar !== false;
+  AppState.prefs.sortBySeverity = disp.sortBySeverity !== false;
+
+  setAppTheme(theme);
+  changeScreenSize(size);
+  changePageLanguage(lang);
+  $('appThemeSelect').value = theme;
+  $('pageLangSelect').value = lang;
+  $('screenSizeSelect').value = size;
+  $('setStickyBar').checked = AppState.prefs.stickyBar;
+  $('setSortBySeverity').checked = AppState.prefs.sortBySeverity;
+  toggleStickyBar(AppState.prefs.stickyBar);
+
+  hideSettingsActions();
+  hideSettingsResetButton();
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function escapeHtml(text){
+  return String(text == null ? '' : text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+function formatAmount(val){
+  return Number(val || 0).toLocaleString('en-IN');
+}
+
+/* ============================================================
+   JSON EXTRACTION — v2.0 shapes only
+   ============================================================ */
+function extractVehicleRecords(parsed){
+  if(parsed == null) return [];
+  if(Array.isArray(parsed)){
+    return parsed.filter(function(x){
+      return x && typeof x === 'object' && looksLikeVehicle(x);
+    });
+  }
+  if(parsed && Array.isArray(parsed.records)){
+    return parsed.records.filter(function(x){
+      return x && typeof x === 'object' && looksLikeVehicle(x);
+    });
+  }
+  if(parsed && typeof parsed === 'object' && looksLikeVehicle(parsed)){
+    return [parsed];
+  }
+  return [];
+}
+
+function looksLikeVehicle(obj){
+  return (
+    obj.vName !== undefined ||
+    obj.vNumber !== undefined ||
+    obj.vRcStatus !== undefined ||
+    Array.isArray(obj.entries) ||
+    Array.isArray(obj.purchasePayments) ||
+    Array.isArray(obj.sellingPayments)
+  );
+}
+
+/* Build a monitor record — captures ALL v2.0 structured fields */
+function buildMonitorRecord(car, today){
+  var isRcPending = (car.vRcStatus === 'Pending' || car.vRcStatus === 'In Progress');
+  var dueExpenses = [];
+  var cardSeverity = 'blue';
+  var hasOverdue = false;
+  var hasNear = false;
+
+  (car.entries || []).forEach(function(e){
+    var dueDateActive = e.dueDate && (e.hasDue !== false);
+    if(!dueDateActive) return;
+
+    var dueDate = new Date(e.dueDate + 'T00:00:00');
+    var diffDays = Math.ceil((dueDate - today) / 86400000);
+    var statusLabel = '';
+    var statusClass = 'text-sky';
+
+    if(diffDays < 0){
+      statusLabel = t('overdueBy') + ' ' + Math.abs(diffDays) + t('daysShort');
+      statusClass = 'text-red';
+      cardSeverity = 'red';
+      hasOverdue = true;
+    } else if(diffDays === 0){
+      statusLabel = t('dueToday');
+      statusClass = 'text-amber';
+      if(cardSeverity !== 'red') cardSeverity = 'yellow';
+      hasNear = true;
+    } else if(diffDays <= 3){
+      statusLabel = diffDays + t('daysLeft');
+      statusClass = 'text-amber';
+      if(cardSeverity !== 'red') cardSeverity = 'yellow';
+      hasNear = true;
+    } else {
+      statusLabel = diffDays + t('daysLeft');
+      statusClass = 'text-sky';
+    }
+
+    dueExpenses.push({
+      type: e.type,
+      desc: e.description || '-',
+      amount: e.amount || 0,
+      dueDate: e.dueDate,
+      statusLabel: statusLabel,
+      statusClass: statusClass,
+      notes: e.notes || '',
+      diffDays: diffDays
+    });
+  });
+
+  if(!isRcPending && dueExpenses.length === 0) return null;
+
+  /* v2.0 structured fields */
+  var seller = car.seller || {};
+  var buyer  = car.buyer  || {};
+  var business = car.business || {};
+  var customFields = (Array.isArray(car.customFields) ? car.customFields : []).filter(function(cf){
+    return (cf.label || '').trim() || (cf.value || '').trim();
+  });
+
+  return {
+    car: car,
+    seller: seller,
+    buyer: buyer,
+    business: business,
+    customFields: customFields,
+    isRcPending: isRcPending,
+    dueExpenses: dueExpenses,
+    cardSeverity: cardSeverity,
+    hasOverdue: hasOverdue,
+    hasNear: hasNear
+  };
+}
+
+/* ============================================================
+   PARSE & LOAD
+   ============================================================ */
+async function loadFiles(event){
+  var files = Array.from(event.target.files);
+  if(files.length === 0) return;
+
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  var newRecords = [];
+  var invalid = 0;
+
+  for(var i = 0; i < files.length; i++){
+    var file = files[i];
+    try {
+      var content = await file.text();
+      var trimmed = String(content || '').trim();
+      if(!trimmed) { invalid++; continue; }
+
+      var parsed;
+      try { parsed = JSON.parse(trimmed); }
+      catch(jsonErr){
+        console.error('Bad JSON in', file.name, jsonErr);
+        invalid++;
+        continue;
+      }
+
+      var cars = extractVehicleRecords(parsed);
+      if(cars.length === 0){
+        console.warn('No vehicle records found in', file.name);
+        invalid++;
+        continue;
+      }
+
+      cars.forEach(function(car){
+        try {
+          var built = buildMonitorRecord(car, today);
+          if(built) newRecords.push(built);
+        } catch(buildErr){
+          console.error('Skipped invalid record in', file.name, buildErr);
+          invalid++;
+        }
+      });
+    } catch(err){
+      console.error('Skipped invalid file:', file.name, err);
+      invalid++;
+    }
+  }
+
+  event.target.value = '';
+
+  if(newRecords.length === 0){
+    toastT('toastNoValid', 'warn');
+    return;
+  }
+
+  AppState.records = newRecords;
+  recomputeCounts();
+  renderDashboard();
+  toastT('toastImported', 'ok');
+}
+
+function clearAllRecords(){
+  if(AppState.records.length === 0){ toastT('toastCleared','warn'); return; }
+  AppState.records = [];
+  AppState.filter = 'all';
+  recomputeCounts();
+  renderDashboard();
+  toastT('toastCleared', 'warn');
+}
+
+function recomputeCounts(){
+  var o = 0, n = 0, r = 0;
+  AppState.records.forEach(function(rec){
+    if(rec.isRcPending) r++;
+    rec.dueExpenses.forEach(function(e){
+      if(e.diffDays < 0) o++;
+      else if(e.diffDays <= 3) n++;
+    });
+  });
+  AppState.overdueCount = o;
+  AppState.nearDueCount = n;
+  AppState.rcCount = r;
+}
+
+/* ============================================================
+   FILTER
+   ============================================================ */
+function setFilter(filter){
+  AppState.filter = filter || 'all';
+  document.querySelectorAll('#filterChips .chip-btn').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-filter') === AppState.filter);
+  });
+  document.querySelectorAll('.summary-stat').forEach(function(s){
+    s.classList.toggle('active', s.getAttribute('data-filter') === AppState.filter);
+  });
+  renderDashboard();
+  if(filter !== 'all') toastT('toastFilter', '');
+}
+
+function recordMatchesFilter(rec, filter){
+  if(filter === 'all') return true;
+  if(filter === 'overdue') return rec.hasOverdue;
+  if(filter === 'near') return rec.hasNear;
+  if(filter === 'rc') return rec.isRcPending;
+  return true;
+}
+
+/* ============================================================
+   RENDER — v2.0 enriched meta card
+   ============================================================ */
+function renderDashboard(){
+  var summaryCard = $('summaryCard');
+  var container = $('resultsContainer');
+  var stickyBar = $('stickyTotalBar');
+
+  var hasRecords = AppState.records.length > 0;
+  summaryCard.style.display = hasRecords ? 'block' : 'none';
+  if(stickyBar) stickyBar.classList.toggle('hidden', !AppState.prefs.stickyBar || !hasRecords);
+
+  $('statOverdue').textContent = AppState.overdueCount;
+  $('statNearDue').textContent = AppState.nearDueCount;
+  $('statRcPend').textContent  = AppState.rcCount;
+
+  $('stOverdue').textContent = AppState.overdueCount;
+  $('stNear').textContent = AppState.nearDueCount;
+  $('stRc').textContent = AppState.rcCount;
+  $('stVehicles').textContent = AppState.records.length;
+  var filterLabel = { all: t('chipAll'), overdue: t('chipOverdue'), near: t('chipNear'), rc: t('chipRc') };
+  $('stFilter').textContent = filterLabel[AppState.filter] || t('chipAll');
+
+  container.innerHTML = '';
+
+  if(!hasRecords){
+    container.innerHTML = '<div class="empty-state">' + escapeHtml(t('emptyState')) + '</div>';
+    return;
+  }
+
+  var filtered = AppState.records.filter(function(rec){
+    return recordMatchesFilter(rec, AppState.filter);
+  });
+
+  if(filtered.length === 0){
+    container.innerHTML = '<div class="empty-state">' + escapeHtml(t('noRecordsForFilter')) + '</div>';
+    return;
+  }
+
+  if(AppState.prefs.sortBySeverity){
+    var order = { red: 1, yellow: 2, blue: 3 };
+    filtered.sort(function(a, b){
+      return (order[a.cardSeverity] || 3) - (order[b.cardSeverity] || 3);
+    });
+  }
+
+  filtered.forEach(function(item){
+    var c = item.car;
+
+    var sellerName = (item.seller.name || '').trim() || '-';
+    var sellerMobile = (item.seller.mobile || '').trim();
+    var buyerName = (item.buyer.name || '').trim() || '-';
+    var buyerMobile = (item.buyer.mobile || '').trim();
+    var bizName = (item.business.name || '').trim();
+    var signatoryName = (item.business.signatoryName || '').trim();
+
+    var card = document.createElement('div');
+    card.className = 'due-card alert-' + item.cardSeverity;
+
+    var badges = [];
+    if(item.isRcPending){
+      badges.push('<span class="badge badge-red">RC ' + escapeHtml(c.vRcStatus) + '</span>');
+    } else if(c.vRcStatus === 'Completed'){
+      badges.push('<span class="badge badge-green">' + escapeHtml(c.vRcStatus) + '</span>');
+    } else {
+      badges.push('<span class="badge badge-slate">' + escapeHtml(c.vRcStatus || 'Not Sold') + '</span>');
+    }
+    if(bizName){
+      badges.push('<span class="badge badge-business">' + escapeHtml(bizName) + '</span>');
+    }
+
+    /* Meta cells — always 4 core + optional Business / Signatory */
+    var metaCells = [];
+    metaCells.push('<div><span class="meta-label">' + escapeHtml(t('metaOdometer')) + '</span><span class="meta-val">' + (c.vOdo ? escapeHtml(String(c.vOdo)) + ' KM' : '-') + '</span></div>');
+    metaCells.push('<div><span class="meta-label">' + escapeHtml(t('metaSpecs')) + '</span><span class="meta-val">' + escapeHtml(c.vFuel || '-') + ' / ' + escapeHtml(c.vTrans || '-') + '</span></div>');
+    metaCells.push(
+      '<div><span class="meta-label">' + escapeHtml(t('metaSeller')) + '</span>'
+      + '<span class="meta-val">' + escapeHtml(sellerName)
+      + (sellerMobile ? '<span class="meta-sub">☎ ' + escapeHtml(sellerMobile) + '</span>' : '')
+      + '</span></div>'
+    );
+    metaCells.push(
+      '<div><span class="meta-label">' + escapeHtml(t('metaBuyer')) + '</span>'
+      + '<span class="meta-val">' + escapeHtml(buyerName)
+      + (buyerMobile ? '<span class="meta-sub">☎ ' + escapeHtml(buyerMobile) + '</span>' : '')
+      + '</span></div>'
+    );
+    if(bizName){
+      metaCells.push('<div><span class="meta-label">' + escapeHtml(t('metaBusiness')) + '</span><span class="meta-val">' + escapeHtml(bizName) + '</span></div>');
+    }
+    if(signatoryName){
+      metaCells.push('<div><span class="meta-label">' + escapeHtml(t('metaSignatory')) + '</span><span class="meta-val">' + escapeHtml(signatoryName) + '</span></div>');
+    }
+
+    /* Custom fields block */
+    var cfHtml = '';
+    if(item.customFields.length > 0){
+      var cfItems = item.customFields.map(function(cf){
+        var l = (cf.label || '').trim();
+        var v = (cf.value || '').trim();
+        if(l && v) return '<span class="cf-item"><span class="cf-label">' + escapeHtml(l) + ':</span> <span class="cf-val">' + escapeHtml(v) + '</span></span>';
+        if(l) return '<span class="cf-item"><span class="cf-label">' + escapeHtml(l) + '</span></span>';
+        return '<span class="cf-item"><span class="cf-val">' + escapeHtml(v) + '</span></span>';
+      }).join('');
+      cfHtml = '<div class="cf-block">' + cfItems + '</div>';
+    }
+
+    /* Dues list */
+    var duesListHtml = '';
+    if(item.dueExpenses.length > 0){
+      duesListHtml = '<div class="dues-list">' + item.dueExpenses.map(function(e){
+        return ''
+          + '<div class="due-item">'
+          +   '<div class="due-item-row">'
+          +     '<span class="due-type-badge ' + (e.type === 'Income' ? 'due-type-income' : 'due-type-expense') + '">' + escapeHtml(e.type) + '</span>'
+          +     '<div class="due-amount">' + formatAmount(e.amount) + '</div>'
+          +   '</div>'
+          +   '<div class="due-desc-line">' + escapeHtml(e.desc) + '</div>'
+          +   (e.notes ? '<div class="due-notes-line">' + escapeHtml(e.notes) + '</div>' : '')
+          +   '<div class="due-item-row" style="margin-top:2px;">'
+          +     '<div class="due-date-line">' + escapeHtml(t('duePrefix')) + '<span class="due-date-val">' + escapeHtml(e.dueDate) + '</span></div>'
+          +     '<div class="due-status ' + e.statusClass + '">' + escapeHtml(e.statusLabel) + '</div>'
+          +   '</div>'
+          + '</div>';
+      }).join('') + '</div>';
+    } else {
+      duesListHtml = '<div style="font-size:.75rem;color:var(--text-dim);margin-top:4px;">' + escapeHtml(t('noUpcoming')) + '</div>';
+    }
+
+    card.innerHTML = ''
+      + '<div class="vehicle-header">'
+      +   '<div>'
+      +     '<div class="vehicle-name">' + escapeHtml(c.vName || t('vehicle')) + ' (' + escapeHtml(c.vNumber || t('noNumber')) + ')</div>'
+      +     '<div class="vehicle-sub">' + escapeHtml(c.vModel || '-') + ' &bull; ' + escapeHtml(t('regPrefix')) + ' ' + escapeHtml(c.vRegDate || '-') + '</div>'
+      +   '</div>'
+      +   '<div>' + badges.join(' ') + '</div>'
+      + '</div>'
+      + '<div class="meta-grid">' + metaCells.join('') + '</div>'
+      + cfHtml
+      + duesListHtml;
+
+    container.appendChild(card);
+  });
+}
+
+/* ============================================================
+   KEYBOARD
+   ============================================================ */
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeSettingsPanel();
+});
+
+document.addEventListener('wheel', function(e){
+  if(e.target instanceof HTMLInputElement && e.target.type === 'number') e.target.blur();
+}, { passive: true });
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+window.addEventListener('DOMContentLoaded', function(){
+  loadPrefs();
+  renderDashboard();
+});
+</script>
+</body>
+</html>

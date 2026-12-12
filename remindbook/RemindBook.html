@@ -1,0 +1,3353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RemindBook — Cards &amp; Smart Reminders</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ea580c%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23facc15%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22translate%286.4%206.4%29%20scale%28.8%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%2044V28a14%2014%200%200%201%2028%200v16l5%204H13zM27%2054h10%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+/* ================= NEUMORPHISM THEME TOKENS ================= */
+:root{
+  /* Light Neumorphism (Default) */
+  --bg-page:#e6ecf5;
+  --card-bg:#e6ecf5;
+  --inner-card:#e6ecf5;
+  --elevated-bg:#e6ecf5;
+  --input-bg:#e6ecf5;
+  --btn-secondary-bg:#e6ecf5;
+  --canvas-stage:#dce3ee;
+
+  --neu-out:9px 9px 18px #c3ccd9,-9px -9px 18px #ffffff;
+  --neu-out-sm:4px 4px 9px #c3ccd9,-4px -4px 9px #ffffff;
+  --neu-in:inset 4px 4px 9px #c3ccd9,inset -4px -4px 9px #ffffff;
+  --neu-in-sm:inset 2px 2px 5px #c3ccd9,inset -2px -2px 5px #ffffff;
+
+  --border-color:rgba(255,255,255,0.45);
+  --border-strong:rgba(15,23,42,0.12);
+  --border-dashed:rgba(15,23,42,0.18);
+
+  --text-page:#1e293b;
+  --text-muted:#475569;
+  --text-sub:#64748b;
+  --accent:#0284c7;
+  --accent-2:#4f46e5;
+  --accent-glow:rgba(2,132,199,0.22);
+  --accent-text:#ffffff;
+  --success:#16a34a;
+  --danger:#dc2626;
+
+  /* Semantic Aliases */
+  --bg:var(--bg-page);
+  --card:var(--card-bg);
+  --inner:var(--inner-card);
+  --ink:var(--text-page);
+  --muted:var(--text-muted);
+  --faint:var(--text-sub);
+  --line:var(--border-color);
+  --line-strong:var(--border-strong);
+  --accent-soft:rgba(2,132,199,0.12);
+  --give:var(--danger);
+  --give-soft:rgba(220,38,38,0.11);
+  --give-line:rgba(220,38,38,0.28);
+  --get:var(--success);
+  --get-soft:rgba(22,163,74,0.11);
+  --get-line:rgba(22,163,74,0.28);
+  --warn:#d97706;
+  --warn-soft:rgba(217,119,6,0.12);
+  --warn-line:rgba(217,119,6,0.30);
+  --shadow:var(--neu-out);
+  --shadow-sm:var(--neu-out-sm);
+}
+
+body.dark{
+  /* Dark Neumorphism */
+  --bg-page:#1b1f27;
+  --card-bg:#1b1f27;
+  --inner-card:#1b1f27;
+  --elevated-bg:#1b1f27;
+  --input-bg:#1b1f27;
+  --btn-secondary-bg:#1b1f27;
+  --canvas-stage:#15181f;
+
+  --neu-out:9px 9px 18px #111419,-9px -9px 18px #252a35;
+  --neu-out-sm:4px 4px 9px #111419,-4px -4px 9px #252a35;
+  --neu-in:inset 4px 4px 9px #111419,inset -4px -4px 9px #252a35;
+  --neu-in-sm:inset 2px 2px 5px #111419,inset -2px -2px 5px #252a35;
+
+  --border-color:rgba(255,255,255,0.04);
+  --border-strong:rgba(255,255,255,0.09);
+  --border-dashed:rgba(255,255,255,0.14);
+
+  --text-page:#f1f5f9;
+  --text-muted:#94a3b8;
+  --text-sub:#64748b;
+  --accent:#38bdf8;
+  --accent-2:#818cf8;
+  --accent-glow:rgba(56,189,248,0.25);
+  --accent-text:#030712;
+  --success:#4ade80;
+  --danger:#f87171;
+
+  /* Semantic Aliases */
+  --accent-soft:rgba(56,189,248,0.14);
+  --give-soft:rgba(248,113,113,0.13);
+  --give-line:rgba(248,113,113,0.32);
+  --get-soft:rgba(74,222,128,0.12);
+  --get-line:rgba(74,222,128,0.30);
+  --warn:#fbbf24;
+  --warn-soft:rgba(251,191,36,0.13);
+  --warn-line:rgba(251,191,36,0.32);
+}
+
+body{
+  font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg-page);
+  color:var(--text-page);
+  padding:16px;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .25s ease,color .25s ease;
+}
+@media(min-width:768px){body{padding:28px;display:flex;justify-content:center;align-items:flex-start}}
+.app{width:100%;max-width:1020px}
+
+#fileStateBorder{position:fixed;inset:0;pointer-events:none;z-index:9997;border-left:5px solid transparent;border-right:5px solid transparent;transition:border-color .35s}
+body.file-unsaved #fileStateBorder{border-color:var(--danger)}
+body.file-saved #fileStateBorder{border-color:var(--success)}
+
+/* ================= HEADER ================= */
+.top-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.brand{min-width:0;flex:1}
+.brand h1{font-size:1.55rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--text-page)}
+.brand h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.brand .by{font-size:.72rem;color:var(--text-muted);font-weight:600;margin-top:5px}
+.brand .by em{font-style:normal;color:var(--accent);font-weight:800}
+.head-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.icon-btn{
+  background:var(--btn-secondary-bg);border:1px solid var(--border-color);color:var(--text-muted);
+  width:38px;height:38px;border-radius:11px;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;transition:all .15s ease;font-family:inherit;font-size:.95rem;
+  flex-shrink:0;box-shadow:var(--neu-out-sm);
+}
+.icon-btn:hover{color:var(--accent);transform:translateY(-1px)}
+.icon-btn:active{box-shadow:var(--neu-in-sm);transform:scale(0.97)}
+.icon-btn.danger:hover{color:var(--give)}
+.icon-btn svg{display:block}
+
+/* ================= CARD BAR ================= */
+.book-bar{display:flex;gap:10px;align-items:center;margin-bottom:16px;position:relative}
+.book-scroll{
+  display:flex;gap:10px;overflow-x:auto;flex:1;min-width:0;
+  padding:8px 6px 10px;margin:-8px -6px -10px;
+  scrollbar-width:thin;
+}
+.book-scroll::-webkit-scrollbar{height:5px}
+.book-scroll::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:9px}
+.book-chip{
+  display:flex;align-items:center;gap:10px;flex-shrink:0;
+  background:var(--card-bg);border:1px solid var(--border-color);border-radius:14px;
+  padding:8px 14px 8px 9px;cursor:pointer;font-family:inherit;
+  transition:all .15s ease;box-shadow:var(--neu-out-sm);text-align:left;
+}
+.book-chip:hover{transform:translateY(-1px)}
+.book-chip:hover .book-name{color:var(--accent)}
+.book-chip:active{box-shadow:var(--neu-in-sm);transform:scale(0.97)}
+.book-chip.active{
+  box-shadow:var(--neu-in);
+  border-color:var(--accent);
+}
+.book-avatar{
+  width:32px;height:32px;border-radius:10px;flex:0 0 32px;display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  letter-spacing:-.02em;box-shadow:var(--neu-out-sm);
+}
+.book-chip.active .book-avatar{background:linear-gradient(135deg,var(--accent-2),var(--accent))}
+.book-meta{display:flex;flex-direction:column;gap:1px;min-width:0}
+.book-name{font-size:.8rem;font-weight:800;color:var(--text-page);white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis;transition:color .15s}
+.book-amt{font-size:.66rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--text-muted)}
+.book-amt.ok{color:var(--get)}
+.book-amt.warn{color:var(--warn)}
+.book-amt.over{color:var(--give)}
+.book-amt.zero{color:var(--text-sub)}
+.book-due-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-left:5px;vertical-align:middle}
+.icon-btn.active{box-shadow:var(--neu-in-sm);color:var(--accent);border-color:var(--accent)}
+.book-chip.dragging{opacity:.45;transform:scale(.97)}
+.book-chip.drag-over{border-color:var(--accent);border-style:dashed;box-shadow:var(--neu-in-sm)}
+
+.quick-move-bar{
+  display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:var(--card-bg);border:1px solid var(--accent);border-radius:16px;
+  padding:10px 14px;margin:2px 0 16px;box-shadow:var(--neu-out-sm);
+}
+.quick-move-bar.show{display:flex}
+.qm-label{font-size:.75rem;font-weight:700;color:var(--text-muted)}
+.qm-label b{color:var(--text-page);font-weight:800}
+.qm-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qm-btn{
+  height:32px;padding:0 11px;border-radius:10px;border:1px solid var(--border-color);
+  background:var(--btn-secondary-bg);color:var(--text-page);font-family:inherit;font-size:.72rem;font-weight:800;
+  cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all .15s ease;
+  box-shadow:var(--neu-out-sm);
+}
+.qm-btn:hover:not(:disabled){color:var(--accent);transform:translateY(-1px)}
+.qm-btn:active:not(:disabled){box-shadow:var(--neu-in-sm);transform:scale(0.97)}
+.qm-btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.qm-btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent}
+
+.order-hint{font-size:.73rem;color:var(--text-muted);margin-bottom:12px;font-weight:600}
+.order-list{display:flex;flex-direction:column;gap:10px}
+.order-row{
+  display:flex;align-items:center;gap:10px;background:var(--inner-card);
+  border:1px solid var(--border-color);border-radius:14px;padding:10px 12px;
+  box-shadow:var(--neu-in-sm);transition:border-color .15s;
+}
+.order-row.is-active{border-color:var(--accent)}
+.order-row.dragging{opacity:.45}
+.order-row.drag-over{border-color:var(--accent);border-style:dashed}
+.drag-grip{cursor:grab;color:var(--text-sub);font-weight:800;font-size:1rem;padding:0 4px;user-select:none}
+.drag-grip:active{cursor:grabbing}
+.order-pos{
+  font-size:.66rem;font-weight:800;color:var(--accent);background:var(--card-bg);
+  border:1px solid var(--border-color);border-radius:8px;padding:3px 8px;min-width:30px;text-align:center;
+  box-shadow:var(--neu-out-sm);
+}
+.order-info{flex:1;min-width:0}
+.order-name{font-size:.82rem;font-weight:800;color:var(--text-page);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.order-sub{font-size:.66rem;color:var(--text-muted);font-weight:600}
+.order-actions{display:flex;gap:8px;flex-shrink:0}
+.mv-btn{
+  width:30px;height:30px;border-radius:9px;border:1px solid var(--border-color);
+  background:var(--btn-secondary-bg);color:var(--text-page);font-size:.76rem;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;transition:all .14s;font-family:inherit;
+  box-shadow:var(--neu-out-sm);
+}
+.mv-btn:hover:not(:disabled){color:var(--accent);transform:translateY(-1px)}
+.mv-btn:active:not(:disabled){box-shadow:var(--neu-in-sm);transform:scale(0.97)}
+.mv-btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+
+.book-settings-wrap{position:relative;flex-shrink:0}
+#bookSettingsBtn svg{transition:transform .28s ease}
+#bookSettingsBtn.is-open svg{transform:rotate(60deg)}
+.book-bubble{
+  position:absolute;top:calc(100% + 12px);right:0;z-index:1000;
+  background:var(--card-bg);border:1px solid var(--border-color);border-radius:20px;
+  padding:10px;box-shadow:var(--neu-out);
+  display:flex;align-items:center;gap:8px;
+  opacity:0;visibility:hidden;transform:translateY(-8px) scale(.92);
+  transform-origin:top right;
+  transition:opacity .2s cubic-bezier(.16,1,.3,1),transform .22s cubic-bezier(.16,1,.3,1),visibility .2s;
+}
+.book-bubble.show{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.book-bubble::before,.book-bubble::after{
+  content:'';position:absolute;right:12px;width:0;height:0;border-style:solid;
+}
+.book-bubble::before{
+  top:-9px;border-width:0 8px 9px 8px;
+  border-color:transparent transparent var(--border-strong) transparent;
+}
+.book-bubble::after{
+  top:-7px;border-width:0 8px 8px 8px;
+  border-color:transparent transparent var(--card-bg) transparent;
+}
+.bubble-btn{
+  background:var(--btn-secondary-bg);border:1px solid var(--border-color);color:var(--text-page);
+  border-radius:12px;padding:8px 10px;min-width:60px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  font-family:inherit;font-size:.63rem;font-weight:800;white-space:nowrap;
+  box-shadow:var(--neu-out-sm);transition:all .15s ease;
+}
+.bubble-btn svg{width:16px;height:16px;display:block}
+.bubble-btn:hover{color:var(--accent);transform:translateY(-1px)}
+.bubble-btn:active{box-shadow:var(--neu-in-sm);transform:scale(0.97)}
+.bubble-btn.active{box-shadow:var(--neu-in-sm);color:var(--accent);border-color:var(--accent)}
+.bubble-btn.danger{color:var(--give)}
+.bubble-btn.danger:hover{color:var(--give)}
+.bubble-sep{width:1px;height:34px;background:var(--border-strong);margin:0 2px;flex-shrink:0}
+@media(max-width:520px){
+  .book-bar{gap:6px}
+  .book-bar .icon-btn{width:34px;height:34px;border-radius:10px}
+  .book-bubble::before,.book-bubble::after{right:8px}
+  .book-bubble{flex-wrap:wrap;max-width:calc(100vw - 28px);justify-content:center}
+  .bubble-sep{display:none}
+  .bubble-btn{min-width:56px;padding:7px 8px}
+}
+
+/* ================= STATS ================= */
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:760px){.stat-strip{grid-template-columns:repeat(2,1fr)}}
+.stat{
+  background:var(--card-bg);border:1px solid var(--border-color);border-radius:18px;
+  padding:14px 16px;box-shadow:var(--neu-out-sm);position:relative;overflow:hidden;
+}
+.stat::after{content:'';position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:var(--border-strong)}
+.stat.give::after{background:var(--give)}
+.stat.get::after{background:var(--get)}
+.stat.warn::after{background:var(--warn)}
+.stat.net::after{background:var(--accent)}
+.stat .k{
+  font-size:.64rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text-muted);display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;
+}
+.stat .k small{font-size:.54rem;font-weight:700;letter-spacing:.02em;text-transform:none;color:var(--text-sub)}
+.stat .v{font-size:1.25rem;font-weight:800;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums;color:var(--text-page)}
+.stat .v.give{color:var(--give)}
+.stat .v.get{color:var(--get)}
+.stat .v.warn{color:var(--warn)}
+.stat .v small{font-size:.6rem;font-weight:700;color:var(--text-sub);letter-spacing:0;margin-left:3px}
+
+/* ================= TOOLBAR ================= */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tool-btn{
+  flex:1;min-width:70px;display:flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--btn-secondary-bg);border:1px solid var(--border-color);color:var(--text-page);
+  padding:10px 12px;border-radius:12px;font-size:.75rem;font-weight:700;cursor:pointer;
+  transition:all .15s ease;font-family:inherit;box-shadow:var(--neu-out-sm);
+}
+.tool-btn:hover{color:var(--accent);transform:translateY(-1px)}
+.tool-btn:active{box-shadow:var(--neu-in-sm);transform:scale(0.97)}
+.tool-btn.danger{color:var(--give)}
+.tool-btn.danger:hover{color:var(--give)}
+
+/* ================= PANELS ================= */
+.panel{background:var(--card-bg);border:1px solid var(--border-color);border-radius:20px;margin-bottom:16px;overflow:hidden;box-shadow:var(--neu-out-sm)}
+.panel-head{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:13px 18px;border-bottom:1px solid var(--border-strong);
+  font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);
+  cursor:pointer;user-select:none;transition:background .15s,color .15s,border-color .15s;flex-wrap:nowrap;
+}
+.panel-head:hover{color:var(--text-page)}
+.panel-head .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:middle;background:var(--accent);flex:0 0 auto}
+.panel-head .hint{font-weight:600;letter-spacing:0;text-transform:none;font-size:.68rem;color:var(--text-sub)}
+.panel-head > span:first-child:not(.head-left){
+  min-width:0;flex:1 1 auto;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.panel-head .head-left{display:flex;align-items:center;min-width:0;flex:1 1 auto}
+.panel-head .head-left .head-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.panel-head .head-left .count-bubble{flex:0 0 auto}
+.panel-head .head-right{flex:0 0 auto;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.panel-head .chev{font-size:.66rem;color:var(--text-sub);line-height:1}
+.panel-body{padding:16px}
+.panel-body[hidden]{display:none}
+.panel-body.nopad{padding:0}
+
+/* Reminder panel header alert states */
+.panel-head.due-head-warn{background:var(--warn-soft);color:var(--warn);border-bottom-color:var(--warn-line)}
+.panel-head.due-head-warn .dot{background:var(--warn)!important}
+.panel-head.due-head-warn .hint{color:var(--warn)!important;font-weight:700}
+
+.panel-head.due-head-error{background:var(--give-soft);color:var(--give);border-bottom-color:var(--give-line)}
+.panel-head.due-head-error .dot{background:var(--give)!important}
+.panel-head.due-head-error .hint{color:var(--give)!important;font-weight:700}
+
+.panel-head.due-head-syncing{background:var(--accent-soft);color:var(--accent);border-bottom-color:var(--accent)}
+.panel-head.due-head-syncing .dot{background:var(--accent)!important;animation:pulseDot 1s infinite}
+.panel-head.due-head-syncing .hint{display:inline-flex!important;align-items:center;gap:6px;color:var(--accent)!important;font-weight:800;font-size:.62rem}
+.panel-head.due-head-syncing .hint::before{
+  content:'';width:10px;height:10px;border-radius:50%;
+  border:2px solid var(--accent);border-top-color:transparent;
+  animation:spin360 .7s linear infinite;flex-shrink:0;
+}
+
+.count-bubble{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:24px;height:20px;padding:0 8px;margin-left:8px;
+  background:var(--inner-card);color:var(--accent);box-shadow:var(--neu-in-sm);
+  border-radius:99px;font-size:.64rem;font-weight:800;
+  letter-spacing:0;text-transform:none;vertical-align:middle;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ================= FORMS ================= */
+label{display:block;font-size:.58rem;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;font-weight:800;letter-spacing:.09em}
+label .opt{text-transform:none;letter-spacing:0;font-weight:600;color:var(--text-sub);font-size:.62rem;margin-left:4px}
+input,select,textarea{
+  width:100%;background:var(--input-bg);border:none;color:var(--text-page);
+  padding:9px 12px;border-radius:10px;outline:none;font-size:.85rem;height:40px;
+  font-weight:600;font-family:inherit;box-shadow:var(--neu-in-sm);
+  transition:box-shadow .15s ease;
+}
+input[type="checkbox"]{
+  width:17px!important;min-width:17px!important;max-width:17px!important;
+  height:17px!important;min-height:17px!important;max-height:17px!important;
+  accent-color:var(--accent);cursor:pointer;margin:0!important;padding:0!important;flex-shrink:0;
+  box-shadow:none!important;
+}
+textarea{height:auto;min-height:64px;resize:vertical;line-height:1.4}
+input:focus,select:focus,textarea:focus{box-shadow:var(--neu-in-sm),0 0 0 2px var(--accent-glow)}
+input::placeholder,textarea::placeholder{color:var(--text-sub);font-weight:600}
+select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round'><polyline points='6 9 12 15 18 9'/></svg>");background-repeat:no-repeat;background-position:right 10px center;background-size:12px;padding-right:30px}
+.form-group{margin-bottom:12px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid-2{grid-template-columns:1fr}}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border:none;height:42px;
+  border-radius:12px;font-weight:800;cursor:pointer;padding:0 18px;transition:all .15s ease;
+  font-family:inherit;font-size:.84rem;letter-spacing:.01em;
+  box-shadow:var(--neu-out-sm);display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn-primary:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn-primary:active{transform:scale(0.97)}
+.btn-secondary{
+  background:var(--btn-secondary-bg);color:var(--text-page);border:1px solid var(--border-color);height:40px;
+  border-radius:11px;font-weight:700;cursor:pointer;padding:0 14px;transition:all .15s ease;
+  font-family:inherit;font-size:.8rem;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  box-shadow:var(--neu-out-sm);
+}
+.btn-secondary:hover{color:var(--accent);transform:translateY(-1px)}
+.btn-secondary:active{box-shadow:var(--neu-in-sm);transform:scale(0.97)}
+.btn-dashed{
+  background:var(--btn-secondary-bg);color:var(--accent);border:1px dashed var(--border-dashed);padding:10px 14px;
+  border-radius:12px;font-weight:700;font-size:.8rem;cursor:pointer;width:100%;margin-top:4px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;
+  box-shadow:var(--neu-out-sm);transition:all .15s ease;
+}
+.btn-dashed:hover{transform:translateY(-1px);border-color:var(--accent)}
+.btn-dashed:active{box-shadow:var(--neu-in-sm);transform:scale(0.98)}
+
+.custom-field-card{
+  background:var(--inner-card);border:1px solid var(--border-color);
+  padding:12px;border-radius:14px;margin-bottom:10px;position:relative;
+  box-shadow:var(--neu-in-sm);
+}
+.remove-btn{
+  position:absolute;top:10px;right:10px;background:var(--btn-secondary-bg);border:1px solid var(--border-color);
+  color:var(--danger);border-radius:8px;width:26px;height:26px;cursor:pointer;font-size:.9rem;font-weight:800;
+  line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:var(--neu-out-sm);transition:all .15s;
+}
+.remove-btn:hover{transform:translateY(-1px)}
+.remove-btn:active{box-shadow:var(--neu-in-sm);transform:scale(0.95)}
+.custom-field-grid{display:grid;grid-template-columns:180px 1fr;gap:10px;padding-right:34px;align-items:center}
+@media(max-width:520px){.custom-field-grid{grid-template-columns:1fr}}
+.transient-hint{font-size:.68rem;color:var(--text-muted);margin-top:6px;font-style:italic;line-height:1.4}
+.inline-toggle-label{text-transform:none;color:var(--text-page);display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin:0;font-size:.8rem;font-weight:600;line-height:1.4;user-select:none}
+
+/* ================= HEADER BUTTONS & FILTER BAR ================= */
+.edit-toggle{
+  background:var(--btn-secondary-bg);border:1px solid var(--border-color);color:var(--text-muted);
+  width:30px;height:30px;border-radius:9px;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;padding:0;transition:all .15s;font-family:inherit;
+  flex-shrink:0;position:relative;box-shadow:var(--neu-out-sm);
+}
+.edit-toggle:hover{color:var(--accent);transform:translateY(-1px)}
+.edit-toggle:active{box-shadow:var(--neu-in-sm);transform:scale(0.96)}
+.edit-toggle.cfg-missing{color:var(--give);border-color:var(--give-line)}
+.edit-toggle svg{width:13px;height:13px;display:block}
+.filter-badge-dot{
+  display:none;position:absolute;top:3px;right:3px;width:6px;height:6px;
+  border-radius:50%;background:var(--accent);
+}
+.edit-toggle.cfg-missing .filter-badge-dot{display:block;background:var(--give)}
+
+.rem-toolbar{
+  display:flex;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border-strong);
+  background:var(--inner-card);flex-wrap:wrap;align-items:center;
+}
+.rem-toolbar input[type="text"]{flex:1;min-width:160px;height:38px;font-size:.82rem;padding:6px 12px;border-radius:10px}
+.filter-clear{
+  background:var(--btn-secondary-bg);border:1px solid var(--border-color);color:var(--text-muted);
+  width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;padding:0;transition:all .15s;flex-shrink:0;font-family:inherit;
+  box-shadow:var(--neu-out-sm);
+}
+.filter-clear:hover{color:var(--give);transform:translateY(-1px)}
+.filter-clear:active{box-shadow:var(--neu-in-sm);transform:scale(0.96)}
+.filter-clear svg{width:12px;height:12px;display:block}
+
+/* ================= REMINDER ITEM CARDS ================= */
+.rem-common-box{
+  padding:16px;
+  border-bottom:1px solid var(--border-strong);
+  background:var(--card-bg);
+}
+.rem-list{padding:16px;display:flex;flex-direction:column;gap:14px}
+.rem-add-footer{padding:0 16px 16px}
+.rem-card{
+  background:var(--inner-card);border:1px solid var(--border-color);border-radius:16px;
+  padding:14px 16px;box-shadow:var(--neu-out-sm);transition:all .18s ease;
+}
+.rem-card:hover{transform:translateY(-1px)}
+.rem-card.is-over{border-color:var(--give-line)}
+.rem-card.is-today{border-color:var(--warn-line)}
+.rem-card-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:12px;flex-wrap:wrap;
+}
+.rem-card-head-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1;flex-wrap:wrap}
+.rem-idx{
+  font-size:.64rem;font-weight:800;color:var(--accent);background:var(--inner-card);
+  padding:4px 9px;border-radius:99px;flex-shrink:0;box-shadow:var(--neu-in-sm);
+}
+.due-pill{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;
+  font-size:.64rem;font-weight:800;letter-spacing:.02em;text-transform:none;
+  background:var(--inner-card);color:var(--text-muted);border:1px solid var(--border-color);
+  box-shadow:var(--neu-in-sm);white-space:nowrap;
+}
+.due-pill.due-today{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+.due-pill.due-over{background:var(--give-soft);color:var(--give);border-color:var(--give-line)}
+.due-pill.due-ok{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+
+.rem-card-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.rem-mini-btn{
+  background:var(--btn-secondary-bg);border:1px solid var(--border-color);color:var(--text-muted);
+  height:32px;padding:0 11px;border-radius:10px;cursor:pointer;font-family:inherit;
+  font-size:.7rem;font-weight:800;display:inline-flex;align-items:center;gap:5px;
+  box-shadow:var(--neu-out-sm);transition:all .15s ease;
+}
+.rem-mini-btn:hover{color:var(--accent);transform:translateY(-1px)}
+.rem-mini-btn:active{box-shadow:var(--neu-in-sm);transform:scale(0.97)}
+.rem-mini-btn.active{box-shadow:var(--neu-in-sm);color:var(--accent);border-color:var(--accent)}
+.rem-mini-btn.del:hover{color:var(--give)}
+
+.rem-fields-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin-bottom:10px}
+@media(max-width:680px){.rem-fields-grid{grid-template-columns:1fr}}
+.rem-fields-grid-3{display:grid;grid-template-columns:1fr 1.3fr 210px;gap:12px;align-items:end}
+@media(max-width:760px){.rem-fields-grid-3{grid-template-columns:1fr}}
+
+.due-top-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.due-date-col{flex:1;min-width:170px}
+.due-date-input-row{display:flex;gap:8px;align-items:center}
+.due-track-col{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+.btn-track{
+  height:40px;padding:0 14px;border-radius:11px;border:1px solid var(--border-color);
+  background:var(--btn-secondary-bg);color:var(--accent);font-weight:800;font-size:.78rem;
+  cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;
+  box-shadow:var(--neu-out-sm);transition:all .15s ease;
+}
+.btn-track:hover:not(:disabled){transform:translateY(-1px)}
+.btn-track:active:not(:disabled){box-shadow:var(--neu-in-sm);transform:scale(0.97)}
+.btn-track.active{box-shadow:var(--neu-in-sm);border-color:var(--get);color:var(--get)}
+.btn-track.stop{color:var(--give);padding:0 12px}
+.btn-track.stop:hover:not(:disabled){color:var(--give)}
+.btn-track:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+
+.track-mode-picker{
+  display:none;align-items:center;gap:10px;padding:10px 12px;margin-top:12px;
+  background:var(--inner-card);border:1px dashed var(--accent);border-radius:14px;flex-wrap:wrap;
+  box-shadow:var(--neu-in-sm);
+}
+.track-mode-picker.show{display:flex}
+.track-picker-lbl{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-right:4px}
+
+.sync-icon-btn{
+  position:relative;width:40px;height:40px;border-radius:11px;border:1px solid var(--border-color);
+  background:var(--btn-secondary-bg);color:var(--text-muted);cursor:pointer;display:inline-flex;align-items:center;
+  justify-content:center;gap:2px;box-shadow:var(--neu-out-sm);transition:all .15s ease;flex-shrink:0;padding:0;
+}
+.sync-icon-btn:hover:not(:disabled){color:var(--accent);transform:translateY(-1px)}
+.sync-icon-btn:active:not(:disabled){box-shadow:var(--neu-in-sm);transform:scale(0.97)}
+.sync-icon-btn.wide{width:auto;padding:0 12px}
+.sync-icon-btn.active-mode{box-shadow:var(--neu-in-sm);border-color:var(--accent);color:var(--accent)}
+.sync-icon-btn.is-pending{border-color:var(--warn);color:var(--warn)}
+.sync-icon-btn.is-synced{border-color:var(--get);color:var(--get)}
+.sync-icon-btn.is-busy{box-shadow:var(--neu-in-sm);border-color:var(--accent);color:var(--accent);pointer-events:none}
+.sync-icon-btn svg{width:17px;height:17px;display:block}
+.sync-dot{
+  position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;
+  border:2px solid var(--card-bg);display:none;
+}
+.sync-icon-btn.is-pending .sync-dot{display:block;background:var(--warn);animation:pulseDot 1.3s infinite}
+.sync-icon-btn.is-synced .sync-dot{display:block;background:var(--get)}
+.sync-icon-btn.is-busy .sync-dot{
+  display:block;width:12px;height:12px;top:-4px;right:-4px;
+  background:var(--card-bg);border:2px solid var(--accent);border-top-color:transparent;
+  animation:spin360 .7s linear infinite;
+}
+@keyframes pulseDot{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@keyframes spin360{to{transform:rotate(360deg)}}
+
+.due-sync-status{
+  margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--inner-card);
+  border:1px solid var(--border-color);font-size:.73rem;font-weight:700;color:var(--text-muted);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  box-shadow:var(--neu-in-sm);
+}
+.due-sync-status.has-pending{background:var(--warn-soft);border-color:var(--warn-line);color:var(--warn)}
+.due-sync-status.has-error{background:var(--give-soft);border-color:var(--give-line);color:var(--give)}
+.due-sync-status.is-syncing{
+  background:var(--accent-soft);border-color:var(--accent);color:var(--accent);
+  justify-content:flex-start;
+}
+.due-sync-status.is-syncing::before{
+  content:'';width:13px;height:13px;border-radius:50%;
+  border:2px solid var(--accent);border-top-color:transparent;
+  animation:spin360 .7s linear infinite;flex-shrink:0;
+}
+
+.due-rules-box{margin-top:14px;padding-top:14px;border-top:1px dashed var(--border-dashed)}
+.due-rules-box[hidden]{display:none}
+.due-rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+@media(max-width:640px){.due-rules-grid{grid-template-columns:1fr}}
+.days-chips-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.day-chip{
+  background:var(--btn-secondary-bg);border:1px solid var(--border-color);color:var(--text-muted);
+  padding:5px 10px;border-radius:99px;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit;
+  box-shadow:var(--neu-out-sm);transition:all .14s ease;
+}
+.day-chip:hover{color:var(--accent);transform:translateY(-1px)}
+.day-chip:active{box-shadow:var(--neu-in-sm);transform:scale(0.96)}
+.day-chip.active{box-shadow:var(--neu-in-sm);border-color:var(--accent);color:var(--accent)}
+.due-sub-disabled{opacity:.42;pointer-events:none}
+.empty-note{text-align:center;padding:28px 16px;color:var(--text-sub);font-size:.82rem;font-weight:600;line-height:1.6}
+
+/* ================= FILE CARD ================= */
+.filename-card{
+  background:var(--card-bg);border:1px solid var(--border-color);border-radius:20px;
+  padding:16px 18px;margin-bottom:14px;box-shadow:var(--neu-out-sm);
+}
+.file-line{display:flex;gap:8px;align-items:flex-start}
+.file-label{font-size:.58rem;font-weight:800;letter-spacing:.09em;color:var(--text-muted);text-transform:uppercase;padding-top:2px;white-space:nowrap}
+.file-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;color:var(--accent);word-break:break-all;font-weight:700}
+.file-actions{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.btn-save{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border:none;
+  height:40px;padding:0 22px;border-radius:12px;font-weight:800;cursor:pointer;font-size:.82rem;
+  font-family:inherit;box-shadow:var(--neu-out-sm);transition:all .15s ease;
+}
+.btn-save:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.06)}
+.btn-save:active:not(:disabled){transform:scale(0.97)}
+.btn-save:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.file-badge{
+  padding:8px 12px;border-radius:99px;font-size:.66rem;font-weight:800;
+  display:inline-flex;gap:6px;align-items:center;letter-spacing:.06em;text-transform:uppercase;
+  box-shadow:var(--neu-in-sm);background:var(--inner-card);
+}
+.file-badge.saved{color:var(--get)}
+.file-badge.unsaved{color:var(--give)}
+.file-badge.unchanged{color:var(--text-muted)}
+.btn-delete-file{
+  background:var(--btn-secondary-bg);color:var(--give);border:1px solid var(--border-color);
+  height:40px;padding:0 15px;border-radius:11px;font-weight:800;cursor:pointer;font-size:.78rem;
+  font-family:inherit;box-shadow:var(--neu-out-sm);transition:all .15s ease;margin-left:auto;
+}
+.btn-delete-file:hover{transform:translateY(-1px);border-color:var(--give-line)}
+.btn-delete-file:active{box-shadow:var(--neu-in-sm);transform:scale(0.97)}
+.btn-grant{
+  display:none;align-items:center;justify-content:center;gap:6px;
+  background:var(--btn-secondary-bg);border:1px solid var(--warn-line);color:var(--warn);height:40px;padding:0 15px;
+  border-radius:11px;font-size:.77rem;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit;
+  box-shadow:var(--neu-out-sm);transition:all .15s ease;
+}
+.btn-grant:hover{transform:translateY(-1px)}
+.btn-grant:active{box-shadow:var(--neu-in-sm);transform:scale(0.97)}
+.btn-track.icon-only{width:40px;padding:0;justify-content:center;border-radius:11px;flex-shrink:0}
+.btn-track.icon-only svg{width:17px;height:17px;display:block}
+.sync-icon-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+.sync-icon-btn.is-error{border-color:var(--give);color:var(--give)}
+.sync-icon-btn.is-error .sync-dot{display:block;background:var(--give)}
+
+/* ================= MODALS ================= */
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);z-index:2000;display:none;align-items:center;justify-content:center;padding:14px}
+.modal-backdrop.show{display:flex}
+.modal{
+  background:var(--card-bg);border:1px solid var(--border-color);border-radius:26px;
+  max-width:540px;width:100%;max-height:86vh;overflow-y:auto;padding:24px;
+  box-shadow:var(--neu-out);
+}
+.modal-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;font-size:.98rem;font-weight:800;color:var(--text-page)}
+.modal-title-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.btn-modal-import{
+  background:var(--btn-secondary-bg);color:var(--accent);border:1px solid var(--border-color);
+  border-radius:9px;padding:6px 11px;font-size:.72rem;font-weight:800;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;gap:4px;box-shadow:var(--neu-out-sm);transition:all .15s;
+}
+.btn-modal-import:hover{transform:translateY(-1px)}
+.btn-modal-import:active{box-shadow:var(--neu-in-sm);transform:scale(0.97)}
+.modal-close{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text-muted);line-height:1;padding:0 4px}
+.modal-close:hover{color:var(--give)}
+.draft-item{
+  display:flex;justify-content:space-between;align-items:center;padding:12px;
+  background:var(--inner-card);border:1px solid var(--border-color);border-radius:14px;
+  margin-bottom:10px;gap:10px;box-shadow:var(--neu-in-sm);
+}
+.delete-warn{
+  display:flex;gap:12px;align-items:flex-start;background:var(--give-soft);
+  border:1px solid var(--give-line);border-radius:14px;padding:12px 14px;margin-bottom:14px;
+}
+.warn-icon{width:32px;height:32px;border-radius:10px;flex:0 0 32px;display:flex;align-items:center;justify-content:center;background:var(--give);color:#fff;font-weight:900;font-size:1rem}
+.warn-title{font-size:.82rem;font-weight:800;color:var(--text-page);margin-bottom:2px}
+.warn-text{font-size:.74rem;font-weight:600;color:var(--text-muted);line-height:1.45}
+.warn-text b{color:var(--text-page);font-weight:800}
+.btn-delete-confirm{
+  background:var(--give);color:#fff;border:none;height:40px;border-radius:11px;
+  font-weight:800;cursor:pointer;font-family:inherit;font-size:.85rem;
+  box-shadow:var(--neu-out-sm);transition:all .15s ease;
+}
+.btn-delete-confirm:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn-delete-confirm:active{transform:scale(0.97)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+input.shake{box-shadow:var(--neu-in-sm),0 0 0 2px var(--give)!important;animation:shake .35s}
+
+/* ================= TOAST ================= */
+#toastHost{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;align-items:center;width:max-content;max-width:92vw}
+.toast{background:var(--text-page);color:var(--bg-page);padding:10px 18px;border-radius:12px;font-size:.78rem;font-weight:700;box-shadow:var(--neu-out);animation:toastIn .22s ease}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media(max-width:520px){
+  .stat .v{font-size:1.05rem}
+  .tool-btn{font-size:.66rem;padding:9px 6px;min-width:56px}
+  .panel-head{padding:11px 14px;font-size:.6rem;letter-spacing:.06em;gap:6px}
+  .panel-head .hint{display:none}
+  .panel-head.due-head-warn .hint,.panel-head.due-head-error .hint,.panel-head.due-head-syncing .hint{display:inline;font-size:.58rem}
+}
+</style>
+</head>
+
+<body>
+<div id="fileStateBorder"></div>
+
+<div class="app">
+
+  <!-- ============ HEADER ============ -->
+  <div class="top-head">
+    <div class="brand">
+      <h1>Remind<em>Book</em></h1>
+      <div class="by">Cards · smart reminders · email &amp; calendar sync · <em>by Adnaan</em></div>
+    </div>
+    <div class="head-right">
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+    </div>
+  </div>
+
+  <!-- ============ CARD BAR ============ -->
+  <div class="book-bar">
+    <div class="book-scroll" id="cardChips"></div>
+    <div class="book-settings-wrap" id="bookSettingsWrap">
+      <button class="icon-btn" id="bookSettingsBtn" onclick="toggleBookBubble(event)" title="Card options">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+
+      <div class="book-bubble" id="bookBubble" role="menu">
+        <button type="button" class="bubble-btn" id="quickMoveToggle" onclick="setBookBubble(false);toggleQuickMove()" title="Quick-move active card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 2 21 6 17 10"/><path d="M3 6h18"/><polyline points="7 22 3 18 7 14"/><path d="M21 18H3"/></svg>
+          <span>Swap</span>
+        </button>
+        <button type="button" class="bubble-btn" onclick="setBookBubble(false);openArrangeModal()" title="Arrange cards order">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15l5 5 5-5"/><path d="M7 9l5-5 5 5"/></svg>
+          <span>Arrange</span>
+        </button>
+        <div class="bubble-sep"></div>
+        <button type="button" class="bubble-btn" onclick="setBookBubble(false);openCardModal()" title="New card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Add</span>
+        </button>
+        <button type="button" class="bubble-btn" onclick="setBookBubble(false);openCardModal(getActiveCard()?.id)" title="Edit current card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>Edit</span>
+        </button>
+        <button type="button" class="bubble-btn danger" onclick="setBookBubble(false);removeCurrentCard()" title="Remove current card from file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          <span>Delete</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ QUICK-MOVE STRIP ============ -->
+  <div class="quick-move-bar" id="quickMoveBar">
+    <div class="qm-label">Moving <b id="qmName">—</b> <span id="qmPos"></span></div>
+    <div class="qm-btns" id="qmBtns"></div>
+  </div>
+
+  <!-- ============ STATS ============ -->
+  <div class="stat-strip">
+    <div class="stat net"><div class="k">Reminders <small>active card</small></div><div class="v" id="statTotal">0</div></div>
+    <div class="stat warn"><div class="k">Due Soon <small>today / ≤7d</small></div><div class="v warn" id="statSoon">0</div></div>
+    <div class="stat give"><div class="k">Overdue <small>past date</small></div><div class="v give" id="statOverdue">0</div></div>
+    <div class="stat get"><div class="k">Synced <small>mail / cal</small></div><div class="v get" id="statSynced">0</div></div>
+  </div>
+
+  <!-- ============ TOOLBAR ============ -->
+  <div class="toolbar">
+    <button class="tool-btn" onclick="triggerFileImport()" title="Import JSON">📥 <span>Import</span></button>
+    <button class="tool-btn" onclick="openDraftManager()" title="Drafts">📁 <span>Drafts</span></button>
+    <button class="tool-btn" onclick="performUndo()" title="Undo (Ctrl+Z)">↶ <span>Undo</span></button>
+    <button class="tool-btn" onclick="performRedo()" title="Redo (Ctrl+Y)">↷ <span>Redo</span></button>
+    <button class="tool-btn danger" onclick="startFresh()" title="Start new RemindBook file"><span>New</span></button>
+  </div>
+
+  <!-- ============ CARD DETAILS ============ -->
+  <div class="panel">
+    <div class="panel-head" onclick="togglePanel('carddetails')">
+      <span><span class="dot" style="background:var(--accent-2)"></span>🪪 Card Details</span>
+      <span class="head-right"><span class="hint">Card name &amp; additional details</span><span class="chev" id="chev-carddetails">▲</span></span>
+    </div>
+    <div class="panel-body" id="body-carddetails">
+      <div class="grid-2">
+        <div class="form-group" style="margin-bottom:0">
+          <label>Card Name</label>
+          <input type="text" id="cardDetailName" placeholder="eg. Hyundai Creta / Home Utilities" oninput="onCardDetailChange('name', this.value)">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label>Card Note / Tag <span class="opt">optional</span></label>
+          <input type="text" id="cardDetailNote" placeholder="eg. MH-01-AB-1234 · White SX" oninput="onCardDetailChange('note', this.value)">
+        </div>
+      </div>
+
+      <div style="margin-top:14px;border-top:1px dashed var(--border-dashed);padding-top:12px">
+        <label style="color:var(--accent)">Additional Details <span class="opt">heading &amp; info</span></label>
+        <div id="cardAdditionalList" style="margin-top:8px"></div>
+        <button class="btn-dashed" type="button" onclick="addCardDetailRow()">+ Add Additional Detail</button>
+        <div class="transient-hint">Add any custom info for this card (e.g. Heading: <b>Reg No</b> · Info: <b>MH-01-AB-1234</b>, or Consumer No, Policy Holder, etc.). Included in Email &amp; Calendar reminders.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ REMINDERS & TRACKING (ACTIVE CARD) ============ -->
+  <div class="panel">
+    <div class="panel-head" id="remPanelHead" onclick="togglePanel('reminders')">
+      <span class="head-left">
+        <span class="dot" style="background:var(--warn)"></span>
+        <span class="head-title">🔔 Reminders &amp; Tracking</span>
+        <span class="count-bubble" id="remCount">0</span>
+        <span class="due-pill" id="remHeadBadge" style="display:none"></span>
+      </span>
+      <span class="head-right">
+        <span class="hint" id="remHeadHint">Active card only</span>
+        <button type="button" class="edit-toggle" id="remCfgBtn" onclick="event.stopPropagation();openGoogleCfgModal()" title="Google Apps Script Connection Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span class="filter-badge-dot" id="remCfgDot"></span>
+        </button>
+        <span class="chev" id="chev-reminders">▲</span>
+      </span>
+    </div>
+
+    <div class="panel-body nopad" id="body-reminders">
+      <div class="rem-toolbar">
+        <input type="text" id="remSearch" placeholder="🔍 Search reminders by header or description…" oninput="renderRemindersList()">
+        <button type="button" class="filter-clear" onclick="clearReminderSearch()" title="Clear search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="rem-common-box" id="remCommonBox"></div>
+      <div class="rem-list" id="remindersList"></div>
+      <div class="rem-add-footer" id="remAddFooter">
+        <button type="button" class="btn-dashed" style="margin-top:0" onclick="addReminderItem()">+ Add Reminder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FILE CARD ============ -->
+  <div class="filename-card">
+    <div class="file-line">
+      <span class="file-label">File</span>
+      <span class="file-name" id="fileNamePreview">RemindBook.json</span>
+    </div>
+    <div class="file-actions">
+      <button class="btn-save" id="btnSaveFile" onclick="exportToJsonFile()">SAVE FILE (Ctrl+S)</button>
+      <div class="file-badge unchanged" id="fileBadge">
+        <span>●</span><span id="fileBadgeText">UNCHANGED</span>
+      </div>
+      <button type="button" class="btn-grant" id="btnGrantPerm" onclick="grantFilePermission()">🔒 Grant Permission</button>
+      <button type="button" class="btn-delete-file" onclick="deleteLinkedJsonFile()" title="Delete linked .json file from device">🗑 Delete File</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ GOOGLE CONNECTION MODAL ============ -->
+<div class="modal-backdrop" id="googleCfgModal">
+  <div class="modal">
+    <div class="modal-title">
+      <span>🔗 Google Apps Script Connection (All Files)</span>
+      <button class="modal-close" onclick="closeGoogleCfgModal()">&times;</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group" style="margin-bottom:0">
+        <label>Your Email Address</label>
+        <input type="email" id="remEmailInput" placeholder="you@gmail.com" oninput="onGoogleCfgChange()">
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label>Secret Key / PIN</label>
+        <input type="password" id="remSecretInput" placeholder="Matches SECRET_KEY in Code.gs" oninput="onGoogleCfgChange()">
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-top:12px">
+      <label>Google Web App URL</label>
+      <input type="url" id="remUrlInput" placeholder="https://script.google.com/macros/s/.../exec" oninput="onGoogleCfgChange()">
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <button type="button" class="btn-secondary" style="height:36px;font-size:.76rem" onclick="testGoogleConnection()">🧪 Test Connection</button>
+      <span class="transient-hint" id="remConnStatus" style="margin-top:0">Saved automatically in browser.</span>
+    </div>
+
+    <div style="display:flex;gap:10px;padding-top:12px;border-top:1px dashed var(--border-dashed);flex-wrap:wrap">
+      <button type="button" class="btn-secondary" style="flex:1" onclick="importGoogleCfg()">📥 Import Connection</button>
+      <button type="button" class="btn-secondary" style="flex:1" onclick="exportGoogleCfg()">📤 Export Connection</button>
+    </div>
+
+    <button type="button" class="btn-primary" style="width:100%;margin-top:14px" onclick="closeGoogleCfgModal()">Done</button>
+  </div>
+</div>
+
+<!-- ============ CARD MODAL ============ -->
+<div class="modal-backdrop" id="cardModal">
+  <div class="modal">
+    <div class="modal-title">
+      <span id="cardModalTitle">🪪 New Card</span>
+      <div class="modal-title-actions">
+        <button type="button" class="btn-modal-import" id="cardImportBtn" onclick="triggerMergeFileImport()" title="Import JSON file to merge cards with current file">📥 Import</button>
+        <button class="modal-close" onclick="closeCardModal()">&times;</button>
+      </div>
+    </div>
+    <input type="hidden" id="cardEditId">
+    <div>
+      <label>Card Name</label>
+      <input type="text" id="cardNameInput" placeholder="e.g. Hyundai Creta, Utility Bills" maxlength="60" onkeydown="if(event.key==='Enter'){event.preventDefault();saveCardModal();}">
+    </div>
+    <div style="margin-top:12px">
+      <label>Card Note / Tag <span class="opt">optional</span></label>
+      <input type="text" id="cardNoteInput" placeholder="e.g. Fleet Vehicle #1, Monthly Bills" maxlength="80" onkeydown="if(event.key==='Enter'){event.preventDefault();saveCardModal();}">
+    </div>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button class="btn-secondary" style="flex:1" onclick="closeCardModal()">Cancel</button>
+      <button class="btn-secondary" id="cardDeleteBtn" style="flex:0 0 auto;display:none;color:var(--give);border-color:var(--give-line)" onclick="deleteActiveCard()">Delete</button>
+      <button class="btn-primary" style="flex:1" onclick="saveCardModal()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ARRANGE CARDS MODAL ============ -->
+<div class="modal-backdrop" id="arrangeModal" onclick="if(event.target===this)closeArrangeModal()">
+  <div class="modal">
+    <div class="modal-title">
+      <span>⇅ Arrange Cards</span>
+      <button class="modal-close" onclick="closeArrangeModal()">&times;</button>
+    </div>
+    <div class="order-hint">Drag rows by <b>⋮⋮</b> or use <b>⤒</b> (First), <b>↑</b>, <b>↓</b>, <b>⤓</b> (Last).</div>
+    <div class="order-list" id="arrangeList"></div>
+    <button class="btn-primary" style="width:100%;margin-top:16px" onclick="closeArrangeModal()">Done</button>
+  </div>
+</div>
+
+<!-- ============ DRAFTS MODAL ============ -->
+<div class="modal-backdrop" id="draftModal">
+  <div class="modal">
+    <div class="modal-title">
+      <span>📁 Saved Drafts</span>
+      <button class="modal-close" onclick="closeDraftManager()">&times;</button>
+    </div>
+    <div id="draftList"></div>
+    <button class="btn-secondary" style="width:100%;margin-top:10px" onclick="saveCurrentDraft()">💾 Save current as new draft</button>
+  </div>
+</div>
+
+<!-- ============ DELETE CONFIRM MODAL ============ -->
+<div class="modal-backdrop" id="deleteConfirmModal" style="z-index:2100">
+  <div class="modal">
+    <div class="modal-title">
+      <span id="delModalHeading">🗑️ Confirm Delete</span>
+      <button class="modal-close" onclick="closeDeleteModal()">&times;</button>
+    </div>
+    <div class="delete-warn">
+      <div class="warn-icon">!</div>
+      <div>
+        <div class="warn-title" id="delWarnTitle">Permanent action</div>
+        <div class="warn-text" id="delWarnText">Type <b>DELETE</b> below to confirm.</div>
+      </div>
+    </div>
+    <div class="form-group" id="delInputWrap" style="margin-bottom:0">
+      <label>Type <b style="color:var(--give)">DELETE</b> to confirm</label>
+      <input type="text" id="delConfirmInput" placeholder="DELETE" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmDeleteAction();}">
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn-secondary" style="flex:1" onclick="closeDeleteModal()">Cancel</button>
+      <button class="btn-delete-confirm" id="delConfirmBtn" style="flex:1" onclick="confirmDeleteAction()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastHost"></div>
+
+<script>
+/* =================================================================
+   CONSTANTS + CONFIG + STATE
+   ================================================================= */
+const CFG = {
+  SESSION_KEY        : 'remindbook_session_v1',
+  DRAFTS_KEY         : 'remindbook_drafts_v1',
+  GOOGLE_CFG_KEY     : 'remindbook_google_cfg_v1',
+  THEME_KEY          : 'remindbook_theme',
+  FORMAT_ID          : 'remindBookData',
+  GOOGLE_CONN_FORMAT : 'remindBookGoogleConn'
+};
+
+function safeStorage(){
+  const mem = {};
+  return {
+    getItem: k => { try{ return localStorage.getItem(k); }catch(e){ return mem[k] !== undefined ? mem[k] : null; } },
+    setItem: (k, v) => { try{ localStorage.setItem(k, v); }catch(e){ mem[k] = String(v); } },
+    removeItem: k => { try{ localStorage.removeItem(k); }catch(e){ delete mem[k]; } }
+  };
+}
+const store = safeStorage();
+
+const AppState = {
+  cards: [],
+  activeId: null
+};
+const GoogleCfg = { email: '', url: '', secret: '' };
+const FileLink = { handle: null, fileName: '', imported: false, hasWritePermission: false };
+
+let currentFileState = 'unchanged';
+let restoredDirty = false;
+const openPickerCardIds = new Set(); // Track mode picker open per card
+const openRulesCardIds  = new Set(); // Common rules box open per card
+const syncBusyMap       = {};        // `${remId}` -> { email, calendar }
+const liveSyncState     = {
+  busy: false,
+  checked: false,
+  error: '',
+  mismatchesByRemKey: new Map(), // `${card.id}__${rem.id}` -> array of mismatch strings
+  orphanedByCardId: new Map(),   // card.id -> array of orphaned script reminderKeys
+  lastCheckedAt: ''
+};
+
+const $ = id => document.getElementById(id);
+const clone = o => JSON.parse(JSON.stringify(o));
+const escapeHtml = s => String(s ?? '')
+  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+  .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+const QUICK_DAYS = [1, 2, 3, 5, 7];
+
+function debounce(fn, ms){
+  let t;
+  return function(...a){ clearTimeout(t); t = setTimeout(() => fn.apply(this, a), ms); };
+}
+function uid(p){ return (p || 'id_') + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function todayISO(){
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function fmtDateShort(iso){
+  if(!iso) return '—';
+  const d = new Date(iso + 'T00:00:00');
+  if(isNaN(d)) return iso;
+  return d.toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'2-digit' });
+}
+function toast(msg){
+  const host = $('toastHost'); if(!host) return;
+  const el = document.createElement('div');
+  el.className = 'toast'; el.textContent = msg;
+  host.appendChild(el);
+  setTimeout(() => el.remove(), 2500);
+}
+
+/* =================================================================
+   INDEXEDDB (file handle persistence)
+   ================================================================= */
+const IDB_NAME = 'RemindBookHandlesDB';
+function idbOpen(){ return new Promise((res,rej)=>{ const r=indexedDB.open(IDB_NAME,1); r.onupgradeneeded=()=>r.result.createObjectStore('handles'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+async function idbSet(k,v){ const db=await idbOpen(); const tx=db.transaction('handles','readwrite'); tx.objectStore('handles').put(v,k); }
+async function idbGet(k){ const db=await idbOpen(); return new Promise(res=>{ const r=db.transaction('handles','readonly').objectStore('handles').get(k); r.onsuccess=()=>res(r.result); r.onerror=()=>res(null); }); }
+async function idbDel(k){ try{ const db=await idbOpen(); const tx=db.transaction('handles','readwrite'); tx.objectStore('handles').delete(k); }catch(e){} }
+
+/* =================================================================
+   THEME
+   ================================================================= */
+function applyTheme(t){
+  document.body.classList.toggle('dark', t === 'dark');
+  const b = $('themeBtn'); if(b) b.textContent = t === 'dark' ? '☀️' : '🌙';
+  store.setItem(CFG.THEME_KEY, t);
+}
+function toggleTheme(){
+  applyTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
+}
+function loadTheme(){
+  applyTheme(store.getItem(CFG.THEME_KEY) || 'light');
+}
+
+/* =================================================================
+   DATA MODELS (CARDS, ADDITIONAL DETAILS, REMINDERS)
+   ================================================================= */
+function defaultDueRules(){
+  return {
+    beforeDays: [2],
+    onDueDate: true,
+    autoStopAfterDue: false,
+    afterDays: [2, 5],
+    calendarTime: '09:00'
+  };
+}
+function defaultTracking(){
+  return {
+    enabled: false,
+    mode: 'both'
+  };
+}
+function defaultRowSync(){
+  return {
+    emailSynced: false,
+    emailSyncedHash: '',
+    calendarSynced: false,
+    calendarSyncedHash: ''
+  };
+}
+function parseDaysStr(str){
+  const seen = {};
+  const out = [];
+  String(str || '').split(/[\s,;]+/).forEach(tok => {
+    const n = parseInt(tok, 10);
+    if(!isNaN(n) && n > 0 && !seen[n]){ seen[n] = true; out.push(n); }
+  });
+  return out.sort((a,b) => b - a);
+}
+function normalizeDueRules(r){
+  const d = defaultDueRules();
+  if(!r || typeof r !== 'object') return d;
+  return {
+    beforeDays: Array.isArray(r.beforeDays) ? parseDaysStr(r.beforeDays.join(',')) : d.beforeDays,
+    onDueDate: r.onDueDate !== false,
+    autoStopAfterDue: !!r.autoStopAfterDue,
+    afterDays: Array.isArray(r.afterDays) ? parseDaysStr(r.afterDays.join(',')) : d.afterDays,
+    calendarTime: /^\d{2}:\d{2}$/.test(String(r.calendarTime || '')) ? String(r.calendarTime) : d.calendarTime
+  };
+}
+function normalizeTracking(t){
+  const d = defaultTracking();
+  if(!t || typeof t !== 'object') return d;
+  return {
+    enabled: !!t.enabled,
+    mode: ['email','calendar','both'].includes(t.mode) ? t.mode : 'both'
+  };
+}
+function normalizeRowSync(s, legacyTracking){
+  const src = (s && typeof s === 'object') ? s : ((legacyTracking && typeof legacyTracking === 'object') ? legacyTracking : {});
+  return {
+    emailSynced: !!src.emailSynced,
+    emailSyncedHash: String(src.emailSyncedHash || ''),
+    calendarSynced: !!src.calendarSynced,
+    calendarSyncedHash: String(src.calendarSyncedHash || '')
+  };
+}
+function createReminder(title){
+  return {
+    id: uid('rem_'),
+    title: String(title || ''),
+    description: '',
+    dueDate: '',
+    sync: defaultRowSync(),
+    createdAt: new Date().toISOString()
+  };
+}
+function normalizeReminder(r){
+  r = (r && typeof r === 'object') ? r : {};
+  return {
+    id: r.id || uid('rem_'),
+    title: String(r.title || ''),
+    description: String(r.description || ''),
+    dueDate: String(r.dueDate || ''),
+    sync: normalizeRowSync(r.sync, r.tracking),
+    createdAt: r.createdAt || new Date().toISOString()
+  };
+}
+function createCard(name){
+  return {
+    id: uid('card_'),
+    name: (name || 'My Card').trim() || 'My Card',
+    note: '',
+    customFields: [],
+    dueRules: defaultDueRules(),
+    tracking: defaultTracking(),
+    reminders: [],
+    createdAt: new Date().toISOString()
+  };
+}
+function normalizeCard(c){
+  c = (c && typeof c === 'object') ? c : {};
+  const details = Array.isArray(c.customFields)
+    ? c.customFields
+    : (Array.isArray(c.additionalDetails) ? c.additionalDetails : []);
+  const rawRems = Array.isArray(c.reminders) ? c.reminders : [];
+
+  // Fallback migration if importing an older JSON where rules/tracking were inside reminders
+  let cardRules = c.dueRules;
+  if(!cardRules){
+    const firstWithRules = rawRems.find(r => r && r.dueRules);
+    cardRules = firstWithRules ? firstWithRules.dueRules : null;
+  }
+  let cardTracking = c.tracking;
+  if(!cardTracking){
+    const firstEnabled = rawRems.find(r => r && r.tracking && r.tracking.enabled);
+    cardTracking = firstEnabled ? firstEnabled.tracking : null;
+  }
+
+  return {
+    id: c.id || uid('card_'),
+    name: String(c.name || 'Untitled Card'),
+    note: String(c.note || ''),
+    customFields: details.map(d => ({
+      id: (d && d.id) || uid('cf_'),
+      label: String((d && d.label) || ''),
+      value: String((d && d.value) || '')
+    })),
+    dueRules: normalizeDueRules(cardRules),
+    tracking: normalizeTracking(cardTracking),
+    reminders: rawRems.map(normalizeReminder),
+    createdAt: c.createdAt || new Date().toISOString()
+  };
+}
+function getActiveCard(){
+  return AppState.cards.find(c => c.id === AppState.activeId) || null;
+}
+function selectCard(id){
+  if(!AppState.cards.some(c => c.id === id)) return;
+  AppState.activeId = id;
+  openPickerCardIds.clear();
+  persistSession();
+  renderAll();
+}
+function dueDiffDays(iso){
+  if(!iso) return null;
+  const p = String(iso).split('-');
+  const tp = todayISO().split('-');
+  if(p.length !== 3 || tp.length !== 3) return null;
+  const dueMs = Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  const todMs = Date.UTC(Number(tp[0]), Number(tp[1]) - 1, Number(tp[2]));
+  return Math.round((dueMs - todMs) / 86400000);
+}
+
+/* =================================================================
+   SYNC HASHES & GOOGLE APPS SCRIPT CONNECTION
+   ================================================================= */
+function getReminderSyncKey(card, rem){
+  return `${card.id}__${rem.id}`;
+}
+function cleanCustomFieldsForSync(arr){
+  return (Array.isArray(arr) ? arr : [])
+    .filter(cf => (cf.label || '').trim() || (cf.value || '').trim())
+    .map(cf => ({ label: (cf.label || '').trim(), value: (cf.value || '').trim() }));
+}
+function computeEmailSyncHash(card, rem){
+  if(!card || !rem || !card.tracking?.enabled || !rem.dueDate) return 'OFF';
+  const m = card.tracking.mode;
+  if(m !== 'email' && m !== 'both') return 'OFF';
+  return JSON.stringify({
+    cardName: card.name || '',
+    cardNote: card.note || '',
+    cardDetails: cleanCustomFieldsForSync(card.customFields),
+    title: rem.title || '',
+    description: rem.description || '',
+    dueDate: rem.dueDate,
+    rules: {
+      beforeDays: card.dueRules?.beforeDays || [],
+      onDueDate: card.dueRules?.onDueDate !== false,
+      afterDays: card.dueRules?.afterDays || [],
+      autoStopAfterDue: !!card.dueRules?.autoStopAfterDue
+    },
+    email: GoogleCfg.email || ''
+  });
+}
+function computeCalendarSyncHash(card, rem){
+  if(!card || !rem || !card.tracking?.enabled || !rem.dueDate) return 'OFF';
+  const m = card.tracking.mode;
+  if(m !== 'calendar' && m !== 'both') return 'OFF';
+  return JSON.stringify({
+    cardName: card.name || '',
+    cardNote: card.note || '',
+    cardDetails: cleanCustomFieldsForSync(card.customFields),
+    title: rem.title || '',
+    description: rem.description || '',
+    dueDate: rem.dueDate,
+    calendarTime: card.dueRules?.calendarTime || '09:00',
+    beforeDays: card.dueRules?.beforeDays || []
+  });
+}
+function getChannelSyncState(card, rem, channel){
+  if(!card || !rem) return 'off';
+  const sync = rem.sync || defaultRowSync();
+  const isSynced = channel === 'email' ? !!sync.emailSynced : !!sync.calendarSynced;
+  const syncedHash = channel === 'email' ? (sync.emailSyncedHash || '') : (sync.calendarSyncedHash || '');
+  const curHash = channel === 'email' ? computeEmailSyncHash(card, rem) : computeCalendarSyncHash(card, rem);
+  if(curHash === 'OFF') return isSynced ? 'pending-remove' : 'off';
+  if(!isSynced) return 'pending-sync';
+  if(syncedHash !== curHash) return 'pending-update';
+  return 'synced';
+}
+function isPendingState(st){
+  return st === 'pending-sync' || st === 'pending-update' || st === 'pending-remove';
+}
+function isBusy(remId, ch){
+  return !!(syncBusyMap[remId] && syncBusyMap[remId][ch]);
+}
+function setBusy(remId, ch, val){
+  if(!syncBusyMap[remId]) syncBusyMap[remId] = { email: false, calendar: false };
+  syncBusyMap[remId][ch] = !!val;
+}
+function anySyncBusy(){
+  let email = false, calendar = false;
+  Object.keys(syncBusyMap).forEach(k => {
+    if(syncBusyMap[k]?.email) email = true;
+    if(syncBusyMap[k]?.calendar) calendar = true;
+  });
+  return { email, calendar, any: email || calendar };
+}
+
+function getMissingGoogleCfgFields(){
+  const miss = [];
+  if(!(GoogleCfg.email || '').trim()) miss.push('Email');
+  if(!(GoogleCfg.secret || '').trim()) miss.push('Secret PIN');
+  if(!(GoogleCfg.url || '').trim()) miss.push('Web App URL');
+  return miss;
+}
+function loadGoogleCfg(){
+  try{
+    const d = JSON.parse(store.getItem(CFG.GOOGLE_CFG_KEY) || 'null');
+    if(d && typeof d === 'object'){
+      GoogleCfg.email  = String(d.email || '');
+      GoogleCfg.url    = String(d.url || '');
+      GoogleCfg.secret = String(d.secret || '');
+    }
+  }catch(e){}
+  syncGoogleCfgInputs();
+}
+function syncGoogleCfgInputs(){
+  if($('remEmailInput'))  $('remEmailInput').value  = GoogleCfg.email;
+  if($('remUrlInput'))    $('remUrlInput').value    = GoogleCfg.url;
+  if($('remSecretInput')) $('remSecretInput').value = GoogleCfg.secret;
+}
+function onGoogleCfgChange(){
+  GoogleCfg.email  = ($('remEmailInput')?.value || '').trim();
+  GoogleCfg.url    = ($('remUrlInput')?.value || '').trim();
+  GoogleCfg.secret = ($('remSecretInput')?.value || '').trim();
+  store.setItem(CFG.GOOGLE_CFG_KEY, JSON.stringify(GoogleCfg));
+  renderRemPanelHeader();
+  renderRemindersList();
+}
+function openGoogleCfgModal(){
+  syncGoogleCfgInputs();
+  $('googleCfgModal').classList.add('show');
+}
+function closeGoogleCfgModal(){
+  $('googleCfgModal').classList.remove('show');
+}
+async function exportGoogleCfg(){
+  const fileName = 'RemindBook_Google_Connection.json';
+  const payload = JSON.stringify({
+    format: CFG.GOOGLE_CONN_FORMAT,
+    exportedAt: new Date().toISOString(),
+    email: GoogleCfg.email || '',
+    url: GoogleCfg.url || '',
+    secret: GoogleCfg.secret || ''
+  }, null, 2);
+
+  if(window.showSaveFilePicker){
+    try{
+      const handle = await window.showSaveFilePicker({
+        suggestedName: fileName,
+        types: [{ accept: { 'application/json': ['.json'] } }]
+      });
+      const writable = await handle.createWritable();
+      await writable.write(payload);
+      await writable.close();
+      toast('Google connection exported ✓');
+      return;
+    }catch(e){
+      if(e && e.name === 'AbortError') return;
+    }
+  }
+
+  const blob = new Blob([payload], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = fileName; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast('Google connection exported ✓');
+}
+function importGoogleCfg(){
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = '.json';
+  inp.onchange = e => {
+    const f = e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      try{
+        const d = JSON.parse(String(ev.target.result || '').replace(/^\uFEFF/, '').trim());
+        if(!d || typeof d !== 'object' || (!('url' in d) && !('email' in d) && !('secret' in d))){
+          toast('Invalid connection file');
+          return;
+        }
+        GoogleCfg.email  = String(d.email || '').trim();
+        GoogleCfg.url    = String(d.url || '').trim();
+        GoogleCfg.secret = String(d.secret || '').trim();
+        store.setItem(CFG.GOOGLE_CFG_KEY, JSON.stringify(GoogleCfg));
+        syncGoogleCfgInputs();
+        if($('remConnStatus')) $('remConnStatus').textContent = 'Connection imported ✓';
+        renderRemPanelHeader();
+        renderRemindersList();
+        toast('Google connection imported ✓');
+      }catch(err){
+        toast('Invalid JSON file');
+      }
+    };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+
+async function postGoogleScript(payload){
+  if(!GoogleCfg.url || !GoogleCfg.secret){
+    openGoogleCfgModal();
+    toast('Enter Google Web App URL and Secret PIN first');
+    return null;
+  }
+  const body = JSON.stringify(Object.assign({}, payload, {
+    secret: GoogleCfg.secret,
+    webAppUrl: GoogleCfg.url
+  }));
+  const res = await fetch(GoogleCfg.url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body
+  });
+  const text = await res.text();
+  let json;
+  try{ json = JSON.parse(text); }catch(e){ throw new Error('Invalid response from Google Script'); }
+  if(!json || !json.ok) throw new Error(json?.error || 'Google Script returned error');
+  return json;
+}
+async function testGoogleConnection(){
+  const st = $('remConnStatus');
+  if(st) st.textContent = 'Testing connection…';
+  try{
+    const res = await postGoogleScript({ action: 'test', email: GoogleCfg.email });
+    if(!res) return;
+    if(st) st.textContent = '✅ ' + (res.message || 'Connected!');
+    toast('Google connection verified ✓');
+  }catch(err){
+    if(st) st.textContent = '❌ ' + (err.message || 'Failed');
+    toast('Connection failed: ' + (err.message || 'error'));
+  }
+}
+
+/* =================================================================
+   CARD DETAILS & ADDITIONAL DETAILS (HEADING + INFO)
+   ================================================================= */
+function onCardDetailChange(key, val){
+  const card = getActiveCard(); if(!card) return;
+  card[key] = val;
+  if(key === 'name'){
+    renderCards();
+    updateFileStatusUI();
+  }
+  scheduleUndoSnapshot();
+  markDirtyNoSnap();
+  renderRemPanelHeader();
+  refreshAllVisibleCardsSyncUI();
+}
+function addCardDetailRow(label, value){
+  const card = getActiveCard(); if(!card) return;
+  Undo.snapshot();
+  if(!Array.isArray(card.customFields)) card.customFields = [];
+  card.customFields.push({ id: uid('cf_'), label: label || '', value: value || '' });
+  renderCardDetailRows();
+  markDirty();
+  renderRemPanelHeader();
+  refreshAllVisibleCardsSyncUI();
+}
+function removeCardDetailRow(id){
+  const card = getActiveCard(); if(!card || !Array.isArray(card.customFields)) return;
+  Undo.snapshot();
+  card.customFields = card.customFields.filter(cf => cf.id !== id);
+  renderCardDetailRows();
+  markDirty();
+  renderRemPanelHeader();
+  refreshAllVisibleCardsSyncUI();
+}
+function handleCardDetailFieldUpdate(id, field, val){
+  const card = getActiveCard(); if(!card || !Array.isArray(card.customFields)) return;
+  const cf = card.customFields.find(c => c.id === id);
+  if(!cf) return;
+  cf[field] = val;
+  scheduleUndoSnapshot();
+  markDirtyNoSnap();
+  renderRemPanelHeader();
+  refreshAllVisibleCardsSyncUI();
+}
+function renderCardDetailRows(){
+  const list = $('cardAdditionalList'); if(!list) return;
+  const card = getActiveCard();
+  const arr = (card && Array.isArray(card.customFields)) ? card.customFields : [];
+  list.innerHTML = arr.map(cf => `
+    <div class="custom-field-card">
+      <button class="remove-btn" type="button" onclick="removeCardDetailRow('${cf.id}')" title="Remove detail">×</button>
+      <div class="custom-field-grid">
+        <div><input type="text" placeholder="Heading (e.g. Vehicle No)" value="${escapeHtml(cf.label || '')}" oninput="handleCardDetailFieldUpdate('${cf.id}','label',this.value)"></div>
+        <div><input type="text" placeholder="Info (e.g. GJ-01-XX-1234)" value="${escapeHtml(cf.value || '')}" oninput="handleCardDetailFieldUpdate('${cf.id}','value',this.value)"></div>
+      </div>
+    </div>`).join('');
+}
+function syncCardDetailsForm(){
+  const card = getActiveCard();
+  if($('cardDetailName')) $('cardDetailName').value = card ? (card.name || '') : '';
+  if($('cardDetailNote')) $('cardDetailNote').value = card ? (card.note || '') : '';
+  renderCardDetailRows();
+}
+
+/* =================================================================
+   CARD BAR & CARD MODAL
+   ================================================================= */
+let quickMoveOpen = false;
+let bookBubbleOpen = false;
+let dragCardIdx = null;
+
+function toggleBookBubble(e){
+  if(e) e.stopPropagation();
+  setBookBubble(!bookBubbleOpen);
+}
+function setBookBubble(open){
+  bookBubbleOpen = !!open;
+  const bub = $('bookBubble');
+  const btn = $('bookSettingsBtn');
+  if(bub) bub.classList.toggle('show', bookBubbleOpen);
+  if(btn){
+    btn.classList.toggle('is-open', bookBubbleOpen);
+    btn.classList.toggle('active', bookBubbleOpen || quickMoveOpen);
+  }
+}
+
+function moveCardTo(fromIdx, toIdx){
+  if(fromIdx === null || toIdx === null) return;
+  if(fromIdx < 0 || toIdx < 0 || fromIdx >= AppState.cards.length || toIdx >= AppState.cards.length || fromIdx === toIdx) return;
+  Undo.snapshot();
+  const [item] = AppState.cards.splice(fromIdx, 1);
+  AppState.cards.splice(toIdx, 0, item);
+  markDirty();
+  renderAll();
+}
+
+function toggleQuickMove(){
+  quickMoveOpen = !quickMoveOpen;
+  renderQuickMoveBar();
+}
+
+function renderQuickMoveBar(){
+  const bar = $('quickMoveBar');
+  const toggleBtn = $('quickMoveToggle');
+  const settingsBtn = $('bookSettingsBtn');
+  if(!bar) return;
+  const idx = AppState.cards.findIndex(c => c.id === AppState.activeId);
+  const cur = idx >= 0 ? AppState.cards[idx] : null;
+  const show = quickMoveOpen && !!cur;
+  bar.classList.toggle('show', show);
+  if(toggleBtn) toggleBtn.classList.toggle('active', show);
+  if(settingsBtn) settingsBtn.classList.toggle('active', bookBubbleOpen || show);
+  if(!show) return;
+
+  $('qmName').textContent = cur.name || 'Untitled Card';
+  $('qmPos').textContent = `(#${idx + 1} of ${AppState.cards.length})`;
+  const atFirst = idx <= 0, atLast = idx >= AppState.cards.length - 1;
+  $('qmBtns').innerHTML = `
+    <button type="button" class="qm-btn" ${atFirst ? 'disabled' : ''} onclick="moveCardTo(${idx}, 0)">⇤ First</button>
+    <button type="button" class="qm-btn" ${atFirst ? 'disabled' : ''} onclick="moveCardTo(${idx}, ${idx - 1})">◀ Left</button>
+    <button type="button" class="qm-btn" ${atLast ? 'disabled' : ''} onclick="moveCardTo(${idx}, ${idx + 1})">Right ▶</button>
+    <button type="button" class="qm-btn" ${atLast ? 'disabled' : ''} onclick="moveCardTo(${idx}, ${AppState.cards.length - 1})">Last ⇥</button>
+    <button type="button" class="qm-btn primary" onclick="toggleQuickMove()">Done</button>
+  `;
+}
+
+function openArrangeModal(){
+  $('arrangeModal').classList.add('show');
+  renderArrangeList();
+}
+function closeArrangeModal(){
+  $('arrangeModal').classList.remove('show');
+}
+
+function renderArrangeList(){
+  const list = $('arrangeList'); if(!list) return;
+  if(!AppState.cards.length){
+    list.innerHTML = '<div class="empty-note">No cards yet.</div>';
+    return;
+  }
+  list.innerHTML = AppState.cards.map((card, idx) => {
+    const initial = (card.name || '?').trim().charAt(0).toUpperCase() || '?';
+    const cnt = (card.reminders || []).length;
+    const atFirst = idx === 0, atLast = idx === AppState.cards.length - 1;
+    return `
+      <div class="order-row ${card.id === AppState.activeId ? 'is-active' : ''}" draggable="true" data-idx="${idx}">
+        <span class="drag-grip" title="Drag to reorder">⋮⋮</span>
+        <span class="order-pos">#${idx + 1}</span>
+        <span class="book-avatar" style="width:28px;height:28px;flex:0 0 28px;font-size:.72rem">${escapeHtml(initial)}</span>
+        <div class="order-info">
+          <div class="order-name">${escapeHtml(card.name)}</div>
+          <div class="order-sub">${cnt} ${cnt === 1 ? 'reminder' : 'reminders'}${card.id === AppState.activeId ? ' · Active' : ''}</div>
+        </div>
+        <div class="order-actions">
+          <button type="button" class="mv-btn" ${atFirst ? 'disabled' : ''} onclick="moveCardTo(${idx}, 0)" title="Make First">⤒</button>
+          <button type="button" class="mv-btn" ${atFirst ? 'disabled' : ''} onclick="moveCardTo(${idx}, ${idx - 1})" title="Move Up">↑</button>
+          <button type="button" class="mv-btn" ${atLast ? 'disabled' : ''} onclick="moveCardTo(${idx}, ${idx + 1})" title="Move Down">↓</button>
+          <button type="button" class="mv-btn" ${atLast ? 'disabled' : ''} onclick="moveCardTo(${idx}, ${AppState.cards.length - 1})" title="Make Last">⤓</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  list.querySelectorAll('.order-row').forEach(row => {
+    row.addEventListener('dragstart', e => {
+      dragCardIdx = +row.dataset.idx;
+      row.classList.add('dragging');
+      if(e.dataTransfer){ e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(dragCardIdx)); }
+    });
+    row.addEventListener('dragend', () => {
+      dragCardIdx = null;
+      list.querySelectorAll('.order-row').forEach(r => r.classList.remove('dragging', 'drag-over'));
+    });
+    row.addEventListener('dragover', e => {
+      e.preventDefault();
+      list.querySelectorAll('.order-row').forEach(r => { if(r !== row) r.classList.remove('drag-over'); });
+      row.classList.add('drag-over');
+    });
+    row.addEventListener('drop', e => {
+      e.preventDefault();
+      const targetIdx = +row.dataset.idx;
+      const fromIdx = dragCardIdx;
+      dragCardIdx = null;
+      list.querySelectorAll('.order-row').forEach(r => r.classList.remove('dragging', 'drag-over'));
+      moveCardTo(fromIdx, targetIdx);
+    });
+  });
+}
+
+function renderCards(){
+  const host = $('cardChips'); if(!host) return;
+  if(!AppState.cards.length){
+    host.innerHTML = '<div class="empty-note" style="padding:10px 6px">No cards yet — create one.</div>';
+    renderQuickMoveBar();
+    if($('arrangeModal')?.classList.contains('show')) renderArrangeList();
+    return;
+  }
+  host.innerHTML = AppState.cards.map((card, idx) => {
+    const rems = card.reminders || [];
+    const initial = (card.name || '?').trim().charAt(0).toUpperCase() || '?';
+    let hasOver = false, hasToday = false, hasPending = false;
+    rems.forEach(r => {
+      if(r.dueDate){
+        const diff = dueDiffDays(r.dueDate);
+        if(diff !== null && diff < 0) hasOver = true;
+        else if(diff === 0) hasToday = true;
+      }
+      if(isPendingState(getChannelSyncState(card, r, 'email')) || isPendingState(getChannelSyncState(card, r, 'calendar'))){
+        hasPending = true;
+      }
+    });
+    let dot = '';
+    if(hasOver) dot = '<span class="book-due-dot" style="background:var(--give)" title="Overdue reminder"></span>';
+    else if(hasToday) dot = '<span class="book-due-dot" style="background:var(--warn)" title="Due today"></span>';
+    else if(hasPending) dot = '<span class="book-due-dot" style="background:var(--warn)" title="Sync pending"></span>';
+
+    const subCls = hasOver ? 'over' : (hasToday ? 'warn' : (rems.length ? 'ok' : 'zero'));
+    const subTxt = `${rems.length} ${rems.length === 1 ? 'reminder' : 'reminders'}`;
+    return `
+      <button class="book-chip ${card.id === AppState.activeId ? 'active' : ''}" draggable="true" data-idx="${idx}" data-card="${card.id}" title="${escapeHtml(card.name)}">
+        <span class="book-avatar">${escapeHtml(initial)}</span>
+        <span class="book-meta">
+          <span class="book-name">${escapeHtml(card.name)}${dot}</span>
+          <span class="book-amt ${subCls}">${subTxt}</span>
+        </span>
+      </button>`;
+  }).join('');
+
+  renderQuickMoveBar();
+  if($('arrangeModal')?.classList.contains('show')) renderArrangeList();
+}
+$('cardChips').addEventListener('click', e => {
+  const chip = e.target.closest('.book-chip');
+  if(chip) selectCard(chip.dataset.card);
+});
+$('cardChips').addEventListener('dragstart', e => {
+  const chip = e.target.closest('.book-chip'); if(!chip) return;
+  dragCardIdx = +chip.dataset.idx;
+  chip.classList.add('dragging');
+  if(e.dataTransfer){ e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(dragCardIdx)); }
+});
+$('cardChips').addEventListener('dragend', () => {
+  dragCardIdx = null;
+  $('cardChips').querySelectorAll('.book-chip').forEach(c => c.classList.remove('dragging', 'drag-over'));
+});
+$('cardChips').addEventListener('dragover', e => {
+  const chip = e.target.closest('.book-chip'); if(!chip) return;
+  e.preventDefault();
+  $('cardChips').querySelectorAll('.book-chip').forEach(c => { if(c !== chip) c.classList.remove('drag-over'); });
+  chip.classList.add('drag-over');
+});
+$('cardChips').addEventListener('drop', e => {
+  const chip = e.target.closest('.book-chip'); if(!chip) return;
+  e.preventDefault();
+  const targetIdx = +chip.dataset.idx;
+  const fromIdx = dragCardIdx;
+  dragCardIdx = null;
+  $('cardChips').querySelectorAll('.book-chip').forEach(c => c.classList.remove('dragging', 'drag-over'));
+  moveCardTo(fromIdx, targetIdx);
+});
+
+function openCardModal(id){
+  const isEdit = !!id;
+  $('cardEditId').value = isEdit ? id : '';
+  $('cardModalTitle').textContent = isEdit ? '✎ Edit Card' : '🗂 New Card';
+  $('cardDeleteBtn').style.display = isEdit ? 'inline-flex' : 'none';
+  if($('cardImportBtn')) $('cardImportBtn').style.display = isEdit ? 'none' : 'inline-flex';
+  const card = isEdit ? AppState.cards.find(c => c.id === id) : null;
+  $('cardNameInput').value = card ? card.name : '';
+  $('cardNoteInput').value = card ? (card.note || '') : '';
+  $('cardModal').classList.add('show');
+  setTimeout(() => $('cardNameInput').focus(), 60);
+}
+function closeCardModal(){ $('cardModal').classList.remove('show'); }
+
+function saveCardModal(){
+  const id = $('cardEditId').value;
+  const name = $('cardNameInput').value.trim();
+  if(!name){ toast('Enter a card name'); return; }
+  const note = $('cardNoteInput').value.trim();
+
+  if(id){
+    const card = AppState.cards.find(c => c.id === id);
+    if(card){ card.name = name; card.note = note; }
+  } else {
+    const card = createCard(name);
+    card.note = note;
+    AppState.cards.push(card);
+    AppState.activeId = card.id;
+  }
+  closeCardModal();
+  markDirty();
+  renderAll();
+  toast(id ? 'Card updated' : 'Card created');
+}
+
+function deleteActiveCard(targetId){
+  const id = (typeof targetId === 'string' && targetId) ? targetId : ($('cardEditId').value || AppState.activeId);
+  const card = AppState.cards.find(c => c.id === id);
+  if(!card) return;
+  const remCount = (card.reminders || []).length;
+
+  openDeleteModal({
+    heading: '🗑️ Delete Card',
+    title: `Delete "${card.name}"?`,
+    htmlText: `This will remove card <b>${escapeHtml(card.name)}</b> and its <b>${remCount}</b> ${remCount === 1 ? 'reminder' : 'reminders'} from the current file. Type <b>DELETE</b> below to confirm.`,
+    onConfirm: () => {
+      if(GoogleCfg.url && GoogleCfg.secret){
+        const keys = (card.reminders || [])
+          .filter(r => r.sync?.emailSynced || r.sync?.calendarSynced)
+          .map(r => getReminderSyncKey(card, r));
+        if(keys.length){
+          postGoogleScript({ action: 'deleteReminderRecords', reminderKeys: keys, scope: 'both' }).catch(()=>{});
+        }
+      }
+      AppState.cards = AppState.cards.filter(c => c.id !== id);
+      if(AppState.activeId === id) AppState.activeId = AppState.cards[0]?.id || null;
+      if($('cardEditId')) $('cardEditId').value = '';
+      closeCardModal();
+      markDirty();
+      renderAll();
+      toast('Card deleted');
+    }
+  });
+}
+function removeCurrentCard(){
+  const card = getActiveCard();
+  if(!card){ toast('No card selected'); return; }
+  deleteActiveCard(card.id);
+}
+
+async function deleteLinkedJsonFile(){
+  let handle = FileLink.handle;
+  const isActiveLinked = !!handle;
+
+  if(!handle){
+    if(!window.showOpenFilePicker){
+      toast('Browser does not support deleting local files');
+      return;
+    }
+    try{
+      const [picked] = await window.showOpenFilePicker({ types:[{ accept:{ 'application/json':['.json'] } }] });
+      handle = picked;
+    }catch(e){
+      if(e && e.name === 'AbortError') return;
+      toast('Could not select file');
+      return;
+    }
+  }
+
+  if(!handle || typeof handle.remove !== 'function'){
+    toast('Your browser does not support deleting files from disk');
+    return;
+  }
+
+  const targetName = handle.name || FileLink.fileName || getSuggestedFileName();
+  openDeleteModal({
+    heading: '🗑️ Delete RemindBook File',
+    title: 'Permanent file deletion',
+    htmlText: `This will permanently delete <b>${escapeHtml(targetName)}</b> from your device. This cannot be undone. Type <b>DELETE</b> below to confirm.`,
+    onConfirm: async () => {
+      try{
+        let perm = await handle.queryPermission({ mode:'readwrite' });
+        if(perm !== 'granted') perm = await handle.requestPermission({ mode:'readwrite' });
+        if(perm !== 'granted'){
+          toast('Permission denied — file was not deleted');
+          return;
+        }
+
+        await handle.remove();
+
+        if(isActiveLinked){
+          Undo.snapshot();
+          openPickerCardIds.clear();
+          openRulesCardIds.clear();
+          AppState.cards = [ createCard('My Card') ];
+          AppState.activeId = AppState.cards[0].id;
+          FileLink.handle = null;
+          FileLink.fileName = '';
+          FileLink.imported = false;
+          FileLink.hasWritePermission = false;
+          await idbDel('activeHandle');
+          if($('remSearch')) $('remSearch').value = '';
+          setFileState('unchanged');
+          persistSession();
+          renderAll();
+        }
+        toast(`Deleted "${targetName}" from device`);
+      }catch(e){
+        console.error('Delete file error:', e);
+        toast('Could not delete file: ' + (e && e.message ? e.message : 'permission or browser error'));
+      }
+    }
+  });
+}
+
+/* =================================================================
+   REMINDERS CRUD, COMMON TRACKING/RULES & GOOGLE SYNC
+   ================================================================= */
+function addReminderItem(){
+  const card = getActiveCard();
+  if(!card){ toast('Create or select a card first'); return; }
+  Undo.snapshot();
+  const rem = createReminder('');
+  card.reminders.push(rem);
+  markDirty();
+  renderAll();
+  const inp = document.getElementById('remTitle_' + rem.id);
+  if(inp){
+    inp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    inp.focus();
+  }
+  toast('Reminder added');
+}
+
+function deleteReminderItem(remId){
+  const card = getActiveCard(); if(!card) return;
+  const rem = card.reminders.find(r => r.id === remId);
+  if(!rem) return;
+  const label = (rem.title || '').trim() || 'Untitled Reminder';
+  const dateInfo = rem.dueDate ? ` (${fmtDateShort(rem.dueDate)})` : '';
+  const isSynced = !!(rem.sync?.emailSynced || rem.sync?.calendarSynced);
+
+  openDeleteModal({
+    heading: '⚠️ Remove Reminder',
+    title: `Delete "${label}"?`,
+    htmlText: `Are you sure you want to remove <b>${escapeHtml(label)}${escapeHtml(dateInfo)}</b>?${isSynced ? ' It will also be removed from your synced Google Email / Calendar.' : ''}`,
+    simpleConfirm: true,
+    okText: 'OK',
+    onConfirm: () => {
+      Undo.snapshot();
+      if(GoogleCfg.url && GoogleCfg.secret && (rem.sync?.emailSynced || rem.sync?.calendarSynced)){
+        const rk = getReminderSyncKey(card, rem);
+        postGoogleScript({ action: 'deleteReminderRecords', reminderKeys: [rk], scope: 'both' }).catch(()=>{});
+      }
+      card.reminders = card.reminders.filter(r => r.id !== remId);
+      markDirty();
+      renderAll();
+      toast('Reminder removed');
+    }
+  });
+}
+
+function onReminderFieldChange(remId, key, val){
+  const card = getActiveCard(); if(!card) return;
+  const rem = card.reminders.find(r => r.id === remId); if(!rem) return;
+  rem[key] = val;
+  scheduleUndoSnapshot();
+  markDirtyNoSnap();
+  updateSingleReminderSyncUI(card, rem);
+  updateCommonSyncUI();
+  renderRemPanelHeader();
+  renderCards();
+}
+
+function onReminderDateChange(remId, val){
+  const card = getActiveCard(); if(!card) return;
+  const rem = card.reminders.find(r => r.id === remId); if(!rem) return;
+  Undo.snapshot();
+  rem.dueDate = val || '';
+  markDirty();
+  renderAll();
+}
+
+function toggleCardTrackPicker(){
+  const card = getActiveCard(); if(!card) return;
+  if(openPickerCardIds.has(card.id)) openPickerCardIds.delete(card.id);
+  else openPickerCardIds.add(card.id);
+  renderCommonControls();
+}
+
+function selectCardTrackingMode(mode){
+  const card = getActiveCard(); if(!card) return;
+  Undo.snapshot();
+  if(!card.tracking) card.tracking = defaultTracking();
+  card.tracking.enabled = true;
+  card.tracking.mode = mode;
+  openPickerCardIds.delete(card.id);
+  markDirty();
+  renderAll();
+  const label = mode === 'both' ? 'Email & Calendar' : (mode === 'email' ? 'Email' : 'Calendar');
+  toast(`Tracking started (${label}) — tap icon(s) or press Ctrl+S to sync`);
+}
+
+function stopCardTracking(){
+  const card = getActiveCard(); if(!card) return;
+  Undo.snapshot();
+  if(!card.tracking) card.tracking = defaultTracking();
+  card.tracking.enabled = false;
+  openPickerCardIds.delete(card.id);
+  markDirty();
+  renderAll();
+  toast('Tracking stopped for all reminders');
+}
+
+function toggleCardRulesBox(){
+  const card = getActiveCard(); if(!card) return;
+  if(openRulesCardIds.has(card.id)) openRulesCardIds.delete(card.id);
+  else openRulesCardIds.add(card.id);
+  renderCommonControls();
+}
+
+function toggleCardQuickDay(field, day){
+  const card = getActiveCard(); if(!card) return;
+  Undo.snapshot();
+  if(!card.dueRules) card.dueRules = defaultDueRules();
+  const arr = Array.isArray(card.dueRules[field]) ? card.dueRules[field].slice() : [];
+  const idx = arr.indexOf(day);
+  if(idx !== -1) arr.splice(idx, 1); else arr.push(day);
+  card.dueRules[field] = arr.sort((a,b) => b - a);
+  markDirty();
+  renderAll();
+}
+
+function onCardDaysInputChange(field, val){
+  const card = getActiveCard(); if(!card) return;
+  if(!card.dueRules) card.dueRules = defaultDueRules();
+  card.dueRules[field] = parseDaysStr(val);
+  scheduleUndoSnapshot();
+  markDirtyNoSnap();
+  refreshAllVisibleCardsSyncUI();
+  renderRemPanelHeader();
+  renderCards();
+}
+
+function onCardRuleChange(){
+  const card = getActiveCard(); if(!card) return;
+  if(!card.dueRules) card.dueRules = defaultDueRules();
+  const timeEl = $('commonRemTime');
+  const onDayEl = $('commonRemOnDay');
+  const autoStopEl = $('commonRemAutoStop');
+  if(timeEl) card.dueRules.calendarTime = timeEl.value || '09:00';
+  if(onDayEl) card.dueRules.onDueDate = !!onDayEl.checked;
+  if(autoStopEl) card.dueRules.autoStopAfterDue = !!autoStopEl.checked;
+
+  const afterWrap = $('commonRemAfterWrap');
+  if(afterWrap) afterWrap.classList.toggle('due-sub-disabled', !!card.dueRules.autoStopAfterDue);
+
+  scheduleUndoSnapshot();
+  markDirtyNoSnap();
+  refreshAllVisibleCardsSyncUI();
+  renderRemPanelHeader();
+  renderCards();
+}
+
+async function syncEmailForReminder(card, rem, opts){
+  if(!card || !rem) return false;
+  const rules = card.dueRules || defaultDueRules();
+  const curHash = computeEmailSyncHash(card, rem);
+  const enabled = curHash !== 'OFF';
+  const curFileName = FileLink.fileName || 'RemindBook';
+  const res = await postGoogleScript({
+    action: 'syncEmail',
+    reminderKey: getReminderSyncKey(card, rem),
+    fileName: curFileName,
+    fileKey: curFileName,
+    enabled,
+    email: GoogleCfg.email,
+    cardName: card.name || 'Untitled Card',
+    cardNote: card.note || '',
+    cardDetails: cleanCustomFieldsForSync(card.customFields),
+    title: (rem.title || '').trim() || 'Untitled Reminder',
+    description: (rem.description || '').trim(),
+    dueDate: rem.dueDate,
+    beforeDays: rules.beforeDays || [],
+    onDueDate: rules.onDueDate !== false,
+    afterDays: rules.afterDays || [],
+    autoStopAfterDue: !!rules.autoStopAfterDue
+  });
+  if(!res) return false;
+  if(!rem.sync) rem.sync = defaultRowSync();
+  rem.sync.emailSynced = !!enabled;
+  rem.sync.emailSyncedHash = enabled ? curHash : '';
+  if(!opts?.silent) toast(enabled ? 'Email reminder synced ✓' : 'Email reminder removed ✓');
+  return true;
+}
+
+async function syncCalendarForReminder(card, rem, opts){
+  if(!card || !rem) return false;
+  const rules = card.dueRules || defaultDueRules();
+  const curHash = computeCalendarSyncHash(card, rem);
+  const enabled = curHash !== 'OFF';
+  const curFileName = FileLink.fileName || 'RemindBook';
+  const res = await postGoogleScript({
+    action: 'syncCalendar',
+    reminderKey: getReminderSyncKey(card, rem),
+    fileName: curFileName,
+    fileKey: curFileName,
+    enabled,
+    cardName: card.name || 'Untitled Card',
+    cardNote: card.note || '',
+    cardDetails: cleanCustomFieldsForSync(card.customFields),
+    title: (rem.title || '').trim() || 'Untitled Reminder',
+    description: (rem.description || '').trim(),
+    dueDate: rem.dueDate,
+    calendarTime: rules.calendarTime || '09:00',
+    beforeDays: rules.beforeDays || []
+  });
+  if(!res) return false;
+  if(!rem.sync) rem.sync = defaultRowSync();
+  rem.sync.calendarSynced = !!enabled;
+  rem.sync.calendarSyncedHash = enabled ? curHash : '';
+  if(!opts?.silent) toast(enabled ? 'Google Calendar synced ✓' : 'Google Calendar event removed ✓');
+  return true;
+}
+
+function arraysEqualNum(a, b){
+  const x = parseDaysStr((Array.isArray(a) ? a : []).join(','));
+  const y = parseDaysStr((Array.isArray(b) ? b : []).join(','));
+  if(x.length !== y.length) return false;
+  for(let i = 0; i < x.length; i++) if(x[i] !== y[i]) return false;
+  return true;
+}
+
+function detectReminderLiveComparison(rec, card, rem){
+  const rules = normalizeDueRules(card.dueRules);
+  const track = card.tracking || defaultTracking();
+  const localEmailOn = !!(track.enabled && rem.dueDate && (track.mode === 'email' || track.mode === 'both'));
+  const localCalOn   = !!(track.enabled && rem.dueDate && (track.mode === 'calendar' || track.mode === 'both'));
+
+  if(!rec){
+    const diffs = [];
+    if(localEmailOn || localCalOn) diffs.push('Not in Apps Script');
+    return { diffs, emailMatched: !localEmailOn, calMatched: !localCalOn };
+  }
+
+  const emailDiffs = [];
+  const calDiffs = [];
+  const localCardName = String(card.name || '').trim() || 'Untitled Card';
+  const localCardNote = String(card.note || '').trim();
+  const localDetails  = JSON.stringify(cleanCustomFieldsForSync(card.customFields));
+  const scriptDetails = JSON.stringify(cleanCustomFieldsForSync(rec.cardDetails));
+  const localTitle = String(rem.title || '').trim() || 'Untitled Reminder';
+  const localDesc  = String(rem.description || '').trim();
+
+  if(FileLink.fileName && String(rec.fileName || 'RemindBook').trim() !== FileLink.fileName){
+    emailDiffs.push('File Name'); calDiffs.push('File Name');
+  }
+  if(String(rec.cardName || '').trim() !== localCardName){ emailDiffs.push('Card Name'); calDiffs.push('Card Name'); }
+  if(String(rec.cardNote || '').trim() !== localCardNote){ emailDiffs.push('Card Note'); calDiffs.push('Card Note'); }
+  if(scriptDetails !== localDetails){ emailDiffs.push('Card Details'); calDiffs.push('Card Details'); }
+  if(String(rec.title || '').trim() !== localTitle){ emailDiffs.push('Header'); calDiffs.push('Header'); }
+  if(String(rec.description || '').trim() !== localDesc){ emailDiffs.push('Description'); calDiffs.push('Description'); }
+  if(String(rec.dueDate || '') !== String(rem.dueDate || '')){ emailDiffs.push('Date'); calDiffs.push('Date'); }
+
+  if(String(rec.calendarTime || '09:00') !== rules.calendarTime) calDiffs.push('Cal Time');
+  if(!arraysEqualNum(rec.beforeDays, rules.beforeDays)){ emailDiffs.push('Before Days'); calDiffs.push('Before Days'); }
+  if(!!rec.calendarEnabled !== localCalOn) calDiffs.push(rec.calendarEnabled ? 'Calendar ON in Script' : 'Calendar OFF in Script');
+
+  if(!!rec.emailEnabled !== localEmailOn) emailDiffs.push(rec.emailEnabled ? 'Email ON in Script' : 'Email OFF in Script');
+  if(localEmailOn && GoogleCfg.email && String(rec.email || '').trim() !== GoogleCfg.email.trim()) emailDiffs.push('Email');
+  if((rec.onDueDate !== false) !== (rules.onDueDate !== false)) emailDiffs.push('On Date');
+  if(!arraysEqualNum(rec.afterDays, rules.afterDays)) emailDiffs.push('After Days');
+  if(!!rec.autoStopAfterDue !== !!rules.autoStopAfterDue) emailDiffs.push('Auto-Stop');
+
+  const diffs = Array.from(new Set(emailDiffs.concat(calDiffs)));
+  const emailMatched = (localEmailOn === !!rec.emailEnabled) && (!localEmailOn || emailDiffs.length === 0);
+  const calMatched   = (localCalOn === !!rec.calendarEnabled) && (!localCalOn || calDiffs.length === 0);
+  return { diffs, emailMatched, calMatched };
+}
+
+function updateCheckLiveBtnUI(){
+  const btn = $('btnCheckLiveSync');
+  if(!btn) return;
+  btn.classList.remove('is-busy','is-pending','is-synced','is-error');
+  if(liveSyncState.busy){
+    btn.disabled = true;
+    btn.classList.add('is-busy');
+    btn.title = 'Checking live sync with Google Apps Script…';
+    btn.setAttribute('aria-label', btn.title);
+    return;
+  }
+  btn.disabled = false;
+  if(liveSyncState.error){
+    btn.classList.add('is-error');
+    btn.title = 'Live check failed: ' + liveSyncState.error + ' — click to retry';
+    btn.setAttribute('aria-label', btn.title);
+    return;
+  }
+  if(!liveSyncState.checked){
+    btn.title = 'Check live sync state against Google Apps Script';
+    btn.setAttribute('aria-label', btn.title);
+    return;
+  }
+
+  let unmRows = 0;
+  AppState.cards.forEach(card => {
+    const orphans = liveSyncState.orphanedByCardId.get(card.id) || [];
+    unmRows += orphans.length;
+    (card.reminders || []).forEach(rem => {
+      const rk = getReminderSyncKey(card, rem);
+      if(liveSyncState.mismatchesByRemKey.has(rk) ||
+         isPendingState(getChannelSyncState(card, rem, 'email')) ||
+         isPendingState(getChannelSyncState(card, rem, 'calendar'))){
+        unmRows++;
+      }
+    });
+  });
+
+  if(unmRows > 0){
+    btn.classList.add('is-pending');
+    btn.title = `Unmatched (${unmRows}) — out of sync with Apps Script, click to re-check or press Sync`;
+  } else {
+    btn.classList.add('is-synced');
+    btn.title = 'Live matched ✓ — all cards & reminders match Google Apps Script';
+  }
+  btn.setAttribute('aria-label', btn.title);
+}
+
+async function checkLiveSyncStatus(opts){
+  const silent = !!(opts && opts.silent);
+  if(liveSyncState.busy) return false;
+  if(getMissingGoogleCfgFields().length > 0){
+    liveSyncState.checked = false;
+    liveSyncState.error = '';
+    if(!silent){
+      openGoogleCfgModal();
+      toast('Enter Google Connection details first');
+    }
+    updateCheckLiveBtnUI();
+    return false;
+  }
+
+  liveSyncState.busy = true;
+  liveSyncState.error = '';
+  updateCheckLiveBtnUI();
+  renderRemPanelHeader();
+  renderCommonControls();
+
+  try{
+    const res = await postGoogleScript({ action: 'listRecords' });
+    if(!res) return false;
+    const recs = Array.isArray(res.records) ? res.records : [];
+    const byKey = new Map();
+    const byCardId = new Map();
+    recs.forEach(r => {
+      if(!r || !r.reminderKey) return;
+      byKey.set(String(r.reminderKey), r);
+      const cid = String(r.cardId || '');
+      if(cid){
+        if(!byCardId.has(cid)) byCardId.set(cid, []);
+        byCardId.get(cid).push(r);
+      }
+    });
+
+    liveSyncState.checked = true;
+    liveSyncState.lastCheckedAt = new Date().toISOString();
+    liveSyncState.mismatchesByRemKey.clear();
+    liveSyncState.orphanedByCardId.clear();
+
+    let flagsChanged = false;
+    let unmatchedRows = 0;
+
+    AppState.cards.forEach(card => {
+      const remIds = new Set();
+      (card.reminders || []).forEach(rem => {
+        remIds.add(rem.id);
+        const rk = getReminderSyncKey(card, rem);
+        const rec = byKey.get(rk) || null;
+        const cmp = detectReminderLiveComparison(rec, card, rem);
+
+        if(!rem.sync || typeof rem.sync !== 'object') rem.sync = defaultRowSync();
+        const prevE = !!rem.sync.emailSynced;
+        const prevEH = String(rem.sync.emailSyncedHash || '');
+        const prevC = !!rem.sync.calendarSynced;
+        const prevCH = String(rem.sync.calendarSyncedHash || '');
+
+        const nextE = !!(rec && rec.emailEnabled);
+        const nextC = !!(rec && rec.calendarEnabled);
+        const nextEH = (cmp.emailMatched && nextE) ? computeEmailSyncHash(card, rem) : '';
+        const nextCH = (cmp.calMatched && nextC) ? computeCalendarSyncHash(card, rem) : '';
+
+        rem.sync.emailSynced = nextE;
+        rem.sync.emailSyncedHash = nextEH;
+        rem.sync.calendarSynced = nextC;
+        rem.sync.calendarSyncedHash = nextCH;
+
+        if(prevE !== nextE || prevEH !== nextEH || prevC !== nextC || prevCH !== nextCH){
+          flagsChanged = true;
+        }
+        if(cmp.diffs.length > 0){
+          liveSyncState.mismatchesByRemKey.set(rk, cmp.diffs);
+          unmatchedRows++;
+        }
+      });
+
+      const scriptCardRows = byCardId.get(card.id) || [];
+      const orphans = scriptCardRows
+        .filter(sr => !remIds.has(sr.remId) && (sr.emailEnabled || sr.calendarEnabled))
+        .map(sr => sr.reminderKey);
+      if(orphans.length){
+        liveSyncState.orphanedByCardId.set(card.id, orphans);
+        unmatchedRows += orphans.length;
+      }
+    });
+
+    if(flagsChanged){
+      persistSession();
+      if(currentFileState !== 'unsaved' && FileLink.handle && FileLink.hasWritePermission){
+        try{
+          const perm = await FileLink.handle.queryPermission({ mode:'readwrite' });
+          if(perm === 'granted'){
+            const w = await FileLink.handle.createWritable();
+            await w.write(buildSaveJsonString());
+            await w.close();
+          }
+        }catch(e){}
+      }
+    }
+
+    if(!silent){
+      if(unmatchedRows === 0) toast('Live Check: All reminders matched with Apps Script ✓');
+      else toast(`Live Check: ${unmatchedRows} item(s) unmatched — press Sync`);
+    }
+    return true;
+  }catch(err){
+    liveSyncState.error = err?.message || 'Live check failed';
+    if(!silent) toast('Live check failed: ' + liveSyncState.error);
+    return false;
+  }finally{
+    liveSyncState.busy = false;
+    renderAll();
+  }
+}
+
+async function syncCardAndSave(){
+  const card = getActiveCard(); if(!card) return;
+  if(anySyncBusy().any || liveSyncState.busy) return;
+
+  const rems = card.reminders || [];
+  const datedRems = rems.filter(r => !!r.dueDate);
+  const orphans = liveSyncState.orphanedByCardId.get(card.id) || [];
+  const anyCardPending = rems.some(r =>
+    isPendingState(getChannelSyncState(card, r, 'email')) ||
+    isPendingState(getChannelSyncState(card, r, 'calendar'))
+  ) || orphans.length > 0;
+  const anyFilePending = AppState.cards.some(c =>
+    (liveSyncState.orphanedByCardId.get(c.id) || []).length > 0 ||
+    (c.reminders || []).some(r =>
+      isPendingState(getChannelSyncState(c, r, 'email')) ||
+      isPendingState(getChannelSyncState(c, r, 'calendar'))
+    )
+  );
+
+  if(!card.tracking?.enabled && !anyCardPending && !anyFilePending){
+    openPickerCardIds.add(card.id);
+    renderCommonControls();
+    toast('Choose Email, Calendar, or Both in Track via first');
+    return;
+  }
+  if(card.tracking?.enabled && !datedRems.length && !anyCardPending && !anyFilePending){
+    toast('Add a Reminding Date to at least one reminder row first');
+    return;
+  }
+  if(getMissingGoogleCfgFields().length > 0){
+    openGoogleCfgModal();
+    toast('Complete Google Connection settings first');
+    return;
+  }
+
+  if(!anyCardPending && !anyFilePending){
+    if(currentFileState === 'unsaved'){
+      await exportToJsonFile();
+    } else {
+      toast('Already synced & live matched ✓');
+    }
+    return;
+  }
+
+  await exportToJsonFile();
+}
+
+function clearReminderSearch(){
+  if($('remSearch')) $('remSearch').value = '';
+  renderRemindersList();
+}
+
+/* =================================================================
+   RENDERERS
+   ================================================================= */
+function renderAll(){
+  renderCards();
+  syncCardDetailsForm();
+  renderStats();
+  renderRemPanelHeader();
+  renderCommonControls();
+  renderRemindersList();
+  updateFileStatusUI();
+  updateFileLinkUI();
+  updateCheckLiveBtnUI();
+}
+
+function renderStats(){
+  const card = getActiveCard();
+  const rems = card ? (card.reminders || []) : [];
+  let soon = 0, over = 0, synced = 0;
+  rems.forEach(r => {
+    if(r.dueDate){
+      const d = dueDiffDays(r.dueDate);
+      if(d !== null && d < 0) over++;
+      else if(d !== null && d >= 0 && d <= 7) soon++;
+    }
+    if(r.sync?.emailSynced || r.sync?.calendarSynced) synced++;
+  });
+  if($('statTotal'))   $('statTotal').textContent   = String(rems.length);
+  if($('statSoon'))    $('statSoon').textContent    = String(soon);
+  if($('statOverdue')) $('statOverdue').textContent = String(over);
+  if($('statSynced'))  $('statSynced').textContent  = String(synced);
+}
+
+function renderRemPanelHeader(){
+  const card = getActiveCard();
+  const head = $('remPanelHead');
+  const hint = $('remHeadHint');
+  const countEl = $('remCount');
+  const cfgBtn = $('remCfgBtn');
+
+  const missingCfg = getMissingGoogleCfgFields();
+  const hasMissingCfg = missingCfg.length > 0;
+  if(cfgBtn){
+    cfgBtn.classList.toggle('cfg-missing', hasMissingCfg);
+    cfgBtn.title = hasMissingCfg
+      ? ('Google Connection incomplete — missing: ' + missingCfg.join(', '))
+      : 'Google Apps Script Connection (All Files)';
+  }
+
+  const rems = card ? (card.reminders || []) : [];
+  if(countEl) countEl.textContent = String(rems.length);
+
+  const busy = anySyncBusy();
+  let pendCount = 0;
+  if(card){
+    pendCount += (liveSyncState.orphanedByCardId.get(card.id) || []).length;
+    rems.forEach(r => {
+      if(isPendingState(getChannelSyncState(card, r, 'email')) || isPendingState(getChannelSyncState(card, r, 'calendar'))){
+        pendCount++;
+      }
+    });
+  }
+
+  if(head){
+    head.classList.remove('due-head-error','due-head-warn','due-head-syncing');
+    if(busy.any){
+      head.classList.add('due-head-syncing');
+      const w = (busy.email && busy.calendar) ? 'Email & Calendar' : (busy.email ? 'Email' : 'Calendar');
+      if(hint) hint.textContent = `Syncing ${w}…`;
+    } else if(liveSyncState.busy){
+      head.classList.add('due-head-syncing');
+      if(hint) hint.textContent = 'Checking live sync…';
+    } else if(hasMissingCfg){
+      head.classList.add('due-head-error');
+      if(hint) hint.textContent = 'Missing: ' + missingCfg.join(', ');
+    } else if(pendCount > 0){
+      head.classList.add('due-head-warn');
+      if(hint) hint.textContent = `${pendCount} ${pendCount === 1 ? 'reminder' : 'reminders'} not synced`;
+    } else {
+      if(hint) hint.textContent = 'Active card reminders';
+    }
+  }
+}
+
+function getCommonSyncMeta(card){
+  const rems = card ? (card.reminders || []) : [];
+  const missingCfg = getMissingGoogleCfgFields();
+  const orphans = card ? (liveSyncState.orphanedByCardId.get(card.id) || []) : [];
+
+  let ePend = 0, cPend = 0, eSynced = 0, cSynced = 0, datedCount = 0;
+  let busyE = false, busyC = false;
+  let eRemove = false, eUpdate = false, cRemove = false, cUpdate = false;
+
+  rems.forEach(r => {
+    if(r.dueDate) datedCount++;
+    if(isBusy(r.id, 'email')) busyE = true;
+    if(isBusy(r.id, 'calendar')) busyC = true;
+
+    const es = getChannelSyncState(card, r, 'email');
+    if(isPendingState(es)){
+      ePend++;
+      if(es === 'pending-remove') eRemove = true;
+      else if(es === 'pending-update') eUpdate = true;
+    } else if(es === 'synced'){
+      eSynced++;
+    }
+
+    const cs = getChannelSyncState(card, r, 'calendar');
+    if(isPendingState(cs)){
+      cPend++;
+      if(cs === 'pending-remove') cRemove = true;
+      else if(cs === 'pending-update') cUpdate = true;
+    } else if(cs === 'synced'){
+      cSynced++;
+    }
+  });
+
+  const busyAny = busyE || busyC || anySyncBusy().any;
+  const anyPend = (ePend + cPend + orphans.length) > 0;
+  const anySynced = (eSynced + cSynced) > 0;
+  const mode = card?.tracking?.mode || 'both';
+  const syncBtnLabel = !card?.tracking?.enabled
+    ? (anyPend ? 'Sync (Remove)' : 'Sync')
+    : (mode === 'email' ? 'Sync Mail' : (mode === 'calendar' ? 'Sync Cal' : 'Sync Both'));
+  const alreadySynced = !busyAny && !anyPend && anySynced;
+  const syncBtnTitle = busyAny
+    ? 'Syncing with Google…'
+    : (alreadySynced ? 'Already synced & live matched ✓' : (anyPend ? `${syncBtnLabel} & save file (pending changes)` : `${syncBtnLabel} & save file`));
+
+  let statusCls = '', statusTxt = 'Press Start Tracking to apply Email / Calendar tracking to all rows on this card.';
+  if(busyAny){
+    statusCls = 'is-syncing';
+    const w = (busyE && busyC) ? 'Email & Calendar' : (busyE ? 'Email' : 'Calendar');
+    statusTxt = `Syncing ${w} with Google… please wait`;
+  } else if(liveSyncState.busy){
+    statusCls = 'is-syncing';
+    statusTxt = 'Checking live sync status with Google Apps Script…';
+  } else if(missingCfg.length && anyPend){
+    statusCls = 'has-error';
+    statusTxt = '⚠ Missing in Google Connection: ' + missingCfg.join(', ') + '. Click ⚙ above.';
+  } else if(anyPend){
+    statusCls = 'has-pending';
+    const msgs = [];
+    if(ePend) msgs.push(`Mail (${ePend}${eRemove && !eUpdate ? ' remove' : (eUpdate ? ' update' : '')})`);
+    if(cPend) msgs.push(`Calendar (${cPend}${cRemove && !cUpdate ? ' remove' : (cUpdate ? ' update' : '')})`);
+    if(orphans.length) msgs.push(`${orphans.length} deleted row(s) in Script`);
+    statusTxt = `⏳ Pending — ${msgs.join(' & ')} · click ${syncBtnLabel} (or Ctrl+S) to sync & save`;
+  } else if(anySynced){
+    const ok = [];
+    if(eSynced) ok.push(`Email (${eSynced})`);
+    if(cSynced) ok.push(`Calendar (${cSynced})`);
+    const liveWord = liveSyncState.checked ? 'live matched & synced' : 'synced';
+    statusTxt = `✅ ${ok.join(' & ')} ${liveWord} with Google`;
+  } else if(card?.tracking?.enabled && datedCount === 0){
+    statusTxt = 'Tracking enabled — add a Reminding Date to any row below to sync.';
+  }
+
+  return { ePend, cPend, eSynced, cSynced, busyE, busyC, busyAny, anyPend, anySynced, syncBtnLabel, syncBtnTitle, statusCls, statusTxt };
+}
+
+function getRowStatusMeta(card, rem){
+  const eState = getChannelSyncState(card, rem, 'email');
+  const cState = getChannelSyncState(card, rem, 'calendar');
+  const ePend = isPendingState(eState);
+  const cPend = isPendingState(cState);
+  const liveDiffs = liveSyncState.mismatchesByRemKey.get(getReminderSyncKey(card, rem));
+
+  let pillCls = '', pillTxt = 'No date';
+  if(rem.dueDate){
+    const diff = dueDiffDays(rem.dueDate);
+    if(diff < 0){ pillCls = 'due-over'; pillTxt = `Overdue ${Math.abs(diff)}d`; }
+    else if(diff === 0){ pillCls = 'due-today'; pillTxt = 'Due Today'; }
+    else { pillCls = 'due-ok'; pillTxt = `Due in ${diff}d`; }
+  }
+  if(ePend || cPend){
+    const diffHint = (liveDiffs && liveDiffs.length) ? ` (${liveDiffs.join(', ')})` : '';
+    pillTxt += (rem.dueDate ? ` · Pending${diffHint}` : 'Pending Removal');
+  } else if(eState === 'synced' || cState === 'synced'){
+    pillTxt += ' · Synced';
+  }
+
+  return { pillCls, pillTxt };
+}
+
+function updateCommonSyncUI(){
+  const card = getActiveCard(); if(!card) return;
+  const m = getCommonSyncMeta(card);
+  const stBar = $('commonRemStatus');
+  const stTxt = $('commonRemStatusTxt');
+  if(stBar && stTxt){
+    stBar.className = 'due-sync-status ' + m.statusCls;
+    stTxt.textContent = m.statusTxt;
+  }
+  const btn = $('commonBtnSync');
+  if(btn){
+    btn.disabled = (!m.busyAny && !m.anyPend && m.anySynced);
+    btn.className = 'sync-icon-btn' + (m.busyAny ? ' is-busy' : (m.anyPend ? ' is-pending' : (m.anySynced ? ' is-synced' : '')));
+    btn.title = m.syncBtnTitle;
+    btn.setAttribute('aria-label', m.syncBtnTitle);
+  }
+  updateCheckLiveBtnUI();
+}
+
+function updateSingleReminderSyncUI(card, rem){
+  const m = getRowStatusMeta(card, rem);
+  const pill = document.getElementById('remPill_' + rem.id);
+  if(pill){
+    pill.className = 'due-pill ' + m.pillCls;
+    pill.textContent = m.pillTxt;
+  }
+}
+
+function refreshAllVisibleCardsSyncUI(){
+  const card = getActiveCard(); if(!card) return;
+  updateCommonSyncUI();
+  (card.reminders || []).forEach(r => updateSingleReminderSyncUI(card, r));
+}
+
+function renderCommonControls(){
+  const host = $('remCommonBox'); if(!host) return;
+  const card = getActiveCard();
+  if(!card){
+    host.innerHTML = '';
+    host.style.display = 'none';
+    return;
+  }
+  host.style.display = '';
+  const rules = card.dueRules || defaultDueRules();
+  const tracking = card.tracking || defaultTracking();
+  const m = getCommonSyncMeta(card);
+  const pickerOpen = openPickerCardIds.has(card.id);
+  const rulesOpen = openRulesCardIds.has(card.id);
+
+  const bSet = new Set(rules.beforeDays || []);
+  const aSet = new Set(rules.afterDays || []);
+  const beforeChips = QUICK_DAYS.map(d =>
+    `<button type="button" class="day-chip${bSet.has(d) ? ' active' : ''}" onclick="toggleCardQuickDay('beforeDays',${d})">${d}d</button>`
+  ).join('');
+  const afterChips = QUICK_DAYS.map(d =>
+    `<button type="button" class="day-chip${aSet.has(d) ? ' active' : ''}" onclick="toggleCardQuickDay('afterDays',${d})">${d}d</button>`
+  ).join('');
+
+  host.innerHTML = `
+    <div class="due-top-bar">
+      <div class="due-date-col" style="flex:0 0 145px;min-width:130px">
+        <label>Calendar Time <span class="opt">all rows</span></label>
+        <input type="time" id="commonRemTime" value="${escapeHtml(rules.calendarTime || '09:00')}" onchange="onCardRuleChange()">
+      </div>
+
+      <div class="due-track-col">
+        <button type="button" class="btn-track icon-only${tracking.enabled ? ' active' : ''}" onclick="toggleCardTrackPicker()" title="${tracking.enabled ? 'Change Tracking Mode' : 'Start Tracking'}" aria-label="${tracking.enabled ? 'Change Tracking Mode' : 'Start Tracking'}">
+          ${tracking.enabled
+            ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>'
+            : '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>'}
+        </button>
+        ${tracking.enabled ? `
+          <button type="button" class="btn-track stop icon-only" onclick="stopCardTracking()" title="Stop Tracking" aria-label="Stop Tracking">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          </button>` : ''}
+
+        <button type="button" class="sync-icon-btn${m.busyAny ? ' is-busy' : (m.anyPend ? ' is-pending' : (m.anySynced ? ' is-synced' : ''))}" id="commonBtnSync" ${!m.busyAny && !m.anyPend && m.anySynced ? 'disabled' : ''} onclick="syncCardAndSave()" title="${escapeHtml(m.syncBtnTitle)}" aria-label="${escapeHtml(m.syncBtnTitle)}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          <span class="sync-dot"></span>
+        </button>
+
+        <button type="button" class="sync-icon-btn" id="btnCheckLiveSync" onclick="checkLiveSyncStatus()" title="Check live sync state against Google Apps Script" aria-label="Check Live Match">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11.5 14.5 15.5 10"/></svg>
+          <span class="sync-dot"></span>
+        </button>
+
+        <button type="button" class="rem-mini-btn${rulesOpen ? ' active' : ''}" style="height:40px;padding:0 12px" onclick="toggleCardRulesBox()" title="Configure common email reminder rules">⚙ Rules ${rulesOpen ? '▲' : '▼'}</button>
+      </div>
+    </div>
+
+    <div class="track-mode-picker${pickerOpen ? ' show' : ''}">
+      <span class="track-picker-lbl">Track all rows via:</span>
+      <button type="button" class="sync-icon-btn${tracking.enabled && tracking.mode === 'email' ? ' active-mode' : ''}" onclick="selectCardTrackingMode('email')" title="Email only">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+      </button>
+      <button type="button" class="sync-icon-btn${tracking.enabled && tracking.mode === 'calendar' ? ' active-mode' : ''}" onclick="selectCardTrackingMode('calendar')" title="Calendar only">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </button>
+      <button type="button" class="sync-icon-btn wide${tracking.enabled && tracking.mode === 'both' ? ' active-mode' : ''}" onclick="selectCardTrackingMode('both')" title="Both: Email & Calendar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span style="font-size:.75rem;font-weight:800;margin:0 3px">+</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </button>
+    </div>
+
+    <div class="due-sync-status ${m.statusCls}" id="commonRemStatus">
+      <span id="commonRemStatusTxt">${escapeHtml(m.statusTxt)}</span>
+    </div>
+
+    <div class="due-rules-box" ${rulesOpen ? '' : 'hidden'}>
+      <label style="color:var(--accent)">Common Email Trigger Rules <span class="opt">applies to all rows</span></label>
+      <div class="due-rules-grid">
+        <div class="form-group" style="margin-bottom:0">
+          <label>Before Reminding Date (Days)</label>
+          <div class="days-chips-row">${beforeChips}</div>
+          <input type="text" placeholder="e.g. 5, 2" value="${escapeHtml((rules.beforeDays || []).join(', '))}" oninput="onCardDaysInputChange('beforeDays',this.value)">
+        </div>
+        <div class="form-group${rules.autoStopAfterDue ? ' due-sub-disabled' : ''}" id="commonRemAfterWrap" style="margin-bottom:0">
+          <label>After Reminding Date (Days)</label>
+          <div class="days-chips-row">${afterChips}</div>
+          <input type="text" placeholder="e.g. 2, 5" value="${escapeHtml((rules.afterDays || []).join(', '))}" oninput="onCardDaysInputChange('afterDays',this.value)">
+        </div>
+      </div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px">
+        <label class="inline-toggle-label">
+          <input type="checkbox" id="commonRemOnDay" ${rules.onDueDate !== false ? 'checked' : ''} onchange="onCardRuleChange()">
+          <span>Email on Reminding Date</span>
+        </label>
+        <label class="inline-toggle-label">
+          <input type="checkbox" id="commonRemAutoStop" ${rules.autoStopAfterDue ? 'checked' : ''} onchange="onCardRuleChange()">
+          <span>Auto-stop tracking after reminding date</span>
+        </label>
+      </div>
+    </div>
+  `;
+  updateCheckLiveBtnUI();
+}
+
+function renderRemindersList(){
+  const host = $('remindersList'); if(!host) return;
+  const card = getActiveCard();
+  if($('remAddFooter')) $('remAddFooter').style.display = card ? '' : 'none';
+  if(!card){
+    host.innerHTML = '<div class="empty-note">Create or select a card above to add reminders.</div>';
+    return;
+  }
+  const q = ($('remSearch')?.value || '').trim().toLowerCase();
+  const all = card.reminders || [];
+  const filtered = q
+    ? all.filter(r => [r.title, r.description, r.dueDate].join(' ').toLowerCase().includes(q))
+    : all;
+
+  if(!filtered.length){
+    host.innerHTML = all.length === 0
+      ? '<div class="empty-note">No reminders on this card yet — click <b>+ Add Reminder</b> above (e.g. PUC Expires, Insurance, Light Bill).</div>'
+      : '<div class="empty-note">No reminders match your search.</div>';
+    return;
+  }
+
+  host.innerHTML = filtered.map((rem, idx) => {
+    const m = getRowStatusMeta(card, rem);
+    const diff = rem.dueDate ? dueDiffDays(rem.dueDate) : null;
+    const cardCls = diff !== null && diff < 0 ? ' is-over' : (diff === 0 ? ' is-today' : '');
+
+    return `
+      <div class="rem-card${cardCls}" id="remCard_${rem.id}">
+        <div class="rem-card-head">
+          <div class="rem-card-head-left">
+            <span class="rem-idx">#${idx + 1}</span>
+            <span class="due-pill ${m.pillCls}" id="remPill_${rem.id}">${escapeHtml(m.pillTxt)}</span>
+          </div>
+          <div class="rem-card-actions">
+            <button type="button" class="rem-mini-btn del" onclick="deleteReminderItem('${rem.id}')" title="Delete reminder">🗑</button>
+          </div>
+        </div>
+
+        <div class="rem-fields-grid-3">
+          <div>
+            <label>Header</label>
+            <input type="text" id="remTitle_${rem.id}" placeholder="e.g. PUC Expires, Light Bill" value="${escapeHtml(rem.title)}" oninput="onReminderFieldChange('${rem.id}','title',this.value)">
+          </div>
+          <div>
+            <label>Description <span class="opt">optional</span></label>
+            <input type="text" id="remDesc_${rem.id}" placeholder="e.g. Renewal at authorized center / Consumer #1234" value="${escapeHtml(rem.description)}" oninput="onReminderFieldChange('${rem.id}','description',this.value)">
+          </div>
+          <div>
+            <label>Reminding Date</label>
+            <div class="due-date-input-row">
+              <input type="date" id="remDate_${rem.id}" value="${escapeHtml(rem.dueDate)}" onchange="onReminderDateChange('${rem.id}', this.value)">
+              ${rem.dueDate ? `
+                <button type="button" class="filter-clear" onclick="onReminderDateChange('${rem.id}', '')" title="Clear reminding date">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>` : ''}
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+/* =================================================================
+   DELETE CONFIRM MODAL & FILE DELETE
+   ================================================================= */
+let pendingDeleteAction = null;
+let pendingDeleteSimple = false;
+
+function openDeleteModal({ heading, title, htmlText, simpleConfirm, okText, onConfirm }){
+  if($('delModalHeading')) $('delModalHeading').textContent = heading || '🗑️ Confirm Delete';
+  if($('delWarnTitle'))    $('delWarnTitle').textContent    = title || 'Permanent action';
+  if($('delWarnText'))     $('delWarnText').innerHTML      = htmlText || 'Type <b>DELETE</b> below to confirm.';
+  pendingDeleteSimple = !!simpleConfirm;
+
+  const wrap = $('delInputWrap');
+  if(wrap) wrap.style.display = pendingDeleteSimple ? 'none' : '';
+  const okBtn = $('delConfirmBtn');
+  if(okBtn) okBtn.textContent = okText || (pendingDeleteSimple ? 'OK' : 'Delete');
+
+  const inp = $('delConfirmInput');
+  if(inp){
+    inp.value = '';
+    inp.classList.remove('shake');
+  }
+  pendingDeleteAction = typeof onConfirm === 'function' ? onConfirm : null;
+  $('deleteConfirmModal').classList.add('show');
+  setTimeout(() => {
+    if(pendingDeleteSimple){ if(okBtn) okBtn.focus(); }
+    else if(inp) inp.focus();
+  }, 60);
+}
+
+function closeDeleteModal(){
+  $('deleteConfirmModal').classList.remove('show');
+  if($('delConfirmInput')) $('delConfirmInput').value = '';
+  pendingDeleteAction = null;
+  pendingDeleteSimple = false;
+}
+
+async function confirmDeleteAction(){
+  if(!pendingDeleteSimple){
+    const inp = $('delConfirmInput');
+    const val = (inp ? inp.value : '').trim();
+    if(val !== 'DELETE'){
+      toast('Type DELETE in capital letters to confirm');
+      if(inp){
+        inp.classList.remove('shake');
+        void inp.offsetWidth;
+        inp.classList.add('shake');
+        setTimeout(() => inp.classList.remove('shake'), 400);
+        inp.focus();
+      }
+      return;
+    }
+  }
+  const fn = pendingDeleteAction;
+  closeDeleteModal();
+  if(fn) await fn();
+}
+
+/* =================================================================
+   FILE STATE / SESSION + UNDO / REDO + DRAFTS
+   ================================================================= */
+function setFileState(s){
+  currentFileState = s;
+  document.body.classList.remove('file-unsaved','file-saved');
+  if(s === 'unsaved') document.body.classList.add('file-unsaved');
+  else if(s === 'saved') document.body.classList.add('file-saved');
+  const b = $('fileBadge'), t = $('fileBadgeText');
+  if(b) b.className = 'file-badge ' + s;
+  if(t) t.textContent = s.toUpperCase();
+}
+function updateFileStatusUI(){
+  const card = getActiveCard();
+  const slug = card ? card.name.replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,40) : '';
+  const name = FileLink.fileName || (slug ? `RemindBook_${slug}.json` : 'RemindBook.json');
+  const p = $('fileNamePreview');
+  if(p) p.textContent = name;
+}
+function getSuggestedFileName(){
+  if(FileLink.fileName) return FileLink.fileName;
+  const card = getActiveCard();
+  const slug = card ? card.name.replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,40) : '';
+  return slug ? `RemindBook_${slug}.json` : 'RemindBook.json';
+}
+
+function persistSession(){
+  try{
+    store.setItem(CFG.SESSION_KEY, JSON.stringify({
+      cards: AppState.cards,
+      activeId: AppState.activeId,
+      fileName: FileLink.fileName,
+      fileImported: FileLink.imported,
+      fileDirty: currentFileState === 'unsaved'
+    }));
+  }catch(e){}
+}
+const persistSessionDebounced = debounce(persistSession, 350);
+
+function restoreSession(){
+  try{
+    const raw = store.getItem(CFG.SESSION_KEY);
+    if(!raw) return false;
+    const d = JSON.parse(raw);
+    if(Array.isArray(d.cards)){
+      AppState.cards = d.cards.map(normalizeCard);
+      AppState.activeId = d.activeId || AppState.cards[0]?.id || null;
+      FileLink.fileName = d.fileName || '';
+      if(d.fileImported) FileLink.imported = true;
+      restoredDirty = !!d.fileDirty;
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+
+const Undo = {
+  stack: [], ptr: -1, paused: false,
+  capture(){
+    return JSON.stringify({
+      cards: AppState.cards,
+      activeId: AppState.activeId
+    });
+  },
+  snapshot(){
+    if(this.paused) return;
+    const s = this.capture();
+    if(this.ptr >= 0 && this.stack[this.ptr] === s) return;
+    this.stack = this.stack.slice(0, this.ptr + 1);
+    this.stack.push(s);
+    if(this.stack.length > 40) this.stack.shift();
+    this.ptr = this.stack.length - 1;
+  },
+  apply(i){
+    const snap = JSON.parse(this.stack[i]);
+    this.paused = true;
+    if(Array.isArray(snap.cards)) AppState.cards = snap.cards.map(normalizeCard);
+    AppState.activeId = snap.activeId && AppState.cards.some(c => c.id === snap.activeId)
+      ? snap.activeId
+      : (AppState.cards[0]?.id || null);
+    this.paused = false;
+    setFileState('unsaved');
+    persistSession();
+    renderAll();
+  },
+  undo(){
+    if(this.ptr <= 0){ toast('Nothing to undo'); return; }
+    this.ptr--; this.apply(this.ptr); toast('Undone');
+  },
+  redo(){
+    if(this.ptr >= this.stack.length - 1){ toast('Nothing to redo'); return; }
+    this.ptr++; this.apply(this.ptr); toast('Redone');
+  }
+};
+const scheduleUndoSnapshot = debounce(() => Undo.snapshot(), 400);
+function performUndo(){ Undo.undo(); }
+function performRedo(){ Undo.redo(); }
+
+function markDirty(){
+  setFileState('unsaved');
+  Undo.snapshot();
+  persistSession();
+}
+function markDirtyNoSnap(){
+  setFileState('unsaved');
+  persistSessionDebounced();
+}
+
+function getDrafts(){ try{ return JSON.parse(store.getItem(CFG.DRAFTS_KEY) || '[]'); }catch(e){ return []; } }
+function setDrafts(d){ store.setItem(CFG.DRAFTS_KEY, JSON.stringify(d)); }
+
+function openDraftManager(){
+  const list = $('draftList'), drafts = getDrafts();
+  if(!drafts.length){
+    list.innerHTML = '<div class="empty-note">No saved drafts yet.</div>';
+  } else {
+    list.innerHTML = drafts.map(d => `
+      <div class="draft-item">
+        <div style="min-width:0">
+          <div style="font-weight:800;font-size:.84rem">${escapeHtml(d.name)}</div>
+          <div style="font-size:.65rem;color:var(--text-muted);font-weight:600">${d.count} cards · ${escapeHtml(d.date)}</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-shrink:0">
+          <button class="btn-secondary" style="height:32px;padding:0 11px;font-size:.72rem" onclick="loadDraft('${d.id}')">Open</button>
+          <button class="btn-secondary" style="height:32px;padding:0 9px;font-size:.72rem;color:var(--give)" onclick="deleteDraft('${d.id}')">✕</button>
+        </div>
+      </div>`).join('');
+  }
+  $('draftModal').classList.add('show');
+}
+function closeDraftManager(){ $('draftModal').classList.remove('show'); }
+
+function saveCurrentDraft(){
+  const defaultName = (getActiveCard()?.name || 'RemindBook') + ' — ' + new Date().toLocaleDateString();
+  const name = prompt('Draft name:', defaultName);
+  if(!name) return;
+  const drafts = getDrafts();
+  drafts.unshift({
+    id: uid(), name, count: AppState.cards.length, date: new Date().toLocaleDateString(),
+    cards: clone(AppState.cards), activeId: AppState.activeId
+  });
+  setDrafts(drafts);
+  openDraftManager();
+  toast('Draft saved');
+}
+function loadDraft(id){
+  const d = getDrafts().find(x => x.id === id);
+  if(!d) return;
+  AppState.cards = clone(d.cards || []).map(normalizeCard);
+  AppState.activeId = d.activeId || AppState.cards[0]?.id || null;
+  openPickerCardIds.clear();
+  openRulesCardIds.clear();
+  closeDraftManager();
+  markDirty();
+  renderAll();
+  toast('Draft loaded');
+}
+function deleteDraft(id){
+  setDrafts(getDrafts().filter(x => x.id !== id));
+  openDraftManager();
+  toast('Draft deleted');
+}
+
+/* =================================================================
+   FILE LINK / AUTO-SYNC ON SAVE / IMPORT / MERGE
+   ================================================================= */
+function updateFileLinkUI(){
+  const btn = $('btnGrantPerm'); if(!btn) return;
+  btn.style.display = 'inline-flex';
+  if(FileLink.handle && FileLink.hasWritePermission){
+    btn.textContent = '✅ File Linked';
+  } else if(FileLink.handle){
+    btn.textContent = '🔒 Grant Permission';
+  } else {
+    btn.textContent = FileLink.imported ? '🔗 Re-link File' : '🔗 Link File';
+  }
+}
+
+async function grantFilePermission(){
+  if(FileLink.handle){
+    try{
+      const r = await FileLink.handle.requestPermission({ mode:'readwrite' });
+      if(r === 'granted'){
+        FileLink.hasWritePermission = true;
+        await idbSet('activeHandle', FileLink.handle).catch(()=>{});
+        updateFileLinkUI(); persistSession();
+        toast('✅ Permission granted — silent saves enabled');
+        return;
+      }
+      toast('Permission denied. Click again to retry.');
+      return;
+    }catch(e){
+      FileLink.handle = null; FileLink.hasWritePermission = false;
+      await idbDel('activeHandle'); updateFileLinkUI();
+    }
+  }
+  if(!window.showOpenFilePicker){ toast('Browser does not support file linking — use SAVE FILE'); return; }
+  try{
+    const [h] = await window.showOpenFilePicker({ types:[{accept:{'application/json':['.json']}}] });
+    FileLink.handle = h; FileLink.fileName = h.name || ''; FileLink.imported = true;
+    await idbSet('activeHandle', h);
+    const r = await h.requestPermission({ mode:'readwrite' });
+    FileLink.hasWritePermission = (r === 'granted');
+    updateFileLinkUI(); updateFileStatusUI(); persistSession();
+    toast(FileLink.hasWritePermission ? '✅ File linked — silent saves enabled' : 'Permission denied');
+  }catch(e){ if(e && e.name !== 'AbortError') toast('Could not link file'); }
+}
+
+function buildSaveJsonString(){
+  return JSON.stringify({
+    format: CFG.FORMAT_ID,
+    savedAt: new Date().toISOString(),
+    activeId: AppState.activeId,
+    cards: AppState.cards
+  }, null, 2);
+}
+
+async function autoSyncPendingOnSave(){
+  const pendingJobs = [];
+  const orphanJobs = [];
+  const touchedRemKeys = [];
+
+  AppState.cards.forEach(card => {
+    (card.reminders || []).forEach(rem => {
+      const wantEmail = isPendingState(getChannelSyncState(card, rem, 'email'));
+      const wantCal   = isPendingState(getChannelSyncState(card, rem, 'calendar'));
+      if(wantEmail) pendingJobs.push({ card, rem, ch: 'email' });
+      if(wantCal)   pendingJobs.push({ card, rem, ch: 'calendar' });
+      if(wantEmail || wantCal) touchedRemKeys.push({ card, rem });
+    });
+
+    const orphans = liveSyncState.orphanedByCardId.get(card.id) || [];
+    orphans.forEach(rk => orphanJobs.push({ cardId: card.id, reminderKey: rk }));
+  });
+
+  if(!pendingJobs.length && !orphanJobs.length){
+    return { syncedCount: 0, failedCount: 0, skippedMissingCfg: false };
+  }
+  if(getMissingGoogleCfgFields().length > 0){
+    return { syncedCount: 0, failedCount: 0, skippedMissingCfg: true };
+  }
+
+  let syncedCount = 0;
+  let failedCount = 0;
+  const saveBtn = $('btnSaveFile');
+  if(saveBtn){
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'SYNCING…';
+  }
+  pendingJobs.forEach(j => setBusy(j.rem.id, j.ch, true));
+  renderRemPanelHeader();
+  renderCommonControls();
+  renderRemindersList();
+
+  try{
+    for(const job of pendingJobs){
+      try{
+        const ok = job.ch === 'email'
+          ? await syncEmailForReminder(job.card, job.rem, { silent: true })
+          : await syncCalendarForReminder(job.card, job.rem, { silent: true });
+        if(ok) syncedCount++;
+        else failedCount++;
+      }catch(e){
+        failedCount++;
+      }finally{
+        setBusy(job.rem.id, job.ch, false);
+      }
+    }
+
+    for(const orph of orphanJobs){
+      try{
+        await postGoogleScript({ action: 'syncEmail', reminderKey: orph.reminderKey, enabled: false });
+        await postGoogleScript({ action: 'syncCalendar', reminderKey: orph.reminderKey, enabled: false });
+        syncedCount++;
+        const remList = (liveSyncState.orphanedByCardId.get(orph.cardId) || []).filter(k => k !== orph.reminderKey);
+        if(remList.length) liveSyncState.orphanedByCardId.set(orph.cardId, remList);
+        else liveSyncState.orphanedByCardId.delete(orph.cardId);
+      }catch(e){
+        failedCount++;
+      }
+    }
+
+    if(failedCount === 0){
+      touchedRemKeys.forEach(({ card, rem }) => {
+        if(!isPendingState(getChannelSyncState(card, rem, 'email')) && !isPendingState(getChannelSyncState(card, rem, 'calendar'))){
+          liveSyncState.mismatchesByRemKey.delete(getReminderSyncKey(card, rem));
+        }
+      });
+      if(liveSyncState.mismatchesByRemKey.size === 0 && liveSyncState.orphanedByCardId.size === 0){
+        liveSyncState.checked = true;
+      }
+    }
+  }finally{
+    pendingJobs.forEach(j => setBusy(j.rem.id, j.ch, false));
+    if(saveBtn){
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'SAVE FILE (Ctrl+S)';
+    }
+  }
+
+  return { syncedCount, failedCount, skippedMissingCfg: false };
+}
+
+function finishSaveFeedback(baseMsg, syncRes){
+  setFileState('saved');
+  updateFileLinkUI();
+  updateFileStatusUI();
+  persistSession();
+  renderAll();
+
+  if(syncRes && syncRes.skippedMissingCfg){
+    toast(baseMsg + ' (Google Connection incomplete — skipped auto-sync)');
+  } else if(syncRes && syncRes.failedCount > 0 && syncRes.syncedCount > 0){
+    toast(`${baseMsg} · ${syncRes.syncedCount} synced, ${syncRes.failedCount} failed`);
+  } else if(syncRes && syncRes.failedCount > 0){
+    toast(baseMsg + ' (Google auto-sync failed — check internet/connection)');
+  } else if(syncRes && syncRes.syncedCount > 0){
+    toast(`${baseMsg} & synced ${syncRes.syncedCount} reminder(s) ✓`);
+  } else {
+    toast(baseMsg);
+  }
+}
+
+async function exportToJsonFile(opts){
+  const name = getSuggestedFileName();
+
+  if(FileLink.handle){
+    try{
+      let perm = await FileLink.handle.queryPermission({ mode:'readwrite' });
+      if(perm !== 'granted') perm = await FileLink.handle.requestPermission({ mode:'readwrite' });
+      if(perm === 'granted'){
+        FileLink.imported = true; FileLink.hasWritePermission = true;
+        const syncRes = await autoSyncPendingOnSave(opts);
+        const jsonStr = buildSaveJsonString();
+        const w = await FileLink.handle.createWritable();
+        await w.write(jsonStr); await w.close();
+        finishSaveFeedback('Saved to linked file', syncRes);
+        return;
+      }
+    }catch(e){}
+  }
+
+  if(window.showSaveFilePicker){
+    try{
+      const h = await window.showSaveFilePicker({ suggestedName:name, types:[{accept:{'application/json':['.json']}}] });
+      FileLink.handle = h; FileLink.fileName = h.name;
+      FileLink.imported = true; FileLink.hasWritePermission = true;
+      await idbSet('activeHandle', h);
+      const syncRes = await autoSyncPendingOnSave(opts);
+      const jsonStr = buildSaveJsonString();
+      const w = await FileLink.handle.createWritable();
+      await w.write(jsonStr); await w.close();
+      finishSaveFeedback('File saved and linked', syncRes);
+      return;
+    }catch(e){ if(e.name === 'AbortError') return; }
+  }
+
+  const syncRes = await autoSyncPendingOnSave(opts);
+  const jsonStr = buildSaveJsonString();
+  const blob = new Blob([jsonStr], { type:'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  finishSaveFeedback('File downloaded', syncRes);
+}
+
+function triggerFileImport(){
+  if(window.showOpenFilePicker){
+    window.showOpenFilePicker({ types:[{accept:{'application/json':['.json']}}] }).then(async ([h]) => {
+      const f = await h.getFile(), text = await f.text();
+      FileLink.handle = h; FileLink.fileName = h.name;
+      await idbSet('activeHandle', h).catch(()=>{});
+      try{ const q = await h.queryPermission({ mode:'readwrite' }); FileLink.hasWritePermission = (q === 'granted'); }
+      catch(e){ FileLink.hasWritePermission = false; }
+      processImport(text, { linked:true });
+    }).catch(err => { if(err && err.name === 'AbortError') return; triggerInputImport(); });
+    return;
+  }
+  triggerInputImport();
+}
+function triggerInputImport(){
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = '.json';
+  inp.onchange = e => {
+    const f = e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = ev => { FileLink.fileName = f.name; processImport(ev.target.result, { linked:false }); };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+
+function processImport(text, opts){
+  let d;
+  try{
+    const clean = String(text || '').replace(/^\uFEFF/, '').trim();
+    d = JSON.parse(clean);
+    if(typeof d === 'string') d = JSON.parse(d);
+  }catch(err){
+    toast('Invalid JSON file: ' + (err && err.message ? err.message : 'parse error'));
+    return;
+  }
+
+  try{
+    if(!d || typeof d !== 'object'){ toast('Unrecognised file format'); return; }
+    if(Array.isArray(d.cards)){
+      AppState.cards = d.cards.map(normalizeCard);
+      AppState.activeId = d.activeId || AppState.cards[0]?.id || null;
+    } else if(Array.isArray(d.reminders)){
+      const c = normalizeCard(d);
+      AppState.cards = [c]; AppState.activeId = c.id;
+    } else {
+      toast('Unrecognised file format');
+      return;
+    }
+
+    openPickerCardIds.clear();
+    openRulesCardIds.clear();
+    FileLink.imported = true;
+    if(!opts || !opts.linked){ FileLink.handle = null; FileLink.hasWritePermission = false; idbDel('activeHandle'); }
+    setFileState('unchanged');
+    Undo.snapshot();
+    liveSyncState.checked = false;
+    liveSyncState.error = '';
+    liveSyncState.mismatchesByRemKey.clear();
+    liveSyncState.orphanedByCardId.clear();
+    updateFileLinkUI();
+    persistSession();
+    renderAll();
+    toast('RemindBook file imported');
+    if(getMissingGoogleCfgFields().length === 0) checkLiveSyncStatus({ silent: true });
+  }catch(e){
+    console.error('Import error:', e);
+    toast('Import error: ' + (e && e.message ? e.message : 'unknown error'));
+  }
+}
+
+function triggerMergeFileImport(){
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = '.json';
+  inp.onchange = e => {
+    const f = e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = ev => processMergeImport(ev.target.result);
+    r.readAsText(f);
+  };
+  inp.click();
+}
+
+function processMergeImport(text){
+  let d;
+  try{
+    const clean = String(text || '').replace(/^\uFEFF/, '').trim();
+    d = JSON.parse(clean);
+    if(typeof d === 'string') d = JSON.parse(d);
+  }catch(err){
+    toast('Invalid JSON file: ' + (err && err.message ? err.message : 'parse error'));
+    return;
+  }
+
+  try{
+    if(!d || typeof d !== 'object'){ toast('Unrecognised file format'); return; }
+    let incoming = [];
+    if(Array.isArray(d.cards)) incoming = d.cards.map(normalizeCard);
+    else if(Array.isArray(d.reminders)) incoming = [normalizeCard(d)];
+    else { toast('Unrecognised file format'); return; }
+
+    if(!incoming.length){ toast('No cards found in file'); return; }
+
+    Undo.snapshot();
+    const existingCardIds = new Set(AppState.cards.map(c => c.id));
+    const existingRemIds = new Set();
+    AppState.cards.forEach(c => (c.reminders || []).forEach(r => existingRemIds.add(r.id)));
+
+    const merged = incoming.map(card => {
+      const copy = clone(card);
+      if(!copy.id || existingCardIds.has(copy.id)) copy.id = uid('card_');
+      existingCardIds.add(copy.id);
+      copy.reminders = (copy.reminders || []).map(r => {
+        if(!r.id || existingRemIds.has(r.id)) r.id = uid('rem_');
+        existingRemIds.add(r.id);
+        return r;
+      });
+      return copy;
+    });
+
+    AppState.cards.push(...merged);
+    AppState.activeId = merged[0].id;
+
+    liveSyncState.checked = false;
+    liveSyncState.error = '';
+    liveSyncState.mismatchesByRemKey.clear();
+    liveSyncState.orphanedByCardId.clear();
+    closeCardModal();
+    markDirty();
+    renderAll();
+    toast(`Merged ${merged.length} ${merged.length === 1 ? 'card' : 'cards'} into current file`);
+    if(getMissingGoogleCfgFields().length === 0) checkLiveSyncStatus({ silent: true });
+  }catch(e){
+    console.error('Merge import error:', e);
+    toast('Merge error: ' + (e && e.message ? e.message : 'unknown error'));
+  }
+}
+
+/* =================================================================
+   PANEL TOGGLE / START FRESH / SHORTCUTS / INIT
+   ================================================================= */
+function togglePanel(key){
+  const b = $('body-' + key), c = $('chev-' + key); if(!b) return;
+  if(b.hasAttribute('hidden')){
+    b.removeAttribute('hidden');
+    if(c) c.textContent = '▲';
+  } else {
+    b.setAttribute('hidden','');
+    if(c) c.textContent = '▼';
+  }
+}
+
+function startFresh(){
+  if(!confirm('Start a new RemindBook file? Current cards and reminders will be cleared (press Undo to restore).')) return;
+  Undo.snapshot();
+  openPickerCardIds.clear();
+  openRulesCardIds.clear();
+  AppState.cards = [ createCard('My Card') ];
+  AppState.activeId = AppState.cards[0].id;
+  FileLink.handle = null; FileLink.fileName = ''; FileLink.imported = false; FileLink.hasWritePermission = false;
+  idbDel('activeHandle');
+  updateFileLinkUI();
+  if($('remSearch')) $('remSearch').value = '';
+  setFileState('unchanged');
+  liveSyncState.checked = false;
+  liveSyncState.error = '';
+  liveSyncState.mismatchesByRemKey.clear();
+  liveSyncState.orphanedByCardId.clear();
+  Undo.snapshot();
+  persistSession();
+  renderAll();
+  toast('New RemindBook file started — press Undo to restore');
+}
+
+document.addEventListener('keydown', e => {
+  const mod = e.ctrlKey || e.metaKey;
+  if(!mod) return;
+  if(e.key === 's'){ e.preventDefault(); exportToJsonFile(); }
+  else if(e.key === 'z' && !e.shiftKey){ e.preventDefault(); performUndo(); }
+  else if(e.key === 'y' || (e.key === 'z' && e.shiftKey)){ e.preventDefault(); performRedo(); }
+});
+
+document.addEventListener('click', e => {
+  const bsw = $('bookSettingsWrap');
+  if(bookBubbleOpen && bsw && !bsw.contains(e.target)){
+    setBookBubble(false);
+  }
+});
+
+window.addEventListener('DOMContentLoaded', async () => {
+  loadTheme();
+  loadGoogleCfg();
+
+  const restored = restoreSession();
+  if(!AppState.cards.length){
+    const card = createCard('My Card');
+    AppState.cards.push(card);
+    AppState.activeId = card.id;
+  }
+  if(!AppState.activeId || !AppState.cards.some(c => c.id === AppState.activeId)){
+    AppState.activeId = AppState.cards[0].id;
+  }
+
+  try{
+    const h = await idbGet('activeHandle');
+    if(h){
+      FileLink.handle = h; FileLink.fileName = h.name || '';
+      if(typeof h.queryPermission === 'function'){
+        const q = await h.queryPermission({ mode:'readwrite' });
+        FileLink.hasWritePermission = (q === 'granted');
+      }
+    }
+  }catch(e){}
+
+  updateFileLinkUI();
+  Undo.snapshot();
+  if(restored && restoredDirty) setFileState('unsaved');
+  else setFileState('unchanged');
+
+  renderAll();
+  if(getMissingGoogleCfgFields().length === 0){
+    checkLiveSyncStatus({ silent: true });
+  }
+});
+</script>
+</body>
+</html>

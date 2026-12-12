@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Generator — Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%230f172a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23475569%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22translate%286.4%206.4%29%20scale%28.8%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2012h16v16H12zM36%2012h16v16H36zM12%2036h16v16H12zM36%2036h6v6h-6zM46%2046h6v6h-6zM46%2036h6M36%2052h2%22/%3E%3C/g%3E%3C/svg%3E">
+  <!-- Fast, lightweight client-side QR library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    /* =========================================
+       BLACK / DARK NEUMORPHISM (Default: body.theme-black)
+       ========================================= */
+    :root, body.theme-black {
+      color-scheme: dark;
+      --bg-page: #1b1f27;
+      --card-bg: #1b1f27;
+      --inner-card: #1b1f27;
+      --elevated-bg: #1b1f27;
+      --input-bg: #1b1f27;
+      --btn-secondary-bg: #1b1f27;
+      --canvas-stage: #15181f;
+
+      /* Opposing Shadows */
+      --neu-out: 9px 9px 18px #111419, -9px -9px 18px #252a35;
+      --neu-out-sm: 4px 4px 9px #111419, -4px -4px 9px #252a35;
+      --neu-in: inset 4px 4px 9px #111419, inset -4px -4px 9px #252a35;
+      --neu-in-sm: inset 2px 2px 5px #111419, inset -2px -2px 5px #252a35;
+
+      /* Subtle Edge Definition */
+      --border-color: rgba(255, 255, 255, 0.04);
+      --border-strong: rgba(255, 255, 255, 0.09);
+      --border-dashed: rgba(255, 255, 255, 0.14);
+
+      /* Typography & Accents */
+      --text-page: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-sub: #64748b;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --accent-text: #030712;
+      --success: #4ade80;
+      --danger: #f87171;
+      --theme-icon-color: #facc15;
+    }
+
+    /* =========================================
+       LIGHT NEUMORPHISM (body.theme-light)
+       ========================================= */
+    body.theme-light {
+      color-scheme: light;
+      --bg-page: #e6ecf5;
+      --card-bg: #e6ecf5;
+      --inner-card: #e6ecf5;
+      --elevated-bg: #e6ecf5;
+      --input-bg: #e6ecf5;
+      --btn-secondary-bg: #e6ecf5;
+      --canvas-stage: #dce3ee;
+
+      /* Opposing Shadows */
+      --neu-out: 9px 9px 18px #c3ccd9, -9px -9px 18px #ffffff;
+      --neu-out-sm: 4px 4px 9px #c3ccd9, -4px -4px 9px #ffffff;
+      --neu-in: inset 4px 4px 9px #c3ccd9, inset -4px -4px 9px #ffffff;
+      --neu-in-sm: inset 2px 2px 5px #c3ccd9, inset -2px -2px 5px #ffffff;
+
+      /* Subtle Edge Definition */
+      --border-color: rgba(255, 255, 255, 0.45);
+      --border-strong: rgba(15, 23, 42, 0.12);
+      --border-dashed: rgba(15, 23, 42, 0.18);
+
+      /* Typography & Accents */
+      --text-page: #1e293b;
+      --text-muted: #475569;
+      --text-sub: #64748b;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-glow: rgba(2, 132, 199, 0.22);
+      --accent-text: #ffffff;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --theme-icon-color: #4f46e5;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Gujarati", sans-serif;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-page);
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Full-Size Neumorphic App Shell */
+    .app-container {
+      width: 100%;
+      max-width: 1360px;
+      min-height: calc(100vh - 40px);
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 28px;
+      padding: 26px 28px;
+      box-shadow: var(--neu-out);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Modern Top Header */
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--elevated-bg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-out-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .header-box {
+      text-align: left;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      margin: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .by-line {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .studio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 99px;
+      background: var(--inner-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-in-sm);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .studio-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    /* Direct One-Click Theme Toggle Button */
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      height: 42px;
+      padding: 0 15px;
+      background: var(--btn-secondary-bg);
+      color: var(--text-page);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle-btn:active {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.97);
+    }
+
+    .theme-toggle-btn svg {
+      width: 18px;
+      height: 18px;
+      color: var(--theme-icon-color);
+      transition: transform 0.25s ease;
+    }
+
+    .theme-toggle-btn:hover svg {
+      transform: rotate(18deg);
+    }
+
+    /* Full-Size 2-Column Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(360px, 0.85fr);
+      gap: 24px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .workspace-left,
+    .workspace-right {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Raised Neumorphic Cards */
+    .neu-card {
+      background: var(--inner-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--neu-out-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .workspace-left .neu-card.fields-card {
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .workspace-right .neu-card {
+      flex: 1;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+    }
+
+    .status-badge {
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: var(--inner-card);
+      box-shadow: var(--neu-in-sm);
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .status-badge.ready {
+      color: var(--success);
+    }
+
+    /* Quick Category Pills */
+    .quick-types {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .type-chip {
+      background: var(--btn-secondary-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      border-radius: 99px;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--neu-out-sm);
+      transition: all 0.15s ease;
+    }
+
+    .type-chip:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .type-chip:active {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.97);
+    }
+
+    .type-chip.active {
+      box-shadow: var(--neu-in-sm);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+
+    /* Form Fields & 2-Column Sub-grids */
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-group label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding-left: 2px;
+    }
+
+    /* Recessed Inputs */
+    input, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      background: var(--input-bg);
+      color: var(--text-page);
+      border: none;
+      border-radius: 11px;
+      outline: none;
+      box-shadow: var(--neu-in-sm);
+      transition: box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: var(--text-sub);
+    }
+
+    input:focus, textarea:focus {
+      box-shadow: var(--neu-in-sm), 0 0 0 1.5px var(--accent);
+    }
+
+    /* Raised Select */
+    .select-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .select-wrap::after {
+      content: "";
+      position: absolute;
+      right: 14px;
+      width: 9px;
+      height: 9px;
+      border-right: 2px solid var(--accent);
+      border-bottom: 2px solid var(--accent);
+      transform: translateY(-2px) rotate(45deg);
+      pointer-events: none;
+    }
+
+    select {
+      width: 100%;
+      padding: 11px 36px 11px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: var(--btn-secondary-bg);
+      color: var(--text-page);
+      border: 1px solid var(--border-color);
+      border-radius: 11px;
+      outline: none;
+      cursor: pointer;
+      box-shadow: var(--neu-out-sm);
+      -webkit-appearance: none;
+      appearance: none;
+      transition: all 0.15s ease;
+    }
+
+    select:hover {
+      color: var(--accent);
+    }
+
+    select:focus {
+      box-shadow: var(--neu-out-sm), 0 0 0 1.5px var(--accent);
+    }
+
+    option {
+      background: var(--bg-page);
+      color: var(--text-page);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    .type-section {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .type-section.active {
+      display: flex;
+    }
+
+    /* Amount Preset Pills */
+    .amount-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      background: var(--btn-secondary-bg);
+      border: 1px solid var(--border-color);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--neu-out-sm);
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      transform: translateY(-1px);
+      color: var(--accent-2);
+    }
+
+    .chip:active {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.97);
+    }
+
+    /* Left Pane Bottom Controls */
+    .form-footer-actions {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    /* Recessed QR Stage Well */
+    .qr-stage {
+      flex: 1;
+      background: var(--canvas-stage);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--neu-in);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 310px;
+      gap: 16px;
+    }
+
+    #qrcode {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 14px;
+      display: none;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+    }
+
+    #qrcode img, #qrcode canvas {
+      display: block;
+      margin: 0 auto;
+    }
+
+    .qr-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.5;
+      max-width: 280px;
+    }
+
+    .qr-placeholder-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--inner-card);
+      box-shadow: var(--neu-out-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
+    .qr-placeholder strong {
+      color: var(--accent);
+    }
+
+    /* Sunken Payload Info Box */
+    .preview-box {
+      display: none;
+      width: 100%;
+      background: var(--inner-card);
+      border: 1px solid var(--border-color);
+      border-radius: 11px;
+      padding: 10px 13px;
+      box-shadow: var(--neu-in-sm);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      max-height: 82px;
+      overflow-y: auto;
+    }
+
+    /* Export Buttons */
+    .export-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .neu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      outline: none;
+      background: var(--btn-secondary-bg);
+      color: var(--text-page);
+      box-shadow: var(--neu-out-sm);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .neu-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .neu-btn:hover:not(:disabled) {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .neu-btn:active:not(:disabled) {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.97);
+    }
+
+    .neu-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Primary Gradient CTA */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border: none;
+      box-shadow: var(--neu-out-sm), 0 4px 14px var(--accent-glow);
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      color: #ffffff;
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.97);
+    }
+
+    /* Danger Neumorphic Variants */
+    .btn-danger-soft {
+      color: var(--danger);
+    }
+
+    .btn-danger-soft:hover:not(:disabled) {
+      color: var(--danger);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    /* Subtle Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--elevated-bg);
+      color: var(--text-page);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--neu-out);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.error {
+      color: var(--danger);
+    }
+
+    .toast.success {
+      color: var(--success);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .app-container {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+      .app-container {
+        padding: 18px;
+        border-radius: 22px;
+        gap: 16px;
+      }
+      .studio-pill {
+        display: none;
+      }
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+      .form-footer-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+      .form-footer-actions .btn-primary {
+        grid-column: span 2;
+      }
+      .export-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="theme-black">
+
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="header-bar">
+      <div class="brand-cluster">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M17 17h4v4h-4z"></path>
+            <path d="M14 20h1"></path>
+            <path d="M20 14h1"></path>
+          </svg>
+        </div>
+        <div class="header-box">
+          <h1>QR Code Generator</h1>
+          <div class="by-line">by Adnaan Kelawala</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="studio-pill">
+          <span class="studio-dot"></span>
+          <span>100% Client-Side</span>
+        </div>
+
+        <!-- Direct One-Click Light <-> Black Toggle -->
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Switch Theme" aria-label="Toggle Light and Black Theme">
+          <!-- Sun Icon (shown in Black mode to switch to Light) -->
+          <svg id="themeIconSun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Moon Icon (shown in Light mode to switch to Black) -->
+          <svg id="themeIconMoon" style="display:none;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="themeLabel">Black</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Full-Size Studio Workspace -->
+    <main class="workspace-grid">
+      <!-- LEFT COLUMN: Type & Fields -->
+      <section class="workspace-left">
+        <!-- Type Selector Card -->
+        <div class="neu-card">
+          <div class="section-heading">
+            <span class="section-title">1. Choose QR Type</span>
+          </div>
+
+          <div class="quick-types" id="quickTypes">
+            <button type="button" class="type-chip active" data-type="upi" onclick="selectQuickType('upi')">UPI Payment</button>
+            <button type="button" class="type-chip" data-type="whatsapp" onclick="selectQuickType('whatsapp')">WhatsApp</button>
+            <button type="button" class="type-chip" data-type="url" onclick="selectQuickType('url')">Web Link</button>
+            <button type="button" class="type-chip" data-type="wifi" onclick="selectQuickType('wifi')">Wi-Fi</button>
+            <button type="button" class="type-chip" data-type="vcard" onclick="selectQuickType('vcard')">vCard</button>
+            <button type="button" class="type-chip" data-type="call" onclick="selectQuickType('call')">Phone Call</button>
+            <button type="button" class="type-chip" data-type="text" onclick="selectQuickType('text')">Text</button>
+          </div>
+
+          <div class="field-group">
+            <label for="qrType">All Data Types</label>
+            <div class="select-wrap">
+              <select id="qrType" onchange="handleTypeChange()">
+                <option value="upi" selected>UPI Payment</option>
+                <option value="whatsapp">WhatsApp Direct Message</option>
+                <option value="call">Direct Phone Call</option>
+                <option value="sms">SMS Message</option>
+                <option value="event">Calendar Event</option>
+                <option value="geo">Location (Coordinates / GPS)</option>
+                <option value="maps">Location (Google Maps Link)</option>
+                <option value="url">Web Link (URL)</option>
+                <option value="wifi">Wi-Fi Network</option>
+                <option value="vcard">Contact Card (vCard)</option>
+                <option value="email">Email Address</option>
+                <option value="text">Plain Text</option>
+                <option value="image">Image Direct Link</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Fields Card -->
+        <div class="neu-card fields-card">
+          <div>
+            <div class="section-heading" style="margin-bottom: 14px;">
+              <span class="section-title">2. Enter Details</span>
+            </div>
+
+            <!-- UPI Type -->
+            <div id="section-upi" class="type-section active">
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="upiId">UPI ID / VPA (Required)</label>
+                  <input type="text" id="upiId" placeholder="e.g. mobile@ybl, name@okhdfcbank">
+                </div>
+                <div class="field-group">
+                  <label for="upiName">Payee Name</label>
+                  <input type="text" id="upiName" placeholder="Recipient or Business Name">
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="upiAmount">Amount (Optional)</label>
+                <input type="number" step="0.01" id="upiAmount" placeholder="Leave blank for any amount">
+                <div class="amount-chips">
+                  <button type="button" class="chip" onclick="setAmount(100)">₹100</button>
+                  <button type="button" class="chip" onclick="setAmount(200)">₹200</button>
+                  <button type="button" class="chip" onclick="setAmount(500)">₹500</button>
+                  <button type="button" class="chip" onclick="setAmount(1000)">₹1000</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- WhatsApp Type -->
+            <div id="section-whatsapp" class="type-section">
+              <div class="field-group">
+                <label for="waPhone">Phone Number with Country Code</label>
+                <input type="tel" id="waPhone" placeholder="e.g. 919876543210 (no + or spaces)">
+              </div>
+              <div class="field-group">
+                <label for="waMessage">Prefilled Message</label>
+                <textarea id="waMessage" placeholder="Hello! I am inquiring about..."></textarea>
+              </div>
+            </div>
+
+            <!-- Call Type -->
+            <div id="section-call" class="type-section">
+              <div class="field-group">
+                <label for="callPhone">Phone Number</label>
+                <input type="tel" id="callPhone" placeholder="e.g. +919876543210">
+              </div>
+            </div>
+
+            <!-- SMS Type -->
+            <div id="section-sms" class="type-section">
+              <div class="field-group">
+                <label for="smsPhone">Recipient Phone Number</label>
+                <input type="tel" id="smsPhone" placeholder="e.g. +919876543210">
+              </div>
+              <div class="field-group">
+                <label for="smsMessage">SMS Content</label>
+                <textarea id="smsMessage" placeholder="Type default SMS content..."></textarea>
+              </div>
+            </div>
+
+            <!-- Calendar Event Type -->
+            <div id="section-event" class="type-section">
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="eventTitle">Event Title</label>
+                  <input type="text" id="eventTitle" placeholder="Project Demo / Birthday Party">
+                </div>
+                <div class="field-group">
+                  <label for="eventLocation">Event Location</label>
+                  <input type="text" id="eventLocation" placeholder="Office / Hotel / Virtual">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="eventStart">Start Date & Time</label>
+                  <input type="datetime-local" id="eventStart">
+                </div>
+                <div class="field-group">
+                  <label for="eventEnd">End Date & Time</label>
+                  <input type="datetime-local" id="eventEnd">
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="eventDesc">Description</label>
+                <textarea id="eventDesc" placeholder="Event notes or meeting agenda..."></textarea>
+              </div>
+            </div>
+
+            <!-- Geo Coordinates Type -->
+            <div id="section-geo" class="type-section">
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="geoLat">Latitude</label>
+                  <input type="text" id="geoLat" placeholder="e.g. 22.5645">
+                </div>
+                <div class="field-group">
+                  <label for="geoLng">Longitude</label>
+                  <input type="text" id="geoLng" placeholder="e.g. 72.9289">
+                </div>
+              </div>
+            </div>
+
+            <!-- Google Maps Link Type -->
+            <div id="section-maps" class="type-section">
+              <div class="field-group">
+                <label for="mapsQuery">Place Name or Coordinates</label>
+                <input type="text" id="mapsQuery" placeholder="e.g. Anand, Gujarat or 22.5645,72.9289">
+              </div>
+            </div>
+
+            <!-- Link Type -->
+            <div id="section-url" class="type-section">
+              <div class="field-group">
+                <label for="urlInput">Destination URL</label>
+                <input type="url" id="urlInput" placeholder="https://example.com" value="https://google.com">
+              </div>
+            </div>
+
+            <!-- Image Type -->
+            <div id="section-image" class="type-section">
+              <div class="field-group">
+                <label for="imageInput">Image Hosted URL</label>
+                <input type="url" id="imageInput" placeholder="https://example.com/photo.jpg">
+              </div>
+            </div>
+
+            <!-- Plain Text Type -->
+            <div id="section-text" class="type-section">
+              <div class="field-group">
+                <label for="textInput">Text Content</label>
+                <textarea id="textInput" placeholder="Enter notes or raw text..."></textarea>
+              </div>
+            </div>
+
+            <!-- Wi-Fi Type -->
+            <div id="section-wifi" class="type-section">
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="wifiSsid">SSID (Network Name)</label>
+                  <input type="text" id="wifiSsid" placeholder="Home-Network">
+                </div>
+                <div class="field-group">
+                  <label for="wifiType">Security Type</label>
+                  <div class="select-wrap">
+                    <select id="wifiType">
+                      <option value="WPA">WPA / WPA2</option>
+                      <option value="WEP">WEP</option>
+                      <option value="nopass">None (Open)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="wifiPassword">Password</label>
+                <input type="text" id="wifiPassword" placeholder="Network password">
+              </div>
+            </div>
+
+            <!-- vCard Contact Type -->
+            <div id="section-vcard" class="type-section">
+              <div class="field-group">
+                <label for="vcardName">Full Name</label>
+                <input type="text" id="vcardName" placeholder="Jane Doe">
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="vcardPhone">Phone Number</label>
+                  <input type="tel" id="vcardPhone" placeholder="+1234567890">
+                </div>
+                <div class="field-group">
+                  <label for="vcardEmail">Email</label>
+                  <input type="email" id="vcardEmail" placeholder="jane@example.com">
+                </div>
+              </div>
+            </div>
+
+            <!-- Email Type -->
+            <div id="section-email" class="type-section">
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="emailTo">Recipient Email</label>
+                  <input type="email" id="emailTo" placeholder="contact@domain.com">
+                </div>
+                <div class="field-group">
+                  <label for="emailSubject">Subject</label>
+                  <input type="text" id="emailSubject" placeholder="Inquiry">
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="emailBody">Message Body</label>
+                <textarea id="emailBody" placeholder="Hi there..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generate & Reset Controls -->
+          <div class="form-footer-actions">
+            <button type="button" class="neu-btn btn-primary" onclick="generateQRCode()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              Generate QR
+            </button>
+            <button type="button" class="neu-btn btn-danger-soft" onclick="resetActivePage()" title="Clear inputs of current view only">Reset Page</button>
+            <button type="button" class="neu-btn btn-danger-soft" onclick="resetAllPages()" title="Clear all saved data across every option">Reset All</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Preview & Export Studio -->
+      <aside class="workspace-right">
+        <div class="neu-card">
+          <div class="section-heading">
+            <span class="section-title">3. Preview & Export</span>
+            <span id="qrStatusBadge" class="status-badge">Waiting</span>
+          </div>
+
+          <!-- Recessed QR Output Stage -->
+          <div class="qr-stage">
+            <div id="qrcode"></div>
+            <div id="qrPlaceholder" class="qr-placeholder">
+              <div class="qr-placeholder-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  <path d="M14 14h3v3h-3z"></path>
+                  <path d="M17 17h4v4h-4z"></path>
+                </svg>
+              </div>
+              <span>Fill in the fields and click <strong>Generate QR</strong> to render your high-resolution code.</span>
+            </div>
+          </div>
+
+          <div id="previewBox" class="preview-box"></div>
+
+          <!-- Export Actions -->
+          <div class="export-actions">
+            <button type="button" class="neu-btn" id="downloadBtn" onclick="downloadQRCode()" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download
+            </button>
+            <button type="button" class="neu-btn" id="shareBtn" onclick="shareQRCode()" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              Share
+            </button>
+            <button type="button" class="neu-btn" id="copyBtn" onclick="copyQRCode()" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy Image
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    let qrcodeInstance = null;
+    let toastTimer = null;
+    const STORAGE_KEY = 'qr_studio_saved_data';
+    const THEME_STORAGE_KEY = 'qr_studio_theme';
+
+    function showToast(message, type = '') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `toast show ${type}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    /* Two-Theme Auto Toggle: Light <-> Black */
+    function applyTheme(theme) {
+      const normalized = theme === 'light' ? 'light' : 'black';
+      document.body.classList.remove('theme-light', 'theme-black');
+      document.body.classList.add(`theme-${normalized}`);
+
+      const sunIcon = document.getElementById('themeIconSun');
+      const moonIcon = document.getElementById('themeIconMoon');
+      const label = document.getElementById('themeLabel');
+
+      if (normalized === 'light') {
+        sunIcon.style.display = 'none';
+        moonIcon.style.display = 'block';
+        label.textContent = 'Light';
+      } else {
+        sunIcon.style.display = 'block';
+        moonIcon.style.display = 'none';
+        label.textContent = 'Black';
+      }
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.contains('theme-light');
+      const nextTheme = isLight ? 'black' : 'light';
+      applyTheme(nextTheme);
+      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    }
+
+    function loadTheme() {
+      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+      applyTheme(savedTheme === 'light' ? 'light' : 'black');
+    }
+
+    function setAmount(val) {
+      const amtInput = document.getElementById('upiAmount');
+      amtInput.value = val;
+      saveToStorage();
+    }
+
+    function syncQuickTypeChips(type) {
+      document.querySelectorAll('.type-chip').forEach(chip => {
+        chip.classList.toggle('active', chip.dataset.type === type);
+      });
+    }
+
+    function selectQuickType(type) {
+      document.getElementById('qrType').value = type;
+      handleTypeChange();
+    }
+
+    function handleTypeChange() {
+      const type = document.getElementById('qrType').value;
+      document.querySelectorAll('.type-section').forEach(el => el.classList.remove('active'));
+      const activeSection = document.getElementById(`section-${type}`);
+      if (activeSection) {
+        activeSection.classList.add('active');
+      }
+      syncQuickTypeChips(type);
+      saveToStorage();
+    }
+
+    function saveToStorage() {
+      const data = {};
+      const inputs = document.querySelectorAll('input, select, textarea');
+      inputs.forEach(el => {
+        if (el.id) {
+          data[el.id] = el.value;
+        }
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function loadFromStorage() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+
+      try {
+        const data = JSON.parse(raw);
+        Object.keys(data).forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.value = data[id];
+          }
+        });
+
+        const currentType = document.getElementById('qrType').value || 'upi';
+        document.querySelectorAll('.type-section').forEach(el => el.classList.remove('active'));
+        const activeSection = document.getElementById(`section-${currentType}`);
+        if (activeSection) {
+          activeSection.classList.add('active');
+        }
+        syncQuickTypeChips(currentType);
+      } catch (e) {
+        console.error('Failed to load saved state:', e);
+      }
+    }
+
+    function attachAutoSave() {
+      document.querySelectorAll('input, select, textarea').forEach(el => {
+        el.addEventListener('input', saveToStorage);
+        el.addEventListener('change', saveToStorage);
+      });
+    }
+
+    function formatICSDate(dateStr) {
+      if (!dateStr) return '';
+      const d = new Date(dateStr);
+      return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    }
+
+    function buildPayload() {
+      const type = document.getElementById('qrType').value;
+
+      switch (type) {
+        case 'upi': {
+          const upiId = document.getElementById('upiId').value.trim();
+          const name = encodeURIComponent(document.getElementById('upiName').value.trim() || 'Payee');
+          const amount = document.getElementById('upiAmount').value.trim();
+
+          if (!upiId) return '';
+
+          let uri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${name}&cu=INR`;
+          if (amount && parseFloat(amount) > 0) {
+            uri += `&am=${parseFloat(amount).toFixed(2)}`;
+          }
+          return uri;
+        }
+        case 'whatsapp': {
+          let phone = document.getElementById('waPhone').value.replace(/[^0-9]/g, '');
+          const msg = encodeURIComponent(document.getElementById('waMessage').value.trim());
+          if (!phone) return '';
+          return `https://wa.me/${phone}${msg ? '?text=' + msg : ''}`;
+        }
+        case 'call': {
+          const phone = document.getElementById('callPhone').value.trim();
+          if (!phone) return '';
+          return `tel:${phone}`;
+        }
+        case 'sms': {
+          const phone = document.getElementById('smsPhone').value.trim();
+          const body = document.getElementById('smsMessage').value.trim();
+          if (!phone) return '';
+          return `smsto:${phone}:${body}`;
+        }
+        case 'event': {
+          const title = document.getElementById('eventTitle').value.trim();
+          const start = document.getElementById('eventStart').value;
+          const end = document.getElementById('eventEnd').value;
+          const loc = document.getElementById('eventLocation').value.trim();
+          const desc = document.getElementById('eventDesc').value.trim();
+          if (!title || !start) return '';
+
+          let ics = `BEGIN:VEVENT\nSUMMARY:${title}\nDTSTART:${formatICSDate(start)}`;
+          if (end) ics += `\nDTEND:${formatICSDate(end)}`;
+          if (loc) ics += `\nLOCATION:${loc}`;
+          if (desc) ics += `\nDESCRIPTION:${desc}`;
+          ics += '\nEND:VEVENT';
+          return ics;
+        }
+        case 'geo': {
+          const lat = document.getElementById('geoLat').value.trim();
+          const lng = document.getElementById('geoLng').value.trim();
+          if (!lat || !lng) return '';
+          return `geo:${lat},${lng}`;
+        }
+        case 'maps': {
+          const q = encodeURIComponent(document.getElementById('mapsQuery').value.trim());
+          if (!q) return '';
+          return `https://www.google.com/maps/search/?api=1&query=${q}`;
+        }
+        case 'url':
+          return document.getElementById('urlInput').value.trim();
+        case 'image':
+          return document.getElementById('imageInput').value.trim();
+        case 'text':
+          return document.getElementById('textInput').value.trim();
+        case 'wifi': {
+          const ssid = document.getElementById('wifiSsid').value.trim();
+          const pass = document.getElementById('wifiPassword').value;
+          const auth = document.getElementById('wifiType').value;
+          if (!ssid) return '';
+          return `WIFI:T:${auth};S:${ssid};P:${pass};;`;
+        }
+        case 'vcard': {
+          const name = document.getElementById('vcardName').value.trim();
+          const phone = document.getElementById('vcardPhone').value.trim();
+          const email = document.getElementById('vcardEmail').value.trim();
+          if (!name && !phone && !email) return '';
+          return `BEGIN:VCARD\nVERSION:3.0\nFN:${name}\nTEL:${phone}\nEMAIL:${email}\nEND:VCARD`;
+        }
+        case 'email': {
+          const to = document.getElementById('emailTo').value.trim();
+          const subject = encodeURIComponent(document.getElementById('emailSubject').value.trim());
+          const body = encodeURIComponent(document.getElementById('emailBody').value.trim());
+          if (!to) return '';
+          return `mailto:${to}?subject=${subject}&body=${body}`;
+        }
+        default:
+          return '';
+      }
+    }
+
+    function setActionButtonsState(enabled) {
+      ['downloadBtn', 'shareBtn', 'copyBtn'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.disabled = !enabled;
+      });
+    }
+
+    function generateQRCode(silent = false) {
+      const payload = buildPayload();
+      const qrContainer = document.getElementById('qrcode');
+      const placeholder = document.getElementById('qrPlaceholder');
+      const previewBox = document.getElementById('previewBox');
+      const badge = document.getElementById('qrStatusBadge');
+
+      if (!payload) {
+        if (!silent) showToast('Please fill out the required fields first.', 'error');
+        return;
+      }
+
+      qrContainer.innerHTML = '';
+      qrContainer.style.display = 'block';
+      placeholder.style.display = 'none';
+
+      qrcodeInstance = new QRCode(qrContainer, {
+        text: payload,
+        width: 220,
+        height: 220,
+        colorDark: '#000000',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+
+      previewBox.innerText = payload;
+      previewBox.style.display = 'block';
+
+      badge.textContent = 'Generated';
+      badge.classList.add('ready');
+
+      setActionButtonsState(true);
+    }
+
+    function getHighResCanvas() {
+      const qrContainer = document.getElementById('qrcode');
+      const sourceCanvas = qrContainer.querySelector('canvas');
+      const sourceImg = qrContainer.querySelector('img');
+
+      if (!sourceCanvas && (!sourceImg || !sourceImg.src)) return null;
+
+      const exportCanvas = document.createElement('canvas');
+      const size = 640;
+      const margin = 48;
+      exportCanvas.width = size;
+      exportCanvas.height = size;
+      const ctx = exportCanvas.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+
+      const graphicSource = sourceCanvas || sourceImg;
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(graphicSource, margin, margin, size - margin * 2, size - margin * 2);
+
+      return exportCanvas;
+    }
+
+    function downloadQRCode() {
+      const exportCanvas = getHighResCanvas();
+      if (!exportCanvas) {
+        showToast('No QR code ready for download.', 'error');
+        return;
+      }
+
+      const link = document.createElement('a');
+      link.href = exportCanvas.toDataURL('image/png');
+      link.download = `QR_${Date.now()}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('QR Code downloaded.', 'success');
+    }
+
+    async function shareQRCode() {
+      const exportCanvas = getHighResCanvas();
+      if (!exportCanvas) return;
+
+      exportCanvas.toBlob(async (blob) => {
+        const file = new File([blob], 'qrcode.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'Generated QR Code',
+              text: 'Scan this QR code.'
+            });
+          } catch (e) {
+            if (e.name !== 'AbortError') console.error(e);
+          }
+        } else {
+          showToast('Native sharing is not supported in this browser.', 'error');
+        }
+      });
+    }
+
+    async function copyQRCode() {
+      const exportCanvas = getHighResCanvas();
+      if (!exportCanvas) return;
+
+      exportCanvas.toBlob(async (blob) => {
+        try {
+          await navigator.clipboard.write([
+            new ClipboardItem({ 'image/png': blob })
+          ]);
+          showToast('QR Code image copied to clipboard!', 'success');
+        } catch (err) {
+          showToast('Could not copy image. Try downloading instead.', 'error');
+        }
+      });
+    }
+
+    function clearQRDisplay() {
+      document.getElementById('qrcode').innerHTML = '';
+      document.getElementById('qrcode').style.display = 'none';
+      document.getElementById('qrPlaceholder').style.display = 'flex';
+      document.getElementById('previewBox').style.display = 'none';
+      const badge = document.getElementById('qrStatusBadge');
+      badge.textContent = 'Waiting';
+      badge.classList.remove('ready');
+      setActionButtonsState(false);
+    }
+
+    // 1. Reset Only the Current Active View / Type
+    function resetActivePage() {
+      const currentType = document.getElementById('qrType').value;
+      const activeSection = document.getElementById(`section-${currentType}`);
+
+      if (!activeSection) return;
+
+      const inputs = activeSection.querySelectorAll('input, textarea, select');
+      inputs.forEach(input => {
+        if (input.id === 'urlInput') {
+          input.value = 'https://google.com';
+        } else if (input.id === 'wifiType') {
+          input.value = 'WPA';
+        } else {
+          input.value = '';
+        }
+      });
+
+      saveToStorage();
+      clearQRDisplay();
+      showToast('Current section cleared.');
+    }
+
+    // 2. Full Reset across All Tabs
+    function resetAllPages() {
+      localStorage.removeItem(STORAGE_KEY);
+
+      document.querySelectorAll('input, textarea').forEach(input => {
+        input.value = '';
+      });
+      document.getElementById('qrType').value = 'upi';
+      document.getElementById('urlInput').value = 'https://google.com';
+      document.getElementById('wifiType').value = 'WPA';
+
+      handleTypeChange();
+      clearQRDisplay();
+      showToast('All saved data reset.');
+    }
+
+    // Startup lifecycle
+    loadTheme();
+    loadFromStorage();
+    attachAutoSave();
+
+    // Auto-generate on load if data exists
+    if (buildPayload()) {
+      generateQRCode(true);
+    }
+  </script>
+</body>
+</html>

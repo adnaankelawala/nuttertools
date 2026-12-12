@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Cutter & Audio Extractor</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23db2777%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f43f5e%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22translate%286.4%206.4%29%20scale%28.8%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2220%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2244%22%20r%3D%227%22/%3E%3Cpath%20d%3D%22M24%2024l28%2022M24%2040l28-22%22/%3E%3C/g%3E%3C/svg%3E">
+  <style>
+    /* =========================================
+       DARK NEUMORPHISM (Default: body.theme-black)
+       ========================================= */
+    :root, body.theme-black {
+      --bg-page: #1b1f27;
+      --card-bg: #1b1f27;
+      --inner-card: #1b1f27;
+      --elevated-bg: #1b1f27;
+      --input-bg: #1b1f27;
+      --btn-secondary-bg: #1b1f27;
+      --canvas-stage: #15181f;
+
+      /* Opposing Shadows */
+      --neu-out: 9px 9px 18px #111419, -9px -9px 18px #252a35;
+      --neu-out-sm: 4px 4px 9px #111419, -4px -4px 9px #252a35;
+      --neu-in: inset 4px 4px 9px #111419, inset -4px -4px 9px #252a35;
+      --neu-in-sm: inset 2px 2px 5px #111419, inset -2px -2px 5px #252a35;
+
+      /* Subtle Edge Definition */
+      --border-color: rgba(255, 255, 255, 0.04);
+      --border-strong: rgba(255, 255, 255, 0.09);
+      --border-dashed: rgba(255, 255, 255, 0.14);
+
+      /* Typography & Accents */
+      --text-page: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-sub: #64748b;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --accent-text: #ffffff;
+      --success: #4ade80;
+      --danger: #f87171;
+    }
+
+    /* =========================================
+       LIGHT NEUMORPHISM (body.theme-light)
+       ========================================= */
+    body.theme-light {
+      --bg-page: #e6ecf5;
+      --card-bg: #e6ecf5;
+      --inner-card: #e6ecf5;
+      --elevated-bg: #e6ecf5;
+      --input-bg: #e6ecf5;
+      --btn-secondary-bg: #e6ecf5;
+      --canvas-stage: #dce3ee;
+
+      /* Opposing Shadows */
+      --neu-out: 9px 9px 18px #c3ccd9, -9px -9px 18px #ffffff;
+      --neu-out-sm: 4px 4px 9px #c3ccd9, -4px -4px 9px #ffffff;
+      --neu-in: inset 4px 4px 9px #c3ccd9, inset -4px -4px 9px #ffffff;
+      --neu-in-sm: inset 2px 2px 5px #c3ccd9, inset -2px -2px 5px #ffffff;
+
+      /* Subtle Edge Definition */
+      --border-color: rgba(255, 255, 255, 0.45);
+      --border-strong: rgba(15, 23, 42, 0.12);
+      --border-dashed: rgba(15, 23, 42, 0.18);
+
+      /* Typography & Accents */
+      --text-page: #1e293b;
+      --text-muted: #475569;
+      --text-sub: #64748b;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-glow: rgba(2, 132, 199, 0.22);
+      --accent-text: #ffffff;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+
+    * { 
+      box-sizing: border-box; 
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Gujarati", sans-serif; 
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body { 
+      background: var(--bg-page); 
+      color: var(--text-page); 
+      margin: 0; 
+      padding: 20px 16px; 
+      display: flex; 
+      justify-content: center; 
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app { 
+      width: 100%; 
+      max-width: 600px; 
+      background: var(--card-bg); 
+      border: 1px solid var(--border-color);
+      border-radius: 28px; 
+      padding: 24px; 
+      box-shadow: var(--neu-out); 
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      height: fit-content;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .header-box {
+      text-align: left;
+    }
+    h1 { 
+      font-size: 1.28rem; 
+      letter-spacing: 0.3px; 
+      margin: 0; 
+      color: var(--accent); 
+      line-height: 1.25;
+      font-weight: 800;
+    }
+    .by-line {
+      font-size: 0.76rem;
+      color: var(--text-sub);
+      margin-top: 3px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    /* Theme Switcher */
+    .theme-toggle-btn {
+      background: var(--btn-secondary-bg);
+      color: var(--text-page);
+      border: 1px solid var(--border-color);
+      border-radius: 99px;
+      padding: 8px 13px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--neu-out-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .theme-toggle-btn:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .theme-toggle-btn:active {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.97);
+    }
+
+    /* Upload Zone (Recessed Well) */
+    .drop-zone {
+      border: 2px dashed var(--border-dashed);
+      border-radius: 20px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--canvas-stage);
+      box-shadow: var(--neu-in);
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .drop-zone:hover, .drop-zone:active {
+      border-color: var(--accent);
+    }
+    .drop-icon {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+    .drop-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-page);
+      word-break: break-word;
+    }
+    .drop-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+    .choose-btn {
+      margin-top: 6px;
+      background: var(--btn-secondary-bg);
+      color: var(--accent);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-out-sm);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 8px 18px;
+      border-radius: 99px;
+      display: inline-block;
+      pointer-events: none;
+    }
+    #mediaFileInput {
+      display: none;
+    }
+
+    /* Media Player Container */
+    .player-card {
+      background: var(--inner-card);
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-out-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .media-viewport {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--canvas-stage);
+      box-shadow: var(--neu-in);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 130px;
+      padding: 6px;
+    }
+    video {
+      width: 100%;
+      max-height: 290px;
+      display: block;
+      outline: none;
+      border-radius: 12px;
+      background: #000;
+    }
+    .audio-view {
+      width: 100%;
+      padding: 12px 8px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    canvas#waveformCanvas {
+      width: 100%;
+      height: 70px;
+      border-radius: 10px;
+      background: var(--canvas-stage);
+      box-shadow: var(--neu-in-sm);
+    }
+    audio {
+      width: 100%;
+      height: 38px;
+      outline: none;
+      border-radius: 10px;
+    }
+
+    /* Timeline & Range Sliders */
+    .timeline-wrap {
+      background: var(--inner-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-out-sm);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .slider-container {
+      position: relative;
+      height: 28px;
+      display: flex;
+      align-items: center;
+    }
+    .slider-track {
+      position: absolute;
+      width: 100%;
+      height: 10px;
+      background: var(--input-bg);
+      box-shadow: var(--neu-in-sm);
+      border-radius: 99px;
+    }
+    .slider-highlight {
+      position: absolute;
+      height: 10px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 99px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    .slider-needle {
+      position: absolute;
+      top: 2px;
+      width: 3px;
+      height: 24px;
+      background: var(--danger);
+      box-shadow: 0 0 6px var(--danger);
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .dual-slider {
+      position: absolute;
+      width: 100%;
+      pointer-events: none;
+      -webkit-appearance: none;
+      appearance: none;
+      background: none;
+      outline: none;
+      margin: 0;
+      height: 28px;
+      z-index: 4;
+    }
+    .dual-slider::-webkit-slider-thumb {
+      pointer-events: auto;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--btn-secondary-bg);
+      border: 2.5px solid var(--accent);
+      cursor: ew-resize;
+      box-shadow: var(--neu-out-sm);
+    }
+
+    .time-labels-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .duration-highlight {
+      color: var(--text-page);
+      font-weight: 700;
+    }
+
+    /* Timestamp Inputs (Sunken) */
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-in-sm);
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field-box-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .field-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .btn-current {
+      background: var(--btn-secondary-bg);
+      color: var(--accent);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-out-sm);
+      border-radius: 8px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-current:hover { transform: translateY(-1px); }
+    .btn-current:active { box-shadow: var(--neu-in-sm); transform: scale(0.97); }
+
+    .field-box input {
+      background: transparent;
+      border: none;
+      color: var(--text-page);
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: monospace;
+      outline: none;
+      padding: 0;
+      width: 100%;
+    }
+
+    .nudge-row {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-nudge {
+      flex: 1;
+      background: var(--btn-secondary-bg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-out-sm);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-nudge:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .btn-nudge:active {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.97);
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+    }
+    .action-pill-btn {
+      flex: 1;
+      background: var(--btn-secondary-bg);
+      color: var(--text-page);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-out-sm);
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .action-pill-btn:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .action-pill-btn:active {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.97);
+    }
+
+    /* Speed Control Box */
+    .speed-section {
+      background: var(--inner-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-out-sm);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .speed-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .speed-header strong, #speedDisplayTxt {
+      color: var(--accent);
+    }
+    .speed-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+    .speed-btn {
+      background: var(--btn-secondary-bg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-out-sm);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 8px 2px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .speed-btn:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .speed-btn:active {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.97);
+    }
+    .speed-btn.active {
+      background: var(--elevated-bg);
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: var(--neu-in-sm);
+      transform: none;
+    }
+
+    /* Equal Split / Chunking Box */
+    .split-section {
+      background: var(--inner-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-out-sm);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .split-toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .toggle-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-page);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider-toggle {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: var(--input-bg);
+      box-shadow: var(--neu-in-sm);
+      border: 1px solid var(--border-color);
+      transition: .2s;
+      border-radius: 99px;
+    }
+    .slider-toggle:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--text-muted);
+      box-shadow: var(--neu-out-sm);
+      transition: .2s;
+      border-radius: 50%;
+    }
+    input:checked + .slider-toggle {
+      background-color: var(--accent);
+    }
+    input:checked + .slider-toggle:before {
+      background-color: #ffffff;
+      transform: translateX(20px);
+    }
+
+    .split-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .preset-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      background: var(--btn-secondary-bg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-out-sm);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .pill-btn:active {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.97);
+    }
+    .pill-btn.active {
+      background: var(--elevated-bg);
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: var(--neu-in-sm);
+    }
+    .split-input-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-in-sm);
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+    .split-input-box input {
+      background: transparent;
+      border: none;
+      color: var(--text-page);
+      width: 70px;
+      font-family: monospace;
+      outline: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .split-input-box span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .split-summary {
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Mode Tabs (Segmented Control Track) */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--elevated-bg);
+      box-shadow: var(--neu-in-sm);
+      padding: 5px;
+      border-radius: 12px;
+      gap: 6px;
+      border: 1px solid var(--border-color);
+    }
+    .tab-btn {
+      padding: 9px;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: var(--elevated-bg);
+      color: var(--accent);
+      box-shadow: var(--neu-out-sm);
+    }
+
+    /* LIVE ESTIMATED SIZE BANNER */
+    .live-estimate-card {
+      background: var(--inner-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-in-sm);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .estimate-title {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+    }
+    .estimate-sub {
+      font-size: 0.76rem;
+      color: var(--text-page);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+    .estimate-number {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .estimate-number span {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    /* Format Presets Options Grid */
+    .options-section-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-page);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2px;
+    }
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 10px;
+    }
+    .preset-card {
+      background: var(--btn-secondary-bg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-out-sm);
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .preset-card:hover {
+      transform: translateY(-1px);
+    }
+    .preset-card:active {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.97);
+    }
+    .preset-card.selected {
+      border-color: var(--accent);
+      background: var(--elevated-bg);
+      box-shadow: var(--neu-in-sm);
+      transform: none;
+    }
+    .preset-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-page);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+    .preset-tag {
+      font-size: 0.62rem;
+      background: var(--input-bg);
+      box-shadow: var(--neu-in-sm);
+      padding: 2px 6px;
+      border-radius: 99px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .preset-desc {
+      font-size: 0.68rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+    .preset-size {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    /* Process & Download (Primary CTA Exception) */
+    .btn-export {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-text);
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--neu-out-sm);
+      transition: all 0.15s ease;
+    }
+    .btn-export:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+    .btn-export:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .btn-export:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .progress-box {
+      display: none;
+      background: var(--inner-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-out-sm);
+      border-radius: 16px;
+      padding: 14px;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .progress-text-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-page);
+    }
+    .bar-bg {
+      height: 10px;
+      background: var(--canvas-stage);
+      box-shadow: var(--neu-in-sm);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 99px;
+      transition: width 0.15s;
+    }
+
+    .result-box {
+      display: none;
+      background: var(--inner-card);
+      border: 1px solid var(--success);
+      box-shadow: var(--neu-out-sm);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dl-btn {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #ffffff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--neu-out-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .dl-btn:hover {
+      transform: translateY(-1px);
+    }
+    .dl-btn:active {
+      transform: scale(0.97);
+    }
+
+    .split-download-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-top: 6px;
+      padding: 4px;
+    }
+    .split-dl-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-in-sm);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+    }
+    .split-dl-item a {
+      background: var(--btn-secondary-bg);
+      color: var(--success);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-out-sm);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .split-dl-item a:active {
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 480px) {
+      .speed-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .inputs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="theme-black">
+
+  <div class="app">
+    <div class="header-row">
+      <div class="header-box">
+        <h1>Media Cutter & Audio Extractor</h1>
+        <div class="by-line">by Adnaan Kelawala</div>
+      </div>
+      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">
+        <span id="themeIcon">☀️</span> <span id="themeLabel">Light</span>
+      </button>
+    </div>
+
+    <label class="drop-zone" id="dropZone" for="mediaFileInput">
+      <div class="drop-icon">📂</div>
+      <div class="drop-title" id="dropTitle">Select or Drop Any Video / Audio</div>
+      <div class="drop-sub" id="dropSub">Supports MP3, OGG, M4A, WAV, AAC, FLAC, MP4, WebM, MOV</div>
+      <span class="choose-btn">Choose File</span>
+      <input type="file" id="mediaFileInput" accept="video/*,audio/*,.mkv,.mov,.avi,.m4v,.flac,.ogg,.m4a,.aac,.wav,.mp3,.mp4,.webm">
+    </label>
+
+    <div id="workspace" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+      
+      <div class="player-card">
+        <div class="media-viewport">
+          <video id="videoElement" controls playsinline></video>
+          <div class="audio-view hidden" id="audioContainer">
+            <canvas id="waveformCanvas"></canvas>
+            <audio id="audioElement" controls></audio>
+          </div>
+        </div>
+
+        <div class="timeline-wrap">
+          <div class="slider-container">
+            <div class="slider-track"></div>
+            <div class="slider-highlight" id="sliderHighlight"></div>
+            <div class="slider-needle" id="sliderNeedle"></div>
+            <input type="range" class="dual-slider" id="sliderStart" min="0" max="100" step="0.05" value="0">
+            <input type="range" class="dual-slider" id="sliderEnd" min="0" max="100" step="0.05" value="100">
+          </div>
+
+          <div class="time-labels-row">
+            <span>Trim: <strong id="lblStartTime" style="color:var(--accent);">00:00.0</strong> - <strong id="lblEndTime" style="color:var(--accent);">00:00.0</strong></span>
+            <span>Duration: <strong class="duration-highlight" id="lblDuration">00:00.0</strong></span>
+          </div>
+
+          <div class="inputs-grid">
+            <div class="field-box">
+              <div class="field-box-top">
+                <span class="field-label">Start Point</span>
+                <button type="button" class="btn-current" id="btnUseCurrentStart">Use Current</button>
+              </div>
+              <input type="text" id="inputStartTime" value="00:00.0">
+            </div>
+
+            <div class="field-box">
+              <div class="field-box-top">
+                <span class="field-label">End Point</span>
+                <button type="button" class="btn-current" id="btnUseCurrentEnd">Use Current</button>
+              </div>
+              <input type="text" id="inputEndTime" value="00:00.0">
+            </div>
+          </div>
+
+          <div class="nudge-row">
+            <button type="button" class="btn-nudge" onclick="nudgeStart(-1)">Start -1s</button>
+            <button type="button" class="btn-nudge" onclick="nudgeStart(1)">Start +1s</button>
+            <button type="button" class="btn-nudge" onclick="nudgeEnd(-1)">End -1s</button>
+            <button type="button" class="btn-nudge" onclick="nudgeEnd(1)">End +1s</button>
+          </div>
+
+          <div class="actions-row">
+            <button type="button" class="action-pill-btn" id="btnPlaySegment">
+              <span>▶</span> Play Segment
+            </button>
+            <button type="button" class="action-pill-btn" id="btnResetTrim">
+              <span>↺</span> Reset Trim
+            </button>
+          </div>
+        </div>
+
+        <!-- 7-Level Speed Controls -->
+        <div class="speed-section">
+          <div class="speed-header">
+            <span>Speed Adjustment</span>
+            <span id="speedDisplayTxt">1x (Normal)</span>
+          </div>
+          <div class="speed-grid">
+            <button type="button" class="speed-btn" data-speed="0.125" onclick="selectSpeed(0.125, '1/8x')">1/8x</button>
+            <button type="button" class="speed-btn" data-speed="0.25" onclick="selectSpeed(0.25, '1/4x')">1/4x</button>
+            <button type="button" class="speed-btn" data-speed="0.5" onclick="selectSpeed(0.5, '1/2x')">1/2x</button>
+            <button type="button" class="speed-btn active" data-speed="1.0" onclick="selectSpeed(1.0, '1x')">1x</button>
+            <button type="button" class="speed-btn" data-speed="2.0" onclick="selectSpeed(2.0, '2x')">2x</button>
+            <button type="button" class="speed-btn" data-speed="4.0" onclick="selectSpeed(4.0, '4x')">4x</button>
+            <button type="button" class="speed-btn" data-speed="8.0" onclick="selectSpeed(8.0, '8x')">8x</button>
+          </div>
+        </div>
+
+        <!-- Split / Chunking Feature -->
+        <div class="split-section">
+          <div class="split-toggle-row">
+            <span class="toggle-label">
+              <span>✂️</span> Auto-Split Into Equal Parts
+            </span>
+            <label class="switch">
+              <input type="checkbox" id="splitToggle">
+              <span class="slider-toggle"></span>
+            </label>
+          </div>
+
+          <div class="split-controls hidden" id="splitControls">
+            <div class="preset-pills">
+              <button type="button" class="pill-btn" onclick="setChunkDuration(15, this)">15s (Stories)</button>
+              <button type="button" class="pill-btn" onclick="setChunkDuration(30, this)">30s (Status)</button>
+              <button type="button" class="pill-btn active" id="pill60s" onclick="setChunkDuration(60, this)">1 min (Reels)</button>
+              <button type="button" class="pill-btn" onclick="setChunkDuration(120, this)">2 min</button>
+              <button type="button" class="pill-btn" onclick="setChunkDuration(300, this)">5 min</button>
+            </div>
+
+            <div class="split-input-box">
+              <span>Split every:</span>
+              <input type="number" id="splitIntervalSec" min="1" step="1" value="60">
+              <span>seconds</span>
+            </div>
+
+            <div class="split-summary" id="splitSummary">
+              Will split into 3 parts
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Mode Selector -->
+      <div class="mode-tabs" id="modeTabsWrap">
+        <button type="button" class="tab-btn active" id="tabVideo" onclick="changeMode('video')">
+          <span>🎬</span> Trim Video
+        </button>
+        <button type="button" class="tab-btn" id="tabAudio" onclick="changeMode('audio')">
+          <span>🎵</span> Extract Audio
+        </button>
+      </div>
+
+      <!-- Live Estimated Size -->
+      <div class="live-estimate-card">
+        <div>
+          <div class="estimate-title">Live Estimated Output Size</div>
+          <div class="estimate-sub" id="estimateSummary">Calculating segment...</div>
+        </div>
+        <div class="estimate-number" id="estimateValue">0.00 <span>MB</span></div>
+      </div>
+
+      <!-- Video Presets -->
+      <div id="videoOptionsWrapper">
+        <div class="options-section-title">
+          <span>Select Video Export Quality</span>
+          <span style="font-size:0.68rem; color:var(--text-sub);">H.264 / VP8 / MP4</span>
+        </div>
+        <div class="presets-grid" id="videoPresetsGrid" style="margin-top:8px;"></div>
+      </div>
+
+      <!-- Audio Presets -->
+      <div id="audioOptionsWrapper" class="hidden">
+        <div class="options-section-title">
+          <span>Select Audio Quality / Bitrate</span>
+          <span style="font-size:0.68rem; color:var(--text-sub);">Lossless WAV / MP3 / AAC</span>
+        </div>
+        <div class="presets-grid" id="audioPresetsGrid" style="margin-top:8px;"></div>
+      </div>
+
+      <!-- Export Button -->
+      <button type="button" class="btn-export" id="btnExport">
+        <span id="exportIcon">✂️</span> <span id="exportText">Cut & Export Media</span>
+      </button>
+
+      <!-- Progress Box -->
+      <div class="progress-box" id="progressBox">
+        <div class="progress-text-row">
+          <span id="progressStatus">Encoding media...</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="bar-bg">
+          <div class="bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div class="result-box" id="resultBox">
+        <div style="font-size: 0.9rem; font-weight:800; color:var(--success);" id="resultHeader">✓ File Ready!</div>
+        <div style="font-size: 0.76rem; color: var(--text-muted);" id="resultFileInfo">Size: calculating...</div>
+        
+        <!-- Single Download -->
+        <a id="downloadButton" class="dl-btn" download="output">
+          <span>⬇</span> Download File
+        </a>
+
+        <!-- Multi-part Splits Download Container -->
+        <div id="splitResultsContainer" class="hidden">
+          <button type="button" class="dl-btn" id="btnDownloadAll" style="width:100%; margin-bottom:8px;">
+            <span>📦</span> Download All Parts
+          </button>
+          <div class="split-download-list" id="splitDownloadList"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <canvas id="renderCanvas" style="display:none;"></canvas>
+
+  <script>
+    let activeFile = null;
+    let isVideo = true;
+    let currentMode = 'video';
+    let duration = 0;
+    let trimStart = 0;
+    let trimEnd = 0;
+    let playbackSpeed = 1.0;
+    let speedLabel = '1x';
+    let videoWidth = 1920;
+    let videoHeight = 1080;
+    let estimatedSourceBitrate = 3500;
+    let selectedVideoQuality = '1080p';
+    let selectedAudioQuality = '196kbps';
+
+    // Split / Chunking state
+    let isSplitEnabled = false;
+    let splitChunkSeconds = 60;
+
+    const VIDEO_PRESETS = [
+      { id: 'orig', label: 'Original', w: 0, h: 0, kbps: 4000, tag: 'Source' },
+      { id: '4k', label: '4K (2160p)', w: 3840, h: 2160, kbps: 12000, tag: 'UHD' },
+      { id: '2k', label: '2K (1440p)', w: 2560, h: 1440, kbps: 7200, tag: 'QHD' },
+      { id: '1080p', label: '1080p', w: 1920, h: 1080, kbps: 4200, tag: 'FHD' },
+      { id: '720p', label: '720p', w: 1280, h: 720, kbps: 2200, tag: 'HD' },
+      { id: '480p', label: '480p', w: 854, h: 480, kbps: 1100, tag: 'SD' },
+      { id: '360p', label: '360p', w: 640, h: 360, kbps: 650, tag: 'Eco' },
+      { id: '240p', label: '240p', w: 426, h: 240, kbps: 380, tag: 'Low' },
+      { id: '144p', label: '144p', w: 256, h: 144, kbps: 190, tag: 'Min' }
+    ];
+
+    const AUDIO_PRESETS = [
+      { id: 'orig', label: 'Original', kbps: 1411, tag: 'Lossless WAV' },
+      { id: '320kbps', label: '320 kbps', kbps: 320, tag: 'Ultra HQ' },
+      { id: '256kbps', label: '256 kbps', kbps: 256, tag: 'High Q' },
+      { id: '196kbps', label: '196 kbps', kbps: 196, tag: 'Balanced' },
+      { id: '128kbps', label: '128 kbps', kbps: 128, tag: 'Standard' },
+      { id: '96kbps', label: '96 kbps', kbps: 96, tag: 'Voice/Pod' },
+      { id: '64kbps', label: '64 kbps', kbps: 64, tag: 'Compact' }
+    ];
+
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    const dropZone = document.getElementById('dropZone');
+    const mediaFileInput = document.getElementById('mediaFileInput');
+    const dropTitle = document.getElementById('dropTitle');
+    const dropSub = document.getElementById('dropSub');
+    const workspace = document.getElementById('workspace');
+    const videoElement = document.getElementById('videoElement');
+    const audioElement = document.getElementById('audioElement');
+    const audioContainer = document.getElementById('audioContainer');
+    const waveformCanvas = document.getElementById('waveformCanvas');
+    const modeTabsWrap = document.getElementById('modeTabsWrap');
+    const sliderStart = document.getElementById('sliderStart');
+    const sliderEnd = document.getElementById('sliderEnd');
+    const sliderHighlight = document.getElementById('sliderHighlight');
+    const sliderNeedle = document.getElementById('sliderNeedle');
+    const lblStartTime = document.getElementById('lblStartTime');
+    const lblEndTime = document.getElementById('lblEndTime');
+    const lblDuration = document.getElementById('lblDuration');
+    const inputStartTime = document.getElementById('inputStartTime');
+    const inputEndTime = document.getElementById('inputEndTime');
+    const btnUseCurrentStart = document.getElementById('btnUseCurrentStart');
+    const btnUseCurrentEnd = document.getElementById('btnUseCurrentEnd');
+    const btnPlaySegment = document.getElementById('btnPlaySegment');
+    const btnResetTrim = document.getElementById('btnResetTrim');
+    const speedDisplayTxt = document.getElementById('speedDisplayTxt');
+    const tabVideo = document.getElementById('tabVideo');
+    const tabAudio = document.getElementById('tabAudio');
+    const estimateValue = document.getElementById('estimateValue');
+    const estimateSummary = document.getElementById('estimateSummary');
+    const videoOptionsWrapper = document.getElementById('videoOptionsWrapper');
+    const audioOptionsWrapper = document.getElementById('audioOptionsWrapper');
+    const videoPresetsGrid = document.getElementById('videoPresetsGrid');
+    const audioPresetsGrid = document.getElementById('audioPresetsGrid');
+    const btnExport = document.getElementById('btnExport');
+    const exportText = document.getElementById('exportText');
+    const progressBox = document.getElementById('progressBox');
+    const progressBar = document.getElementById('progressBar');
+    const progressStatus = document.getElementById('progressStatus');
+    const progressPercent = document.getElementById('progressPercent');
+    const resultBox = document.getElementById('resultBox');
+    const resultHeader = document.getElementById('resultHeader');
+    const resultFileInfo = document.getElementById('resultFileInfo');
+    const downloadButton = document.getElementById('downloadButton');
+    const splitToggle = document.getElementById('splitToggle');
+    const splitControls = document.getElementById('splitControls');
+    const splitIntervalSec = document.getElementById('splitIntervalSec');
+    const splitSummary = document.getElementById('splitSummary');
+    const splitResultsContainer = document.getElementById('splitResultsContainer');
+    const splitDownloadList = document.getElementById('splitDownloadList');
+    const btnDownloadAll = document.getElementById('btnDownloadAll');
+
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        document.body.classList.remove('theme-black');
+        document.body.classList.add('theme-light');
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = 'Dark';
+      } else {
+        document.body.classList.remove('theme-light');
+        document.body.classList.add('theme-black');
+        themeIcon.textContent = '☀️';
+        themeLabel.textContent = 'Light';
+      }
+      localStorage.setItem('neu_media_cutter_theme', theme);
+      if (!isVideo && activeFile) {
+        drawWaveform();
+      }
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.contains('theme-light');
+      applyTheme(isLight ? 'black' : 'light');
+    }
+
+    function formatTime(sec) {
+      if (isNaN(sec) || sec < 0) sec = 0;
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      const ms = Math.floor((sec % 1) * 10);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${ms}`;
+    }
+
+    function parseTime(str) {
+      const parts = str.trim().split(':');
+      if (parts.length === 2) {
+        return (parseFloat(parts[0]) || 0) * 60 + (parseFloat(parts[1]) || 0);
+      }
+      return parseFloat(str) || 0;
+    }
+
+    function formatBytes(bytes) {
+      if (bytes <= 0) return '0 KB';
+      const k = 1024;
+      const units = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return (bytes / Math.pow(k, i)).toFixed(2) + ' ' + units[i];
+    }
+
+    function getPlayer() {
+      return isVideo ? videoElement : audioElement;
+    }
+
+    ['dragenter', 'dragover'].forEach(name => {
+      dropZone.addEventListener(name, (e) => {
+        e.preventDefault();
+        dropZone.style.borderColor = 'var(--accent)';
+      });
+    });
+    ['dragleave', 'drop'].forEach(name => {
+      dropZone.addEventListener(name, (e) => {
+        e.preventDefault();
+        dropZone.style.borderColor = 'var(--border-dashed)';
+      });
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        loadFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    mediaFileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        loadFile(e.target.files[0]);
+        e.target.value = '';
+      }
+    });
+
+    function loadFile(file) {
+      activeFile = file;
+      const name = file.name.toLowerCase();
+      
+      isVideo = file.type.startsWith('video') || /\.(mp4|webm|mkv|mov|avi|wmv|m4v|3gp)$/i.test(name);
+      
+      dropTitle.textContent = file.name;
+      dropSub.textContent = `Size: ${formatBytes(file.size)}`;
+
+      resultBox.style.display = 'none';
+      progressBox.style.display = 'none';
+
+      const blobUrl = URL.createObjectURL(file);
+      selectSpeed(1.0, '1x');
+
+      if (isVideo) {
+        videoElement.classList.remove('hidden');
+        audioContainer.classList.add('hidden');
+        modeTabsWrap.classList.remove('hidden');
+        changeMode('video');
+
+        videoElement.src = blobUrl;
+        videoElement.onloadedmetadata = () => {
+          duration = videoElement.duration || 10;
+          videoWidth = videoElement.videoWidth || 1920;
+          videoHeight = videoElement.videoHeight || 1080;
+          if (duration > 0) {
+            estimatedSourceBitrate = Math.round((file.size * 8) / (duration * 1000));
+          }
+          setupTrimmer();
+        };
+      } else {
+        videoElement.classList.add('hidden');
+        audioContainer.classList.remove('hidden');
+        modeTabsWrap.classList.add('hidden');
+        changeMode('audio');
+        drawWaveform();
+
+        audioElement.src = blobUrl;
+        audioElement.onloadedmetadata = () => {
+          duration = audioElement.duration || 10;
+          if (duration > 0) {
+            estimatedSourceBitrate = Math.round((file.size * 8) / (duration * 1000));
+          }
+          setupTrimmer();
+        };
+      }
+
+      workspace.classList.remove('hidden');
+    }
+
+    function drawWaveform() {
+      const cv = waveformCanvas;
+      const ctx = cv.getContext('2d');
+      const styles = getComputedStyle(document.body);
+      const stageBg = styles.getPropertyValue('--canvas-stage').trim() || '#15181f';
+      const accent1 = styles.getPropertyValue('--accent').trim() || '#38bdf8';
+      const accent2 = styles.getPropertyValue('--accent-2').trim() || '#818cf8';
+
+      cv.width = cv.clientWidth || 500;
+      cv.height = 70;
+      ctx.fillStyle = stageBg;
+      ctx.fillRect(0, 0, cv.width, cv.height);
+
+      const bars = Math.floor(cv.width / 4);
+      const mid = cv.height / 2;
+      for (let i = 0; i < bars; i++) {
+        const h = Math.abs(Math.sin(i * 0.17) * 0.5 + Math.cos(i * 0.08) * 0.5) * (cv.height * 0.75) + 3;
+        const grad = ctx.createLinearGradient(0, mid - h / 2, 0, mid + h / 2);
+        grad.addColorStop(0, accent1);
+        grad.addColorStop(1, accent2);
+        ctx.fillStyle = grad;
+        ctx.fillRect(i * 4, mid - h / 2, 2.5, h);
+      }
+    }
+
+    function setupTrimmer() {
+      trimStart = 0;
+      trimEnd = duration;
+      sliderStart.max = duration;
+      sliderEnd.max = duration;
+      sliderStart.value = 0;
+      sliderEnd.value = duration;
+      refreshTrimmerVisuals();
+      renderOptions();
+      refreshSplitCalculation();
+      refreshEstimate();
+    }
+
+    function selectSpeed(speed, label) {
+      playbackSpeed = speed;
+      speedLabel = label;
+      speedDisplayTxt.textContent = `${label} (${speed}x)`;
+
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        if (parseFloat(btn.getAttribute('data-speed')) === speed) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      const player = getPlayer();
+      if (player) {
+        player.playbackRate = speed;
+      }
+      refreshTrimmerVisuals();
+      refreshSplitCalculation();
+      refreshEstimate();
+    }
+
+    function refreshTrimmerVisuals() {
+      const start = parseFloat(sliderStart.value);
+      const end = parseFloat(sliderEnd.value);
+      const leftPct = (start / duration) * 100;
+      const rightPct = 100 - ((end / duration) * 100);
+
+      sliderHighlight.style.left = `${leftPct}%`;
+      sliderHighlight.style.right = `${rightPct}%`;
+
+      lblStartTime.textContent = formatTime(start);
+      lblEndTime.textContent = formatTime(end);
+
+      const segmentRaw = Math.max(0, end - start);
+      const effectiveSec = segmentRaw / playbackSpeed;
+      lblDuration.innerHTML = `${formatTime(effectiveSec)} <span style="font-size:0.68rem; color:var(--text-muted); font-weight:normal;">(${segmentRaw.toFixed(1)}s at ${speedLabel})</span>`;
+
+      inputStartTime.value = formatTime(start);
+      inputEndTime.value = formatTime(end);
+
+      trimStart = start;
+      trimEnd = end;
+    }
+
+    sliderStart.addEventListener('input', () => {
+      let val = parseFloat(sliderStart.value);
+      if (val >= parseFloat(sliderEnd.value)) {
+        val = parseFloat(sliderEnd.value) - 0.1;
+        sliderStart.value = Math.max(0, val);
+      }
+      getPlayer().currentTime = parseFloat(sliderStart.value);
+      refreshTrimmerVisuals();
+      refreshSplitCalculation();
+      refreshEstimate();
+    });
+
+    sliderEnd.addEventListener('input', () => {
+      let val = parseFloat(sliderEnd.value);
+      if (val <= parseFloat(sliderStart.value)) {
+        val = parseFloat(sliderStart.value) + 0.1;
+        sliderEnd.value = Math.min(duration, val);
+      }
+      getPlayer().currentTime = parseFloat(sliderEnd.value);
+      refreshTrimmerVisuals();
+      refreshSplitCalculation();
+      refreshEstimate();
+    });
+
+    inputStartTime.addEventListener('change', () => {
+      const parsed = parseTime(inputStartTime.value);
+      if (parsed >= 0 && parsed < trimEnd) {
+        sliderStart.value = parsed;
+        refreshTrimmerVisuals();
+        refreshSplitCalculation();
+        refreshEstimate();
+      }
+    });
+
+    inputEndTime.addEventListener('change', () => {
+      const parsed = parseTime(inputEndTime.value);
+      if (parsed > trimStart && parsed <= duration) {
+        sliderEnd.value = parsed;
+        refreshTrimmerVisuals();
+        refreshSplitCalculation();
+        refreshEstimate();
+      }
+    });
+
+    function nudgeStart(delta) {
+      let next = Math.max(0, Math.min(trimEnd - 0.1, trimStart + delta));
+      sliderStart.value = next;
+      getPlayer().currentTime = next;
+      refreshTrimmerVisuals();
+      refreshSplitCalculation();
+      refreshEstimate();
+    }
+
+    function nudgeEnd(delta) {
+      let next = Math.min(duration, Math.max(trimStart + 0.1, trimEnd + delta));
+      sliderEnd.value = next;
+      getPlayer().currentTime = next;
+      refreshTrimmerVisuals();
+      refreshSplitCalculation();
+      refreshEstimate();
+    }
+
+    btnUseCurrentStart.addEventListener('click', () => {
+      const cur = getPlayer().currentTime;
+      if (cur < trimEnd) {
+        sliderStart.value = cur;
+        refreshTrimmerVisuals();
+        refreshSplitCalculation();
+        refreshEstimate();
+      }
+    });
+
+    btnUseCurrentEnd.addEventListener('click', () => {
+      const cur = getPlayer().currentTime;
+      if (cur > trimStart) {
+        sliderEnd.value = cur;
+        refreshTrimmerVisuals();
+        refreshSplitCalculation();
+        refreshEstimate();
+      }
+    });
+
+    const onTimeUpdate = () => {
+      const player = getPlayer();
+      if (!duration) return;
+      const pct = (player.currentTime / duration) * 100;
+      sliderNeedle.style.left = `${pct}%`;
+
+      if (player.currentTime >= trimEnd && !player.paused) {
+        player.pause();
+      }
+    };
+    videoElement.addEventListener('timeupdate', onTimeUpdate);
+    audioElement.addEventListener('timeupdate', onTimeUpdate);
+
+    btnPlaySegment.addEventListener('click', () => {
+      const player = getPlayer();
+      player.playbackRate = playbackSpeed;
+      player.currentTime = trimStart;
+      player.play();
+    });
+
+    btnResetTrim.addEventListener('click', () => {
+      sliderStart.value = 0;
+      sliderEnd.value = duration;
+      refreshTrimmerVisuals();
+      refreshSplitCalculation();
+      refreshEstimate();
+    });
+
+    // Split / Chunking Logic
+    splitToggle.addEventListener('change', (e) => {
+      isSplitEnabled = e.target.checked;
+      if (isSplitEnabled) {
+        splitControls.classList.remove('hidden');
+        exportText.textContent = isVideo && currentMode === 'video' ? 'Split & Export Video Parts' : 'Split & Export Audio Parts';
+      } else {
+        splitControls.classList.add('hidden');
+        exportText.textContent = isVideo && currentMode === 'video' ? 'Cut & Export Video' : 'Trim & Export Audio';
+      }
+      refreshSplitCalculation();
+      refreshEstimate();
+    });
+
+    function setChunkDuration(sec, clickedBtn) {
+      splitChunkSeconds = sec;
+      splitIntervalSec.value = sec;
+      document.querySelectorAll('.preset-pills .pill-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      if (clickedBtn) clickedBtn.classList.add('active');
+      refreshSplitCalculation();
+      refreshEstimate();
+    }
+
+    splitIntervalSec.addEventListener('input', () => {
+      const val = Math.max(1, parseFloat(splitIntervalSec.value) || 1);
+      splitChunkSeconds = val;
+      refreshSplitCalculation();
+      refreshEstimate();
+    });
+
+    function getChunksList() {
+      const chunks = [];
+      const chunkSpan = Math.max(1, splitChunkSeconds);
+      
+      let curr = trimStart;
+      let idx = 1;
+      while (curr < trimEnd) {
+        const next = Math.min(trimEnd, curr + chunkSpan);
+        chunks.push({
+          index: idx,
+          start: curr,
+          end: next,
+          duration: next - curr
+        });
+        curr = next;
+        idx++;
+      }
+      return chunks;
+    }
+
+    function refreshSplitCalculation() {
+      if (!isSplitEnabled) return;
+      const chunks = getChunksList();
+      const count = chunks.length;
+      if (count === 0) return;
+      const lastDur = chunks[chunks.length - 1].duration;
+      splitSummary.textContent = `Will cut into ${count} part${count > 1 ? 's' : ''} (${count > 1 ? `${count - 1} × ${splitChunkSeconds}s + 1 × ${lastDur.toFixed(1)}s` : `${lastDur.toFixed(1)}s`})`;
+    }
+
+    function changeMode(mode) {
+      currentMode = mode;
+      if (mode === 'video' && isVideo) {
+        tabVideo.classList.add('active');
+        tabAudio.classList.remove('active');
+        videoOptionsWrapper.classList.remove('hidden');
+        audioOptionsWrapper.classList.add('hidden');
+        exportText.textContent = isSplitEnabled ? 'Split & Export Video Parts' : 'Cut & Export Video';
+      } else {
+        tabVideo.classList.remove('active');
+        tabAudio.classList.add('active');
+        videoOptionsWrapper.classList.add('hidden');
+        audioOptionsWrapper.classList.remove('hidden');
+        exportText.textContent = isSplitEnabled ? 'Split & Export Audio Parts' : (isVideo ? 'Extract & Cut Audio' : 'Trim & Export Audio');
+      }
+      refreshEstimate();
+      renderOptions();
+    }
+
+    function calculateEstBytes(effectiveSec, kbps) {
+      if (effectiveSec <= 0) return 0;
+      return (effectiveSec * kbps * 1000) / 8;
+    }
+
+    function refreshEstimate() {
+      const rawSec = Math.max(0.1, trimEnd - trimStart);
+      const effectiveSec = rawSec / playbackSpeed;
+      let targetKbps = 3000;
+      let summary = '';
+
+      if (currentMode === 'video' && isVideo) {
+        const preset = VIDEO_PRESETS.find(p => p.id === selectedVideoQuality) || VIDEO_PRESETS[3];
+        targetKbps = preset.id === 'orig' ? estimatedSourceBitrate : preset.kbps;
+        summary = `${preset.label} (${targetKbps} kbps) • ${effectiveSec.toFixed(1)}s ${isSplitEnabled ? `(${getChunksList().length} files)` : 'output'}`;
+      } else {
+        const preset = AUDIO_PRESETS.find(p => p.id === selectedAudioQuality) || AUDIO_PRESETS[3];
+        targetKbps = preset.id === 'orig' ? (isVideo ? 1411 : estimatedSourceBitrate) : preset.kbps;
+        summary = `${preset.label} audio • ${effectiveSec.toFixed(1)}s ${isSplitEnabled ? `(${getChunksList().length} files)` : 'output'}`;
+      }
+
+      const bytes = calculateEstBytes(effectiveSec, targetKbps);
+      const mb = (bytes / (1024 * 1024)).toFixed(2);
+      estimateValue.innerHTML = `${mb} <span>MB</span>`;
+      estimateSummary.textContent = summary;
+
+      document.querySelectorAll('.video-card-size').forEach(el => {
+        const k = parseFloat(el.getAttribute('data-kbps'));
+        const b = calculateEstBytes(effectiveSec, k);
+        el.textContent = `~${(b / (1024 * 1024)).toFixed(2)} MB`;
+      });
+
+      document.querySelectorAll('.audio-card-size').forEach(el => {
+        const k = parseFloat(el.getAttribute('data-kbps'));
+        const b = calculateEstBytes(effectiveSec, k);
+        el.textContent = `~${(b / (1024 * 1024)).toFixed(2)} MB`;
+      });
+    }
+
+    function renderOptions() {
+      const rawSec = Math.max(0.1, trimEnd - trimStart);
+      const effectiveSec = rawSec / playbackSpeed;
+
+      videoPresetsGrid.innerHTML = '';
+      VIDEO_PRESETS.forEach(p => {
+        const kbps = p.id === 'orig' ? estimatedSourceBitrate : p.kbps;
+        const estBytes = calculateEstBytes(effectiveSec, kbps);
+        const card = document.createElement('div');
+        card.className = `preset-card ${p.id === selectedVideoQuality ? 'selected' : ''}`;
+        card.onclick = () => {
+          selectedVideoQuality = p.id;
+          renderOptions();
+          refreshEstimate();
+        };
+        card.innerHTML = `
+          <div class="preset-name">
+            <span>${p.label}</span>
+            <span class="preset-tag">${p.tag}</span>
+          </div>
+          <div class="preset-desc">${p.w > 0 ? `${p.w}×${p.h}` : `${videoWidth}×${videoHeight}`}</div>
+          <div class="preset-size video-card-size" data-kbps="${kbps}">~${(estBytes / (1024 * 1024)).toFixed(2)} MB</div>
+        `;
+        videoPresetsGrid.appendChild(card);
+      });
+
+      audioPresetsGrid.innerHTML = '';
+      AUDIO_PRESETS.forEach(p => {
+        const kbps = p.id === 'orig' ? (isVideo ? 1411 : estimatedSourceBitrate) : p.kbps;
+        const estBytes = calculateEstBytes(effectiveSec, kbps);
+        const card = document.createElement('div');
+        card.className = `preset-card ${p.id === selectedAudioQuality ? 'selected' : ''}`;
+        card.onclick = () => {
+          selectedAudioQuality = p.id;
+          renderOptions();
+          refreshEstimate();
+        };
+        card.innerHTML = `
+          <div class="preset-name">
+            <span>${p.label}</span>
+            <span class="preset-tag">${p.tag}</span>
+          </div>
+          <div class="preset-desc">${kbps} kbps</div>
+          <div class="preset-size audio-card-size" data-kbps="${kbps}">~${(estBytes / (1024 * 1024)).toFixed(2)} MB</div>
+        `;
+        audioPresetsGrid.appendChild(card);
+      });
+    }
+
+    function bufferToWaveBlob(abuffer) {
+      const numOfChan = abuffer.numberOfChannels;
+      const length = abuffer.length * numOfChan * 2 + 44;
+      const out = new DataView(new ArrayBuffer(length));
+      let pos = 0;
+
+      function set16(d) { out.setUint16(pos, d, true); pos += 2; }
+      function set32(d) { out.setUint32(pos, d, true); pos += 4; }
+
+      set32(0x46464952); // "RIFF"
+      set32(length - 8);
+      set32(0x45564157); // "WAVE"
+      set32(0x20746d66); // "fmt "
+      set32(16);
+      set16(1); // PCM
+      set16(numOfChan);
+      set32(abuffer.sampleRate);
+      set32(abuffer.sampleRate * numOfChan * 2);
+      set16(numOfChan * 2);
+      set16(16);
+      set32(0x61746164); // "data"
+      set32(length - pos - 4);
+
+      const channels = [];
+      for (let i = 0; i < numOfChan; i++) {
+        channels.push(abuffer.getChannelData(i));
+      }
+
+      for (let i = 0; i < abuffer.length; i++) {
+        for (let ch = 0; ch < numOfChan; ch++) {
+          let s = Math.max(-1, Math.min(1, channels[ch][i]));
+          s = (0.5 + s < 0 ? s * 32768 : s * 32767) | 0;
+          out.setInt16(pos, s, true);
+          pos += 2;
+        }
+      }
+
+      return new Blob([out.buffer], { type: 'audio/wav' });
+    }
+
+    async function executeAudioProcessing() {
+      progressBox.style.display = 'flex';
+      resultBox.style.display = 'none';
+      btnExport.disabled = true;
+
+      try {
+        progressStatus.textContent = 'Reading & decoding audio file...';
+        progressBar.style.width = '15%';
+        progressPercent.textContent = '15%';
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const arrayBuf = await activeFile.arrayBuffer();
+
+        progressBar.style.width = '30%';
+        progressPercent.textContent = '30%';
+        const decoded = await audioCtx.decodeAudioData(arrayBuf);
+
+        const sampleRate = decoded.sampleRate;
+        const channels = decoded.numberOfChannels;
+        const cleanName = activeFile.name.replace(/\.[^/.]+$/, "");
+        const spdStr = playbackSpeed === 1.0 ? '' : `_${speedLabel.replace('/', '_')}`;
+
+        const chunks = isSplitEnabled ? getChunksList() : [{
+          index: 1,
+          start: trimStart,
+          end: trimEnd,
+          duration: trimEnd - trimStart
+        }];
+
+        const outputFiles = [];
+
+        for (let i = 0; i < chunks.length; i++) {
+          const chunk = chunks[i];
+          const partPctStart = 30 + (i / chunks.length) * 65;
+          const partPctEnd = 30 + ((i + 1) / chunks.length) * 65;
+
+          progressStatus.textContent = chunks.length > 1 
+            ? `Processing part ${i + 1} of ${chunks.length} (${formatTime(chunk.start)} - ${formatTime(chunk.end)})...` 
+            : 'Applying filters & speed adjustments...';
+          
+          progressBar.style.width = `${Math.round(partPctStart)}%`;
+          progressPercent.textContent = `${Math.round(partPctStart)}%`;
+
+          const startSample = Math.floor(chunk.start * sampleRate);
+          const endSample = Math.floor(chunk.end * sampleRate);
+          const rawLength = Math.max(1, endSample - startSample);
+          const targetLength = Math.max(1, Math.floor(rawLength / playbackSpeed));
+
+          const offlineCtx = new OfflineAudioContext(channels, targetLength, sampleRate);
+          const bufferSource = offlineCtx.createBufferSource();
+
+          const sliceBuffer = audioCtx.createBuffer(channels, rawLength, sampleRate);
+          for (let c = 0; c < channels; c++) {
+            sliceBuffer.getChannelData(c).set(decoded.getChannelData(c).subarray(startSample, endSample));
+          }
+
+          bufferSource.buffer = sliceBuffer;
+          bufferSource.playbackRate.value = playbackSpeed;
+          bufferSource.connect(offlineCtx.destination);
+          bufferSource.start(0);
+
+          const renderedBuffer = await offlineCtx.startRendering();
+          const wavBlob = bufferToWaveBlob(renderedBuffer);
+          const url = URL.createObjectURL(wavBlob);
+
+          const suffix = chunks.length > 1 ? `_part${String(chunk.index).padStart(2, '0')}` : '_cut';
+          const filename = `${cleanName}${suffix}${spdStr}_${selectedAudioQuality}.wav`;
+
+          outputFiles.push({ filename, url, blob: wavBlob, duration: chunk.duration });
+
+          progressBar.style.width = `${Math.round(partPctEnd)}%`;
+          progressPercent.textContent = `${Math.round(partPctEnd)}%`;
+        }
+
+        displayFinalResults(outputFiles);
+
+      } catch (err) {
+        console.error(err);
+        progressStatus.textContent = 'Audio processing error. File format may be restricted.';
+      } finally {
+        btnExport.disabled = false;
+      }
+    }
+
+    async function recordSingleVideoSlice(cStart, cEnd, targetW, targetH, targetBitrate, chosenMime, sliceIndex, totalSlices) {
+      return new Promise((resolve, reject) => {
+        const canvas = document.getElementById('renderCanvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+
+        const stream = canvas.captureStream(30);
+        try {
+          const aStream = videoElement.captureStream ? videoElement.captureStream() : (videoElement.mozCaptureStream ? videoElement.mozCaptureStream() : null);
+          if (aStream && aStream.getAudioTracks().length > 0) {
+            stream.addTrack(aStream.getAudioTracks()[0]);
+          }
+        } catch (e) {
+          console.warn('Audio track capture warning:', e);
+        }
+
+        const recorder = new MediaRecorder(stream, {
+          mimeType: chosenMime,
+          videoBitsPerSecond: targetBitrate
+        });
+
+        const chunks = [];
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        const durationToRecord = Math.max(0.2, cEnd - cStart);
+
+        videoElement.currentTime = cStart;
+        videoElement.playbackRate = playbackSpeed;
+        videoElement.muted = true;
+
+        videoElement.onseeked = async () => {
+          videoElement.onseeked = null;
+          recorder.start();
+          await videoElement.play();
+
+          const interval = setInterval(() => {
+            const done = videoElement.currentTime - cStart;
+            const sliceProgress = Math.min(1, Math.max(0, done / durationToRecord));
+
+            const overallPct = Math.min(99, Math.round(((sliceIndex - 1 + sliceProgress) / totalSlices) * 100));
+            progressBar.style.width = `${overallPct}%`;
+            progressPercent.textContent = `${overallPct}%`;
+            progressStatus.textContent = totalSlices > 1 
+              ? `Recording part ${sliceIndex} of ${totalSlices} (${Math.round(sliceProgress * 100)}%)...`
+              : `Encoding video (${Math.round(sliceProgress * 100)}%)...`;
+
+            ctx.drawImage(videoElement, 0, 0, targetW, targetH);
+
+            if (videoElement.currentTime >= cEnd || videoElement.ended) {
+              clearInterval(interval);
+              videoElement.pause();
+              recorder.stop();
+            }
+          }, 1000 / 30);
+        };
+
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: chosenMime });
+          resolve(blob);
+        };
+
+        recorder.onerror = (err) => {
+          reject(err);
+        };
+      });
+    }
+
+    async function executeVideoProcessing() {
+      progressBox.style.display = 'flex';
+      resultBox.style.display = 'none';
+      btnExport.disabled = true;
+
+      const preset = VIDEO_PRESETS.find(p => p.id === selectedVideoQuality) || VIDEO_PRESETS[3];
+      let targetW = preset.w > 0 ? preset.w : videoWidth;
+      let targetH = preset.h > 0 ? preset.h : videoHeight;
+      const targetBitrate = (preset.id === 'orig' ? estimatedSourceBitrate : preset.kbps) * 1000;
+
+      const aspect = videoWidth / videoHeight;
+      if (preset.w > 0) {
+        targetW = preset.w;
+        targetH = Math.round(targetW / aspect);
+        if (targetH % 2 !== 0) targetH++;
+      }
+
+      const mimeOptions = [
+        'video/mp4;codecs=avc1,mp4a.40.2',
+        'video/mp4',
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp8,opus',
+        'video/webm'
+      ];
+      let chosenMime = 'video/webm';
+      for (const m of mimeOptions) {
+        if (MediaRecorder.isTypeSupported(m)) {
+          chosenMime = m;
+          break;
+        }
+      }
+
+      const chunks = isSplitEnabled ? getChunksList() : [{
+        index: 1,
+        start: trimStart,
+        end: trimEnd,
+        duration: trimEnd - trimStart
+      }];
+
+      const outputFiles = [];
+      const cleanName = activeFile.name.replace(/\.[^/.]+$/, "");
+      const spdStr = playbackSpeed === 1.0 ? '' : `_${speedLabel.replace('/', '_')}`;
+      const ext = chosenMime.includes('mp4') ? 'mp4' : 'webm';
+
+      try {
+        for (let i = 0; i < chunks.length; i++) {
+          const chunk = chunks[i];
+          const blob = await recordSingleVideoSlice(chunk.start, chunk.end, targetW, targetH, targetBitrate, chosenMime, i + 1, chunks.length);
+          const url = URL.createObjectURL(blob);
+          const suffix = chunks.length > 1 ? `_part${String(chunk.index).padStart(2, '0')}` : `_${preset.label.replace(/\s+/g, '')}`;
+          const filename = `${cleanName}${suffix}${spdStr}.${ext}`;
+          outputFiles.push({ filename, url, blob, duration: chunk.duration });
+        }
+
+        displayFinalResults(outputFiles);
+
+      } catch (e) {
+        console.error(e);
+        progressStatus.textContent = 'Error during video processing.';
+      } finally {
+        btnExport.disabled = false;
+        videoElement.muted = false;
+      }
+    }
+
+    function displayFinalResults(outputFiles) {
+      progressBar.style.width = '100%';
+      progressPercent.textContent = '100%';
+      progressStatus.textContent = 'Completed!';
+      resultBox.style.display = 'flex';
+
+      if (outputFiles.length === 1) {
+        resultHeader.textContent = '✓ File Ready!';
+        resultFileInfo.textContent = `${outputFiles[0].filename} • ${formatBytes(outputFiles[0].blob.size)}`;
+        downloadButton.classList.remove('hidden');
+        downloadButton.href = outputFiles[0].url;
+        downloadButton.download = outputFiles[0].filename;
+        splitResultsContainer.classList.add('hidden');
+      } else {
+        resultHeader.textContent = `✓ ${outputFiles.length} Parts Created!`;
+        const totalSize = outputFiles.reduce((acc, curr) => acc + curr.blob.size, 0);
+        resultFileInfo.textContent = `Total Size: ${formatBytes(totalSize)} across ${outputFiles.length} files`;
+        downloadButton.classList.add('hidden');
+        splitResultsContainer.classList.remove('hidden');
+
+        splitDownloadList.innerHTML = '';
+        outputFiles.forEach(file => {
+          const row = document.createElement('div');
+          row.className = 'split-dl-item';
+          row.innerHTML = `
+            <div style="display:flex; flex-direction:column; text-align:left;">
+              <span style="color:var(--text-page); font-weight:700;">${file.filename}</span>
+              <span style="color:var(--text-muted); font-size:0.7rem;">${formatTime(file.duration)} • ${formatBytes(file.blob.size)}</span>
+            </div>
+            <a href="${file.url}" download="${file.filename}">Download</a>
+          `;
+          splitDownloadList.appendChild(row);
+        });
+
+        btnDownloadAll.onclick = () => {
+          outputFiles.forEach((f, idx) => {
+            setTimeout(() => {
+              const a = document.createElement('a');
+              a.href = f.url;
+              a.download = f.filename;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+            }, idx * 450);
+          });
+        };
+      }
+    }
+
+    btnExport.addEventListener('click', () => {
+      if (!activeFile) return;
+      if (currentMode === 'video' && isVideo) {
+        executeVideoProcessing();
+      } else {
+        executeAudioProcessing();
+      }
+    });
+
+    // Initialize saved theme after all variables are declared
+    const savedTheme = localStorage.getItem('neu_media_cutter_theme') || 'black';
+    applyTheme(savedTheme);
+  </script>
+</body>
+</html>

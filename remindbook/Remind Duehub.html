@@ -1,0 +1,3342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remind DueHub — Google Apps Script Reminder Manager</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ea580c%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23facc15%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22translate%286.4%206.4%29%20scale%28.8%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%2044V28a14%2014%200%200%201%2028%200v16l5%204H13zM27%2054h10%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+/* ================= NEUMORPHISM THEME (MATCHES REMINDBOOK) ================= */
+:root{
+  /* Light Neumorphism (Default) */
+  --bg-page:#e6ecf5;
+  --card-bg:#e6ecf5;
+  --inner-card:#e6ecf5;
+  --elevated-bg:#e6ecf5;
+  --input-bg:#e6ecf5;
+  --btn-secondary-bg:#e6ecf5;
+  --canvas-stage:#dce3ee;
+
+  --neu-out:9px 9px 18px #c3ccd9,-9px -9px 18px #ffffff;
+  --neu-out-sm:4px 4px 9px #c3ccd9,-4px -4px 9px #ffffff;
+  --neu-in:inset 4px 4px 9px #c3ccd9,inset -4px -4px 9px #ffffff;
+  --neu-in-sm:inset 2px 2px 5px #c3ccd9,inset -2px -2px 5px #ffffff;
+
+  --border-color:rgba(255,255,255,0.45);
+  --border-strong:rgba(15,23,42,0.12);
+  --border-dashed:rgba(15,23,42,0.18);
+
+  --text-page:#1e293b;
+  --text-muted:#475569;
+  --text-sub:#64748b;
+  --accent:#0284c7;
+  --accent-2:#4f46e5;
+  --accent-glow:rgba(2,132,199,0.22);
+  --accent-text:#ffffff;
+  --success:#16a34a;
+  --danger:#dc2626;
+
+  /* Semantic Aliases */
+  --bg:var(--bg-page);
+  --card:var(--card-bg);
+  --inner:var(--inner-card);
+  --ink:var(--text-page);
+  --muted:var(--text-muted);
+  --faint:var(--text-sub);
+  --line:var(--border-color);
+  --line-strong:var(--border-strong);
+  --accent-soft:rgba(2,132,199,0.12);
+  --give:var(--danger);
+  --give-soft:rgba(220,38,38,0.11);
+  --give-line:rgba(220,38,38,0.28);
+  --get:var(--success);
+  --get-soft:rgba(22,163,74,0.11);
+  --get-line:rgba(22,163,74,0.28);
+  --warn:#d97706;
+  --warn-soft:rgba(217,119,6,0.12);
+  --warn-line:rgba(217,119,6,0.30);
+  --shadow:var(--neu-out);
+  --shadow-sm:var(--neu-out-sm);
+}
+
+body.dark{
+  /* Dark Neumorphism */
+  --bg-page:#1b1f27;
+  --card-bg:#1b1f27;
+  --inner-card:#1b1f27;
+  --elevated-bg:#1b1f27;
+  --input-bg:#1b1f27;
+  --btn-secondary-bg:#1b1f27;
+  --canvas-stage:#15181f;
+
+  --neu-out:9px 9px 18px #111419,-9px -9px 18px #252a35;
+  --neu-out-sm:4px 4px 9px #111419,-4px -4px 9px #252a35;
+  --neu-in:inset 4px 4px 9px #111419,inset -4px -4px 9px #252a35;
+  --neu-in-sm:inset 2px 2px 5px #111419,inset -2px -2px 5px #252a35;
+
+  --border-color:rgba(255,255,255,0.04);
+  --border-strong:rgba(255,255,255,0.09);
+  --border-dashed:rgba(255,255,255,0.14);
+
+  --text-page:#f1f5f9;
+  --text-muted:#94a3b8;
+  --text-sub:#64748b;
+  --accent:#38bdf8;
+  --accent-2:#818cf8;
+  --accent-glow:rgba(56,189,248,0.25);
+  --accent-text:#030712;
+  --success:#4ade80;
+  --danger:#f87171;
+
+  /* Semantic Aliases */
+  --accent-soft:rgba(56,189,248,0.14);
+  --give-soft:rgba(248,113,113,0.13);
+  --give-line:rgba(248,113,113,0.32);
+  --get-soft:rgba(74,222,128,0.12);
+  --get-line:rgba(74,222,128,0.30);
+  --warn:#fbbf24;
+  --warn-soft:rgba(251,191,36,0.13);
+  --warn-line:rgba(251,191,36,0.32);
+}
+
+body{
+  font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg-page);
+  color:var(--text-page);
+  padding:16px;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .25s ease,color .25s ease;
+}
+@media(min-width:768px){body{padding:28px;display:flex;justify-content:center;align-items:flex-start}}
+.app{width:100%;max-width:1120px}
+
+/* ================= HEADER ================= */
+.top-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.brand{min-width:0;flex:1}
+.brand h1{font-size:1.55rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--text-page)}
+.brand h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.brand .by{font-size:.72rem;color:var(--text-muted);font-weight:600;margin-top:5px}
+.brand .by em{font-style:normal;color:var(--accent);font-weight:800}
+.head-right{display:flex;align-items:center;gap:10px;flex-shrink:0;flex-wrap:wrap}
+
+.icon-btn{
+  background:var(--btn-secondary-bg);border:1px solid var(--border-color);color:var(--text-muted);
+  width:38px;height:38px;border-radius:11px;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;transition:all .15s ease;font-family:inherit;font-size:.95rem;
+  flex-shrink:0;position:relative;box-shadow:var(--neu-out-sm);
+}
+.icon-btn:hover{color:var(--accent);transform:translateY(-1px)}
+.icon-btn:active{box-shadow:var(--neu-in-sm);transform:scale(0.97)}
+.icon-btn.cfg-missing{color:var(--give);border-color:var(--give-line)}
+.icon-btn svg{display:block}
+
+.lock-btn{
+  width:38px;height:38px;padding:0;border-radius:11px;font-family:inherit;font-size:.95rem;font-weight:800;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .15s ease;
+  border:1px solid var(--border-color);background:var(--btn-secondary-bg);color:var(--text-page);
+  flex-shrink:0;box-shadow:var(--neu-out-sm);
+}
+.lock-btn.locked{color:var(--text-muted)}
+.lock-btn.locked:hover{color:var(--warn);transform:translateY(-1px)}
+.lock-btn:active{box-shadow:var(--neu-in-sm);transform:scale(0.97)}
+.lock-btn.unlocked{box-shadow:var(--neu-in-sm);border-color:var(--warn);color:var(--warn)}
+
+/* ================= STATS ================= */
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:820px){.stat-strip{grid-template-columns:repeat(2,1fr)}}
+.stat{
+  background:var(--card-bg);border:1px solid var(--border-color);border-radius:18px;
+  padding:14px 16px;box-shadow:var(--neu-out-sm);position:relative;overflow:hidden;
+}
+.stat::after{content:'';position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:var(--border-strong)}
+.stat.accent::after{background:var(--accent)}
+.stat.get::after{background:var(--get)}
+.stat.warn::after{background:var(--warn)}
+.stat.give::after{background:var(--give)}
+.stat .k{
+  font-size:.64rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text-muted);display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;
+}
+.stat .k small{font-size:.55rem;font-weight:700;letter-spacing:.02em;text-transform:none;color:var(--text-sub)}
+.stat .v{font-size:1.25rem;font-weight:800;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums;color:var(--text-page)}
+.stat .v.get{color:var(--get)}
+.stat .v.give{color:var(--give)}
+.stat .v.warn{color:var(--warn)}
+.stat .sub{font-size:.66rem;font-weight:700;color:var(--text-muted);margin-top:2px}
+
+/* ================= PANELS ================= */
+.panel{background:var(--card-bg);border:1px solid var(--border-color);border-radius:20px;margin-bottom:16px;overflow:hidden;box-shadow:var(--neu-out-sm)}
+.panel-head{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:13px 18px;border-bottom:1px solid var(--border-strong);
+  font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);
+  cursor:pointer;user-select:none;transition:color .15s;
+}
+.panel-head:hover{color:var(--text-page)}
+.panel-head .head-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.panel-head .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+.panel-head .head-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel-head .head-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.panel-head .hint{font-weight:600;letter-spacing:0;text-transform:none;font-size:.68rem;color:var(--text-sub)}
+.panel-head .chev{font-size:.66rem;color:var(--text-sub)}
+.panel-body{padding:16px}
+.panel-body[hidden]{display:none}
+.panel-body.nopad{padding:0}
+
+.count-bubble{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:24px;height:20px;padding:0 8px;
+  background:var(--inner-card);color:var(--accent);box-shadow:var(--neu-in-sm);
+  border-radius:99px;font-size:.64rem;font-weight:800;letter-spacing:0;text-transform:none;
+}
+
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:740px){.action-grid{grid-template-columns:1fr}}
+.action-box{
+  background:var(--inner-card);border:1px solid var(--border-color);border-radius:16px;padding:14px 16px;
+  display:flex;flex-direction:column;gap:10px;box-shadow:var(--neu-in-sm);
+}
+.action-box-title{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ================= BUTTONS & FORMS ================= */
+.btn{
+  height:38px;padding:0 14px;border-radius:11px;font-weight:800;font-size:.77rem;
+  cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:all .15s ease;border:1px solid var(--border-color);background:var(--btn-secondary-bg);
+  color:var(--text-page);white-space:nowrap;box-shadow:var(--neu-out-sm);
+}
+.btn:hover:not(:disabled){color:var(--accent);transform:translateY(-1px)}
+.btn:active:not(:disabled){box-shadow:var(--neu-in-sm);transform:scale(0.97)}
+.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none;transform:none}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border:none;
+  box-shadow:var(--neu-out-sm);
+}
+.btn-primary:hover:not(:disabled){color:#fff;filter:brightness(1.06);transform:translateY(-1px)}
+.btn-primary:active:not(:disabled){box-shadow:var(--neu-in-sm);transform:scale(0.97)}
+.btn-success{border-color:var(--get-line);color:var(--get)}
+.btn-success:hover:not(:disabled){color:var(--get)}
+.btn-warn{border-color:var(--warn-line);color:var(--warn)}
+.btn-warn:hover:not(:disabled){color:var(--warn)}
+.btn-danger{border-color:var(--give-line);color:var(--give)}
+.btn-danger:hover:not(:disabled){color:var(--give)}
+.btn-sm{height:34px;padding:0 12px;font-size:.72rem;border-radius:10px}
+.btn-xs{height:29px;padding:0 9px;font-size:.68rem;border-radius:8px}
+
+label{display:block;font-size:.58rem;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;font-weight:800;letter-spacing:.09em}
+label .opt{text-transform:none;letter-spacing:0;font-weight:600;color:var(--text-sub);font-size:.62rem;margin-left:4px}
+input,select,textarea{
+  width:100%;background:var(--input-bg);border:none;color:var(--text-page);
+  padding:8px 12px;border-radius:10px;outline:none;font-size:.83rem;height:38px;
+  font-weight:600;font-family:inherit;box-shadow:var(--neu-in-sm);
+  transition:box-shadow .15s ease;
+}
+input:focus,select:focus,textarea:focus{box-shadow:var(--neu-in-sm),0 0 0 2px var(--accent-glow)}
+input:disabled,select:disabled{opacity:.48;cursor:not-allowed}
+input[type="checkbox"],input[type="radio"]{
+  width:17px!important;min-width:17px!important;max-width:17px!important;
+  height:17px!important;min-height:17px!important;max-height:17px!important;
+  accent-color:var(--accent);cursor:pointer;margin:0!important;padding:0!important;flex-shrink:0;
+  box-shadow:none!important;
+}
+select{
+  appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat:no-repeat;background-position:right 10px center;background-size:12px;padding-right:30px;
+}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.grid-2{grid-template-columns:1fr}}
+.form-group{margin-bottom:12px}
+.inline-toggle-label{
+  text-transform:none;color:var(--text-page);display:inline-flex;align-items:center;gap:8px;
+  cursor:pointer;margin:0;font-size:.8rem;font-weight:600;line-height:1.4;user-select:none;letter-spacing:0;
+}
+.hint-text{font-size:.7rem;color:var(--text-muted);line-height:1.4;font-weight:600}
+
+/* ================= PILLS ================= */
+.pill{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:99px;
+  font-size:.63rem;font-weight:800;letter-spacing:.02em;white-space:nowrap;
+  border:1px solid var(--border-color);background:var(--inner-card);color:var(--text-muted);
+  box-shadow:var(--neu-in-sm);
+}
+.pill.linked{background:var(--get-soft);border-color:var(--get-line);color:var(--get)}
+.pill.linked-ro{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.pill.unlinked{background:var(--warn-soft);border-color:var(--warn-line);color:var(--warn)}
+.pill.mismatch{background:var(--give-soft);border-color:var(--give-line);color:var(--give)}
+.pill.over{background:var(--give-soft);border-color:var(--give-line);color:var(--give)}
+.pill.today{background:var(--warn-soft);border-color:var(--warn-line);color:var(--warn)}
+.pill.up{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.pill.ch-on{background:var(--accent-soft);border-color:rgba(2,132,199,.25);color:var(--accent)}
+.pill.ch-off{background:var(--inner-card);border-color:var(--border-color);color:var(--text-sub)}
+
+/* ================= SCHEDULED SUMMARY LIST ================= */
+.names-summary-top{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:11px 16px;background:var(--inner-card);border-bottom:1px solid var(--border-strong);
+  font-size:.75rem;font-weight:700;color:var(--text-muted);
+}
+.names-list{max-height:300px;overflow-y:auto}
+.sum-file-head{
+  padding:8px 16px;background:var(--inner-card);border-bottom:1px solid var(--border-strong);
+  font-size:.68rem;font-weight:800;color:var(--accent);display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+.name-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:11px 16px;border-bottom:1px dashed var(--border-dashed);cursor:pointer;transition:background .13s;
+}
+.name-row:last-child{border-bottom:none}
+.name-row:hover{background:var(--accent-soft)}
+.name-row-main{display:flex;flex-direction:column;gap:3px;min-width:190px;flex:1}
+.name-row-title{font-size:.83rem;font-weight:800;color:var(--text-page);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.name-row-sub{font-size:.7rem;font-weight:600;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.name-row-file{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.68rem;color:var(--accent);font-weight:700;word-break:break-all}
+.name-row-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+/* ================= TABS, FILTERS & BULK BAR ================= */
+.group-tabs{display:flex;gap:10px;flex-wrap:wrap;padding:14px 16px 4px}
+.tab-btn{
+  background:var(--btn-secondary-bg);border:1px solid var(--border-color);color:var(--text-muted);
+  height:35px;padding:0 13px;border-radius:11px;font-size:.73rem;font-weight:800;
+  cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;
+  box-shadow:var(--neu-out-sm);transition:all .15s ease;
+}
+.tab-btn:hover{color:var(--accent);transform:translateY(-1px)}
+.tab-btn:active{box-shadow:var(--neu-in-sm);transform:scale(0.97)}
+.tab-btn.active{box-shadow:var(--neu-in-sm);border-color:var(--accent);color:var(--accent)}
+.tab-cnt{
+  background:var(--inner-card);border:1px solid var(--border-color);border-radius:99px;
+  padding:1px 7px;font-size:.62rem;font-weight:800;box-shadow:var(--neu-in-sm);
+}
+
+.filter-bar{
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  padding:12px 16px;border-bottom:1px solid var(--border-strong);
+}
+.filter-bar input[type="text"]{flex:1;min-width:190px;height:38px;font-size:.8rem}
+.filter-bar select{width:auto;min-width:130px;height:38px;font-size:.76rem}
+
+.bulk-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:11px 16px;background:var(--inner-card);border-bottom:1px solid var(--border-strong);
+}
+.lock-notice{display:flex;align-items:center;gap:8px;font-size:.73rem;font-weight:700;color:var(--text-muted)}
+.lock-notice.unlocked{color:var(--warn)}
+
+/* ================= FILE -> CARDS -> REMINDER ROWS HIERARCHY ================= */
+.file-group-block{border-bottom:1px solid var(--border-strong)}
+.file-group-block:last-child{border-bottom:none}
+.file-group-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 16px;background:var(--inner-card);border-bottom:1px solid var(--border-strong);
+  cursor:pointer;user-select:none;transition:background .15s;
+}
+.file-group-head:hover{background:var(--accent-soft)}
+.file-group-head.collapsed{border-bottom:none}
+.file-group-title{
+  font-size:.78rem;font-weight:800;color:var(--text-page);display:flex;align-items:center;gap:8px;
+  min-width:0;flex:1;
+}
+.file-group-path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.74rem;color:var(--accent);word-break:break-all}
+.file-head-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.file-perm-btn,.file-expand-btn{
+  width:32px;height:32px;border-radius:9px;border:1px solid var(--border-color);
+  background:var(--btn-secondary-bg);color:var(--text-muted);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:.82rem;font-family:inherit;transition:all .15s ease;padding:0;
+  box-shadow:var(--neu-out-sm);
+}
+.file-perm-btn:hover:not(:disabled),.file-expand-btn:hover{color:var(--accent);transform:translateY(-1px)}
+.file-perm-btn:active:not(:disabled),.file-expand-btn:active{box-shadow:var(--neu-in-sm);transform:scale(0.96)}
+.file-perm-btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.file-perm-btn.needs-perm{
+  border-color:var(--warn);color:var(--warn);
+  animation:grantPulse 2.2s ease-in-out infinite;
+}
+.file-perm-btn.granted{box-shadow:var(--neu-in-sm);border-color:var(--get-line);color:var(--get)}
+@keyframes grantPulse{0%,100%{box-shadow:var(--neu-out-sm)}50%{box-shadow:0 0 0 4px rgba(217,119,6,.22)}}
+.expand-ctrl-btn{width:34px;padding:0;justify-content:center}
+.expand-ctrl-btn svg{display:block}
+
+.cards-wrap{padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+.card-box{
+  background:var(--card-bg);border:1px solid var(--border-color);border-radius:18px;overflow:hidden;
+  box-shadow:var(--neu-out-sm);
+}
+.card-box.is-mismatch{border-color:var(--give-line)}
+.card-box.is-locked-item{opacity:.92}
+
+.card-box-head{
+  padding:13px 16px;background:var(--inner-card);border-bottom:1px solid var(--border-strong);
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;
+}
+.card-box-title{font-size:.98rem;font-weight:800;color:var(--text-page);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-box-note{font-size:.74rem;font-weight:600;color:var(--text-muted);margin-top:3px}
+.card-details-strip{
+  display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;
+}
+.detail-chip{
+  font-size:.67rem;font-weight:700;padding:3px 9px;border-radius:8px;
+  background:var(--inner-card);border:1px solid var(--border-color);color:var(--text-muted);
+  box-shadow:var(--neu-in-sm);
+}
+.detail-chip b{color:var(--text-page)}
+
+.card-rules-bar{
+  padding:9px 16px;background:var(--card-bg);border-bottom:1px dashed var(--border-dashed);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  font-size:.72rem;font-weight:700;color:var(--text-muted);
+}
+
+.rem-rows-list{padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.rem-row{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:11px 13px;background:var(--inner-card);border:1px solid var(--border-color);
+  border-radius:12px;box-shadow:var(--neu-in-sm);
+}
+.rem-row.is-mismatch{border-color:var(--give-line);background:var(--give-soft)}
+.rem-row-main{flex:1;min-width:200px}
+.rem-row-title{font-size:.85rem;font-weight:800;color:var(--text-page);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.rem-row-desc{font-size:.72rem;font-weight:600;color:var(--text-muted);margin-top:2px}
+.rem-row-meta{font-size:.69rem;font-weight:700;color:var(--text-muted);margin-top:5px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.mismatch-box{
+  margin:0 16px 10px;padding:10px 13px;border-radius:12px;
+  background:var(--give-soft);border:1px solid var(--give-line);
+  font-size:.73rem;font-weight:700;color:var(--give);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.mismatch-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.mismatch-chip{
+  background:var(--card-bg);border:1px solid var(--give-line);color:var(--give);
+  border-radius:7px;padding:2px 8px;font-size:.66rem;font-weight:800;
+  box-shadow:var(--neu-in-sm);
+}
+
+.empty-note{text-align:center;padding:30px 16px;color:var(--text-sub);font-size:.82rem;font-weight:600;line-height:1.6}
+
+/* ================= DAYS CHIPS & RULE CONTROLS ================= */
+.days-chips-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.day-chip{
+  background:var(--btn-secondary-bg);border:1px solid var(--border-color);color:var(--text-muted);
+  padding:5px 10px;border-radius:99px;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit;
+  box-shadow:var(--neu-out-sm);transition:all .14s ease;
+}
+.day-chip:hover{color:var(--accent);transform:translateY(-1px)}
+.day-chip:active{box-shadow:var(--neu-in-sm);transform:scale(0.96)}
+.day-chip.active{box-shadow:var(--neu-in-sm);border-color:var(--accent);color:var(--accent)}
+.due-sub-disabled{opacity:.42;pointer-events:none}
+
+/* ================= MODALS ================= */
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);z-index:2000;display:none;align-items:center;justify-content:center;padding:14px}
+.modal-backdrop.show{display:flex}
+.modal{
+  background:var(--card-bg);border:1px solid var(--border-color);border-radius:26px;
+  max-width:600px;width:100%;max-height:88vh;overflow-y:auto;padding:24px;
+  box-shadow:var(--neu-out);
+}
+.modal-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;font-size:.98rem;font-weight:800;color:var(--text-page)}
+.modal-close{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text-muted);line-height:1;padding:0 4px}
+.modal-close:hover{color:var(--give)}
+
+.readonly-banner{
+  background:var(--inner-card);border:1px solid var(--border-color);border-radius:14px;
+  padding:12px 14px;margin-bottom:14px;box-shadow:var(--neu-in-sm);
+}
+.readonly-banner .rb-title{font-size:.94rem;font-weight:800;color:var(--text-page)}
+.readonly-banner .rb-sub{font-size:.72rem;font-weight:600;color:var(--text-muted);margin-top:2px}
+
+.edit-rem-list{display:flex;flex-direction:column;gap:10px;margin-top:8px;max-height:240px;overflow-y:auto}
+.edit-rem-row{
+  display:grid;grid-template-columns:1fr 165px;gap:10px;align-items:center;
+  padding:10px 12px;background:var(--inner-card);border:1px solid var(--border-color);
+  border-radius:12px;box-shadow:var(--neu-in-sm);
+}
+@media(max-width:520px){.edit-rem-row{grid-template-columns:1fr}}
+.edit-rem-title{font-size:.82rem;font-weight:800;color:var(--text-page)}
+.edit-rem-desc{font-size:.69rem;font-weight:600;color:var(--text-muted);margin-top:2px}
+
+.warn-box{
+  display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:12px 14px;margin-bottom:14px;
+  background:var(--warn-soft);border:1px solid var(--warn-line);
+}
+.warn-box.danger{background:var(--give-soft);border-color:var(--give-line)}
+.warn-icon{
+  width:30px;height:30px;border-radius:9px;flex:0 0 30px;display:flex;align-items:center;justify-content:center;
+  background:var(--warn);color:#fff;font-weight:900;font-size:.95rem;
+}
+.warn-box.danger .warn-icon{background:var(--give)}
+.warn-title{font-size:.82rem;font-weight:800;color:var(--text-page);margin-bottom:2px}
+.warn-text{font-size:.74rem;font-weight:600;color:var(--text-muted);line-height:1.45}
+
+.scope-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.scope-opt{
+  display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border-radius:13px;
+  border:1px solid var(--border-color);background:var(--inner-card);cursor:pointer;
+  box-shadow:var(--neu-out-sm);transition:all .14s ease;
+}
+.scope-opt:hover{border-color:var(--accent);transform:translateY(-1px)}
+.scope-opt.selected{box-shadow:var(--neu-in-sm);border-color:var(--give);background:var(--give-soft)}
+.scope-opt-title{font-size:.8rem;font-weight:800;color:var(--text-page)}
+.scope-opt-desc{font-size:.7rem;font-weight:600;color:var(--text-muted);margin-top:2px}
+
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+input.shake{box-shadow:var(--neu-in-sm),0 0 0 2px var(--give)!important;animation:shake .35s}
+
+.busy-bar-wrap{
+  display:none;align-items:center;gap:10px;padding:10px 16px;margin-bottom:16px;
+  background:var(--accent-soft);border:1px solid var(--accent);border-radius:14px;
+  font-size:.76rem;font-weight:800;color:var(--accent);box-shadow:var(--neu-in-sm);
+}
+.busy-bar-wrap.show{display:flex}
+.spinner{
+  width:15px;height:15px;border-radius:50%;border:2.5px solid var(--accent);
+  border-top-color:transparent;animation:spin360 .7s linear infinite;flex-shrink:0;
+}
+@keyframes spin360{to{transform:rotate(360deg)}}
+
+#toastHost{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;align-items:center;width:max-content;max-width:92vw}
+.toast{background:var(--text-page);color:var(--bg-page);padding:10px 18px;border-radius:12px;font-size:.78rem;font-weight:700;box-shadow:var(--neu-out);animation:toastIn .22s ease}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media(max-width:540px){
+  .panel-head .hint{display:none}
+}
+
+/* ================= LOCAL-FILES CONNECTION MIGRATION ================= */
+.mig-box{
+  background:var(--inner-card);border:1px solid var(--border-color);border-radius:15px;
+  padding:13px 14px;margin-bottom:12px;box-shadow:var(--neu-in-sm);
+}
+.mig-box-head{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-bottom:8px;font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);
+}
+.mig-files-list{
+  max-height:150px;overflow-y:auto;background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:12px;padding:8px;margin-top:8px;display:flex;flex-direction:column;gap:6px;
+  box-shadow:var(--neu-in-sm);
+}
+.mig-file-row{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  font-size:.72rem;font-weight:700;padding:5px 8px;border-radius:8px;background:var(--inner-card);
+}
+.mig-file-name{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);
+  word-break:break-all;flex:1;min-width:140px;
+}
+.mig-preview{
+  background:var(--inner-card);border:1px solid var(--border-color);border-radius:14px;
+  padding:12px 14px;margin-bottom:12px;font-size:.74rem;font-weight:600;color:var(--text-muted);
+  line-height:1.55;box-shadow:var(--neu-in-sm);
+}
+.mig-preview .mig-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.mig-opt-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- ============ HEADER ============ -->
+  <div class="top-head">
+    <div class="brand">
+      <h1>Remind <em>DueHub</em></h1>
+      <div class="by"><em>by Adnaan</em></div>
+    </div>
+    <div class="head-right">
+      <button type="button" class="lock-btn locked" id="lockToggleBtn" onclick="onLockButtonClick()" title="Locked: Only linked files can be edited or deleted">
+        <span id="lockBtnIcon">🔒</span>
+      </button>
+      <button type="button" class="icon-btn" id="cfgBtn" onclick="openGoogleCfgModal()" title="Google Apps Script Connection">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+      <button type="button" class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+    </div>
+  </div>
+
+  <!-- ============ BUSY BAR ============ -->
+  <div class="busy-bar-wrap" id="busyBarWrap">
+    <div class="spinner"></div>
+    <span id="busyBarText">Working…</span>
+  </div>
+
+  <!-- ============ STATS STRIP ============ -->
+  <div class="stat-strip">
+    <div class="stat accent">
+      <div class="k">Apps Script Dues <small>cards &amp; rows</small></div>
+      <div class="v" id="statTotal">0</div>
+      <div class="sub" id="statTotalSub">Not fetched yet</div>
+    </div>
+    <div class="stat get">
+      <div class="k">File Linking <small>matched cards</small></div>
+      <div class="v get" id="statLinked">0</div>
+      <div class="sub" id="statLinkedSub">0 unlinked · 0 local files</div>
+    </div>
+    <div class="stat warn">
+      <div class="k">Sync Mismatch <small>file vs script</small></div>
+      <div class="v warn" id="statMismatch">0</div>
+      <div class="sub" id="statMismatchSub">All aligned</div>
+    </div>
+    <div class="stat give">
+      <div class="k">Due Alerts <small>overdue / today</small></div>
+      <div class="v give" id="statDueAlert">0</div>
+      <div class="sub" id="statDueAlertSub">0 overdue · 0 today</div>
+    </div>
+  </div>
+
+  <!-- ============ CONNECTION & FILE LINKING PANEL ============ -->
+  <div class="panel">
+    <div class="panel-head" onclick="togglePanel('conn')">
+      <span class="head-left">
+        <span class="dot"></span>
+        <span class="head-title">Connection &amp; Local File Linking</span>
+      </span>
+      <span class="head-right">
+        <span class="hint">Apps Script + Folder / Multi-File JSON</span>
+        <span class="chev" id="chev-conn">▲</span>
+      </span>
+    </div>
+    <div class="panel-body" id="body-conn">
+      <div class="action-grid">
+        <!-- Apps Script Box -->
+        <div class="action-box">
+          <div class="action-box-title">
+            <span>🔗 Google Apps Script</span>
+            <span class="pill" id="connStatusPill">Checking…</span>
+          </div>
+          <div class="hint-text" id="connSummaryText">Configure or import your RemindBook Google Connection JSON.</div>
+          <div class="hint-text" id="connMetaText">Calendar: — · Timezone: —</div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="fetchAppsScriptRecords()">🔄 Fetch Scheduled Dues</button>
+            <button type="button" class="btn btn-sm" onclick="openGoogleCfgModal()">⚙ Connection</button>
+            <button type="button" class="btn btn-sm" onclick="testGoogleConnection()">🧪 Test</button>
+            <button type="button" class="btn btn-warn btn-sm" onclick="openBulkMigrateModal()">🔁 Change Connection (Local Files)</button>
+          </div>
+        </div>
+
+        <!-- Local Files Box -->
+        <div class="action-box">
+          <div class="action-box-title">
+            <span>📁 Linked RemindBook Files</span>
+            <span class="pill" id="filesCountPill">0 files</span>
+          </div>
+          <div class="hint-text" id="filesSummaryText">Import a folder or multiple RemindBook `.json` files so card-wise edits/deletes update your local files too.</div>
+          <div class="hint-text" id="filesDupText" style="display:none;color:var(--warn)"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-success btn-sm" onclick="linkRemindFolder()">📁 Import Folder</button>
+            <button type="button" class="btn btn-sm" onclick="linkRemindFiles()">📄 Import Files</button>
+            <button type="button" class="btn btn-warn btn-sm" id="btnPushAllMismatch" onclick="pushAllMismatchedToScript()" style="display:none">⬆ Push All Mismatched</button>
+            <button type="button" class="btn btn-danger btn-sm" id="btnClearFiles" onclick="clearLinkedFiles()" style="display:none">✕ Clear</button>
+          </div>
+          <input type="file" id="fallbackFilesInput" accept=".json,application/json" multiple style="display:none" onchange="handleFallbackFileInput(event)">
+          <input type="file" id="fallbackFolderInput" accept=".json,application/json" webkitdirectory multiple style="display:none" onchange="handleFallbackFileInput(event)">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SCHEDULED NAMES SUMMARY (APPS SCRIPT INVENTORY) ============ -->
+  <div class="panel">
+    <div class="panel-head" onclick="togglePanel('summary')">
+      <span class="head-left">
+        <span class="dot" style="background:var(--get)"></span>
+        <span class="head-title">Scheduled Reminders Summary (Google Apps Script)</span>
+        <span class="count-bubble" id="summaryCountBubble">0</span>
+      </span>
+      <span class="head-right">
+        <span class="hint">File → Cards → Reminder names + linked file</span>
+        <span class="chev" id="chev-summary">▲</span>
+      </span>
+    </div>
+    <div class="panel-body nopad" id="body-summary">
+      <div class="names-summary-top" id="namesSummaryTop">
+        <span>Fetch from Google Apps Script to see all scheduled cards/reminders and their linked files.</span>
+      </div>
+      <div class="names-list" id="namesList">
+        <div class="empty-note">No records fetched yet. Click <b>🔄 Fetch Scheduled Dues</b> above.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CARD-WISE MANAGER PANEL ============ -->
+  <div class="panel">
+    <div class="panel-head" onclick="togglePanel('manager')">
+      <span class="head-left">
+        <span class="dot" style="background:var(--warn)"></span>
+        <span class="head-title">Manage, Edit &amp; Sync (File → Card-Wise)</span>
+        <span class="count-bubble" id="managerCountBubble">0</span>
+      </span>
+      <span class="head-right">
+        <span class="hint" id="managerLockHint">Locked · Linked only</span>
+        <span class="chev" id="chev-manager">▲</span>
+      </span>
+    </div>
+    <div class="panel-body nopad" id="body-manager">
+      <!-- Group / Filter Tabs -->
+      <div class="group-tabs" id="groupTabs">
+        <button type="button" class="tab-btn active" data-tab="all" onclick="setActiveTab('all')">All Scheduled <span class="tab-cnt" id="cntTabAll">0</span></button>
+        <button type="button" class="tab-btn" data-tab="linked" onclick="setActiveTab('linked')">Linked Files <span class="tab-cnt" id="cntTabLinked">0</span></button>
+        <button type="button" class="tab-btn" data-tab="unlinked" onclick="setActiveTab('unlinked')">Unlinked Files <span class="tab-cnt" id="cntTabUnlinked">0</span></button>
+        <button type="button" class="tab-btn" data-tab="mismatch" onclick="setActiveTab('mismatch')">Mismatched <span class="tab-cnt" id="cntTabMismatch">0</span></button>
+        <button type="button" class="tab-btn" data-tab="localOnly" onclick="setActiveTab('localOnly')">Local Unsynced <span class="tab-cnt" id="cntTabLocalOnly">0</span></button>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="filter-bar">
+        <input type="text" id="fSearch" placeholder="🔍 Search file, card name, note, reminder header or description…" oninput="renderManager()">
+        <select id="fStatus" onchange="renderManager()">
+          <option value="">All Statuses</option>
+          <option value="overdue">Has Overdue</option>
+          <option value="today">Has Due Today</option>
+          <option value="upcoming">Upcoming Only</option>
+        </select>
+        <select id="fChannel" onchange="renderManager()">
+          <option value="">All Channels</option>
+          <option value="both">Email + Calendar</option>
+          <option value="email">Email Only</option>
+          <option value="calendar">Calendar Only</option>
+        </select>
+        <select id="fGroupBy" onchange="renderManager()">
+          <option value="fileCard">Group: File → Cards</option>
+          <option value="linkState">Group: Linked / Unlinked</option>
+          <option value="none">Flat Cards List</option>
+        </select>
+        <button type="button" class="btn btn-sm" onclick="clearManagerFilters()">Clear</button>
+      </div>
+
+      <!-- Bulk / Lock Bar -->
+      <div class="bulk-bar">
+        <div class="lock-notice" id="lockNotice">
+          🔒 Locked mode: Only <b>Linked &amp; Writable</b> files can be edited or deleted.
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm expand-ctrl-btn" id="btnExpandAllFiles" onclick="expandAllFileGroups()" title="Expand all files" aria-label="Expand all files">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 6 12 11 17 6"/><polyline points="7 13 12 18 17 13"/></svg>
+          </button>
+          <button type="button" class="btn btn-sm expand-ctrl-btn" id="btnShrinkAllFiles" onclick="shrinkAllFileGroups()" title="Shrink all files" aria-label="Shrink all files">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+          </button>
+          <button type="button" class="btn btn-warn btn-sm" id="btnBulkPush" onclick="pushFilteredMismatched()" style="display:none">⬆ Push Filtered Mismatched</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btnBulkDelete" onclick="openBulkDeleteModal()" disabled>🗑 Delete Filtered Dues</button>
+        </div>
+      </div>
+
+      <!-- Files -> Cards Host -->
+      <div id="dueCardsHost">
+        <div class="empty-note">Connect to Google Apps Script and click <b>🔄 Fetch Scheduled Dues</b> to manage your cards and reminders.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ GOOGLE CONNECTION MODAL ============ -->
+<div class="modal-backdrop" id="googleCfgModal">
+  <div class="modal">
+    <div class="modal-title">
+      <span>🔗 RemindBook Google Connection</span>
+      <button type="button" class="modal-close" onclick="closeGoogleCfgModal()">&times;</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group" style="margin-bottom:0">
+        <label>Connection Email (Used for all reminders)</label>
+        <input type="email" id="remEmailInput" placeholder="you@gmail.com" oninput="onGoogleCfgChange()">
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label>Secret Key / PIN</label>
+        <input type="password" id="remSecretInput" placeholder="Matches SECRET_KEY in Code.gs" oninput="onGoogleCfgChange()">
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-top:12px">
+      <label>Google Web App URL</label>
+      <input type="url" id="remUrlInput" placeholder="https://script.google.com/macros/s/.../exec" oninput="onGoogleCfgChange()">
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <button type="button" class="btn btn-sm" onclick="testGoogleConnection()">🧪 Test Connection</button>
+      <span class="hint-text" id="remConnStatus">Saved automatically in browser (`remindbook_google_cfg_v1`).</span>
+    </div>
+
+    <div style="display:flex;gap:10px;padding-top:12px;border-top:1px dashed var(--border-dashed);flex-wrap:wrap">
+      <button type="button" class="btn btn-sm" style="flex:1" onclick="importGoogleCfg()">📥 Import Connection</button>
+      <button type="button" class="btn btn-sm" style="flex:1" onclick="exportGoogleCfg()">📤 Export Connection</button>
+    </div>
+
+    <button type="button" class="btn btn-warn" style="width:100%;margin-top:10px" onclick="closeGoogleCfgModal();openBulkMigrateModal()">🔁 Upload Local Files &amp; Change Connection…</button>
+
+    <button type="button" class="btn btn-primary" style="width:100%;margin-top:10px" onclick="saveAndFetchFromCfgModal()">Save &amp; Fetch Scheduled Dues</button>
+  </div>
+</div>
+
+<!-- ============ UNLOCK CONFIRMATION MODAL ============ -->
+<div class="modal-backdrop" id="unlockModal">
+  <div class="modal">
+    <div class="modal-title">
+      <span>🔓 Unlock Unlinked Records</span>
+      <button type="button" class="modal-close" onclick="closeUnlockModal()">&times;</button>
+    </div>
+    <div class="warn-box">
+      <div class="warn-icon">!</div>
+      <div>
+        <div class="warn-title">Missing Local File Warning</div>
+        <div class="warn-text">
+          When <b>Locked</b>, only cards with a linked local `.json` file can be edited or deleted, keeping your files and Apps Script aligned.<br><br>
+          Unlocking lets you edit or delete <b>unlinked cards &amp; reminders</b> directly in Google Apps Script &amp; Calendar even though their local `.json` files are missing. Linked files still update automatically when edited.
+        </div>
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:0">
+      <label>Type <b style="color:var(--warn)">CONFIRM</b> to unlock unlinked changes</label>
+      <input type="text" id="unlockConfirmInput" placeholder="CONFIRM" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmUnlock();}">
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button type="button" class="btn" style="flex:1" onclick="closeUnlockModal()">Cancel</button>
+      <button type="button" class="btn btn-warn" style="flex:1" onclick="confirmUnlock()">🔓 Unlock</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ EDIT CARD DUE SETTINGS MODAL (SEPARATE CARD-WISE) ============ -->
+<div class="modal-backdrop" id="editCardModal">
+  <div class="modal">
+    <div class="modal-title">
+      <span>✏️ Edit Card Due Settings</span>
+      <button type="button" class="modal-close" onclick="closeEditCardModal()">&times;</button>
+    </div>
+
+    <input type="hidden" id="editCardId">
+
+    <!-- Read-only Card Info -->
+    <div class="readonly-banner" id="editReadonlyBanner"></div>
+
+    <div class="grid-2">
+      <div class="form-group" style="margin-bottom:0">
+        <label>Calendar Time <span class="opt">card rows</span></label>
+        <input type="time" id="editCalTime" value="09:00">
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label>Channels <span class="opt">Email: <span id="editConnEmailLabel">—</span></span></label>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;height:38px;align-items:center;padding:0 12px;background:var(--inner-card);border-radius:10px;box-shadow:var(--neu-in-sm)">
+          <label class="inline-toggle-label">
+            <input type="checkbox" id="editEmailEnabled">
+            <span>Email</span>
+          </label>
+          <label class="inline-toggle-label">
+            <input type="checkbox" id="editCalEnabled">
+            <span>Calendar</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:12px">
+      <div class="form-group" style="margin-bottom:0">
+        <label>Before Reminding Date (Days)</label>
+        <div class="days-chips-row" id="editBeforeChips"></div>
+        <input type="text" id="editBeforeInput" placeholder="e.g. 5, 2">
+      </div>
+      <div class="form-group" id="editAfterWrap" style="margin-bottom:0">
+        <label>After Reminding Date (Days)</label>
+        <div class="days-chips-row" id="editAfterChips"></div>
+        <input type="text" id="editAfterInput" placeholder="e.g. 2, 5">
+      </div>
+    </div>
+
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px">
+      <label class="inline-toggle-label">
+        <input type="checkbox" id="editOnDayCheck">
+        <span>Email on Reminding Date</span>
+      </label>
+      <label class="inline-toggle-label">
+        <input type="checkbox" id="editAutoStopCheck" onchange="toggleEditAfterWrap()">
+        <span>Auto-stop after date</span>
+      </label>
+      <label class="inline-toggle-label">
+        <input type="checkbox" id="editResetSentCheck">
+        <span>Clear today's sent lock</span>
+      </label>
+    </div>
+
+    <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border-dashed)">
+      <label style="color:var(--accent)">Card Reminders <span class="opt">Headers &amp; descriptions are read-only — edit dates below</span></label>
+      <div class="edit-rem-list" id="editCardRowsList"></div>
+    </div>
+
+    <div class="hint-text" id="editTargetFileNote" style="margin-top:12px;padding:10px 12px;background:var(--inner-card);border-radius:10px;box-shadow:var(--neu-in-sm)"></div>
+
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button type="button" class="btn" style="flex:1" onclick="closeEditCardModal()">Cancel</button>
+      <button type="button" class="btn btn-primary" style="flex:1" id="btnSaveCardEdit" onclick="saveCardDueEdit()">💾 Save Card Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DELETE / BULK DELETE MODAL ============ -->
+<div class="modal-backdrop" id="deleteModal">
+  <div class="modal">
+    <div class="modal-title">
+      <span id="delModalTitle">🗑️ Delete Due Reminder(s)</span>
+      <button type="button" class="modal-close" onclick="closeDeleteModal()">&times;</button>
+    </div>
+
+    <div class="warn-box danger">
+      <div class="warn-icon">!</div>
+      <div>
+        <div class="warn-title" id="delWarnTitle">Confirm Removal</div>
+        <div class="warn-text" id="delWarnText">Choose what to remove from Apps Script, Google Calendar, and linked RemindBook `.json` files.</div>
+      </div>
+    </div>
+
+    <label>Select What to Delete</label>
+    <div class="scope-list" id="delScopeList">
+      <label class="scope-opt selected" data-scope="both" onclick="selectDeleteScope('both')">
+        <input type="radio" name="delScope" value="both" checked>
+        <div>
+          <div class="scope-opt-title">Both (Email + Google Calendar + Clear Due)</div>
+          <div class="scope-opt-desc">Deletes from Apps Script, removes Google Calendar event(s), and clears reminding dates/tracking in linked `.json` files.</div>
+        </div>
+      </label>
+      <label class="scope-opt" data-scope="email" onclick="selectDeleteScope('email')">
+        <input type="radio" name="delScope" value="email">
+        <div>
+          <div class="scope-opt-title">Email Reminder Only</div>
+          <div class="scope-opt-desc">Turns off Email reminders (keeps Google Calendar if active; updates linked `.json` file tracking mode).</div>
+        </div>
+      </label>
+      <label class="scope-opt" data-scope="calendar" onclick="selectDeleteScope('calendar')">
+        <input type="radio" name="delScope" value="calendar">
+        <div>
+          <div class="scope-opt-title">Google Calendar Event Only</div>
+          <div class="scope-opt-desc">Deletes event(s) from `RemindBook` Google Calendar (keeps Email if active; updates linked `.json` file tracking mode).</div>
+        </div>
+      </label>
+    </div>
+
+    <div class="form-group" style="margin-bottom:0">
+      <label>Type <b style="color:var(--give)">DELETE</b> to confirm</label>
+      <input type="text" id="delConfirmInput" placeholder="DELETE" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmDeleteReminders();}">
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button type="button" class="btn" style="flex:1" onclick="closeDeleteModal()">Cancel</button>
+      <button type="button" class="btn btn-danger" style="flex:1" id="btnConfirmDeleteDue" onclick="confirmDeleteReminders()">🗑️ Delete Selected</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LOCAL FILES CONNECTION MIGRATION MODAL ============ -->
+<div class="modal-backdrop" id="bulkMigrateModal">
+  <div class="modal">
+    <div class="modal-title">
+      <span>🔁 Change Connection from Local Files</span>
+      <button type="button" class="modal-close" onclick="closeBulkMigrateModal()">&times;</button>
+    </div>
+
+    <div class="mig-box">
+      <div class="mig-box-head">
+        <span>1. Upload Local Files (Source — Not Fetched Connection)</span>
+        <span class="pill" id="migFilesCountPill">0 files</span>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-success btn-sm" onclick="linkRemindFolder()">📁 Upload Folder</button>
+        <button type="button" class="btn btn-sm" onclick="linkRemindFiles()">📄 Upload Local Files</button>
+        <button type="button" class="btn btn-warn btn-sm" id="migGrantAllBtn" onclick="onGrantAllMigratePermissions()" style="display:none">🔓 Grant Permission</button>
+        <button type="button" class="btn btn-danger btn-sm" id="migClearFilesBtn" onclick="clearLinkedFiles()" style="display:none">✕ Clear</button>
+      </div>
+      <div class="hint-text" style="margin-top:7px">
+        Upload your RemindBook <code>.json</code> files (and optionally any <code>RemindBook_Google_Connection.json</code> files). Migration reads <b>only from these local files</b>, ignoring fetched Apps Script records.
+      </div>
+      <div class="mig-files-list" id="migLocalFilesList">
+        <div class="hint-text" style="padding:6px;text-align:center">No local files uploaded yet.</div>
+      </div>
+    </div>
+
+    <div class="mig-box">
+      <div class="mig-box-head">
+        <span>2. New Google Apps Script Connection Values</span>
+        <button type="button" class="btn btn-xs" onclick="importConnIntoMigrateModal()">📥 Load Connection JSON</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group" style="margin-bottom:0">
+          <label>New Connection Email</label>
+          <input type="email" id="migNewEmail" placeholder="new@gmail.com" oninput="refreshBulkMigratePreview()">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label>New Secret Key / PIN</label>
+          <input type="password" id="migNewSecret" placeholder="Matches Code.gs SECRET_KEY" oninput="refreshBulkMigratePreview()">
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:10px;margin-bottom:8px">
+        <label>New Google Web App URL</label>
+        <input type="url" id="migNewUrl" placeholder="https://script.google.com/macros/s/.../exec" oninput="refreshBulkMigratePreview()">
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <label class="inline-toggle-label">
+          <input type="checkbox" id="migShowSecretCheck" onchange="$('migNewSecret').type = this.checked ? 'text' : 'password'">
+          <span style="font-size:.73rem">Show Secret PIN</span>
+        </label>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-xs" onclick="testNewMigrateConnection()">🧪 Test New Connection</button>
+          <span class="hint-text" id="migTestStatus">Not tested yet</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mig-opt-list">
+      <label class="inline-toggle-label">
+        <input type="checkbox" id="migOptUpdateFiles" checked onchange="refreshBulkMigratePreview()">
+        <span>Save updated sync hashes back into uploaded RemindBook <code>.json</code> files on disk</span>
+      </label>
+      <label class="inline-toggle-label" id="migOptUpdateConnFilesWrap" style="display:none">
+        <input type="checkbox" id="migOptUpdateConnFiles" checked onchange="refreshBulkMigratePreview()">
+        <span>Update uploaded <code>RemindBook_Google_Connection*.json</code> file(s) on disk too</span>
+      </label>
+      <label class="inline-toggle-label">
+        <input type="checkbox" id="migOptResetSent">
+        <span>Clear today's sent lock (<code>resetLastSent</code>) so due emails can fire today</span>
+      </label>
+      <label class="inline-toggle-label">
+        <input type="checkbox" id="migOptExportConn">
+        <span>Export updated <code>RemindBook_Google_Connection.json</code> after completion</span>
+      </label>
+    </div>
+
+    <div class="mig-preview" id="migSummaryBox"></div>
+
+    <div class="form-group" style="margin-bottom:0">
+      <label>Type <b style="color:var(--warn)">MIGRATE</b> to apply connection &amp; resync from local files</label>
+      <input type="text" id="migConfirmInput" placeholder="MIGRATE" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();executeBulkMigration();}">
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button type="button" class="btn" style="flex:1" onclick="closeBulkMigrateModal()">Cancel</button>
+      <button type="button" class="btn btn-primary" style="flex:1" id="btnRunBulkMigrate" onclick="executeBulkMigration()">🔁 Test, Migrate &amp; Resync Local Files</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastHost"></div>
+
+<script>
+/* =================================================================
+   CONSTANTS, STORAGE & SHARED STATE
+   ================================================================= */
+const CFG = {
+  GOOGLE_CFG_KEY     : 'remindbook_google_cfg_v1',
+  THEME_KEY          : 'remindbook_theme',
+  FORMAT_ID          : 'remindBookData',
+  GOOGLE_CONN_FORMAT : 'remindBookGoogleConn',
+  PRESET_FORMAT_ID   : 'ledgerBookTablePreset'
+};
+
+const QUICK_DAYS = [1, 2, 3, 5, 7];
+const $ = id => document.getElementById(id);
+
+function safeStorage(){
+  const mem = {};
+  return {
+    getItem: k => { try{ return localStorage.getItem(k); }catch(e){ return mem[k] !== undefined ? mem[k] : null; } },
+    setItem: (k, v) => { try{ localStorage.setItem(k, v); }catch(e){ mem[k] = String(v); } },
+    removeItem: k => { try{ localStorage.removeItem(k); }catch(e){ delete mem[k]; } }
+  };
+}
+const store = safeStorage();
+
+const GoogleCfg = { email: '', url: '', secret: '' };
+
+const HubState = {
+  scriptRecords: [],          // All RB_ITEM_* rows returned by Apps Script listRecords
+  scriptMeta: {
+    fetched: false,
+    timezone: 'Asia/Kolkata',
+    today: '',
+    calendarName: 'RemindBook'
+  },
+  linkedCardsById: new Map(), // cardId -> { cardId, fileName, folderPath, writable, hasWritePermission, handle, data, cardIndex, card }
+  linkedConnFiles: [],        // Uploaded RemindBook_Google_Connection*.json files
+  linkedFilesCount: 0,
+  duplicateWarnings: [],
+  expandedFiles: new Set(),   // Tracks expanded file groups; empty initially so all files start collapsed
+  unlocked: false,            // false = Locked (linked writable only), true = Unlocked (unlinked allowed)
+  activeTab: 'all',           // all | linked | unlinked | mismatch | localOnly
+  busy: false
+};
+
+const PendingDelete = {
+  mode: 'row',                // 'row' | 'card' | 'bulk'
+  keys: [],                   // array of reminderKeys
+  label: '',
+  scope: 'both'               // 'both' | 'email' | 'calendar'
+};
+
+/* =================================================================
+   GENERAL HELPERS
+   ================================================================= */
+function esc(s){
+  return String(s ?? '')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function todayISO(){
+  if(HubState.scriptMeta.today) return HubState.scriptMeta.today;
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function fmtDateShort(iso){
+  if(!iso) return '—';
+  const d = new Date(iso + 'T00:00:00');
+  if(isNaN(d)) return iso;
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: '2-digit' });
+}
+function dueDiffDays(iso){
+  if(!iso) return null;
+  const p = String(iso).split('-');
+  const tp = todayISO().split('-');
+  if(p.length !== 3 || tp.length !== 3) return null;
+  const dueMs = Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  const todMs = Date.UTC(Number(tp[0]), Number(tp[1]) - 1, Number(tp[2]));
+  if(isNaN(dueMs) || isNaN(todMs)) return null;
+  return Math.round((dueMs - todMs) / 86400000);
+}
+function parseDaysStr(str){
+  const seen = {}, out = [];
+  String(str || '').split(/[\s,;]+/).forEach(tok => {
+    const n = parseInt(tok, 10);
+    if(!isNaN(n) && n > 0 && !seen[n]){ seen[n] = true; out.push(n); }
+  });
+  return out.sort((a,b) => b - a);
+}
+function arraysEqualNum(a, b){
+  const x = parseDaysStr((a || []).join(','));
+  const y = parseDaysStr((b || []).join(','));
+  if(x.length !== y.length) return false;
+  for(let i = 0; i < x.length; i++) if(x[i] !== y[i]) return false;
+  return true;
+}
+function toast(msg){
+  const host = $('toastHost'); if(!host) return;
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  host.appendChild(el);
+  setTimeout(() => el.remove(), 2600);
+}
+function setBusy(on, text){
+  HubState.busy = !!on;
+  const bar = $('busyBarWrap'), txt = $('busyBarText');
+  if(bar) bar.classList.toggle('show', !!on);
+  if(txt && text) txt.textContent = text;
+}
+
+/* =================================================================
+   THEME & PANELS
+   ================================================================= */
+function applyTheme(t){
+  document.body.classList.toggle('dark', t === 'dark');
+  const b = $('themeBtn'); if(b) b.textContent = t === 'dark' ? '☀️' : '🌙';
+  store.setItem(CFG.THEME_KEY, t);
+}
+function toggleTheme(){ applyTheme(document.body.classList.contains('dark') ? 'light' : 'dark'); }
+function loadTheme(){ applyTheme(store.getItem(CFG.THEME_KEY) || 'light'); }
+function togglePanel(key){
+  const b = $('body-' + key), c = $('chev-' + key); if(!b) return;
+  if(b.hasAttribute('hidden')){ b.removeAttribute('hidden'); if(c) c.textContent = '▲'; }
+  else { b.setAttribute('hidden', ''); if(c) c.textContent = '▼'; }
+}
+
+/* =================================================================
+   REMINDBOOK COMPATIBLE NORMALIZATION & SYNC HASHES
+   ================================================================= */
+function defaultDueRules(){
+  return {
+    beforeDays: [2],
+    onDueDate: true,
+    autoStopAfterDue: false,
+    afterDays: [2, 5],
+    calendarTime: '09:00'
+  };
+}
+function normalizeDueRules(r){
+  const d = defaultDueRules();
+  if(!r || typeof r !== 'object') return d;
+  return {
+    beforeDays: Array.isArray(r.beforeDays) ? parseDaysStr(r.beforeDays.join(',')) : d.beforeDays,
+    onDueDate: r.onDueDate !== false,
+    autoStopAfterDue: !!r.autoStopAfterDue,
+    afterDays: Array.isArray(r.afterDays) ? parseDaysStr(r.afterDays.join(',')) : d.afterDays,
+    calendarTime: /^\d{2}:\d{2}$/.test(String(r.calendarTime || '')) ? String(r.calendarTime) : d.calendarTime
+  };
+}
+function defaultTracking(){
+  return { enabled: false, mode: 'both' };
+}
+function defaultRowSync(){
+  return {
+    emailSynced: false,
+    emailSyncedHash: '',
+    calendarSynced: false,
+    calendarSyncedHash: ''
+  };
+}
+function cleanCustomFieldsForSync(arr){
+  return (Array.isArray(arr) ? arr : [])
+    .filter(cf => cf && ((cf.label || '').trim() || (cf.value || '').trim()))
+    .map(cf => ({ label: (cf.label || '').trim(), value: (cf.value || '').trim() }));
+}
+function computeEmailSyncHash(card, rem, connEmail){
+  if(!card || !rem || !card.tracking?.enabled || !rem.dueDate) return 'OFF';
+  const m = card.tracking.mode;
+  if(m !== 'email' && m !== 'both') return 'OFF';
+  return JSON.stringify({
+    cardName: card.name || '',
+    cardNote: card.note || '',
+    cardDetails: cleanCustomFieldsForSync(card.customFields),
+    title: rem.title || '',
+    description: rem.description || '',
+    dueDate: rem.dueDate,
+    rules: {
+      beforeDays: card.dueRules?.beforeDays || [],
+      onDueDate: card.dueRules?.onDueDate !== false,
+      afterDays: card.dueRules?.afterDays || [],
+      autoStopAfterDue: !!card.dueRules?.autoStopAfterDue
+    },
+    email: connEmail || ''
+  });
+}
+function computeCalendarSyncHash(card, rem){
+  if(!card || !rem || !card.tracking?.enabled || !rem.dueDate) return 'OFF';
+  const m = card.tracking.mode;
+  if(m !== 'calendar' && m !== 'both') return 'OFF';
+  return JSON.stringify({
+    cardName: card.name || '',
+    cardNote: card.note || '',
+    cardDetails: cleanCustomFieldsForSync(card.customFields),
+    title: rem.title || '',
+    description: rem.description || '',
+    dueDate: rem.dueDate,
+    calendarTime: card.dueRules?.calendarTime || '09:00',
+    beforeDays: card.dueRules?.beforeDays || []
+  });
+}
+
+/* =================================================================
+   GOOGLE APPS SCRIPT CONNECTION (SHARED WITH REMINDBOOK)
+   ================================================================= */
+function getMissingGoogleCfgFields(){
+  const miss = [];
+  if(!(GoogleCfg.email || '').trim()) miss.push('Email');
+  if(!(GoogleCfg.secret || '').trim()) miss.push('Secret PIN');
+  if(!(GoogleCfg.url || '').trim()) miss.push('Web App URL');
+  return miss;
+}
+function loadGoogleCfg(){
+  try{
+    const d = JSON.parse(store.getItem(CFG.GOOGLE_CFG_KEY) || 'null');
+    if(d && typeof d === 'object'){
+      GoogleCfg.email  = String(d.email || '');
+      GoogleCfg.url    = String(d.url || '');
+      GoogleCfg.secret = String(d.secret || '');
+    }
+  }catch(e){}
+  syncGoogleCfgInputs();
+}
+function syncGoogleCfgInputs(){
+  if($('remEmailInput'))  $('remEmailInput').value  = GoogleCfg.email;
+  if($('remUrlInput'))    $('remUrlInput').value    = GoogleCfg.url;
+  if($('remSecretInput')) $('remSecretInput').value = GoogleCfg.secret;
+}
+function onGoogleCfgChange(){
+  GoogleCfg.email  = ($('remEmailInput')?.value || '').trim();
+  GoogleCfg.url    = ($('remUrlInput')?.value || '').trim();
+  GoogleCfg.secret = ($('remSecretInput')?.value || '').trim();
+  store.setItem(CFG.GOOGLE_CFG_KEY, JSON.stringify(GoogleCfg));
+  renderAll();
+}
+function openGoogleCfgModal(){
+  syncGoogleCfgInputs();
+  $('googleCfgModal').classList.add('show');
+}
+function closeGoogleCfgModal(){ $('googleCfgModal').classList.remove('show'); }
+async function saveAndFetchFromCfgModal(){
+  onGoogleCfgChange();
+  closeGoogleCfgModal();
+  if(getMissingGoogleCfgFields().length === 0) await fetchAppsScriptRecords();
+}
+async function exportGoogleCfg(){
+  const fileName = 'RemindBook_Google_Connection.json';
+  const payload = JSON.stringify({
+    format: CFG.GOOGLE_CONN_FORMAT,
+    exportedAt: new Date().toISOString(),
+    email: GoogleCfg.email || '',
+    url: GoogleCfg.url || '',
+    secret: GoogleCfg.secret || ''
+  }, null, 2);
+  if(window.showSaveFilePicker){
+    try{
+      const handle = await window.showSaveFilePicker({
+        suggestedName: fileName,
+        types: [{ accept: { 'application/json': ['.json'] } }]
+      });
+      const w = await handle.createWritable();
+      await w.write(payload);
+      await w.close();
+      toast('Connection exported ✓');
+      return;
+    }catch(e){ if(e && e.name === 'AbortError') return; }
+  }
+  const blob = new Blob([payload], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = fileName;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('Connection exported ✓');
+}
+function importGoogleCfg(){
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = '.json';
+  inp.onchange = e => {
+    const f = e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = async ev => {
+      try{
+        const d = JSON.parse(String(ev.target.result || '').replace(/^\uFEFF/, '').trim());
+        if(!d || typeof d !== 'object' || (!('url' in d) && !('email' in d) && !('secret' in d))){
+          toast('Invalid connection file');
+          return;
+        }
+        GoogleCfg.email  = String(d.email || '').trim();
+        GoogleCfg.url    = String(d.url || '').trim();
+        GoogleCfg.secret = String(d.secret || '').trim();
+        store.setItem(CFG.GOOGLE_CFG_KEY, JSON.stringify(GoogleCfg));
+        syncGoogleCfgInputs();
+        if($('remConnStatus')) $('remConnStatus').textContent = 'Connection imported ✓';
+        renderAll();
+        toast('Connection imported ✓');
+        if(getMissingGoogleCfgFields().length === 0){
+          closeGoogleCfgModal();
+          await fetchAppsScriptRecords();
+        }
+      }catch(err){ toast('Invalid JSON file'); }
+    };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+
+async function postGoogleScript(payload){
+  const miss = getMissingGoogleCfgFields();
+  if(miss.length){
+    openGoogleCfgModal();
+    toast('Missing in Google Connection: ' + miss.join(', '));
+    return null;
+  }
+  const body = JSON.stringify(Object.assign({}, payload, {
+    secret: GoogleCfg.secret,
+    webAppUrl: GoogleCfg.url
+  }));
+  const res = await fetch(GoogleCfg.url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body
+  });
+  const text = await res.text();
+  let json;
+  try{ json = JSON.parse(text); }catch(e){ throw new Error('Invalid response from Google Apps Script'); }
+  if(!json || !json.ok) throw new Error(json?.error || 'Google Apps Script returned an error');
+  return json;
+}
+
+async function testGoogleConnection(){
+  const st = $('remConnStatus');
+  if(st) st.textContent = 'Testing connection…';
+  setBusy(true, 'Testing RemindBook Apps Script connection…');
+  try{
+    const res = await postGoogleScript({ action: 'test', email: GoogleCfg.email });
+    if(!res) return;
+    if(st) st.textContent = '✅ ' + (res.message || 'Connected!');
+    toast('Connection verified ✓');
+  }catch(err){
+    if(st) st.textContent = '❌ ' + (err.message || 'Failed');
+    toast('Connection failed: ' + (err.message || 'error'));
+  }finally{
+    setBusy(false);
+  }
+}
+
+async function fetchAppsScriptRecords(silent){
+  if(getMissingGoogleCfgFields().length){
+    if(!silent){ openGoogleCfgModal(); toast('Configure Google Connection first'); }
+    return false;
+  }
+  setBusy(true, 'Fetching scheduled reminders from Google Apps Script…');
+  try{
+    const res = await postGoogleScript({ action: 'listRecords' });
+    if(!res) return false;
+    HubState.scriptRecords = Array.isArray(res.records) ? res.records : [];
+    HubState.scriptMeta = {
+      fetched: true,
+      timezone: res.timezone || 'Asia/Kolkata',
+      today: res.today || todayISO(),
+      calendarName: res.calendarName || 'RemindBook'
+    };
+    renderAll();
+    if(!silent) toast(`Fetched ${HubState.scriptRecords.length} reminder row(s) from Apps Script`);
+    return true;
+  }catch(err){
+    toast('Fetch failed: ' + (err.message || 'error'));
+    return false;
+  }finally{
+    setBusy(false);
+  }
+}
+
+/* =================================================================
+   LOCAL FOLDER & MULTI-FILE LINKING (WRITABLE HANDLES + FALLBACK)
+   ================================================================= */
+async function scanDirectoryRecursive(dirHandle, prefix, out){
+  for await (const [name, entry] of dirHandle.entries()){
+    if(entry.kind === 'directory'){
+      await scanDirectoryRecursive(entry, prefix ? `${prefix}/${name}` : name, out);
+    } else if(entry.kind === 'file' && name.toLowerCase().endsWith('.json')){
+      out.push({ handle: entry, fileName: name, folderPath: prefix });
+    }
+  }
+}
+
+async function linkRemindFolder(){
+  if(window.showDirectoryPicker){
+    try{
+      const dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+      setBusy(true, 'Scanning folder & linking RemindBook JSON files…');
+      const items = [];
+      await scanDirectoryRecursive(dirHandle, dirHandle.name || '', items);
+      await ingestLocalFileItems(items, true);
+      return;
+    }catch(e){
+      if(e && e.name === 'AbortError'){ setBusy(false); return; }
+      console.warn('showDirectoryPicker failed, using fallback:', e);
+      setBusy(false);
+    }
+  }
+  const inp = $('fallbackFolderInput');
+  if(inp){ inp.value = ''; inp.click(); }
+}
+
+async function linkRemindFiles(){
+  if(window.showOpenFilePicker){
+    try{
+      const handles = await window.showOpenFilePicker({
+        multiple: true,
+        types: [{ description: 'RemindBook JSON Files', accept: { 'application/json': ['.json'] } }]
+      });
+      setBusy(true, `Linking ${handles.length} file(s)…`);
+      const items = handles.map(h => ({ handle: h, fileName: h.name || '', folderPath: '' }));
+      await ingestLocalFileItems(items, false);
+      return;
+    }catch(e){
+      if(e && e.name === 'AbortError'){ setBusy(false); return; }
+      console.warn('showOpenFilePicker failed, using fallback:', e);
+      setBusy(false);
+    }
+  }
+  const inp = $('fallbackFilesInput');
+  if(inp){ inp.value = ''; inp.click(); }
+}
+
+async function handleFallbackFileInput(e){
+  const raw = Array.from(e.target.files || []).filter(f => (f.name || '').toLowerCase().endsWith('.json'));
+  e.target.value = '';
+  if(!raw.length) return;
+  setBusy(true, `Reading ${raw.length} file(s) (read-only fallback)…`);
+  const items = raw.map(f => {
+    const rel = f.webkitRelativePath || '';
+    const parts = rel ? rel.split('/') : [];
+    if(parts.length) parts.pop();
+    return { file: f, handle: null, fileName: f.name, folderPath: parts.join('/') };
+  });
+  await ingestLocalFileItems(items, false);
+}
+
+async function ingestLocalFileItems(items, replaceAll){
+  if(replaceAll){
+    HubState.linkedCardsById.clear();
+    HubState.linkedConnFiles = [];
+    HubState.linkedFilesCount = 0;
+    HubState.duplicateWarnings = [];
+  }
+  let addedFiles = 0;
+  let addedConnFiles = 0;
+  let skippedDup = 0;
+  try{
+    for(let i = 0; i < items.length; i++){
+      const it = items[i];
+      if(i % 20 === 0) setBusy(true, `Scanning file ${i + 1}/${items.length}: ${it.fileName}`);
+      try{
+        const fileObj = it.handle ? await it.handle.getFile() : it.file;
+        const rawText = await fileObj.text();
+        const clean = String(rawText || '').replace(/^\uFEFF/, '').trim();
+        if(!clean) continue;
+        const data = JSON.parse(clean);
+        if(!data || typeof data !== 'object') continue;
+        if(data.format === CFG.PRESET_FORMAT_ID) continue;
+
+        let writable = false;
+        let hasWritePerm = false;
+        if(it.handle){
+          try{
+            const p = await it.handle.queryPermission({ mode: 'readwrite' });
+            hasWritePerm = (p === 'granted');
+            writable = hasWritePerm || (typeof it.handle.requestPermission === 'function');
+          }catch(err){ writable = false; hasWritePerm = false; }
+        }
+
+        if(data.format === CFG.GOOGLE_CONN_FORMAT){
+          const key = (it.folderPath ? it.folderPath + '/' : '') + it.fileName;
+          const dupIdx = HubState.linkedConnFiles.findIndex(c => (it.handle && c.handle === it.handle) || c.fileKey === key);
+          const connItem = {
+            fileKey: key,
+            fileName: it.fileName,
+            folderPath: it.folderPath || '',
+            writable: !!it.handle,
+            hasWritePermission: hasWritePerm,
+            handle: it.handle || null,
+            data
+          };
+          if(dupIdx >= 0) HubState.linkedConnFiles[dupIdx] = connItem;
+          else { HubState.linkedConnFiles.push(connItem); addedConnFiles++; }
+          continue;
+        }
+
+        if(!Array.isArray(data.cards)) continue;
+
+        let fileUsed = false;
+        data.cards.forEach((card, idx) => {
+          if(!card || !card.id) return;
+          const cardId = String(card.id).trim();
+          const existing = HubState.linkedCardsById.get(cardId);
+          if(existing){
+            if(!existing.writable && writable){
+              HubState.duplicateWarnings.push(`${card.name || cardId} replaced read-only copy with ${it.fileName}`);
+            } else {
+              skippedDup++;
+              HubState.duplicateWarnings.push(`Skipped duplicate card "${card.name || cardId}" in ${it.folderPath ? it.folderPath + '/' : ''}${it.fileName}`);
+              return;
+            }
+          }
+          card.dueRules = normalizeDueRules(card.dueRules);
+          card.tracking = Object.assign(defaultTracking(), card.tracking || {});
+          if(!Array.isArray(card.reminders)) card.reminders = [];
+          card.reminders.forEach(r => {
+            if(!r.sync || typeof r.sync !== 'object') r.sync = defaultRowSync();
+          });
+
+          HubState.linkedCardsById.set(cardId, {
+            cardId,
+            fileName: it.fileName,
+            folderPath: it.folderPath || '',
+            writable: !!it.handle,
+            hasWritePermission: hasWritePerm,
+            handle: it.handle || null,
+            data,
+            cardIndex: idx,
+            card
+          });
+          fileUsed = true;
+        });
+        if(fileUsed) addedFiles++;
+      }catch(err){}
+    }
+    if(replaceAll) HubState.linkedFilesCount = addedFiles;
+    else HubState.linkedFilesCount += addedFiles;
+    renderAll();
+    toast(
+      `Linked ${HubState.linkedCardsById.size} card(s) from ${HubState.linkedFilesCount} file(s)` +
+      (addedConnFiles ? ` + ${addedConnFiles} connection file(s)` : '') +
+      (skippedDup ? ` (${skippedDup} dup skipped)` : '')
+    );
+  }finally{
+    setBusy(false);
+  }
+}
+
+function clearLinkedFiles(){
+  HubState.linkedCardsById.clear();
+  HubState.linkedConnFiles = [];
+  HubState.linkedFilesCount = 0;
+  HubState.duplicateWarnings = [];
+  HubState.expandedFiles.clear();
+  renderAll();
+  toast('Cleared uploaded local files');
+}
+
+async function writeUpdatedRemindFile(linkCardInfo){
+  if(!linkCardInfo || !linkCardInfo.handle) return { ok: false, reason: 'no-handle' };
+  let perm = await linkCardInfo.handle.queryPermission({ mode: 'readwrite' });
+  if(perm !== 'granted') perm = await linkCardInfo.handle.requestPermission({ mode: 'readwrite' });
+  if(perm !== 'granted') return { ok: false, reason: 'denied' };
+
+  linkCardInfo.data.savedAt = new Date().toISOString();
+  const payload = JSON.stringify(linkCardInfo.data, null, 2);
+  const w = await linkCardInfo.handle.createWritable();
+  await w.write(payload);
+  await w.close();
+  linkCardInfo.writable = true;
+  linkCardInfo.hasWritePermission = true;
+  return { ok: true };
+}
+
+function recomputeCardTrackingFromRows(card){
+  const rems = card.reminders || [];
+  let anyEmail = false, anyCal = false;
+  rems.forEach(r => {
+    if(r.sync?.emailSynced) anyEmail = true;
+    if(r.sync?.calendarSynced) anyCal = true;
+  });
+  if(!anyEmail && !anyCal){
+    card.tracking = { enabled: false, mode: card.tracking?.mode || 'both' };
+  } else {
+    card.tracking = {
+      enabled: true,
+      mode: (anyEmail && anyCal) ? 'both' : (anyEmail ? 'email' : 'calendar')
+    };
+  }
+}
+
+function refreshRowSyncHashes(card, rem){
+  const connEmail = (GoogleCfg.email || '').trim();
+  if(!rem.sync) rem.sync = defaultRowSync();
+  rem.sync.emailSyncedHash = (rem.sync.emailSynced && card.tracking?.enabled && rem.dueDate)
+    ? computeEmailSyncHash(card, rem, connEmail)
+    : '';
+  rem.sync.calendarSyncedHash = (rem.sync.calendarSynced && card.tracking?.enabled && rem.dueDate)
+    ? computeCalendarSyncHash(card, rem)
+    : '';
+  if(!rem.dueDate){
+    rem.sync.emailSynced = false;
+    rem.sync.calendarSynced = false;
+    rem.sync.emailSyncedHash = '';
+    rem.sync.calendarSyncedHash = '';
+  }
+}
+
+/* =================================================================
+   MISMATCH DETECTION (LINKED FILE CARD & ROWS VS APPS SCRIPT)
+   ================================================================= */
+function detectReminderMismatches(scriptRec, card, localRem){
+  if(!scriptRec || !card) return [];
+  const diffs = [];
+  const localCardName = String(card.name || '').trim() || 'Untitled Card';
+  if(String(scriptRec.cardName || '').trim() !== localCardName) diffs.push('Card Name');
+  if(String(scriptRec.cardNote || '').trim() !== String(card.note || '').trim()) diffs.push('Card Note');
+
+  const sDet = JSON.stringify(cleanCustomFieldsForSync(scriptRec.cardDetails));
+  const fDet = JSON.stringify(cleanCustomFieldsForSync(card.customFields));
+  if(sDet !== fDet) diffs.push('Card Details');
+
+  if(!localRem){
+    diffs.push('Reminder deleted in file');
+    return diffs;
+  }
+
+  const localTitle = String(localRem.title || '').trim() || 'Untitled Reminder';
+  if(String(scriptRec.title || '').trim() !== localTitle) diffs.push('Header');
+  if(String(scriptRec.description || '').trim() !== String(localRem.description || '').trim()) diffs.push('Description');
+  if(String(scriptRec.dueDate || '') !== String(localRem.dueDate || '')) diffs.push('Date');
+
+  const fRules = normalizeDueRules(card.dueRules);
+  if(String(scriptRec.calendarTime || '09:00') !== fRules.calendarTime) diffs.push('Cal Time');
+
+  const fTrack = card.tracking || defaultTracking();
+  const fEmailOn = !!(fTrack.enabled && localRem.dueDate && (fTrack.mode === 'email' || fTrack.mode === 'both'));
+  const fCalOn   = !!(fTrack.enabled && localRem.dueDate && (fTrack.mode === 'calendar' || fTrack.mode === 'both'));
+
+  if(!!scriptRec.emailEnabled !== fEmailOn) diffs.push('Email Channel');
+  if(!!scriptRec.calendarEnabled !== fCalOn) diffs.push('Calendar Channel');
+  if(fEmailOn && GoogleCfg.email && String(scriptRec.email || '').trim() !== GoogleCfg.email.trim()) diffs.push('Email');
+
+  if(!arraysEqualNum(scriptRec.beforeDays, fRules.beforeDays)) diffs.push('Before Days');
+  if((scriptRec.onDueDate !== false) !== (fRules.onDueDate !== false)) diffs.push('On Date');
+  if(!arraysEqualNum(scriptRec.afterDays, fRules.afterDays)) diffs.push('After Days');
+  if(!!scriptRec.autoStopAfterDue !== !!fRules.autoStopAfterDue) diffs.push('Auto-Stop');
+
+  return diffs;
+}
+
+/* =================================================================
+   COMBINED CARD-WISE DATA MODEL (FILE -> CARDS -> REMINDER ROWS)
+   ================================================================= */
+function canModifyCard(linkCardInfo){
+  if(HubState.unlocked) return true;
+  return !!(linkCardInfo && linkCardInfo.handle);
+}
+
+function getRowStatusBadge(dueDate){
+  if(!dueDate) return { key: 'upcoming', cls: '', text: 'No Date' };
+  const diff = dueDiffDays(dueDate);
+  if(diff === null) return { key: 'upcoming', cls: 'up', text: fmtDateShort(dueDate) };
+  if(diff < 0) return { key: 'overdue', cls: 'over', text: `Overdue ${Math.abs(diff)}d` };
+  if(diff === 0) return { key: 'today', cls: 'today', text: 'Due Today' };
+  return { key: 'upcoming', cls: 'up', text: `Due in ${diff}d` };
+}
+
+function buildCombinedCards(){
+  // Group Apps Script records by cardId
+  const scriptByCard = new Map();
+  HubState.scriptRecords.forEach(rec => {
+    const cId = rec.cardId || rec.reminderKey;
+    if(!scriptByCard.has(cId)) scriptByCard.set(cId, []);
+    scriptByCard.get(cId).push(rec);
+  });
+
+  const scriptCards = [];
+  scriptByCard.forEach((recs, cardId) => {
+    const linkCardInfo = HubState.linkedCardsById.get(cardId) || null;
+    const localCard = linkCardInfo ? linkCardInfo.card : null;
+    const first = recs[0];
+
+    const rows = recs.map(rec => {
+      const localRem = localCard ? (localCard.reminders || []).find(r => r.id === rec.remId) : null;
+      const mismatches = localCard ? detectReminderMismatches(rec, localCard, localRem) : [];
+      const badge = getRowStatusBadge(rec.dueDate);
+      const ch = (rec.emailEnabled && rec.calendarEnabled) ? 'both'
+        : (rec.emailEnabled ? 'email' : (rec.calendarEnabled ? 'calendar' : 'off'));
+      return {
+        kind: 'script',
+        reminderKey: rec.reminderKey,
+        remId: rec.remId,
+        rec,
+        localRem,
+        mismatches,
+        statusKey: badge.key,
+        statusBadge: badge,
+        channel: ch
+      };
+    });
+
+    // Check if linked card has local dated rows not yet in Apps Script
+    const missingInScriptRows = [];
+    if(localCard && localCard.tracking?.enabled){
+      const existingRemIds = new Set(recs.map(r => r.remId));
+      (localCard.reminders || []).forEach(rem => {
+        if(rem.dueDate && !existingRemIds.has(rem.id)){
+          missingInScriptRows.push(rem);
+        }
+      });
+    }
+
+    const cardMismatches = [];
+    rows.forEach(r => r.mismatches.forEach(m => { if(!cardMismatches.includes(m)) cardMismatches.push(m); }));
+    if(missingInScriptRows.length) cardMismatches.push(`${missingInScriptRows.length} local row(s) not in Script`);
+
+    const fileDisplay = linkCardInfo
+      ? ((linkCardInfo.folderPath ? linkCardInfo.folderPath + '/' : '') + linkCardInfo.fileName)
+      : 'Unlinked (Apps Script Only)';
+
+    scriptCards.push({
+      kind: 'script',
+      cardId,
+      cardName: localCard ? localCard.name : first.cardName,
+      cardNote: localCard ? localCard.note : first.cardNote,
+      cardDetails: localCard ? cleanCustomFieldsForSync(localCard.customFields) : (first.cardDetails || []),
+      fileKey: linkCardInfo ? fileDisplay : 'Unlinked',
+      fileDisplay,
+      linkCardInfo,
+      isLinked: !!linkCardInfo,
+      isWritable: !!(linkCardInfo && linkCardInfo.handle),
+      canEdit: canModifyCard(linkCardInfo),
+      rulesSample: first,
+      rows,
+      missingInScriptRows,
+      hasMismatch: cardMismatches.length > 0,
+      cardMismatches,
+      hasOverdue: rows.some(r => r.statusKey === 'overdue'),
+      hasToday: rows.some(r => r.statusKey === 'today')
+    });
+  });
+
+  // Linked local cards that have active tracking + dated rows, completely absent from Apps Script
+  const localOnlyCards = [];
+  HubState.linkedCardsById.forEach((linkCardInfo, cardId) => {
+    if(scriptByCard.has(cardId)) return;
+    const card = linkCardInfo.card;
+    const datedRems = (card.reminders || []).filter(r => !!r.dueDate);
+    if(!card.tracking?.enabled || !datedRems.length) return;
+
+    const m = card.tracking.mode || 'both';
+    const eOn = (m === 'email' || m === 'both');
+    const cOn = (m === 'calendar' || m === 'both');
+    const rules = normalizeDueRules(card.dueRules);
+    const fileDisplay = (linkCardInfo.folderPath ? linkCardInfo.folderPath + '/' : '') + linkCardInfo.fileName;
+
+    const rows = datedRems.map(rem => {
+      const badge = getRowStatusBadge(rem.dueDate);
+      return {
+        kind: 'localOnly',
+        reminderKey: `${cardId}__${rem.id}`,
+        remId: rem.id,
+        rec: {
+          reminderKey: `${cardId}__${rem.id}`,
+          cardId,
+          remId: rem.id,
+          fileKey: fileDisplay,
+          fileName: linkCardInfo.fileName,
+          cardName: card.name,
+          cardNote: card.note,
+          cardDetails: cleanCustomFieldsForSync(card.customFields),
+          title: rem.title || 'Untitled Reminder',
+          description: rem.description || '',
+          dueDate: rem.dueDate,
+          calendarTime: rules.calendarTime,
+          emailEnabled: eOn,
+          calendarEnabled: cOn,
+          beforeDays: rules.beforeDays,
+          onDueDate: rules.onDueDate,
+          afterDays: rules.afterDays,
+          autoStopAfterDue: rules.autoStopAfterDue,
+          lastSentDate: ''
+        },
+        localRem: rem,
+        mismatches: ['Not yet in Google Apps Script'],
+        statusKey: badge.key,
+        statusBadge: badge,
+        channel: (eOn && cOn) ? 'both' : (eOn ? 'email' : 'calendar')
+      };
+    });
+
+    localOnlyCards.push({
+      kind: 'localOnly',
+      cardId,
+      cardName: card.name,
+      cardNote: card.note,
+      cardDetails: cleanCustomFieldsForSync(card.customFields),
+      fileKey: fileDisplay,
+      fileDisplay,
+      linkCardInfo,
+      isLinked: true,
+      isWritable: !!linkCardInfo.handle,
+      canEdit: canModifyCard(linkCardInfo),
+      rulesSample: rows[0].rec,
+      rows,
+      missingInScriptRows: datedRems,
+      hasMismatch: true,
+      cardMismatches: ['Not yet pushed to Apps Script'],
+      hasOverdue: rows.some(r => r.statusKey === 'overdue'),
+      hasToday: rows.some(r => r.statusKey === 'today')
+    });
+  });
+
+  return { scriptCards, localOnlyCards };
+}
+
+function setActiveTab(tab){
+  HubState.activeTab = tab;
+  document.querySelectorAll('#groupTabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  renderManager();
+}
+
+function clearManagerFilters(){
+  if($('fSearch')) $('fSearch').value = '';
+  if($('fStatus')) $('fStatus').value = '';
+  if($('fChannel')) $('fChannel').value = '';
+  renderManager();
+}
+
+function getFilteredManagerCards(combined){
+  const data = combined || buildCombinedCards();
+  let pool = [];
+  if(HubState.activeTab === 'localOnly'){
+    pool = data.localOnlyCards;
+  } else {
+    pool = data.scriptCards.filter(c => {
+      if(HubState.activeTab === 'linked') return c.isLinked;
+      if(HubState.activeTab === 'unlinked') return !c.isLinked;
+      if(HubState.activeTab === 'mismatch') return c.isLinked && c.hasMismatch;
+      return true;
+    });
+  }
+
+  const q = ($('fSearch')?.value || '').trim().toLowerCase();
+  const st = $('fStatus')?.value || '';
+  const ch = $('fChannel')?.value || '';
+
+  return pool.map(card => {
+    const filteredRows = card.rows.filter(r => {
+      if(st && r.statusKey !== st) return false;
+      if(ch && r.channel !== ch) return false;
+      if(q){
+        const hay = [
+          card.fileDisplay,
+          card.cardName,
+          card.cardNote,
+          r.rec.title,
+          r.rec.description,
+          r.rec.dueDate
+        ].join(' ').toLowerCase();
+        if(!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    if(!filteredRows.length) return null;
+    return Object.assign({}, card, { filteredRows });
+  }).filter(Boolean);
+}
+
+/* =================================================================
+   RENDERING: HEADER, STATS, SUMMARY LIST, FILE -> CARD-WISE MANAGER
+   ================================================================= */
+function renderAll(){
+  const combined = buildCombinedCards();
+  renderConnectionAndLockUI(combined);
+  renderStats(combined);
+  renderSummaryList(combined);
+  renderManager(combined);
+  if($('bulkMigrateModal')?.classList.contains('show')) refreshBulkMigratePreview();
+}
+
+function renderConnectionAndLockUI(combined){
+  const miss = getMissingGoogleCfgFields();
+  const hasMissing = miss.length > 0;
+  if($('cfgBtn')) $('cfgBtn').classList.toggle('cfg-missing', hasMissing);
+
+  const pill = $('connStatusPill'), sumTxt = $('connSummaryText'), metaTxt = $('connMetaText');
+  if(pill){
+    pill.className = 'pill ' + (hasMissing ? 'mismatch' : (HubState.scriptMeta.fetched ? 'linked' : 'up'));
+    pill.textContent = hasMissing ? ('Missing: ' + miss.join(', ')) : (HubState.scriptMeta.fetched ? 'Connected' : 'Ready to Fetch');
+  }
+  if(sumTxt){
+    sumTxt.textContent = hasMissing
+      ? `Incomplete connection — missing: ${miss.join(', ')}.`
+      : `Email: ${GoogleCfg.email}`;
+  }
+  if(metaTxt){
+    metaTxt.textContent = HubState.scriptMeta.fetched
+      ? `Calendar: ${HubState.scriptMeta.calendarName} · Timezone: ${HubState.scriptMeta.timezone} · Script Today: ${fmtDateShort(HubState.scriptMeta.today)}`
+      : 'Calendar: — · Timezone: —';
+  }
+
+  const cCount = HubState.linkedCardsById.size;
+  if($('filesCountPill')){
+    $('filesCountPill').className = 'pill ' + (cCount ? 'linked' : '');
+    $('filesCountPill').textContent = `${cCount} card${cCount === 1 ? '' : 's'} (${HubState.linkedFilesCount} file${HubState.linkedFilesCount === 1 ? '' : 's'})`;
+  }
+  if($('filesSummaryText')){
+    $('filesSummaryText').textContent = cCount
+      ? `${cCount} local RemindBook card(s) linked and ready for card-wise edits & file updates.`
+      : 'Import a folder or multiple RemindBook .json files so card-wise edits/deletes update your local files too.';
+  }
+  if($('filesDupText')){
+    if(HubState.duplicateWarnings.length){
+      $('filesDupText').style.display = 'block';
+      $('filesDupText').textContent = `⚠ ${HubState.duplicateWarnings.length} duplicate copy skipped (e.g. ${HubState.duplicateWarnings[0]}).`;
+    } else {
+      $('filesDupText').style.display = 'none';
+    }
+  }
+  if($('btnClearFiles')) $('btnClearFiles').style.display = cCount ? 'inline-flex' : 'none';
+
+  const mismatchCardCnt = combined.scriptCards.filter(c => c.isLinked && c.hasMismatch).length + combined.localOnlyCards.length;
+  if($('btnPushAllMismatch')){
+    $('btnPushAllMismatch').style.display = mismatchCardCnt > 0 ? 'inline-flex' : 'none';
+    $('btnPushAllMismatch').textContent = `⬆ Push All Mismatched (${mismatchCardCnt})`;
+  }
+
+  const lockBtn = $('lockToggleBtn'), lockIcon = $('lockBtnIcon');
+  const mgrHint = $('managerLockHint'), lockNotice = $('lockNotice');
+  if(HubState.unlocked){
+    if(lockBtn){ lockBtn.className = 'lock-btn unlocked'; lockBtn.title = 'Unlocked: Unlinked cards can also be edited/deleted.'; }
+    if(lockIcon) lockIcon.textContent = '🔓';
+    if(mgrHint) mgrHint.textContent = 'Unlocked · All editable';
+    if(lockNotice){
+      lockNotice.className = 'lock-notice unlocked';
+      lockNotice.innerHTML = '🔓 <b>Unlocked mode:</b> Unlinked cards/rows can also be edited/deleted in Apps Script.';
+    }
+  } else {
+    if(lockBtn){ lockBtn.className = 'lock-btn locked'; lockBtn.title = 'Locked: Only linked writable files can be edited/deleted.'; }
+    if(lockIcon) lockIcon.textContent = '🔒';
+    if(mgrHint) mgrHint.textContent = 'Locked · Linked only';
+    if(lockNotice){
+      lockNotice.className = 'lock-notice';
+      lockNotice.innerHTML = '🔒 <b>Locked mode:</b> Only <b>Linked &amp; Writable</b> files can be edited or deleted.';
+    }
+  }
+}
+
+function renderStats(combined){
+  const sCards = combined.scriptCards;
+  const totalRows = HubState.scriptRecords.length;
+  const linkedCards = sCards.filter(c => c.isLinked).length;
+  const unlinkedCards = sCards.length - linkedCards;
+  const mismatchCards = sCards.filter(c => c.isLinked && c.hasMismatch).length;
+  const localOnlyCards = combined.localOnlyCards.length;
+
+  let overRows = 0, todayRows = 0;
+  sCards.forEach(c => c.rows.forEach(r => {
+    if(r.statusKey === 'overdue') overRows++;
+    else if(r.statusKey === 'today') todayRows++;
+  }));
+
+  $('statTotal').textContent = String(totalRows);
+  $('statTotalSub').textContent = HubState.scriptMeta.fetched
+    ? `Across ${sCards.length} card${sCards.length === 1 ? '' : 's'} in Apps Script`
+    : 'Not fetched yet';
+
+  $('statLinked').textContent = String(linkedCards);
+  $('statLinkedSub').textContent = `${unlinkedCards} unlinked · ${HubState.linkedCardsById.size} local card(s)`;
+
+  $('statMismatch').textContent = String(mismatchCards + localOnlyCards);
+  $('statMismatchSub').textContent = (mismatchCards || localOnlyCards)
+    ? `${mismatchCards} out of sync · ${localOnlyCards} local unsynced`
+    : 'All linked cards aligned';
+
+  $('statDueAlert').textContent = String(overRows + todayRows);
+  $('statDueAlertSub').textContent = `${overRows} overdue · ${todayRows} due today`;
+}
+
+function renderSummaryList(combined){
+  const totalRows = HubState.scriptRecords.length;
+  if($('summaryCountBubble')) $('summaryCountBubble').textContent = String(totalRows);
+  const top = $('namesSummaryTop'), host = $('namesList');
+  if(!top || !host) return;
+
+  if(!HubState.scriptMeta.fetched){
+    top.innerHTML = '<span>Fetch from Google Apps Script to see all scheduled cards/reminders and their linked files.</span>';
+    host.innerHTML = '<div class="empty-note">No records fetched yet. Click <b>🔄 Fetch Scheduled Dues</b> above.</div>';
+    return;
+  }
+
+  const sCards = combined.scriptCards;
+  const linkedCards = sCards.filter(c => c.isLinked).length;
+  top.innerHTML = `
+    <span>In Google Apps Script: <b>${totalRows}</b> reminder(s) across <b>${sCards.length}</b> card(s) (${linkedCards} linked · ${sCards.length - linkedCards} unlinked)</span>
+    <span style="font-size:.7rem">Click any row to jump to its card</span>
+  `;
+
+  if(!sCards.length){
+    host.innerHTML = '<div class="empty-note">Google Apps Script has 0 scheduled reminders right now.</div>';
+    return;
+  }
+
+  // Group by File -> Cards -> Reminders in Summary List
+  const byFile = new Map();
+  sCards.forEach(c => {
+    const fKey = c.fileDisplay;
+    if(!byFile.has(fKey)) byFile.set(fKey, []);
+    byFile.get(fKey).push(c);
+  });
+
+  let html = '';
+  byFile.forEach((cards, fileLabel) => {
+    const rowSum = cards.reduce((a, c) => a + c.rows.length, 0);
+    html += `<div class="sum-file-head"><span>📁 ${esc(fileLabel)}</span><span>${cards.length} card(s) · ${rowSum} reminder(s)</span></div>`;
+    cards.forEach(card => {
+      const linkPill = card.linkCardInfo
+        ? (card.isWritable ? '<span class="pill linked">📄 File Linked</span>' : '<span class="pill linked-ro">📄 Read-Only</span>')
+        : '<span class="pill unlinked">Unlinked</span>';
+      card.rows.forEach(r => {
+        const chMail = r.rec.emailEnabled ? '<span class="pill ch-on">Mail</span>' : '<span class="pill ch-off">No Mail</span>';
+        const chCal  = r.rec.calendarEnabled ? `<span class="pill ch-on">Cal ${esc(r.rec.calendarTime)}</span>` : '<span class="pill ch-off">No Cal</span>';
+        const mis    = r.mismatches.length ? '<span class="pill mismatch">⚠ Mismatch</span>' : '';
+        html += `
+          <div class="name-row" onclick="scrollToCard('${esc(card.cardId)}')">
+            <div class="name-row-main">
+              <div class="name-row-title">
+                <span>${esc(card.cardName)}</span>
+                <span style="color:var(--text-muted);font-weight:700">→ ${esc(r.rec.title)}</span>
+                <span class="pill ${r.statusBadge.cls}">${esc(r.statusBadge.text)}</span>
+                ${mis}
+              </div>
+              <div class="name-row-sub">
+                <span>Date: <b>${esc(fmtDateShort(r.rec.dueDate))}</b></span>
+                ${r.rec.description ? `<span>${esc(r.rec.description)}</span>` : ''}
+                ${card.linkCardInfo ? `<span class="name-row-file">📄 ${esc(card.fileDisplay)}</span>` : ''}
+              </div>
+            </div>
+            <div class="name-row-right">${chMail}${chCal}${linkPill}</div>
+          </div>`;
+      });
+    });
+  });
+  host.innerHTML = html;
+}
+
+function renderManager(combinedArg){
+  const combined = combinedArg || buildCombinedCards();
+  const sCards = combined.scriptCards;
+
+  if($('cntTabAll'))       $('cntTabAll').textContent       = String(sCards.length);
+  if($('cntTabLinked'))    $('cntTabLinked').textContent    = String(sCards.filter(c => c.isLinked).length);
+  if($('cntTabUnlinked'))  $('cntTabUnlinked').textContent  = String(sCards.filter(c => !c.isLinked).length);
+  if($('cntTabMismatch'))  $('cntTabMismatch').textContent  = String(sCards.filter(c => c.isLinked && c.hasMismatch).length);
+  if($('cntTabLocalOnly')) $('cntTabLocalOnly').textContent = String(combined.localOnlyCards.length);
+
+  const filteredCards = getFilteredManagerCards(combined);
+  const filteredRowCount = filteredCards.reduce((a, c) => a + c.filteredRows.length, 0);
+  if($('managerCountBubble')) $('managerCountBubble').textContent = String(filteredCards.length);
+
+  const delBtn = $('btnBulkDelete');
+  if(delBtn){
+    const isLocalTab = HubState.activeTab === 'localOnly';
+    delBtn.style.display = isLocalTab ? 'none' : 'inline-flex';
+    delBtn.disabled = filteredRowCount === 0;
+    delBtn.textContent = '🗑 Delete Filtered Dues';
+  }
+
+  const pushFilBtn = $('btnBulkPush');
+  const pushableCards = filteredCards.filter(c => c.isLinked && c.hasMismatch);
+  if(pushFilBtn){
+    pushFilBtn.style.display = pushableCards.length > 0 ? 'inline-flex' : 'none';
+    pushFilBtn.textContent = `⬆ Push Filtered (${pushableCards.length} card${pushableCards.length === 1 ? '' : 's'})`;
+  }
+
+  const host = $('dueCardsHost');
+  if(!host) return;
+  if(!HubState.scriptMeta.fetched && HubState.activeTab !== 'localOnly'){
+    host.innerHTML = '<div class="empty-note">Connect to Google Apps Script and click <b>🔄 Fetch Scheduled Dues</b> to manage your cards and reminders.</div>';
+    return;
+  }
+  if(!filteredCards.length){
+    host.innerHTML = '<div class="empty-note">No cards or reminders match the current group/filter.</div>';
+    return;
+  }
+
+  const groupBy = $('fGroupBy')?.value || 'fileCard';
+  if(groupBy === 'none'){
+    host.innerHTML = `<div class="cards-wrap">${filteredCards.map(buildCardBoxHtml).join('')}</div>`;
+    return;
+  }
+
+  const fileGroups = new Map();
+  filteredCards.forEach(c => {
+    const gKey = groupBy === 'linkState'
+      ? (c.kind === 'localOnly' ? 'Local Unsynced Cards' : (c.isLinked ? 'Linked Files' : 'Unlinked Files (No Local File)'))
+      : c.fileDisplay;
+    if(!fileGroups.has(gKey)) fileGroups.set(gKey, []);
+    fileGroups.get(gKey).push(c);
+  });
+
+  let html = '';
+  fileGroups.forEach((cards, title) => {
+    const isExpanded = HubState.expandedFiles.has(title);
+    let permBtnHtml = '';
+    if(groupBy === 'fileCard'){
+      const linkedCards = cards.filter(c => c.linkCardInfo);
+      const hasLinked = linkedCards.length > 0;
+      const hasHandle = linkedCards.some(c => !!c.linkCardInfo.handle);
+      const hasPerm = hasHandle && linkedCards.filter(c => c.linkCardInfo.handle).every(c => !!c.linkCardInfo.hasWritePermission);
+      if(!hasLinked){
+        permBtnHtml = `<button type="button" class="file-perm-btn" disabled title="Unlinked — no local file" onclick="event.stopPropagation()">🔒</button>`;
+      } else if(hasPerm){
+        permBtnHtml = `<button type="button" class="file-perm-btn granted" title="Permission granted — silent save enabled" onclick="event.stopPropagation();toast('✅ Silent save enabled for this file')">🔓</button>`;
+      } else {
+        permBtnHtml = `<button type="button" class="file-perm-btn needs-perm" title="${hasHandle ? 'Grant permission for silent save' : 'Link file for silent save'}" onclick="event.stopPropagation();grantGroupFilePermission(this.closest('.file-group-head').dataset.gkey)">🔒</button>`;
+      }
+    }
+    const expandBtnHtml = `<button type="button" class="file-expand-btn" title="${isExpanded ? 'Shrink cards' : 'Expand cards'}" onclick="event.stopPropagation();toggleFileGroupExpand(this.closest('.file-group-head').dataset.gkey)">${isExpanded ? '▲' : '▼'}</button>`;
+
+    html += `
+      <div class="file-group-block">
+        <div class="file-group-head ${isExpanded ? 'expanded' : 'collapsed'}" data-gkey="${esc(title)}" onclick="toggleFileGroupExpand(this.dataset.gkey)">
+          <div class="file-group-title">
+            <span>📁</span>
+            <span class="file-group-path">${esc(title)}</span>
+          </div>
+          <div class="file-head-actions">
+            ${permBtnHtml}
+            ${expandBtnHtml}
+          </div>
+        </div>
+        ${isExpanded ? `<div class="cards-wrap">${cards.map(buildCardBoxHtml).join('')}</div>` : ''}
+      </div>`;
+  });
+  host.innerHTML = html;
+}
+
+function toggleFileGroupExpand(gKey){
+  if(!gKey) return;
+  if(HubState.expandedFiles.has(gKey)) HubState.expandedFiles.delete(gKey);
+  else HubState.expandedFiles.add(gKey);
+  renderManager();
+}
+
+function expandAllFileGroups(){
+  const groupBy = $('fGroupBy')?.value || 'fileCard';
+  if(groupBy === 'none') return;
+  getFilteredManagerCards().forEach(c => {
+    const gKey = groupBy === 'linkState'
+      ? (c.kind === 'localOnly' ? 'Local Unsynced Cards' : (c.isLinked ? 'Linked Files' : 'Unlinked Files (No Local File)'))
+      : c.fileDisplay;
+    HubState.expandedFiles.add(gKey);
+  });
+  renderManager();
+}
+
+function shrinkAllFileGroups(){
+  HubState.expandedFiles.clear();
+  renderManager();
+}
+
+async function grantGroupFilePermission(gKey){
+  if(!gKey) return;
+  const combined = buildCombinedCards();
+  const cardsInGroup = combined.scriptCards.concat(combined.localOnlyCards)
+    .filter(c => c.fileDisplay === gKey && c.linkCardInfo);
+  if(!cardsInGroup.length){
+    toast('No local file linked for this group');
+    return;
+  }
+  const sampleInfo = cardsInGroup.find(c => c.linkCardInfo.handle)?.linkCardInfo || cardsInGroup[0].linkCardInfo;
+  if(sampleInfo.handle){
+    try{
+      const r = await sampleInfo.handle.requestPermission({ mode: 'readwrite' });
+      if(r === 'granted'){
+        HubState.linkedCardsById.forEach(info => {
+          const disp = (info.folderPath ? info.folderPath + '/' : '') + info.fileName;
+          if(info.handle === sampleInfo.handle || disp === gKey){
+            info.hasWritePermission = true;
+            info.writable = true;
+          }
+        });
+        renderAll();
+        toast('✅ Permission granted — silent saves enabled');
+        return;
+      }
+      toast('Permission denied. Click again to retry.');
+      return;
+    }catch(e){
+      // Fall through to re-link file picker if handle became stale
+    }
+  }
+  if(!window.showOpenFilePicker){
+    toast('Browser does not support file linking');
+    return;
+  }
+  try{
+    const [h] = await window.showOpenFilePicker({
+      types: [{ description: 'RemindBook JSON Files', accept: { 'application/json': ['.json'] } }]
+    });
+    const f = await h.getFile();
+    const r = await h.requestPermission({ mode: 'readwrite' });
+    const granted = (r === 'granted');
+    HubState.linkedCardsById.forEach(info => {
+      const disp = (info.folderPath ? info.folderPath + '/' : '') + info.fileName;
+      if(disp === gKey || info.fileName === f.name){
+        info.handle = h;
+        info.writable = true;
+        info.hasWritePermission = granted;
+      }
+    });
+    renderAll();
+    toast(granted ? '✅ File linked & permission granted — silent saves enabled' : 'Permission denied');
+  }catch(e){
+    if(e && e.name !== 'AbortError') toast('Could not link file');
+  }
+}
+
+function buildCardBoxHtml(card){
+  const linkBadge = card.linkCardInfo
+    ? (card.isWritable ? '<span class="pill linked">📄 File Linked</span>' : '<span class="pill linked-ro">📄 Read-Only</span>')
+    : '<span class="pill unlinked">⚠ Unlinked File</span>';
+
+  const detailsHtml = (card.cardDetails && card.cardDetails.length)
+    ? `<div class="card-details-strip">${card.cardDetails.map(d =>
+        `<span class="detail-chip">${d.label ? `<b>${esc(d.label)}:</b> ` : ''}${esc(d.value)}</span>`
+      ).join('')}</div>`
+    : '';
+
+  const rs = card.rulesSample || {};
+  const bTxt = (rs.beforeDays && rs.beforeDays.length) ? rs.beforeDays.map(d => d + 'd').join(', ') : 'None';
+  const aTxt = rs.autoStopAfterDue ? 'Auto-stop' : ((rs.afterDays && rs.afterDays.length) ? rs.afterDays.map(d => d + 'd').join(', ') : 'None');
+
+  const editDisabled = (!card.canEdit || card.kind === 'localOnly') ? 'disabled' : '';
+  const delDisabled  = !card.canEdit ? 'disabled' : '';
+  const lockTitle    = !card.canEdit ? 'Locked: Link writable file or Unlock first' : '';
+
+  const cardActionsHtml = card.kind === 'localOnly'
+    ? `<button type="button" class="btn btn-warn btn-sm" onclick="pushCardToScript('${esc(card.cardId)}')">⬆ Push Card → Apps Script</button>`
+    : `
+      <button type="button" class="btn btn-sm" ${editDisabled} title="${esc(lockTitle)}" onclick="openEditCardModal('${esc(card.cardId)}')">${card.canEdit ? '✏️ Edit Card Due' : '🔒 Locked'}</button>
+      <button type="button" class="btn btn-danger btn-sm" ${delDisabled} title="${esc(lockTitle)}" onclick="openCardDeleteModal('${esc(card.cardId)}')">🗑 Delete Card</button>
+    `;
+
+  const mismatchHtml = card.hasMismatch ? `
+    <div class="mismatch-box" style="margin-top:10px">
+      <div>
+        <div>⚠ Out of sync with linked file:</div>
+        <div class="mismatch-list">${card.cardMismatches.map(m => `<span class="mismatch-chip">${esc(m)}</span>`).join('')}</div>
+      </div>
+      <button type="button" class="btn btn-warn btn-xs" onclick="pushCardToScript('${esc(card.cardId)}')">⬆ Push Card → Script</button>
+    </div>` : '';
+
+  const rowsHtml = card.filteredRows.map(r => {
+    const rec = r.rec;
+    const chMail = rec.emailEnabled ? '<span class="pill ch-on">✉ Email ON</span>' : '<span class="pill ch-off">✉ Email OFF</span>';
+    const chCal  = rec.calendarEnabled ? `<span class="pill ch-on">📅 Cal ${esc(rec.calendarTime || '09:00')}</span>` : '<span class="pill ch-off">📅 Cal OFF</span>';
+    const rowMis = r.mismatches.length ? `<span class="pill mismatch">⚠ ${esc(r.mismatches.join(', '))}</span>` : '';
+
+    return `
+      <div class="rem-row ${r.mismatches.length ? 'is-mismatch' : ''}">
+        <div class="rem-row-main">
+          <div class="rem-row-title">
+            <span>${esc(rec.title)}</span>
+            <span class="pill ${r.statusBadge.cls}">${esc(r.statusBadge.text)}</span>
+            ${rowMis}
+          </div>
+          ${rec.description ? `<div class="rem-row-desc">${esc(rec.description)}</div>` : ''}
+          <div class="rem-row-meta">
+            <span>Date: <b>${esc(fmtDateShort(r.rec.dueDate))}</b></span>
+            ${chMail}${chCal}
+            <span>Last sent: <b>${rec.lastSentDate ? esc(fmtDateShort(rec.lastSentDate)) : 'Never'}</b></span>
+          </div>
+        </div>
+        ${card.kind === 'script' ? `
+          <button type="button" class="btn btn-danger btn-xs" ${delDisabled} title="${esc(lockTitle)}" onclick="openRowDeleteModal('${esc(rec.reminderKey)}')">🗑</button>
+        ` : ''}
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="card-box ${card.hasMismatch ? 'is-mismatch' : ''} ${!card.canEdit ? 'is-locked-item' : ''}" id="card-${esc(card.cardId)}">
+      <div class="card-box-head">
+        <div style="min-width:200px;flex:1">
+          <div class="card-box-title">
+            <span>🪪 ${esc(card.cardName)}</span>
+            ${linkBadge}
+            <span class="pill">${card.filteredRows.length} reminder(s)</span>
+          </div>
+          ${card.cardNote ? `<div class="card-box-note">${esc(card.cardNote)}</div>` : ''}
+          ${detailsHtml}
+        </div>
+        <div class="btn-row">${cardActionsHtml}</div>
+      </div>
+
+      <div class="card-rules-bar">
+        <span>⏰ Cal Time: <b>${esc(rs.calendarTime || '09:00')}</b></span>
+        <span>Before: <b>${esc(bTxt)}</b> · On Day: <b>${rs.onDueDate !== false ? 'Yes' : 'No'}</b> · After: <b>${esc(aTxt)}</b></span>
+      </div>
+
+      ${mismatchHtml}
+      <div class="rem-rows-list">${rowsHtml}</div>
+    </div>`;
+}
+
+function scrollToCard(cardId){
+  const body = $('body-manager');
+  if(body && body.hasAttribute('hidden')) togglePanel('manager');
+  if(HubState.activeTab !== 'all') setActiveTab('all');
+  if($('fSearch') && $('fSearch').value) $('fSearch').value = '';
+  const combined = buildCombinedCards();
+  const target = combined.scriptCards.concat(combined.localOnlyCards).find(c => c.cardId === cardId);
+  if(target){
+    const groupBy = $('fGroupBy')?.value || 'fileCard';
+    const gKey = groupBy === 'linkState'
+      ? (target.kind === 'localOnly' ? 'Local Unsynced Cards' : (target.isLinked ? 'Linked Files' : 'Unlinked Files (No Local File)'))
+      : target.fileDisplay;
+    HubState.expandedFiles.add(gKey);
+  }
+  renderManager(combined);
+  setTimeout(() => {
+    const el = $('card-' + cardId);
+    if(!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.style.boxShadow = '0 0 0 3px var(--accent)';
+    setTimeout(() => { el.style.boxShadow = ''; }, 1300);
+  }, 60);
+}
+
+/* =================================================================
+   LOCK / UNLOCK (CONFIRM)
+   ================================================================= */
+function onLockButtonClick(){
+  if(HubState.unlocked){
+    HubState.unlocked = false;
+    renderAll();
+    toast('Locked — only linked writable files can be edited');
+    return;
+  }
+  const inp = $('unlockConfirmInput');
+  if(inp){ inp.value = ''; inp.classList.remove('shake'); }
+  $('unlockModal').classList.add('show');
+  setTimeout(() => inp && inp.focus(), 60);
+}
+function closeUnlockModal(){ $('unlockModal').classList.remove('show'); }
+function confirmUnlock(){
+  const inp = $('unlockConfirmInput');
+  if((inp ? inp.value : '').trim() !== 'CONFIRM'){
+    toast('Type CONFIRM in capital letters to unlock');
+    if(inp){ inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); inp.focus(); }
+    return;
+  }
+  HubState.unlocked = true;
+  closeUnlockModal();
+  renderAll();
+  toast('Unlocked — unlinked cards & reminders can now be edited & deleted');
+}
+
+/* =================================================================
+   EDIT CARD-WISE DUE SETTINGS MODAL (DUE FIELDS + ROW DATES ONLY)
+   ================================================================= */
+function renderEditDayChips(){
+  const bSel = new Set(parseDaysStr($('editBeforeInput')?.value || ''));
+  const aSel = new Set(parseDaysStr($('editAfterInput')?.value || ''));
+  if($('editBeforeChips')){
+    $('editBeforeChips').innerHTML = QUICK_DAYS.map(d =>
+      `<button type="button" class="day-chip${bSel.has(d) ? ' active' : ''}" onclick="toggleEditQuickDay('editBeforeInput',${d})">${d}d</button>`
+    ).join('');
+  }
+  if($('editAfterChips')){
+    $('editAfterChips').innerHTML = QUICK_DAYS.map(d =>
+      `<button type="button" class="day-chip${aSel.has(d) ? ' active' : ''}" onclick="toggleEditQuickDay('editAfterInput',${d})">${d}d</button>`
+    ).join('');
+  }
+}
+function toggleEditQuickDay(inputId, day){
+  const inp = $(inputId); if(!inp) return;
+  const arr = parseDaysStr(inp.value);
+  const idx = arr.indexOf(day);
+  if(idx !== -1) arr.splice(idx, 1); else arr.push(day);
+  inp.value = arr.sort((a,b) => b - a).join(', ');
+  renderEditDayChips();
+}
+function toggleEditAfterWrap(){
+  if($('editAfterWrap')) $('editAfterWrap').classList.toggle('due-sub-disabled', !!$('editAutoStopCheck')?.checked);
+}
+
+function openEditCardModal(cardId){
+  const combined = buildCombinedCards();
+  const card = combined.scriptCards.find(c => c.cardId === cardId);
+  if(!card) return;
+  if(!card.canEdit){ toast('Locked: Link this file or press Unlock first'); return; }
+
+  $('editCardId').value = cardId;
+  const detTxt = (card.cardDetails || []).map(d => d.label ? `${d.label}: ${d.value}` : d.value).join(' · ');
+  $('editReadonlyBanner').innerHTML = `
+    <div class="rb-title">🪪 ${esc(card.cardName)}</div>
+    <div class="rb-sub">${card.cardNote ? esc(card.cardNote) + ' · ' : ''}Read-only card info${detTxt ? ' · ' + esc(detTxt) : ''}</div>
+  `;
+
+  const rs = card.rulesSample || {};
+  $('editCalTime').value = rs.calendarTime || '09:00';
+  $('editConnEmailLabel').textContent = GoogleCfg.email || rs.email || '—';
+  $('editEmailEnabled').checked = card.rows.some(r => r.rec.emailEnabled);
+  $('editCalEnabled').checked   = card.rows.some(r => r.rec.calendarEnabled);
+  $('editBeforeInput').value    = (rs.beforeDays || []).join(', ');
+  $('editAfterInput').value     = (rs.afterDays || []).join(', ');
+  $('editOnDayCheck').checked   = rs.onDueDate !== false;
+  $('editAutoStopCheck').checked = !!rs.autoStopAfterDue;
+  $('editResetSentCheck').checked = false;
+
+  $('editCardRowsList').innerHTML = card.rows.map(r => `
+    <div class="edit-rem-row" data-rkey="${esc(r.reminderKey)}" data-remid="${esc(r.remId)}">
+      <div>
+        <div class="edit-rem-title">${esc(r.rec.title)}</div>
+        ${r.rec.description ? `<div class="edit-rem-desc">${esc(r.rec.description)}</div>` : ''}
+      </div>
+      <input type="date" class="edit-row-date" value="${escapeDateVal(r.rec.dueDate)}">
+    </div>`).join('');
+
+  if($('editTargetFileNote')){
+    if(card.linkCardInfo && card.linkCardInfo.handle){
+      $('editTargetFileNote').textContent = `✅ Linked file will also be updated on disk: ${card.fileDisplay}`;
+    } else if(card.linkCardInfo){
+      $('editTargetFileNote').textContent = `⚠ Linked copy (${card.linkCardInfo.fileName}) is read-only — Apps Script will update, file cannot be overwritten.`;
+    } else {
+      $('editTargetFileNote').textContent = '🔓 Unlinked card — changes will update Google Apps Script & Calendar only.';
+    }
+  }
+
+  renderEditDayChips();
+  toggleEditAfterWrap();
+  $('editCardModal').classList.add('show');
+}
+function escapeDateVal(d){ return /^\d{4}-\d{2}-\d{2}$/.test(String(d || '')) ? d : ''; }
+function closeEditCardModal(){ $('editCardModal').classList.remove('show'); }
+
+async function saveCardDueEdit(){
+  const cardId = $('editCardId').value;
+  const linkCardInfo = HubState.linkedCardsById.get(cardId) || null;
+  const calTime = $('editCalTime').value || '09:00';
+  const emailEnabled = !!$('editEmailEnabled').checked;
+  const calEnabled = !!$('editCalEnabled').checked;
+  const beforeDays = parseDaysStr($('editBeforeInput').value);
+  const afterDays  = parseDaysStr($('editAfterInput').value);
+  const onDueDate  = !!$('editOnDayCheck').checked;
+  const autoStopAfterDue = !!$('editAutoStopCheck').checked;
+  const resetLastSent = !!$('editResetSentCheck').checked;
+
+  const rowEls = Array.from(document.querySelectorAll('#editCardRowsList .edit-rem-row'));
+  const items = rowEls.map(el => {
+    const dueDate = el.querySelector('.edit-row-date')?.value || '';
+    return {
+      reminderKey: el.dataset.rkey,
+      remId: el.dataset.remid,
+      dueDate,
+      calendarTime: calTime,
+      email: GoogleCfg.email,
+      emailEnabled: emailEnabled && !!dueDate,
+      calendarEnabled: calEnabled && !!dueDate,
+      beforeDays,
+      onDueDate,
+      afterDays,
+      autoStopAfterDue,
+      resetLastSent
+    };
+  });
+
+  if(!items.length){ closeEditCardModal(); return; }
+
+  const btn = $('btnSaveCardEdit');
+  if(btn) btn.disabled = true;
+  setBusy(true, `Saving ${items.length} reminder(s) for card…`);
+  try{
+    const res = await postGoogleScript({ action: 'saveReminderRecords', items });
+    if(!res) return;
+
+    const results = Array.isArray(res.results) ? res.results : [];
+    results.forEach(item => {
+      if(item.deleted || !item.record){
+        HubState.scriptRecords = HubState.scriptRecords.filter(r => r.reminderKey !== item.reminderKey);
+      } else {
+        const idx = HubState.scriptRecords.findIndex(r => r.reminderKey === item.reminderKey);
+        if(idx >= 0) HubState.scriptRecords[idx] = item.record;
+        else HubState.scriptRecords.push(item.record);
+      }
+    });
+
+    let fileMsg = '';
+    if(linkCardInfo && linkCardInfo.card){
+      const card = linkCardInfo.card;
+      card.dueRules = normalizeDueRules({ beforeDays, onDueDate, autoStopAfterDue, afterDays, calendarTime: calTime });
+      const mode = (emailEnabled && calEnabled) ? 'both' : (emailEnabled ? 'email' : (calEnabled ? 'calendar' : 'both'));
+      card.tracking = { enabled: !!(emailEnabled || calEnabled), mode };
+
+      items.forEach((sent, idx) => {
+        const rem = (card.reminders || []).find(r => r.id === sent.remId);
+        if(!rem) return;
+        rem.dueDate = sent.dueDate;
+        const rRes = results.find(x => x.reminderKey === sent.reminderKey);
+        const rec = rRes?.record;
+        if(!rem.sync) rem.sync = defaultRowSync();
+        rem.sync.emailSynced = !!(rec && rec.emailEnabled);
+        rem.sync.calendarSynced = !!(rec && rec.calendarEnabled);
+        refreshRowSyncHashes(card, rem);
+      });
+
+      if(linkCardInfo.handle){
+        const wr = await writeUpdatedRemindFile(linkCardInfo);
+        fileMsg = wr.ok ? ' & local file updated ✓' : ' (file write denied)';
+      }
+    }
+
+    closeEditCardModal();
+    renderAll();
+    toast(`Card due settings saved (${items.length} row${items.length === 1 ? '' : 's'})` + fileMsg);
+  }catch(err){
+    toast('Save failed: ' + (err.message || 'error'));
+  }finally{
+    if(btn) btn.disabled = false;
+    setBusy(false);
+  }
+}
+
+/* =================================================================
+   DELETE ROW / CARD / BULK FILTERED
+   ================================================================= */
+function selectDeleteScope(scope){
+  PendingDelete.scope = scope;
+  document.querySelectorAll('#delScopeList .scope-opt').forEach(el => {
+    const active = el.dataset.scope === scope;
+    el.classList.toggle('selected', active);
+    const radio = el.querySelector('input[type="radio"]');
+    if(radio) radio.checked = active;
+  });
+}
+
+function openRowDeleteModal(reminderKey){
+  const rec = HubState.scriptRecords.find(r => r.reminderKey === reminderKey);
+  if(!rec) return;
+  const linkCardInfo = HubState.linkedCardsById.get(rec.cardId) || null;
+  if(!canModifyCard(linkCardInfo)){ toast('Locked: Link this file or press Unlock first'); return; }
+
+  PendingDelete.mode = 'row';
+  PendingDelete.keys = [reminderKey];
+  $('delModalTitle').textContent = `🗑️ Delete Reminder — ${rec.title}`;
+  $('delWarnTitle').textContent = `Remove "${rec.title}" (${rec.cardName})`;
+  $('delWarnText').innerHTML = linkCardInfo && linkCardInfo.handle
+    ? `Choose what to delete from Apps Script, Calendar, and linked file <b>${esc(linkCardInfo.fileName)}</b>.`
+    : 'Choose what to delete from Google Apps Script &amp; Google Calendar.';
+  $('delConfirmInput').value = '';
+  selectDeleteScope('both');
+  $('deleteModal').classList.add('show');
+  setTimeout(() => $('delConfirmInput').focus(), 60);
+}
+
+function openCardDeleteModal(cardId){
+  const combined = buildCombinedCards();
+  const card = combined.scriptCards.find(c => c.cardId === cardId);
+  if(!card) return;
+  if(!card.canEdit){ toast('Locked: Link this file or press Unlock first'); return; }
+
+  PendingDelete.mode = 'card';
+  PendingDelete.keys = card.rows.map(r => r.reminderKey);
+  $('delModalTitle').textContent = `🗑️ Delete Card Dues — ${card.cardName}`;
+  $('delWarnTitle').textContent = `Remove all ${PendingDelete.keys.length} reminder(s) on "${card.cardName}"`;
+  $('delWarnText').innerHTML = card.linkCardInfo && card.linkCardInfo.handle
+    ? `Choose what to delete across this card in Apps Script, Calendar, and linked file <b>${esc(card.linkCardInfo.fileName)}</b>.`
+    : `Choose what to delete across all ${PendingDelete.keys.length} reminder(s) on this card.`;
+  $('delConfirmInput').value = '';
+  selectDeleteScope('both');
+  $('deleteModal').classList.add('show');
+  setTimeout(() => $('delConfirmInput').focus(), 60);
+}
+
+function openBulkDeleteModal(){
+  const filteredCards = getFilteredManagerCards().filter(c => c.kind === 'script');
+  const blocked = filteredCards.filter(c => !c.canEdit);
+  if(blocked.length){
+    toast(`Locked: ${blocked.length} filtered card(s) are unlinked/read-only. Filter to Linked or Unlock first.`);
+    return;
+  }
+  const keys = [];
+  filteredCards.forEach(c => c.filteredRows.forEach(r => keys.push(r.reminderKey)));
+  if(!keys.length){ toast('No scheduled reminders in current filter'); return; }
+
+  PendingDelete.mode = 'bulk';
+  PendingDelete.keys = keys;
+  $('delModalTitle').textContent = `🗑️ Bulk Remove ${keys.length} Reminder(s)`;
+  $('delWarnTitle').textContent = `Remove ${keys.length} filtered reminder(s) across ${filteredCards.length} card(s)`;
+  $('delWarnText').innerHTML = `This will remove the selected scope across <b>${keys.length}</b> filtered reminder(s) in Google Apps Script, Google Calendar, and linked local files.`;
+  $('delConfirmInput').value = '';
+  selectDeleteScope('both');
+  $('deleteModal').classList.add('show');
+  setTimeout(() => $('delConfirmInput').focus(), 60);
+}
+
+function closeDeleteModal(){ $('deleteModal').classList.remove('show'); }
+
+async function confirmDeleteReminders(){
+  const inp = $('delConfirmInput');
+  if((inp ? inp.value : '').trim() !== 'DELETE'){
+    toast('Type DELETE in capital letters to confirm');
+    if(inp){ inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); inp.focus(); }
+    return;
+  }
+
+  const keys = PendingDelete.keys.slice();
+  const scope = PendingDelete.scope;
+  const btn = $('btnConfirmDeleteDue');
+  if(btn) btn.disabled = true;
+  setBusy(true, `Deleting ${keys.length} reminder(s) (${scope})…`);
+
+  try{
+    const res = await postGoogleScript({ action: 'deleteReminderRecords', reminderKeys: keys, scope });
+    if(!res) return;
+
+    const touchedLinkedCards = new Map();
+    const results = Array.isArray(res.results) ? res.results : [];
+    results.forEach(item => {
+      const oldRec = HubState.scriptRecords.find(r => r.reminderKey === item.reminderKey);
+      if(item.deleted || !item.record){
+        HubState.scriptRecords = HubState.scriptRecords.filter(r => r.reminderKey !== item.reminderKey);
+      } else {
+        const idx = HubState.scriptRecords.findIndex(r => r.reminderKey === item.reminderKey);
+        if(idx >= 0) HubState.scriptRecords[idx] = item.record;
+      }
+
+      const parts = String(item.reminderKey || '').split('__');
+      const cardId = parts.length > 1 ? parts[0] : (oldRec?.cardId || '');
+      const remId = parts.length > 1 ? parts.slice(1).join('__') : (oldRec?.remId || '');
+      const linkCardInfo = HubState.linkedCardsById.get(cardId);
+      if(linkCardInfo && linkCardInfo.card){
+        const card = linkCardInfo.card;
+        const rem = (card.reminders || []).find(r => r.id === remId);
+        if(rem){
+          if(!rem.sync) rem.sync = defaultRowSync();
+          if(scope === 'both' || item.deleted){
+            rem.dueDate = '';
+            rem.sync = defaultRowSync();
+          } else if(scope === 'email'){
+            rem.sync.emailSynced = false;
+            rem.sync.emailSyncedHash = '';
+          } else if(scope === 'calendar'){
+            rem.sync.calendarSynced = false;
+            rem.sync.calendarSyncedHash = '';
+          }
+          recomputeCardTrackingFromRows(card);
+          refreshRowSyncHashes(card, rem);
+          touchedLinkedCards.set(cardId, linkCardInfo);
+        }
+      }
+    });
+
+    // Write each affected local .json file once
+    const writtenHandles = new Set();
+    let filesUpdated = 0;
+    for(const linkCardInfo of touchedLinkedCards.values()){
+      if(linkCardInfo.handle && !writtenHandles.has(linkCardInfo.handle)){
+        writtenHandles.add(linkCardInfo.handle);
+        const wr = await writeUpdatedRemindFile(linkCardInfo);
+        if(wr.ok) filesUpdated++;
+      }
+    }
+
+    closeDeleteModal();
+    renderAll();
+    toast(`Deleted (${scope}) for ${keys.length} reminder(s)` + (filesUpdated ? ` & updated ${filesUpdated} file(s) ✓` : ' ✓'));
+  }catch(err){
+    toast('Delete failed: ' + (err.message || 'error'));
+  }finally{
+    if(btn) btn.disabled = false;
+    setBusy(false);
+  }
+}
+
+/* =================================================================
+   PUSH SYNC (LINKED FILE CARD -> GOOGLE APPS SCRIPT)
+   ================================================================= */
+async function pushCardToScript(cardId, silent){
+  const linkCardInfo = HubState.linkedCardsById.get(cardId);
+  if(!linkCardInfo || !linkCardInfo.card){ toast('Linked card not found'); return false; }
+
+  const card = linkCardInfo.card;
+  const rules = normalizeDueRules(card.dueRules);
+  const track = card.tracking || defaultTracking();
+  const emailOn = !!(track.enabled && (track.mode === 'email' || track.mode === 'both'));
+  const calOn   = !!(track.enabled && (track.mode === 'calendar' || track.mode === 'both'));
+  const details = cleanCustomFieldsForSync(card.customFields);
+  // Include all local reminders + any extra orphaned script rows on this card so Apps Script matches file 1:1
+  const itemsMap = new Map();
+  (card.reminders || []).forEach(rem => {
+    const rKey = `${cardId}__${rem.id}`;
+    itemsMap.set(rKey, {
+      reminderKey: rKey,
+      fileKey: linkCardInfo.fileName,
+      fileName: linkCardInfo.fileName,
+      cardName: card.name || 'Untitled Card',
+      cardNote: card.note || '',
+      cardDetails: details,
+      title: (rem.title || '').trim() || 'Untitled Reminder',
+      description: (rem.description || '').trim(),
+      dueDate: rem.dueDate || '',
+      calendarTime: rules.calendarTime,
+      email: GoogleCfg.email,
+      emailEnabled: emailOn && !!rem.dueDate,
+      calendarEnabled: calOn && !!rem.dueDate,
+      beforeDays: rules.beforeDays,
+      onDueDate: rules.onDueDate,
+      afterDays: rules.afterDays,
+      autoStopAfterDue: rules.autoStopAfterDue
+    });
+  });
+
+  HubState.scriptRecords.filter(r => r.cardId === cardId).forEach(sRec => {
+    if(!itemsMap.has(sRec.reminderKey)){
+      itemsMap.set(sRec.reminderKey, {
+        reminderKey: sRec.reminderKey,
+        dueDate: '',
+        emailEnabled: false,
+        calendarEnabled: false
+      });
+    }
+  });
+
+  const items = Array.from(itemsMap.values());
+  if(!items.length){ toast('No reminders on card to push'); return false; }
+
+  if(!silent) setBusy(true, `Pushing "${card.name}" (${items.length} rows) to Apps Script…`);
+  try{
+    const res = await postGoogleScript({ action: 'saveReminderRecords', items });
+    if(!res) return false;
+
+    const results = Array.isArray(res.results) ? res.results : [];
+    results.forEach(item => {
+      if(item.deleted || !item.record){
+        HubState.scriptRecords = HubState.scriptRecords.filter(r => r.reminderKey !== item.reminderKey);
+      } else {
+        const idx = HubState.scriptRecords.findIndex(r => r.reminderKey === item.reminderKey);
+        if(idx >= 0) HubState.scriptRecords[idx] = item.record;
+        else HubState.scriptRecords.push(item.record);
+      }
+    });
+
+    (card.reminders || []).forEach(rem => {
+      const rKey = `${cardId}__${rem.id}`;
+      const rRes = results.find(x => x.reminderKey === rKey);
+      const rec = rRes?.record;
+      if(!rem.sync) rem.sync = defaultRowSync();
+      rem.sync.emailSynced = !!(rec && rec.emailEnabled);
+      rem.sync.calendarSynced = !!(rec && rec.calendarEnabled);
+      refreshRowSyncHashes(card, rem);
+    });
+    if(linkCardInfo.handle) await writeUpdatedRemindFile(linkCardInfo);
+
+    if(!silent){ renderAll(); toast(`Pushed "${card.name}" to Apps Script ✓`); }
+    return true;
+  }catch(err){
+    if(!silent) toast('Push failed: ' + (err.message || 'error'));
+    return false;
+  }finally{
+    if(!silent) setBusy(false);
+  }
+}
+
+async function pushCardIdsList(cardIds){
+  if(!cardIds.length) return;
+  setBusy(true, `Pushing ${cardIds.length} card(s) to Apps Script…`);
+  let okCnt = 0, failCnt = 0;
+  try{
+    for(let i = 0; i < cardIds.length; i++){
+      setBusy(true, `Pushing card ${i + 1}/${cardIds.length} to Google Apps Script…`);
+      const ok = await pushCardToScript(cardIds[i], true);
+      if(ok) okCnt++; else failCnt++;
+    }
+    renderAll();
+    toast(`Push complete: ${okCnt} card(s) synced` + (failCnt ? `, ${failCnt} failed` : ' ✓'));
+  }finally{
+    setBusy(false);
+  }
+}
+
+function pushAllMismatchedToScript(){
+  const c = buildCombinedCards();
+  const ids = c.scriptCards.filter(x => x.isLinked && x.hasMismatch).map(x => x.cardId)
+    .concat(c.localOnlyCards.map(x => x.cardId));
+  pushCardIdsList(ids);
+}
+
+function pushFilteredMismatched(){
+  const ids = getFilteredManagerCards().filter(x => x.isLinked && x.hasMismatch).map(x => x.cardId);
+  pushCardIdsList(ids);
+}
+
+/* =================================================================
+   LOCAL-FILES CONNECTION MIGRATION & RESYNC (NOT FETCHED CONNECTION)
+   ================================================================= */
+async function postGoogleScriptDirect(url, secret, payload){
+  const u = String(url || '').trim();
+  const s = String(secret || '').trim();
+  if(!u || !s) throw new Error('Web App URL and Secret Key are required');
+
+  const body = JSON.stringify(Object.assign({}, payload, { secret: s, webAppUrl: u }));
+  const res = await fetch(u, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body
+  });
+  const text = await res.text();
+  let json;
+  try{ json = JSON.parse(text); }catch(e){ throw new Error('Invalid response from Google Apps Script'); }
+  if(!json || !json.ok) throw new Error(json?.error || 'Google Apps Script returned an error');
+  return json;
+}
+
+function openBulkMigrateModal(){
+  const connSample = HubState.linkedConnFiles[0]?.data || null;
+  if($('migNewEmail'))  $('migNewEmail').value  = GoogleCfg.email  || connSample?.email  || '';
+  if($('migNewSecret')) $('migNewSecret').value = GoogleCfg.secret || connSample?.secret || '';
+  if($('migNewUrl'))    $('migNewUrl').value    = GoogleCfg.url    || connSample?.url    || '';
+  if($('migNewSecret')) $('migNewSecret').type  = 'password';
+  if($('migShowSecretCheck')) $('migShowSecretCheck').checked = false;
+  if($('migConfirmInput')){
+    $('migConfirmInput').value = '';
+    $('migConfirmInput').classList.remove('shake');
+  }
+  if($('migTestStatus')) $('migTestStatus').textContent = 'Not tested yet';
+  if($('migOptResetSent')) $('migOptResetSent').checked = false;
+  if($('migOptExportConn')) $('migOptExportConn').checked = false;
+
+  refreshBulkMigratePreview();
+  $('bulkMigrateModal').classList.add('show');
+}
+
+function closeBulkMigrateModal(){
+  $('bulkMigrateModal').classList.remove('show');
+}
+
+function importConnIntoMigrateModal(){
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = '.json';
+  inp.onchange = e => {
+    const f = e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      try{
+        const d = JSON.parse(String(ev.target.result || '').replace(/^\uFEFF/, '').trim());
+        if(!d || typeof d !== 'object' || (!('url' in d) && !('email' in d) && !('secret' in d))){
+          toast('Invalid connection JSON file');
+          return;
+        }
+        if($('migNewEmail'))  $('migNewEmail').value  = String(d.email || '').trim();
+        if($('migNewSecret')) $('migNewSecret').value = String(d.secret || '').trim();
+        if($('migNewUrl'))    $('migNewUrl').value    = String(d.url || '').trim();
+        if($('migTestStatus')) $('migTestStatus').textContent = 'Loaded from file — click Test';
+        refreshBulkMigratePreview();
+        toast('Loaded connection values into form ✓');
+      }catch(err){ toast('Invalid JSON file'); }
+    };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+
+async function testNewMigrateConnection(){
+  const newEmail  = ($('migNewEmail')?.value || '').trim();
+  const newSecret = ($('migNewSecret')?.value || '').trim();
+  const newUrl    = ($('migNewUrl')?.value || '').trim();
+  const st = $('migTestStatus');
+  if(!newEmail || !newSecret || !newUrl){
+    if(st) st.textContent = '❌ Fill Email, Secret & URL first';
+    toast('Fill Email, Secret Key & Web App URL first');
+    return false;
+  }
+  if(st) st.textContent = 'Testing…';
+  setBusy(true, 'Testing new Google Apps Script connection…');
+  try{
+    const res = await postGoogleScriptDirect(newUrl, newSecret, { action: 'test', email: newEmail });
+    if(st) st.textContent = '✅ ' + (res.message || 'Verified!');
+    toast('New connection verified ✓');
+    return true;
+  }catch(err){
+    if(st) st.textContent = '❌ ' + (err.message || 'Failed');
+    toast('New connection failed: ' + (err.message || 'error'));
+    return false;
+  }finally{
+    setBusy(false);
+  }
+}
+
+function buildLocalFilesMigrationPlan(newEmail, resetLastSent){
+  const items = [];
+  const fileStatsMap = new Map();
+  let trackedCardCount = 0;
+  let untrackedCardCount = 0;
+
+  // Strictly read from uploaded/linked local RemindBook files — NOT from HubState.scriptRecords
+  HubState.linkedCardsById.forEach((linkInfo, cardId) => {
+    const fileKey = linkInfo.handle || ((linkInfo.folderPath ? linkInfo.folderPath + '/' : '') + linkInfo.fileName);
+    if(!fileStatsMap.has(fileKey)){
+      fileStatsMap.set(fileKey, {
+        type: 'data',
+        display: (linkInfo.folderPath ? linkInfo.folderPath + '/' : '') + linkInfo.fileName,
+        totalCards: 0,
+        trackedCards: 0,
+        dueRows: 0,
+        writable: !!linkInfo.handle,
+        hasWritePermission: !!linkInfo.hasWritePermission
+      });
+    }
+    const fStat = fileStatsMap.get(fileKey);
+    fStat.totalCards++;
+
+    const card = linkInfo.card;
+    if(!card || !card.tracking?.enabled){
+      untrackedCardCount++;
+      return;
+    }
+
+    const rules = normalizeDueRules(card.dueRules);
+    const mode = card.tracking.mode || 'both';
+    const emailOn = (mode === 'email' || mode === 'both');
+    const calOn   = (mode === 'calendar' || mode === 'both');
+    const datedRows = (card.reminders || []).filter(r => !!r.dueDate);
+
+    if(!datedRows.length){
+      untrackedCardCount++;
+      return;
+    }
+
+    trackedCardCount++;
+    fStat.trackedCards++;
+    fStat.dueRows += datedRows.length;
+
+    datedRows.forEach(rem => {
+      items.push({
+        reminderKey: `${cardId}__${rem.id}`,
+        cardId,
+        remId: rem.id,
+        fileKey: linkInfo.fileName,
+        fileName: linkInfo.fileName,
+        cardName: card.name || 'Untitled Card',
+        cardNote: card.note || '',
+        cardDetails: cleanCustomFieldsForSync(card.customFields),
+        title: (rem.title || '').trim() || 'Untitled Reminder',
+        description: (rem.description || '').trim(),
+        dueDate: rem.dueDate,
+        calendarTime: rules.calendarTime,
+        email: newEmail,
+        emailEnabled: emailOn,
+        calendarEnabled: calOn,
+        beforeDays: rules.beforeDays,
+        onDueDate: rules.onDueDate,
+        afterDays: rules.afterDays,
+        autoStopAfterDue: rules.autoStopAfterDue,
+        resetLastSent: !!resetLastSent
+      });
+    });
+  });
+
+  let writableDataFiles = 0, needsPermDataFiles = 0, readOnlyDataFiles = 0;
+  fileStatsMap.forEach(st => {
+    if(st.writable){
+      writableDataFiles++;
+      if(!st.hasWritePermission) needsPermDataFiles++;
+    } else {
+      readOnlyDataFiles++;
+    }
+  });
+
+  const connFiles = HubState.linkedConnFiles.slice();
+  const writableConnFiles = connFiles.filter(c => c.writable).length;
+  const needsPermConnFiles = connFiles.filter(c => c.writable && !c.hasWritePermission).length;
+
+  return {
+    items,
+    fileList: Array.from(fileStatsMap.values()),
+    connFiles,
+    dataFilesCount: fileStatsMap.size,
+    trackedCardCount,
+    untrackedCardCount,
+    writableDataFiles,
+    needsPermDataFiles,
+    readOnlyDataFiles,
+    writableConnFiles,
+    needsPermConnFiles
+  };
+}
+
+function refreshBulkMigratePreview(){
+  const oldEmail  = (GoogleCfg.email || '').trim();
+  const oldSecret = (GoogleCfg.secret || '').trim();
+  const oldUrl    = (GoogleCfg.url || '').trim();
+
+  const newEmail  = ($('migNewEmail')?.value || '').trim();
+  const newSecret = ($('migNewSecret')?.value || '').trim();
+  const newUrl    = ($('migNewUrl')?.value || '').trim();
+  const resetSent = !!$('migOptResetSent')?.checked;
+
+  const plan = buildLocalFilesMigrationPlan(newEmail || oldEmail, resetSent);
+  const totalUploaded = plan.dataFilesCount + plan.connFiles.length;
+
+  if($('migFilesCountPill')){
+    $('migFilesCountPill').className = 'pill ' + (totalUploaded ? 'linked' : '');
+    $('migFilesCountPill').textContent = `${totalUploaded} file${totalUploaded === 1 ? '' : 's'}`;
+  }
+  if($('migClearFilesBtn')){
+    $('migClearFilesBtn').style.display = totalUploaded ? 'inline-flex' : 'none';
+  }
+  const grantBtn = $('migGrantAllBtn');
+  if(grantBtn){
+    const totalWritable = plan.writableDataFiles + plan.writableConnFiles;
+    const totalNeedsPerm = plan.needsPermDataFiles + plan.needsPermConnFiles;
+    if(!totalWritable){
+      grantBtn.style.display = 'none';
+    } else if(totalNeedsPerm > 0){
+      grantBtn.style.display = 'inline-flex';
+      grantBtn.className = 'btn btn-warn btn-sm';
+      grantBtn.disabled = false;
+      grantBtn.textContent = `🔓 Grant Permission (${totalNeedsPerm})`;
+      grantBtn.title = 'Grant write permission so all uploaded files save silently';
+    } else {
+      grantBtn.style.display = 'inline-flex';
+      grantBtn.className = 'btn btn-success btn-sm';
+      grantBtn.disabled = true;
+      grantBtn.textContent = '✅ All Writable';
+      grantBtn.title = 'All uploaded files already have write permission';
+    }
+  }
+  if($('migOptUpdateConnFilesWrap')){
+    $('migOptUpdateConnFilesWrap').style.display = plan.connFiles.length ? 'inline-flex' : 'none';
+  }
+
+  const listEl = $('migLocalFilesList');
+  if(listEl){
+    if(!totalUploaded){
+      listEl.innerHTML = '<div class="hint-text" style="padding:6px;text-align:center">No local files uploaded yet. Use <b>📁 Upload Folder</b> or <b>📄 Upload Local Files</b> above.</div>';
+    } else {
+      const dataRowsHtml = plan.fileList.map(f => {
+        const permPill = f.writable
+          ? (f.hasWritePermission ? '<span class="pill linked">Writable</span>' : '<span class="pill unlinked">Will Ask Write</span>')
+          : '<span class="pill mismatch">Read-Only</span>';
+        return `
+          <div class="mig-file-row">
+            <span class="mig-file-name">📄 ${esc(f.display)}</span>
+            <span class="pill up">${f.trackedCards}/${f.totalCards} cards · ${f.dueRows} dues</span>
+            ${permPill}
+          </div>`;
+      }).join('');
+
+      const connRowsHtml = plan.connFiles.map(c => {
+        const disp = (c.folderPath ? c.folderPath + '/' : '') + c.fileName;
+        const permPill = c.writable
+          ? (c.hasWritePermission ? '<span class="pill linked">Writable</span>' : '<span class="pill unlinked">Will Ask Write</span>')
+          : '<span class="pill mismatch">Read-Only</span>';
+        return `
+          <div class="mig-file-row">
+            <span class="mig-file-name">🔗 ${esc(disp)}</span>
+            <span class="pill today">Connection JSON</span>
+            ${permPill}
+          </div>`;
+      }).join('');
+
+      listEl.innerHTML = dataRowsHtml + connRowsHtml;
+    }
+  }
+
+  const changes = [];
+  if(newEmail !== oldEmail)   changes.push(`<span class="pill today">Email: ${esc(oldEmail || '—')} → ${esc(newEmail || '—')}</span>`);
+  if(newSecret !== oldSecret) changes.push('<span class="pill today">Secret PIN: Updated</span>');
+  if(newUrl !== oldUrl)       changes.push('<span class="pill today">Web App URL: Changed</span>');
+  if(!changes.length)         changes.push('<span class="pill up">Resync Local Files to Current Connection</span>');
+
+  const updateData = !!$('migOptUpdateFiles')?.checked;
+  const updateConn = !!$('migOptUpdateConnFiles')?.checked && plan.connFiles.length > 0;
+
+  if($('migSummaryBox')){
+    if(!totalUploaded){
+      $('migSummaryBox').innerHTML = '<div>⚠ Upload at least one local RemindBook <code>.json</code> or Connection <code>.json</code> file above to proceed.</div>';
+    } else {
+      $('migSummaryBox').innerHTML = `
+        <div><b>Source:</b> Local files only (fetched Apps Script connection is ignored).</div>
+        <div>Will push/resync <b>${plan.items.length}</b> scheduled reminder(s) across <b>${plan.trackedCardCount}</b> tracked card(s) (${plan.untrackedCardCount} untracked skipped).</div>
+        <div>${updateData ? `RemindBook files to update on disk: <b>${plan.writableDataFiles}</b> writable` + (plan.readOnlyDataFiles ? ` · <span style="color:var(--give)">${plan.readOnlyDataFiles} read-only skipped</span>` : '') : 'RemindBook disk updates: <b>Disabled</b>'}${updateConn ? ` · Connection files to update: <b>${plan.writableConnFiles}</b>` : ''}</div>
+        <div class="mig-chips">${changes.join('')}</div>
+      `;
+    }
+  }
+
+  const btn = $('btnRunBulkMigrate');
+  if(btn){
+    const validInputs = !!(newEmail && newSecret && newUrl);
+    const hasWork = plan.items.length > 0 || plan.connFiles.length > 0;
+    btn.disabled = !validInputs || !hasWork;
+  }
+}
+
+async function grantAllUploadedFileHandles(){
+  const seen = new Set();
+  const allEntries = [];
+  HubState.linkedCardsById.forEach(x => { if(x.handle) allEntries.push(x); });
+  HubState.linkedConnFiles.forEach(x => { if(x.handle) allEntries.push(x); });
+
+  let alreadyGranted = 0;
+  let newlyGranted = 0;
+  let remaining = 0;
+
+  for(const info of allEntries){
+    if(seen.has(info.handle)) continue;
+    seen.add(info.handle);
+    try{
+      let perm = await info.handle.queryPermission({ mode: 'readwrite' });
+      if(perm === 'granted'){
+        alreadyGranted++;
+      } else {
+        perm = await info.handle.requestPermission({ mode: 'readwrite' });
+        if(perm === 'granted') newlyGranted++;
+        else remaining++;
+      }
+      const granted = (perm === 'granted');
+      HubState.linkedCardsById.forEach(x => { if(x.handle === info.handle){ x.hasWritePermission = granted; x.writable = true; } });
+      HubState.linkedConnFiles.forEach(x => { if(x.handle === info.handle){ x.hasWritePermission = granted; x.writable = true; } });
+    }catch(e){
+      remaining++;
+    }
+  }
+  return { alreadyGranted, newlyGranted, remaining };
+}
+
+async function onGrantAllMigratePermissions(){
+  const res = await grantAllUploadedFileHandles();
+  renderAll();
+  if(res.remaining === 0){
+    toast(`✅ Write permission granted for all ${res.alreadyGranted + res.newlyGranted} file(s)`);
+  } else {
+    toast(`Granted ${res.newlyGranted} · ${res.remaining} remaining (click again, or use 📁 Upload Folder for 1-click access)`);
+  }
+}
+
+async function executeBulkMigration(){
+  const inp = $('migConfirmInput');
+  if((inp ? inp.value : '').trim() !== 'MIGRATE'){
+    toast('Type MIGRATE in capital letters to confirm');
+    if(inp){ inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); inp.focus(); }
+    return;
+  }
+
+  const newEmail  = ($('migNewEmail')?.value || '').trim();
+  const newSecret = ($('migNewSecret')?.value || '').trim();
+  const newUrl    = ($('migNewUrl')?.value || '').trim();
+  if(!newEmail || !newSecret || !newUrl){
+    toast('Please fill New Email, Secret Key & Web App URL');
+    return;
+  }
+
+  const updateFiles     = !!$('migOptUpdateFiles')?.checked;
+  const updateConnFiles = !!$('migOptUpdateConnFiles')?.checked;
+  const resetSent       = !!$('migOptResetSent')?.checked;
+  const exportConn      = !!$('migOptExportConn')?.checked;
+
+  const plan = buildLocalFilesMigrationPlan(newEmail, resetSent);
+  if(!plan.items.length && !plan.connFiles.length){
+    toast('Upload local RemindBook or Connection .json files first');
+    return;
+  }
+
+  const btn = $('btnRunBulkMigrate');
+  if(btn) btn.disabled = true;
+
+  try{
+    // Step 1: Request write permissions while click user-gesture is fresh (no files modified yet)
+    if((updateFiles && plan.needsPermDataFiles > 0) || (updateConnFiles && plan.needsPermConnFiles > 0)){
+      setBusy(true, 'Requesting write permission for uploaded local files…');
+      await grantAllUploadedFileHandles();
+    }
+
+    // Step 2: Verify the new connection before touching Apps Script or local files
+    setBusy(true, 'Step 1/4: Verifying new Google Apps Script connection…');
+    await postGoogleScriptDirect(newUrl, newSecret, { action: 'test', email: newEmail });
+    if($('migTestStatus')) $('migTestStatus').textContent = '✅ Verified!';
+
+    // Step 3: Push/resync all scheduled reminders strictly from uploaded local files in batches of 15
+    const allResults = [];
+    const BATCH_SIZE = 15;
+    const totalBatches = Math.ceil(plan.items.length / BATCH_SIZE);
+
+    for(let i = 0; i < plan.items.length; i += BATCH_SIZE){
+      const batchNum = Math.floor(i / BATCH_SIZE) + 1;
+      setBusy(true, `Step 2/4: Syncing local files batch ${batchNum}/${totalBatches} (${Math.min(i + BATCH_SIZE, plan.items.length)}/${plan.items.length} rows)…`);
+      const batch = plan.items.slice(i, i + BATCH_SIZE);
+      const res = await postGoogleScriptDirect(newUrl, newSecret, {
+        action: 'saveReminderRecords',
+        items: batch
+      });
+      if(Array.isArray(res.results)) allResults.push(...res.results);
+    }
+
+    // Step 4: Save the new active GoogleCfg in browser storage
+    GoogleCfg.email  = newEmail;
+    GoogleCfg.secret = newSecret;
+    GoogleCfg.url    = newUrl;
+    store.setItem(CFG.GOOGLE_CFG_KEY, JSON.stringify(GoogleCfg));
+    syncGoogleCfgInputs();
+
+    // Step 5: Update sync flags & hashes in uploaded RemindBook .json files on disk
+    let filesSaved = 0;
+    let filesDenied = 0;
+    if(updateFiles && HubState.linkedCardsById.size > 0){
+      const resByKey = new Map(allResults.map(r => [r.reminderKey, r]));
+      HubState.linkedCardsById.forEach((linkInfo, cardId) => {
+        const card = linkInfo.card;
+        if(!card) return;
+        (card.reminders || []).forEach(rem => {
+          const rKey = `${cardId}__${rem.id}`;
+          const rRes = resByKey.get(rKey);
+          if(!rem.sync) rem.sync = defaultRowSync();
+          if(rRes){
+            if(rRes.deleted || !rRes.record){
+              rem.sync.emailSynced = false;
+              rem.sync.calendarSynced = false;
+            } else {
+              rem.sync.emailSynced = !!rRes.record.emailEnabled;
+              rem.sync.calendarSynced = !!rRes.record.calendarEnabled;
+            }
+          }
+          refreshRowSyncHashes(card, rem);
+        });
+      });
+
+      const writtenHandles = new Set();
+      let idx = 0;
+      for(const linkInfo of HubState.linkedCardsById.values()){
+        if(!linkInfo.handle || writtenHandles.has(linkInfo.handle)) continue;
+        writtenHandles.add(linkInfo.handle);
+        idx++;
+        setBusy(true, `Step 3/4: Updating RemindBook file ${idx} (${linkInfo.fileName})…`);
+        try{
+          const wr = await writeUpdatedRemindFile(linkInfo);
+          if(wr.ok) filesSaved++;
+          else filesDenied++;
+        }catch(e){
+          filesDenied++;
+        }
+      }
+    }
+
+    // Step 6: Update any uploaded Connection JSON files on disk
+    let connFilesSaved = 0;
+    if(updateConnFiles && HubState.linkedConnFiles.length > 0){
+      for(const connItem of HubState.linkedConnFiles){
+        if(!connItem.handle) continue;
+        try{
+          let perm = await connItem.handle.queryPermission({ mode: 'readwrite' });
+          if(perm !== 'granted') perm = await connItem.handle.requestPermission({ mode: 'readwrite' });
+          if(perm !== 'granted'){ filesDenied++; continue; }
+          connItem.data.format = CFG.GOOGLE_CONN_FORMAT;
+          connItem.data.exportedAt = new Date().toISOString();
+          connItem.data.email = newEmail;
+          connItem.data.url = newUrl;
+          connItem.data.secret = newSecret;
+          const w = await connItem.handle.createWritable();
+          await w.write(JSON.stringify(connItem.data, null, 2));
+          await w.close();
+          connItem.hasWritePermission = true;
+          connFilesSaved++;
+        }catch(e){
+          filesDenied++;
+        }
+      }
+    }
+
+    // Step 7: Refresh dashboard view from the new connection
+    setBusy(true, 'Step 4/4: Refreshing DueHub view…');
+    await fetchAppsScriptRecords(true);
+
+    if(exportConn) await exportGoogleCfg();
+
+    closeBulkMigrateModal();
+    renderAll();
+
+    let msg = `Synced ${plan.items.length} row(s) from local files ✓`;
+    if(filesSaved) msg += ` · ${filesSaved} RemindBook file(s) updated`;
+    if(connFilesSaved) msg += ` · ${connFilesSaved} connection file(s) updated`;
+    if(filesDenied) msg += ` (${filesDenied} read-only/denied)`;
+    toast(msg);
+  }catch(err){
+    toast('Migration failed: ' + (err.message || 'error'));
+  }finally{
+    if(btn) btn.disabled = false;
+    setBusy(false);
+  }
+}
+
+/* =================================================================
+   INIT
+   ================================================================= */
+window.addEventListener('DOMContentLoaded', async () => {
+  loadTheme();
+  loadGoogleCfg();
+  if($('editBeforeInput')) $('editBeforeInput').addEventListener('input', renderEditDayChips);
+  if($('editAfterInput'))  $('editAfterInput').addEventListener('input', renderEditDayChips);
+  renderAll();
+  if(getMissingGoogleCfgFields().length === 0){
+    await fetchAppsScriptRecords(true);
+  }
+});
+</script>
+</body>
+</html>

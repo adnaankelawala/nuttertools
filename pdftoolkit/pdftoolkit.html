@@ -1,0 +1,3153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PDF TOOLKIT</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ef4444%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f97316%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22translate%286.4%206.4%29%20scale%28.8%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2012h18l10%2010v30H20z%22/%3E%3Cpath%20d%3D%22M38%2012v10h10M26%2034h16M26%2042h12%22/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Gujarati", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Neumorphism Theme Definitions (Dark & Light) */
+    :root, body.theme-black {
+      --bg-page: #1b1f27;
+      --bg-glow: none;
+      --card-bg: #1b1f27;
+      --inner-card: #1b1f27;
+      --elevated-bg: #1b1f27;
+      --canvas-stage: #15181f;
+      --stage-dot: rgba(255, 255, 255, 0.06);
+      --border-color: rgba(255, 255, 255, 0.04);
+      --border-strong: rgba(255, 255, 255, 0.09);
+      --border-dashed: rgba(255, 255, 255, 0.14);
+      --neu-out: 9px 9px 18px #111419, -9px -9px 18px #252a35;
+      --neu-out-sm: 4px 4px 9px #111419, -4px -4px 9px #252a35;
+      --neu-in: inset 4px 4px 9px #111419, inset -4px -4px 9px #252a35;
+      --neu-in-sm: inset 2px 2px 5px #111419, inset -2px -2px 5px #252a35;
+      --text-page: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-sub: #64748b;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --accent-text: #030712;
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --input-bg: #1b1f27;
+      --btn-secondary-bg: #1b1f27;
+      --shadow: var(--neu-out);
+      --shadow-sm: var(--neu-out-sm);
+    }
+
+    body.theme-light {
+      --bg-page: #e6ecf5;
+      --bg-glow: none;
+      --card-bg: #e6ecf5;
+      --inner-card: #e6ecf5;
+      --elevated-bg: #e6ecf5;
+      --canvas-stage: #dce3ee;
+      --stage-dot: rgba(15, 23, 42, 0.10);
+      --border-color: rgba(255, 255, 255, 0.45);
+      --border-strong: rgba(15, 23, 42, 0.12);
+      --border-dashed: rgba(15, 23, 42, 0.18);
+      --neu-out: 9px 9px 18px #c3ccd9, -9px -9px 18px #ffffff;
+      --neu-out-sm: 4px 4px 9px #c3ccd9, -4px -4px 9px #ffffff;
+      --neu-in: inset 4px 4px 9px #c3ccd9, inset -4px -4px 9px #ffffff;
+      --neu-in-sm: inset 2px 2px 5px #c3ccd9, inset -2px -2px 5px #ffffff;
+      --text-page: #1e293b;
+      --text-muted: #475569;
+      --text-sub: #64748b;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --accent-glow: rgba(2, 132, 199, 0.22);
+      --accent-text: #ffffff;
+      --success: #16a34a;
+      --success-soft: rgba(22, 163, 74, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.10);
+      --input-bg: #e6ecf5;
+      --btn-secondary-bg: #e6ecf5;
+      --shadow: var(--neu-out);
+      --shadow-sm: var(--neu-out-sm);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-page);
+      margin: 0;
+      min-height: 100vh;
+      padding: 22px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--text-sub); opacity: 0.4; border-radius: 99px; }
+
+    /* Main Neumorphic Shell */
+    .app {
+      width: 100%;
+      max-width: 760px;
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--neu-out);
+      border: 1px solid var(--border-color);
+      transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s;
+    }
+    .app.has-doc { max-width: 1280px; }
+    .app.has-doc.stage-expanded { max-width: 1480px; }
+
+    /* Top Header */
+    .header-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-strong);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 14px; }
+    .brand-icon {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--neu-out-sm);
+    }
+    .brand-icon svg { width: 20px; height: 20px; }
+    .header-left h1 {
+      font-size: 1.18rem; font-weight: 800; letter-spacing: -0.025em;
+      margin: 0; color: var(--text-page);
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .version-badge {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 3px 9px; border-radius: 99px;
+      background: var(--inner-card); color: var(--accent);
+      box-shadow: var(--neu-in-sm);
+    }
+    .by-line { font-size: 0.74rem; color: var(--text-sub); margin-top: 2px; font-weight: 500; }
+    .header-right { display: flex; align-items: center; gap: 12px; }
+
+    .privacy-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 99px;
+      background: var(--inner-card);
+      box-shadow: var(--neu-in-sm);
+      font-size: 0.71rem; font-weight: 600; color: var(--text-muted);
+    }
+    .privacy-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .theme-pill {
+      display: inline-flex; background: var(--inner-card);
+      box-shadow: var(--neu-in);
+      border-radius: 14px; padding: 4px; gap: 4px;
+    }
+    .theme-pill-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      height: 30px; padding: 0 11px; border: none; border-radius: 10px;
+      background: transparent; color: var(--text-muted); font-size: 0.72rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .theme-pill-btn svg { width: 14px; height: 14px; }
+    .theme-pill-btn:hover { color: var(--text-page); }
+    .theme-pill-btn.active {
+      background: var(--elevated-bg); color: var(--accent);
+      box-shadow: var(--neu-out-sm);
+    }
+
+    /* Workspace Layout */
+    .workspace-grid { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+    .app.has-doc .workspace-grid { grid-template-columns: minmax(0, 1.65fr) minmax(320px, 0.85fr); }
+    .app.has-doc.stage-expanded .workspace-grid { grid-template-columns: 1fr; }
+    .workspace-main, .workspace-side { display: flex; flex-direction: column; gap: 15px; min-width: 0; }
+    .app.no-doc .workspace-side { gap: 12px; }
+
+    /* Neumorphic Cards & Hero Upload */
+    .panel-card {
+      background: var(--inner-card); border: 1px solid var(--border-color);
+      border-radius: 18px; padding: 15px 16px; box-shadow: var(--neu-out-sm);
+    }
+    .panel-title {
+      font-size: 0.69rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--text-sub); margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .upload-box {
+      position: relative;
+      border: 1.5px dashed var(--border-dashed); border-radius: 20px;
+      padding: 34px 20px; text-align: center;
+      background: var(--inner-card);
+      box-shadow: var(--neu-in);
+      cursor: pointer; transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      overflow: hidden;
+    }
+    .app.has-doc .upload-box {
+      padding: 12px 15px; border-radius: 16px; border-style: solid; border-color: var(--border-color);
+      flex-direction: row; justify-content: flex-start; text-align: left; gap: 12px;
+      background: var(--inner-card);
+      box-shadow: var(--neu-out-sm);
+    }
+    .upload-box:hover, .upload-box.drag-over {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .upload-box input { display: none; }
+    .upload-icon-circle {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: var(--inner-card);
+      box-shadow: var(--neu-out-sm);
+      color: var(--accent);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+    .upload-box:hover .upload-icon-circle { transform: scale(1.06); }
+    .app.has-doc .upload-icon-circle { width: 36px; height: 36px; border-radius: 11px; }
+    .upload-icon-circle svg { width: 24px; height: 24px; }
+    .app.has-doc .upload-icon-circle svg { width: 17px; height: 17px; }
+    .upload-label { cursor: pointer; color: var(--text-page); font-size: 0.94rem; font-weight: 600; line-height: 1.45; word-break: break-word; }
+    .app.has-doc .upload-label { font-size: 0.84rem; }
+    .upload-label strong { color: var(--accent); font-weight: 700; }
+    .upload-sub { display: block; font-size: 0.76rem; font-weight: 500; color: var(--text-sub); margin-top: 3px; }
+    .app.has-doc .upload-sub { font-size: 0.72rem; margin-top: 1px; }
+
+    /* Hero Feature Chips */
+    .hero-features {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 4px;
+    }
+    .app.has-doc .hero-features { display: none; }
+    .hero-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 12px; border-radius: 99px;
+      background: var(--elevated-bg);
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.7rem; font-weight: 600; color: var(--text-muted);
+    }
+    .hero-chip svg { width: 12px; height: 12px; color: var(--accent); }
+
+    /* Directory Bars + Neumorphic Switch */
+    .source-dir-bar, .directory-panel {
+      background: var(--inner-card); border: 1px solid var(--border-color);
+      border-radius: 18px; padding: 13px 16px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: var(--neu-out-sm);
+    }
+    .dir-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .dir-info { display: flex; flex-direction: column; gap: 3px; overflow: hidden; min-width: 0; }
+    .dir-title {
+      font-size: 0.68rem; font-weight: 700; color: var(--text-sub);
+      text-transform: uppercase; letter-spacing: 0.07em;
+    }
+    .dir-path {
+      font-size: 0.8rem; color: var(--accent); font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .btn-dir {
+      background: var(--btn-secondary-bg); color: var(--text-page);
+      border: 1px solid var(--border-color); border-radius: 11px;
+      padding: 8px 14px; font-size: 0.75rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+      transition: all 0.15s ease; box-shadow: var(--neu-out-sm);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-dir:hover:not(:disabled) { color: var(--accent); transform: translateY(-1px); }
+    .btn-dir:active:not(:disabled) { box-shadow: var(--neu-in-sm); transform: scale(0.98); }
+    .btn-dir:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-dir.accent-btn {
+      color: var(--accent);
+    }
+    .dir-opt-row { display: flex; align-items: center; border-top: 1px solid var(--border-strong); padding-top: 9px; }
+    .dir-toggle-label {
+      font-size: 0.74rem; font-weight: 500; color: var(--text-muted); cursor: pointer;
+      display: flex; align-items: center; gap: 10px; user-select: none;
+    }
+    .dir-toggle-label input[type="checkbox"] {
+      appearance: none; -webkit-appearance: none;
+      width: 36px; height: 20px; border-radius: 99px;
+      background: var(--elevated-bg);
+      box-shadow: var(--neu-in-sm);
+      position: relative; cursor: pointer; transition: all 0.2s ease; flex-shrink: 0;
+    }
+    .dir-toggle-label input[type="checkbox"]::after {
+      content: ""; position: absolute; top: 3px; left: 3px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--text-muted); box-shadow: var(--neu-out-sm);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .dir-toggle-label input[type="checkbox"]:checked::after {
+      transform: translateX(16px); background: var(--accent);
+    }
+
+    /* Viewer Toolbar */
+    .controls-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      background: var(--inner-card); padding: 9px 12px; border-radius: 16px;
+      border: 1px solid var(--border-color); gap: 10px; box-shadow: var(--neu-out-sm);
+    }
+    .tool-toggle {
+      display: inline-flex; background: var(--elevated-bg);
+      box-shadow: var(--neu-in-sm); border-radius: 11px; padding: 4px; gap: 4px;
+    }
+    .tool-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: none; border-radius: 8px; width: 32px; height: 28px; padding: 0;
+      background: transparent; color: var(--text-muted);
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .tool-btn svg { width: 15px; height: 15px; }
+    .tool-btn:hover { color: var(--text-page); }
+    .tool-btn.active {
+      background: var(--accent); color: var(--accent-text);
+      box-shadow: var(--neu-out-sm);
+    }
+
+    .nav-cluster, .zoom-cluster { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .page-nav-btn, .zoom-btn {
+      background: var(--btn-secondary-bg); color: var(--text-page);
+      border: 1px solid var(--border-color); border-radius: 10px;
+      height: 32px; padding: 0 11px; font-weight: 700; cursor: pointer; font-size: 0.76rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      box-shadow: var(--neu-out-sm); transition: all 0.15s ease;
+    }
+    .page-nav-btn:hover:not(:disabled), .zoom-btn:hover:not(:disabled) {
+      color: var(--accent); transform: translateY(-1px);
+    }
+    .page-nav-btn:active:not(:disabled), .zoom-btn:active:not(:disabled) {
+      box-shadow: var(--neu-in-sm); transform: scale(0.97);
+    }
+    .page-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+    .page-jump-wrap {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 0.76rem; font-weight: 600; color: var(--text-muted);
+      background: var(--elevated-bg); box-shadow: var(--neu-in-sm);
+      padding: 3px 9px 3px 5px; border-radius: 10px;
+    }
+    .page-jump-input {
+      width: 38px; background: transparent; color: var(--text-page);
+      border: none; border-radius: 6px;
+      padding: 3px; font-size: 0.78rem; font-weight: 700; text-align: center; outline: none;
+      font-family: "JetBrains Mono", monospace; -moz-appearance: textfield;
+    }
+    .page-jump-input::-webkit-inner-spin-button,
+    .page-jump-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .page-indicator { display: none; }
+    .file-source-indicator {
+      font-size: 0.71rem; color: var(--accent); font-weight: 600;
+      background: var(--inner-card); box-shadow: var(--neu-in-sm);
+      padding: 4px 10px; border-radius: 99px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;
+    }
+    .zoom-badge {
+      font-size: 0.72rem; font-weight: 700; color: var(--text-page);
+      min-width: 44px; text-align: center;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    /* Page Strip + Page Management Bar */
+    .page-strip-bar {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--inner-card); border: 1px solid var(--border-color);
+      border-radius: 15px; padding: 8px 10px; box-shadow: var(--neu-out-sm);
+    }
+    .page-strip {
+      display: flex; align-items: center; gap: 8px; overflow-x: auto;
+      flex: 1; min-width: 0; padding: 4px 2px;
+    }
+    .page-pill {
+      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+      padding: 6px 11px; border-radius: 10px; border: 1px solid var(--border-color);
+      background: var(--btn-secondary-bg); color: var(--text-muted);
+      font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease;
+      box-shadow: var(--neu-out-sm);
+    }
+    .page-pill:hover { color: var(--text-page); }
+    .page-pill.active {
+      box-shadow: var(--neu-in-sm);
+      color: var(--accent);
+    }
+    .crop-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); display: none; box-shadow: 0 0 6px var(--success); }
+    .page-pill.has-crop .crop-dot { display: inline-block; }
+
+    .page-strip-actions {
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+      padding-left: 10px; border-left: 1px solid var(--border-strong);
+    }
+    .btn-strip-action {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: 10px; font-size: 0.72rem; font-weight: 700;
+      border: 1px solid var(--border-color); background: var(--btn-secondary-bg);
+      color: var(--text-page); cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
+      box-shadow: var(--neu-out-sm);
+    }
+    .btn-strip-action:hover { color: var(--accent); transform: translateY(-1px); }
+    .btn-strip-action:active { box-shadow: var(--neu-in-sm); transform: scale(0.97); }
+    .btn-strip-action.merge { color: var(--accent); }
+
+    /* Recessed 4-Way Scrollable Canvas Stage */
+    .viewport-card {
+      background-color: var(--canvas-stage);
+      background-image: radial-gradient(var(--stage-dot) 1.2px, transparent 1.2px);
+      background-size: 18px 18px;
+      border-radius: 18px; border: 1px solid var(--border-color);
+      position: relative; overflow: auto;
+      height: 515px; max-height: 64vh;
+      user-select: none; -webkit-user-select: none;
+      box-shadow: var(--neu-in);
+    }
+    .app.stage-expanded .viewport-card { height: 74vh; max-height: 76vh; }
+    .stage-inner {
+      display: inline-flex; min-width: 100%; min-height: 100%;
+      align-items: center; justify-content: center;
+      padding: 30px; box-sizing: border-box;
+    }
+    .canvas-container {
+      position: relative; flex-shrink: 0; display: inline-block;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      cursor: crosshair; line-height: 0; touch-action: none;
+      overflow: hidden; border-radius: 4px;
+    }
+    .canvas-container.mode-pan { cursor: grab; }
+    .canvas-container.mode-pan.panning { cursor: grabbing; }
+    .canvas-container.mode-pan #cropOverlay { pointer-events: none; }
+    #pdfCanvas { display: block; background: #ffffff; }
+
+    /* Precision Crop Overlay */
+    #cropOverlay {
+      position: absolute; border: 2px solid #4ade80; background: transparent;
+      box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.60), 0 0 0 1px rgba(74, 222, 128, 0.35);
+      display: none; box-sizing: border-box; z-index: 10; cursor: move; touch-action: none;
+    }
+    .crop-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+      background-size: 33.333% 33.333%;
+    }
+    .crop-hud {
+      position: absolute; top: 6px; left: 6px; pointer-events: none;
+      background: rgba(5, 10, 18, 0.82); backdrop-filter: blur(6px);
+      color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 6px; padding: 3px 7px;
+      font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700;
+      line-height: 1.2; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .crop-handle {
+      position: absolute; width: 14px; height: 14px;
+      background: #ffffff; border: 2.5px solid #16a34a; border-radius: 50%;
+      z-index: 20; touch-action: none; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      transition: transform 0.12s ease;
+    }
+    .crop-handle:hover { transform: scale(1.18); background: #4ade80; }
+    .handle-tl { top: -7px; left: -7px; cursor: nwse-resize; }
+    .handle-tr { top: -7px; right: -7px; cursor: nesw-resize; }
+    .handle-bl { bottom: -7px; left: -7px; cursor: nesw-resize; }
+    .handle-br { bottom: -7px; right: -7px; cursor: nwse-resize; }
+    .handle-t { top: -5px; left: 50%; transform: translateX(-50%); width: 24px; height: 8px; border-radius: 4px; cursor: ns-resize; }
+    .handle-b { bottom: -5px; left: 50%; transform: translateX(-50%); width: 24px; height: 8px; border-radius: 4px; cursor: ns-resize; }
+    .handle-l { left: -5px; top: 50%; transform: translateY(-50%); width: 8px; height: 24px; border-radius: 4px; cursor: ew-resize; }
+    .handle-r { right: -5px; top: 50%; transform: translateY(-50%); width: 8px; height: 24px; border-radius: 4px; cursor: ew-resize; }
+    .handle-t:hover, .handle-b:hover { transform: translateX(-50%) scale(1.12); }
+    .handle-l:hover, .handle-r:hover { transform: translateY(-50%) scale(1.12); }
+
+    /* Inspector + Precision Coordinates & Aspect Ratio */
+    .crop-inspector {
+      display: flex; flex-direction: column; gap: 10px;
+      background: var(--inner-card); border: 1px solid var(--border-color);
+      border-radius: 16px; padding: 12px 14px; font-size: 0.75rem; color: var(--text-muted);
+      box-shadow: var(--neu-out-sm);
+    }
+    .inspector-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    #cropStatusText { font-weight: 700; color: var(--text-page); display: inline-flex; align-items: center; gap: 6px; }
+    .inspector-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .inspector-chip {
+      background: var(--elevated-bg); box-shadow: var(--neu-in-sm);
+      padding: 5px 10px; border-radius: 9px; font-weight: 700; font-size: 0.72rem;
+      font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; color: var(--text-page);
+    }
+    .inspector-chip.accent { color: var(--accent); }
+    .precision-row {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 8px; padding-top: 10px; border-top: 1px solid var(--border-strong);
+    }
+    .coord-inputs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .coord-field {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.69rem; font-weight: 700; color: var(--text-sub);
+      background: var(--elevated-bg); box-shadow: var(--neu-in-sm);
+      border-radius: 9px; padding: 3px 5px 3px 8px;
+    }
+    .coord-field input {
+      width: 48px; background: transparent; color: var(--text-page);
+      border: none; border-radius: 5px; padding: 3px 4px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.74rem; font-weight: 700;
+      text-align: right; outline: none; -moz-appearance: textfield;
+    }
+    .coord-field input::-webkit-inner-spin-button,
+    .coord-field input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .ratio-pills {
+      display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+      background: var(--elevated-bg); box-shadow: var(--neu-in-sm);
+      padding: 4px; border-radius: 10px;
+    }
+    .ratio-btn {
+      padding: 4px 9px; border-radius: 7px; border: none;
+      background: transparent; color: var(--text-muted);
+      font-size: 0.70rem; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    }
+    .ratio-btn:hover { color: var(--text-page); }
+    .ratio-btn.active {
+      background: var(--elevated-bg); color: var(--accent);
+      box-shadow: var(--neu-out-sm);
+    }
+
+    /* Quick Crop Actions Toolbar */
+    .crop-helpers-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      background: var(--inner-card); border: 1px solid var(--border-color);
+      border-radius: 16px; padding: 9px; box-shadow: var(--neu-out-sm);
+    }
+    .helper-divider {
+      width: 1px; height: 22px; background: var(--border-strong); margin: 0 2px;
+    }
+    .btn-helper {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      height: 34px; padding: 0 12px; font-size: 0.74rem; font-weight: 700; border-radius: 10px;
+      border: 1px solid var(--border-color); background: var(--btn-secondary-bg);
+      color: var(--text-page); cursor: pointer; transition: all 0.15s ease;
+      white-space: nowrap; flex: 1 1 auto; box-shadow: var(--neu-out-sm);
+    }
+    .btn-helper.btn-icon-only { padding: 0; min-width: 36px; flex: 0 1 38px; }
+    .btn-helper svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .btn-helper:hover:not(:disabled) { color: var(--accent); transform: translateY(-1px); }
+    .btn-helper:active:not(:disabled) { box-shadow: var(--neu-in-sm); transform: scale(0.97); }
+    .btn-helper:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+    .btn-helper-discard {
+      color: var(--danger); margin-left: auto;
+    }
+    .btn-helper-discard:hover:not(:disabled) {
+      color: var(--danger);
+    }
+
+    /* Segments, Settings & Export Sidebar */
+    .segment-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .segment-group {
+      background: var(--elevated-bg); box-shadow: var(--neu-in-sm);
+      border-radius: 12px; padding: 4px; display: flex; gap: 4px;
+    }
+    .segment-btn {
+      flex: 1; padding: 8px 6px; border: none; border-radius: 9px; font-size: 0.77rem;
+      font-weight: 700; cursor: pointer; background: transparent; color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .segment-btn:hover:not(.active) { color: var(--text-page); }
+    .segment-btn.active {
+      background: var(--elevated-bg); color: var(--accent);
+      box-shadow: var(--neu-out-sm);
+    }
+
+    .settings-panel {
+      background: var(--inner-card); border: 1px solid var(--border-color);
+      border-radius: 18px; padding: 15px 16px; display: flex; flex-direction: column; gap: 12px;
+      box-shadow: var(--neu-out-sm);
+    }
+    .input-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .input-row label { font-size: 0.79rem; font-weight: 600; color: var(--text-muted); }
+    .input-control-box { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+    .manual-num-input {
+      width: 74px; background: var(--input-bg); color: var(--accent);
+      border: none; box-shadow: var(--neu-in-sm); border-radius: 10px;
+      padding: 7px 10px; font-family: "JetBrains Mono", monospace;
+      font-size: 0.83rem; font-weight: 700; text-align: right; outline: none; -moz-appearance: textfield;
+    }
+    .manual-num-input::-webkit-outer-spin-button,
+    .manual-num-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .manual-num-input.error { color: var(--danger) !important; box-shadow: inset 0 0 0 1.5px var(--danger); }
+    .invalid-tag { font-size: 0.71rem; font-weight: 700; color: var(--danger); display: none; }
+    .unit-text { font-size: 0.72rem; font-weight: 700; color: var(--text-sub); width: 26px; }
+    .preset-chips { display: flex; gap: 7px; flex-wrap: wrap; }
+    .preset-chip {
+      padding: 5px 11px; border-radius: 99px; border: 1px solid var(--border-color);
+      background: var(--btn-secondary-bg); color: var(--text-muted); font-size: 0.71rem;
+      font-weight: 700; cursor: pointer; transition: all 0.15s ease;
+      box-shadow: var(--neu-out-sm);
+    }
+    .preset-chip:hover { color: var(--accent); transform: translateY(-1px); }
+    .preset-chip:active { box-shadow: var(--neu-in-sm); }
+    .img-type-toggle {
+      display: flex; background: var(--elevated-bg); padding: 4px;
+      border-radius: 10px; box-shadow: var(--neu-in-sm); gap: 4px;
+    }
+    .img-type-btn {
+      padding: 5px 13px; border: none; border-radius: 7px; background: transparent;
+      color: var(--text-muted); font-size: 0.75rem; font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .img-type-btn.active {
+      background: var(--elevated-bg); color: var(--accent);
+      box-shadow: var(--neu-out-sm);
+    }
+
+    .status-card {
+      background: var(--inner-card); border: 1px solid var(--border-color);
+      border-radius: 16px; padding: 12px 15px; display: flex; flex-direction: column; gap: 8px;
+      box-shadow: var(--neu-in-sm);
+    }
+    .info-bar {
+      font-size: 0.77rem; font-weight: 500; color: var(--text-muted);
+      line-height: 1.45; word-break: break-word;
+    }
+    .progress-track {
+      width: 100%; height: 7px; background: var(--elevated-bg);
+      box-shadow: var(--neu-in-sm);
+      border-radius: 99px; overflow: hidden; display: none;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      transition: width 0.22s ease; border-radius: 99px;
+    }
+
+    /* Action Buttons */
+    .actions { display: flex; flex-direction: column; gap: 11px; }
+    .btn-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-main-export {
+      background: linear-gradient(135deg, #22c55e, #15803d); color: #ffffff;
+      border: none; border-radius: 14px;
+      padding: 14px 16px; font-size: 0.91rem; font-weight: 700; letter-spacing: -0.01em; cursor: pointer;
+      box-shadow: var(--neu-out-sm);
+      transition: all 0.18s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-main-export:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-main-export:active:not(:disabled) { transform: scale(0.99); }
+    .btn-main-export:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+    .btn-secondary-action {
+      background: var(--btn-secondary-bg); color: var(--text-page);
+      border: 1px solid var(--border-color); border-radius: 12px;
+      padding: 11px 12px; font-size: 0.80rem; font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease; box-shadow: var(--neu-out-sm);
+    }
+    .btn-secondary-action:hover:not(:disabled) { color: var(--accent); transform: translateY(-1px); }
+    .btn-secondary-action:active:not(:disabled) { box-shadow: var(--neu-in-sm); }
+    .btn-clear-pdf {
+      background: var(--btn-secondary-bg); color: var(--danger);
+      border: 1px solid var(--border-color); border-radius: 12px;
+      padding: 11px 12px; font-size: 0.80rem; font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease; box-shadow: var(--neu-out-sm);
+    }
+    .btn-clear-pdf:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-clear-pdf:active:not(:disabled) { box-shadow: var(--neu-in-sm); }
+    .shortcut-hint {
+      font-size: 0.69rem; color: var(--text-sub); text-align: center;
+      line-height: 1.5; padding: 2px 4px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.18s ease; }
+    .modal-card {
+      background: var(--inner-card); border: 1px solid var(--border-color); border-radius: 24px;
+      max-width: 760px; width: 100%; max-height: 88vh; display: flex; flex-direction: column;
+      box-shadow: var(--neu-out); overflow: hidden; animation: scaleIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-card.wide { max-width: 900px; }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 16px 20px; border-bottom: 1px solid var(--border-strong);
+    }
+    .modal-head h3 { margin: 0; font-size: 0.96rem; font-weight: 800; letter-spacing: -0.01em; }
+    .modal-sub { font-size: 0.74rem; color: var(--text-sub); margin-top: 2px; }
+    .modal-body {
+      padding: 20px; overflow: auto; display: flex; flex-direction: column;
+      align-items: center; gap: 14px; background: var(--inner-card);
+    }
+    .modal-body.stretch { align-items: stretch; }
+    .modal-body canvas#previewCanvas {
+      max-width: 100%; max-height: 60vh; border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); background: #fff;
+    }
+    .modal-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 14px 20px; border-top: 1px solid var(--border-strong); background: var(--inner-card);
+    }
+
+    /* Page Import Selector Modal */
+    .import-mode-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%;
+    }
+    .import-mode-card {
+      background: var(--elevated-bg); border: 1px solid var(--border-color);
+      border-radius: 16px; padding: 15px 17px; cursor: pointer; text-align: left;
+      transition: all 0.18s ease; display: flex; flex-direction: column; gap: 5px;
+      box-shadow: var(--neu-out-sm);
+    }
+    .import-mode-card.active {
+      box-shadow: var(--neu-in);
+      border-color: var(--accent);
+    }
+    .import-mode-title {
+      font-size: 0.88rem; font-weight: 800; color: var(--text-page);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .import-mode-desc { font-size: 0.74rem; color: var(--text-muted); line-height: 1.4; }
+
+    .selector-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; background: var(--inner-card); border: 1px solid var(--border-color);
+      border-radius: 14px; padding: 11px 13px; box-shadow: var(--neu-out-sm);
+    }
+    .range-input-group {
+      display: flex; align-items: center; gap: 8px; flex: 1 1 240px;
+    }
+    .range-text-input {
+      flex: 1; min-width: 120px; background: var(--input-bg); color: var(--text-page);
+      border: none; box-shadow: var(--neu-in-sm); border-radius: 9px;
+      padding: 8px 11px; font-size: 0.78rem; font-weight: 600; outline: none;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .quick-sel-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .thumb-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 14px; width: 100%;
+    }
+    .thumb-card {
+      position: relative; background: var(--inner-card); border: 1.5px solid var(--border-color);
+      border-radius: 14px; padding: 9px; cursor: pointer; transition: all 0.15s ease;
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      user-select: none; box-shadow: var(--neu-out-sm);
+    }
+    .thumb-card:hover { transform: translateY(-1px); }
+    .thumb-card.selected {
+      border-color: var(--accent);
+      box-shadow: var(--neu-in);
+    }
+    .thumb-preview-wrap {
+      width: 100%; aspect-ratio: 3 / 4; background: #ffffff; border-radius: 8px;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .thumb-preview-wrap canvas {
+      max-width: 100%; max-height: 100%; display: block; object-fit: contain;
+    }
+    .thumb-check {
+      position: absolute; top: 6px; right: 6px; width: 22px; height: 22px;
+      border-radius: 50%; background: var(--elevated-bg); border: 1.5px solid var(--border-strong);
+      color: transparent; display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 800; transition: all 0.15s ease;
+    }
+    .thumb-card.selected .thumb-check {
+      background: var(--accent); border-color: var(--accent); color: var(--accent-text);
+    }
+    .thumb-label {
+      font-size: 0.72rem; font-weight: 700; color: var(--text-page);
+      text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;
+    }
+    .thumb-sub {
+      font-size: 0.66rem; color: var(--text-sub); text-align: center;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;
+    }
+
+    /* Manage Pages Modal Extras */
+    .manage-section-title {
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-sub); display: flex; justify-content: space-between; align-items: center;
+      margin-top: 4px;
+    }
+    .manage-card-actions {
+      display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
+    }
+    .mini-act-btn {
+      flex: 1; padding: 5px 6px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--elevated-bg); color: var(--text-page); font-size: 0.70rem; font-weight: 700;
+      cursor: pointer; transition: all 0.15s; box-shadow: var(--neu-out-sm);
+    }
+    .mini-act-btn:hover:not(:disabled) { color: var(--accent); }
+    .mini-act-btn:active:not(:disabled) { box-shadow: var(--neu-in-sm); }
+    .mini-act-btn:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+    .mini-act-btn.danger { color: var(--danger); }
+    .mini-act-btn.add { color: var(--success); }
+
+    .btn-primary-modal {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+      border: none; border-radius: 11px; padding: 10px 18px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; box-shadow: var(--neu-out-sm); transition: all 0.15s ease;
+    }
+    .btn-primary-modal:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-primary-modal:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+    .toast-box {
+      position: fixed; bottom: 22px; right: 22px;
+      background: var(--elevated-bg);
+      color: var(--text-page); border: 1px solid var(--border-color);
+      border-radius: 14px; padding: 12px 18px; font-size: 0.80rem; font-weight: 700;
+      box-shadow: var(--neu-out); z-index: 120; opacity: 0; transform: translateY(12px);
+      pointer-events: none; transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toast-box.show { opacity: 1; transform: translateY(0); }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes scaleIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+
+    @media (max-width: 980px) {
+      .app.has-doc .workspace-grid { grid-template-columns: 1fr; }
+      .viewport-card { height: 440px; }
+    }
+    @media (max-width: 600px) {
+      body { padding: 10px 8px; }
+      .app { padding: 16px; border-radius: 20px; }
+      .privacy-pill { display: none; }
+      .helper-divider { display: none; }
+      .import-mode-grid { grid-template-columns: 1fr; }
+      .thumb-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+    }
+  </style>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+
+<body class="theme-black">
+
+<div class="app no-doc" id="appShell">
+  <!-- Studio Header -->
+  <div class="header-box">
+    <div class="brand-wrap">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2v14a2 2 0 0 0 2 2h14"></path>
+          <path d="M18 22V8a2 2 0 0 0-2-2H2"></path>
+        </svg>
+      </div>
+      <div class="header-left">
+        <h1>
+          PDF TOOLKIT
+          <span class="version-badge">Neumorphic</span>
+        </h1>
+        <div class="by-line">by Adnaan Kelawala</div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="privacy-pill" title="All PDFs are processed directly inside your browser">
+        <span class="privacy-dot"></span>
+        <span>100% Local</span>
+      </div>
+      <div class="theme-pill" role="group" aria-label="Theme Selector">
+        <button type="button" class="theme-pill-btn" data-theme="light" onclick="changePageTheme('light')" title="Light Theme" aria-label="Light Theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span>Light</span>
+        </button>
+        <button type="button" class="theme-pill-btn active" data-theme="black" onclick="changePageTheme('black')" title="Dark Theme" aria-label="Dark Theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span>Dark</span>
+        </button>
+      </div>
+      <select id="pageThemeSelect" style="display: none;" onchange="changePageTheme(this.value)">
+        <option value="light">Light</option>
+        <option value="black" selected>Black</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Hidden file inputs -->
+  <input type="file" id="mergeFileInput" accept=".pdf,application/pdf" multiple style="display: none;" onchange="loadMergePdfFiles(event)">
+
+  <div class="workspace-grid">
+    <!-- Left Column: Upload, Viewer Toolbar, 4-Way Stage, Inspector & Helpers -->
+    <div class="workspace-main">
+      <div class="upload-box" id="uploadDropZone" onclick="triggerFileInput()">
+        <input type="file" id="fileInput" accept=".pdf,application/pdf" multiple onchange="loadPdfFiles(event)">
+        <div class="upload-icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </div>
+        <div class="upload-label" id="fileLabel">
+          Click to upload or drag &amp; drop <strong>PDF Document(s)</strong>
+          <span class="upload-sub">Choose All Pages or Select Pages, crop, &amp; merge PDFs</span>
+        </div>
+        <div class="hero-features">
+          <span class="hero-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Select &amp; Merge Pages
+          </span>
+          <span class="hero-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Lossless Vector Crop
+          </span>
+          <span class="hero-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Up to 1200 DPI PNG/JPG
+          </span>
+        </div>
+      </div>
+
+      <div class="source-dir-bar">
+        <div class="dir-top-row">
+          <div class="dir-info">
+            <span class="dir-title">Select From Folder</span>
+            <span class="dir-path" id="sourceDirDisplay">Browser Default</span>
+          </div>
+          <button type="button" class="btn-dir" onclick="openPdfFromDirectory(false)">Select PDF(s)</button>
+        </div>
+        <div class="dir-opt-row">
+          <label class="dir-toggle-label">
+            <input type="checkbox" id="chkPersistSourceDir" onchange="togglePersistSourceDir(this.checked)">
+            Save this folder for next time
+          </label>
+        </div>
+      </div>
+
+      <!-- Viewer Toolbar: Tool Switcher + Navigation + Zoom -->
+      <div class="controls-bar" id="controlsBar" style="display: none;">
+        <div class="tool-toggle" role="group" aria-label="Canvas Tool">
+          <button type="button" class="tool-btn active" id="btnToolCrop" onclick="setInteractionTool('crop')" title="Crop Mode" aria-label="Crop Mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2v14a2 2 0 0 0 2 2h14"></path>
+              <path d="M18 22V8a2 2 0 0 0-2-2H2"></path>
+            </svg>
+          </button>
+          <button type="button" class="tool-btn" id="btnToolPan" onclick="setInteractionTool('pan')" title="Pan / Move Zoomed Page (or hold Space)" aria-label="Pan Mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 11V6a2 2 0 0 0-4 0v5"></path>
+              <path d="M14 10V4a2 2 0 0 0-4 0v6"></path>
+              <path d="M10 10.5V6a2 2 0 0 0-4 0v8"></path>
+              <path d="M6 14v-1a2 2 0 0 0-4 0v2a7 7 0 0 0 7 7h3a7 7 0 0 0 7-7v-4a2 2 0 0 0-4 0"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="nav-cluster">
+          <button class="page-nav-btn" id="prevBtn" type="button" onclick="changePage(-1)" title="Previous Page">&larr;</button>
+          <div class="page-jump-wrap">
+            <input type="number" id="pageJumpInput" class="page-jump-input" value="1" min="1" onchange="jumpToPage(this.value)" onkeydown="if(event.key==='Enter') jumpToPage(this.value)">
+            <span id="pageTotalLabel">/ 1</span>
+          </div>
+          <button class="page-nav-btn" id="nextBtn" type="button" onclick="changePage(1)" title="Next Page">&rarr;</button>
+          <span class="page-indicator" id="pageIndicator">Page 1 of 1</span>
+          <span class="file-source-indicator" id="fileSourceIndicator"></span>
+        </div>
+
+        <div class="zoom-cluster">
+          <button type="button" class="zoom-btn" onclick="adjustZoom(-0.25)" title="Zoom Out (-)">&minus;</button>
+          <span class="zoom-badge" id="zoomBadge">Fit</span>
+          <button type="button" class="zoom-btn" onclick="adjustZoom(0.25)" title="Zoom In (+)">+</button>
+          <button type="button" class="zoom-btn" onclick="resetZoomToFit()" title="Fit to View (0)">Fit</button>
+          <button type="button" class="zoom-btn" id="btnExpandStage" onclick="toggleStageExpand()" title="Expand / Compact Stage">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Page Pill Strip + Add/Remove & Merge Controls -->
+      <div class="page-strip-bar" id="pageStripBar" style="display: none;">
+        <div class="page-strip" id="pageStrip"></div>
+        <div class="page-strip-actions">
+          <button type="button" class="btn-strip-action" onclick="openManagePagesModal()" title="Add, Remove, or Reorder Pages">
+            &plusmn; Pages
+          </button>
+          <button type="button" class="btn-strip-action merge" onclick="triggerMergeInput()" title="Upload and merge another PDF into this workspace">
+            + Merge PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Way Scrollable Canvas Stage -->
+      <div class="viewport-card" id="viewportCard" style="display: none;">
+        <div class="stage-inner" id="stageInner">
+          <div class="canvas-container" id="canvasContainer">
+            <canvas id="pdfCanvas"></canvas>
+            <div id="cropOverlay">
+              <div class="crop-grid"></div>
+              <div class="crop-hud" id="cropHudBadge">-- &times; -- pt</div>
+              <div class="crop-handle handle-tl" data-handle="tl"></div>
+              <div class="crop-handle handle-tr" data-handle="tr"></div>
+              <div class="crop-handle handle-bl" data-handle="bl"></div>
+              <div class="crop-handle handle-br" data-handle="br"></div>
+              <div class="crop-handle handle-t" data-handle="t"></div>
+              <div class="crop-handle handle-b" data-handle="b"></div>
+              <div class="crop-handle handle-l" data-handle="l"></div>
+              <div class="crop-handle handle-r" data-handle="r"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Inspector + Precision Coordinates & Aspect Ratio -->
+      <div class="crop-inspector" id="cropInspector" style="display: none;">
+        <div class="inspector-top">
+          <span id="cropStatusText">Full page (no crop applied)</span>
+          <div class="inspector-badges">
+            <span class="inspector-chip" id="cropPtsBadge">-- &times; -- pt</span>
+            <span class="inspector-chip accent" id="cropPxBadge">-- &times; -- px</span>
+          </div>
+        </div>
+        <div class="precision-row">
+          <div class="coord-inputs">
+            <label class="coord-field">X <input type="number" id="coordX" min="0" oninput="applyManualCoords()"></label>
+            <label class="coord-field">Y <input type="number" id="coordY" min="0" oninput="applyManualCoords()"></label>
+            <label class="coord-field">W <input type="number" id="coordW" min="10" oninput="applyManualCoords()"></label>
+            <label class="coord-field">H <input type="number" id="coordH" min="10" oninput="applyManualCoords()"></label>
+          </div>
+          <div class="ratio-pills" role="group" aria-label="Aspect Ratio">
+            <button type="button" class="ratio-btn active" data-ratio="free" onclick="setAspectRatio('free')">Free</button>
+            <button type="button" class="ratio-btn" data-ratio="1" onclick="setAspectRatio('1')">1:1</button>
+            <button type="button" class="ratio-btn" data-ratio="1.3333" onclick="setAspectRatio('1.3333')">4:3</button>
+            <button type="button" class="ratio-btn" data-ratio="1.7778" onclick="setAspectRatio('1.7778')">16:9</button>
+            <button type="button" class="ratio-btn" data-ratio="0.7071" onclick="setAspectRatio('0.7071')">A4</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Crop Actions -->
+      <div class="crop-helpers-bar" id="cropHelpersBar" style="display: none;">
+        <button type="button" class="btn-helper btn-icon-only" onclick="expandToFullPage()" title="Full Page (F)" aria-label="Full Page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+        </button>
+        <button type="button" class="btn-helper btn-icon-only" onclick="autoDetectDataCrop()" title="Auto-Detect Content (D)" aria-label="Only Data">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+            <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+            <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+            <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+            <rect x="7" y="7" width="10" height="10" rx="1"></rect>
+          </svg>
+        </button>
+        <span class="helper-divider" aria-hidden="true"></span>
+        <button type="button" class="btn-helper btn-icon-only" id="btnUndoCrop" onclick="undoLastCrop()" disabled title="Undo (Ctrl+Z)" aria-label="Undo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 7v6h6"></path>
+            <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn-helper btn-icon-only" id="btnRedoCrop" onclick="redoLastCrop()" disabled title="Redo (Ctrl+Y)" aria-label="Redo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 7v6h-6"></path>
+            <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"></path>
+          </svg>
+        </button>
+        <span class="helper-divider" aria-hidden="true"></span>
+        <button type="button" class="btn-helper btn-icon-only" onclick="copyCurrentCrop()" title="Copy Crop" aria-label="Copy Crop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn-helper btn-icon-only" id="btnPasteCrop" onclick="pasteCopiedCrop()" disabled title="Paste Crop" aria-label="Paste Crop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+          </svg>
+        </button>
+        <span class="helper-divider" aria-hidden="true"></span>
+        <button type="button" class="btn-helper" onclick="applyCropToAllPages()" title="Apply current crop to every page">Apply All</button>
+        <button type="button" class="btn-helper" onclick="clearAllCrops()" title="Remove crops from all pages">Clear All</button>
+        <button type="button" class="btn-helper btn-icon-only btn-helper-discard" onclick="discardCrop()" title="Discard Crop (Esc)" aria-label="Discard Crop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            <line x1="10" y1="11" x2="10" y2="17"></line>
+            <line x1="14" y1="11" x2="14" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Column: Export Configuration, Folder & Actions -->
+    <div class="workspace-side">
+      <div class="panel-card" id="exportOptionsCard" style="display: none;">
+        <div class="panel-title">Export Format &amp; Scope</div>
+        <div class="segment-wrap" id="selectorsWrap">
+          <div class="segment-group">
+            <button type="button" class="segment-btn active" id="btnFmtPdf" onclick="setExportFormat('pdf')">PDF</button>
+            <button type="button" class="segment-btn" id="btnFmtImg" onclick="setExportFormat('image')">Image</button>
+          </div>
+          <div class="segment-group">
+            <button type="button" class="segment-btn active" id="btnScopeCurrent" onclick="setExportScope('current')">Current Page</button>
+            <button type="button" class="segment-btn" id="btnScopeAll" onclick="setExportScope('all')">All Pages</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-panel" id="settingsPanel" style="display: none;">
+        <div class="panel-title" style="margin-bottom: 2px;">Image Output Settings</div>
+        <div class="input-row">
+          <label>Image Type:</label>
+          <div class="img-type-toggle">
+            <button type="button" class="img-type-btn" id="btnTypeJpg" onclick="setImageType('jpg')">JPG</button>
+            <button type="button" class="img-type-btn active" id="btnTypePng" onclick="setImageType('png')">PNG</button>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <label for="dpiBox">Export DPI (1&ndash;1200):</label>
+          <div class="input-control-box">
+            <span class="invalid-tag" id="dpiInvalidTag">Invalid</span>
+            <input type="number" id="dpiBox" class="manual-num-input" value="600" oninput="validateDpiInput()">
+            <span class="unit-text">DPI</span>
+          </div>
+        </div>
+        <div class="preset-chips">
+          <button type="button" class="preset-chip" onclick="setDpiPreset(150)">150 DPI</button>
+          <button type="button" class="preset-chip" onclick="setDpiPreset(300)">300 DPI</button>
+          <button type="button" class="preset-chip" onclick="setDpiPreset(600)">600 DPI</button>
+          <button type="button" class="preset-chip" onclick="setDpiPreset(1200)">1200 DPI</button>
+        </div>
+
+        <div class="input-row" id="qualityRow" style="display: none;">
+          <label for="qualityBox">JPG Quality (1&ndash;100):</label>
+          <div class="input-control-box">
+            <span class="invalid-tag" id="qualityInvalidTag">Invalid</span>
+            <input type="number" id="qualityBox" class="manual-num-input" value="100" oninput="validateQualityInput()">
+            <span class="unit-text">%</span>
+          </div>
+        </div>
+        <div class="preset-chips" id="qualityPresets" style="display: none;">
+          <button type="button" class="preset-chip" onclick="setQualityPreset(75)">75%</button>
+          <button type="button" class="preset-chip" onclick="setQualityPreset(90)">90%</button>
+          <button type="button" class="preset-chip" onclick="setQualityPreset(100)">100%</button>
+        </div>
+      </div>
+
+      <div class="directory-panel" id="dirPanel" style="display: none;">
+        <div class="dir-top-row">
+          <div class="dir-info">
+            <span class="dir-title">Save Directory</span>
+            <span class="dir-path" id="dirDisplay">Browser Default (Downloads)</span>
+          </div>
+          <button type="button" class="btn-dir" onclick="chooseSaveDirectory()">Change Folder</button>
+        </div>
+        <div class="dir-opt-row">
+          <label class="dir-toggle-label">
+            <input type="checkbox" id="chkPersistSaveDir" onchange="togglePersistSaveDir(this.checked)">
+            Save this folder for next time
+          </label>
+        </div>
+      </div>
+
+      <div class="status-card">
+        <div class="info-bar" id="infoBar">
+          Upload a document, then click or drag on the page to crop.
+        </div>
+        <div class="progress-track" id="progressTrack">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="actions" id="actionsBar" style="display: none;">
+        <button type="button" class="btn-main-export" id="btnMainExport" onclick="handleExportClick()">
+          Export PDF (Current Page)
+        </button>
+        <div class="btn-row-2">
+          <button type="button" class="btn-secondary-action" onclick="openCropPreviewModal()">Preview Crop</button>
+          <button type="button" class="btn-clear-pdf" id="btnClearPdf" onclick="clearUploadedPdf()">Clear PDF</button>
+        </div>
+        <div class="shortcut-hint">Keys: &larr;/&rarr; Page &bull; Space Pan &bull; F Full &bull; D Auto-Data &bull; Ctrl+Z/Y Undo/Redo &bull; +/- Zoom</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Page Import / Select Pages Modal -->
+<div class="modal-backdrop" id="importPagesModal" onclick="if(event.target===this) closeImportPagesModal()">
+  <div class="modal-card wide">
+    <div class="modal-head">
+      <div>
+        <h3 id="importModalTitle">Import PDF Pages</h3>
+        <div class="modal-sub" id="importModalSub">Choose whether to import all pages or select specific pages</div>
+      </div>
+      <button type="button" class="btn-dir" onclick="closeImportPagesModal()">Cancel</button>
+    </div>
+    <div class="modal-body stretch">
+      <div class="import-mode-grid">
+        <button type="button" class="import-mode-card active" id="modeCardAll" onclick="setImportMode('all')">
+          <div class="import-mode-title">
+            <span>All Pages</span>
+            <span class="version-badge" id="importAllCountBadge">0 pages</span>
+          </div>
+          <div class="import-mode-desc">Import every page from the uploaded PDF(s) right away.</div>
+        </button>
+        <button type="button" class="import-mode-card" id="modeCardSelect" onclick="setImportMode('select')">
+          <div class="import-mode-title">
+            <span>Select Pages</span>
+            <span class="version-badge">Visual Picker</span>
+          </div>
+          <div class="import-mode-desc">Pick specific pages with thumbnails, Shift+Click range, or page range (e.g. 1-3, 5).</div>
+        </button>
+      </div>
+
+      <div id="selectPagesArea" style="display: none; flex-direction: column; gap: 12px;">
+        <div class="selector-toolbar">
+          <div class="range-input-group">
+            <input type="text" id="pageRangeInput" class="range-text-input" placeholder="e.g. 1-3, 5, 8-10" onkeydown="if(event.key==='Enter') applyPageRangeInput()">
+            <button type="button" class="btn-dir" onclick="applyPageRangeInput()">Apply Range</button>
+          </div>
+          <div class="quick-sel-btns">
+            <button type="button" class="preset-chip" onclick="quickSelectPages('all')">All</button>
+            <button type="button" class="preset-chip" onclick="quickSelectPages('none')">None</button>
+            <button type="button" class="preset-chip" onclick="quickSelectPages('odd')">Odd</button>
+            <button type="button" class="preset-chip" onclick="quickSelectPages('even')">Even</button>
+            <button type="button" class="preset-chip" onclick="quickSelectPages('invert')">Invert</button>
+          </div>
+        </div>
+        <div class="thumb-grid" id="importThumbGrid"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="info-bar" id="importSelectionSummary">All pages selected</span>
+      <div style="display: flex; gap: 10px;">
+        <button type="button" class="btn-dir" onclick="closeImportPagesModal()">Cancel</button>
+        <button type="button" class="btn-primary-modal" id="btnConfirmImport" onclick="confirmImportPages()">Import Pages</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Manage Pages (Add / Remove / Reorder / Merge) Modal -->
+<div class="modal-backdrop" id="managePagesModal" onclick="if(event.target===this) closeManagePagesModal()">
+  <div class="modal-card wide">
+    <div class="modal-head">
+      <div>
+        <h3>Manage Workspace Pages</h3>
+        <div class="modal-sub">Add, remove, reorder pages, or merge another PDF into this workspace</div>
+      </div>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <button type="button" class="btn-dir accent-btn" onclick="triggerMergeInput()">+ Merge Another PDF</button>
+        <button type="button" class="btn-dir" onclick="closeManagePagesModal()">Done</button>
+      </div>
+    </div>
+    <div class="modal-body stretch">
+      <div class="manage-section-title">
+        <span>Active Pages in Workspace (<span id="manageActiveCount">0</span>)</span>
+      </div>
+      <div class="thumb-grid" id="manageActiveGrid"></div>
+
+      <div class="manage-section-title" style="margin-top: 10px;">
+        <span>Add Pages From Loaded PDF(s)</span>
+      </div>
+      <div class="thumb-grid" id="manageSourceGrid"></div>
+    </div>
+    <div class="modal-foot">
+      <span class="info-bar">Changes apply immediately to your workspace.</span>
+      <button type="button" class="btn-primary-modal" onclick="closeManagePagesModal()">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Live Crop Preview Modal -->
+<div class="modal-backdrop" id="previewModal" onclick="if(event.target===this) closeCropPreviewModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Cropped Output Preview</h3>
+      <button type="button" class="btn-dir" onclick="closeCropPreviewModal()">Close</button>
+    </div>
+    <div class="modal-body">
+      <canvas id="previewCanvas"></canvas>
+      <div class="info-bar" id="previewMeta"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-box" id="toastBox"></div>
+
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  function showToast(msg) {
+    const el = document.getElementById('toastBox');
+    el.innerText = msg;
+    el.classList.add('show');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function changePageTheme(theme) {
+    if (theme !== 'light' && theme !== 'black') theme = 'black';
+    document.body.classList.remove('theme-light', 'theme-black');
+    document.body.classList.add(`theme-${theme}`);
+    document.getElementById('pageThemeSelect').value = theme;
+    document.querySelectorAll('.theme-pill-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.theme === theme);
+    });
+    localStorage.setItem('pdf_crop_page_theme', theme);
+  }
+
+  function initTheme() {
+    let saved = localStorage.getItem('pdf_crop_page_theme');
+    if (saved !== 'light' && saved !== 'black') saved = 'black';
+    changePageTheme(saved);
+  }
+
+  let loadedDocs = [];
+  let flattenedPages = [];
+  let pageUidCounter = 0;
+  const pageCrops = new Map();
+  const undoStack = [];
+  const redoStack = [];
+  let copiedCrop = null;
+
+  let currentGlobalPageIndex = 0;
+  let renderScale = 1.0;
+  let zoomMultiplier = 1.0;
+  let activeTool = 'crop';
+  let spacePanning = false;
+  let lockedAspectRatio = null;
+
+  let interactionMode = null;
+  let dragStartX = 0, dragStartY = 0;
+  let initialRect = null;
+  let drawMoved = false;
+  let panStartClientX = 0, panStartClientY = 0;
+  let panStartScrollL = 0, panStartScrollT = 0;
+
+  let sourceDirHandle = null;
+  let selectedDirHandle = null;
+  let exportFormat = 'pdf';
+  let exportScope = 'current';
+  let imageType = 'png';
+
+  let pendingImportState = null;
+
+  const appShell = document.getElementById('appShell');
+  const uploadDropZone = document.getElementById('uploadDropZone');
+  const fileInput = document.getElementById('fileInput');
+  const mergeFileInput = document.getElementById('mergeFileInput');
+  const canvas = document.getElementById('pdfCanvas');
+  const ctx = canvas.getContext('2d');
+  const cropOverlay = document.getElementById('cropOverlay');
+  const cropHudBadge = document.getElementById('cropHudBadge');
+  const canvasContainer = document.getElementById('canvasContainer');
+  const infoBar = document.getElementById('infoBar');
+  const viewportCard = document.getElementById('viewportCard');
+  const pageStripBar = document.getElementById('pageStripBar');
+  const pageStrip = document.getElementById('pageStrip');
+  const cropInspector = document.getElementById('cropInspector');
+  const cropStatusText = document.getElementById('cropStatusText');
+  const cropPtsBadge = document.getElementById('cropPtsBadge');
+  const cropPxBadge = document.getElementById('cropPxBadge');
+  const coordX = document.getElementById('coordX');
+  const coordY = document.getElementById('coordY');
+  const coordW = document.getElementById('coordW');
+  const coordH = document.getElementById('coordH');
+  const cropHelpersBar = document.getElementById('cropHelpersBar');
+  const exportOptionsCard = document.getElementById('exportOptionsCard');
+  const settingsPanel = document.getElementById('settingsPanel');
+  const qualityRow = document.getElementById('qualityRow');
+  const qualityPresets = document.getElementById('qualityPresets');
+  const dirPanel = document.getElementById('dirPanel');
+  const dirDisplay = document.getElementById('dirDisplay');
+  const sourceDirDisplay = document.getElementById('sourceDirDisplay');
+  const btnMainExport = document.getElementById('btnMainExport');
+  const fileSourceIndicator = document.getElementById('fileSourceIndicator');
+  const pageJumpInput = document.getElementById('pageJumpInput');
+  const pageTotalLabel = document.getElementById('pageTotalLabel');
+  const zoomBadge = document.getElementById('zoomBadge');
+  const progressTrack = document.getElementById('progressTrack');
+  const progressFill = document.getElementById('progressFill');
+  const btnUndoCrop = document.getElementById('btnUndoCrop');
+  const btnRedoCrop = document.getElementById('btnRedoCrop');
+  const btnPasteCrop = document.getElementById('btnPasteCrop');
+
+  const chkPersistSourceDir = document.getElementById('chkPersistSourceDir');
+  const chkPersistSaveDir = document.getElementById('chkPersistSaveDir');
+  const dpiBox = document.getElementById('dpiBox');
+  const dpiInvalidTag = document.getElementById('dpiInvalidTag');
+  const qualityBox = document.getElementById('qualityBox');
+  const qualityInvalidTag = document.getElementById('qualityInvalidTag');
+
+  function getPageKey(globalIndex) {
+    if (!flattenedPages[globalIndex]) return null;
+    return flattenedPages[globalIndex].uid;
+  }
+
+  function triggerFileInput() {
+    if (window.showOpenFilePicker) openPdfFromDirectory(false);
+    else fileInput.click();
+  }
+
+  function triggerMergeInput() {
+    if (window.showOpenFilePicker) openPdfFromDirectory(true);
+    else mergeFileInput.click();
+  }
+
+  function setInteractionTool(tool) {
+    activeTool = tool;
+    document.getElementById('btnToolCrop').classList.toggle('active', tool === 'crop');
+    document.getElementById('btnToolPan').classList.toggle('active', tool === 'pan');
+    canvasContainer.classList.toggle('mode-pan', tool === 'pan' || spacePanning);
+  }
+
+  function toggleStageExpand() {
+    appShell.classList.toggle('stage-expanded');
+    setTimeout(() => { if (flattenedPages.length > 0) renderCurrentPage(true); }, 60);
+  }
+
+  function setAspectRatio(val) {
+    lockedAspectRatio = val === 'free' ? null : parseFloat(val);
+    document.querySelectorAll('.ratio-btn').forEach(b => b.classList.toggle('active', b.dataset.ratio === val));
+    if (lockedAspectRatio) showToast(`Aspect ratio locked (${val === '1' ? '1:1' : val === '0.7071' ? 'A4' : val === '1.3333' ? '4:3' : '16:9'})`);
+  }
+
+  function setImageType(type, save = true) {
+    imageType = type;
+    const btnJpg = document.getElementById('btnTypeJpg');
+    const btnPng = document.getElementById('btnTypePng');
+    if (type === 'png') {
+      btnPng.classList.add('active'); btnJpg.classList.remove('active');
+      qualityRow.style.display = 'none'; qualityPresets.style.display = 'none';
+    } else {
+      btnJpg.classList.add('active'); btnPng.classList.remove('active');
+      qualityRow.style.display = 'flex'; qualityPresets.style.display = 'flex';
+    }
+    if (save) localStorage.setItem('mmk_crop_img_type', type);
+    updateExportButtonText();
+  }
+
+  function setDpiPreset(val) { dpiBox.value = val; validateDpiInput(); }
+  function setQualityPreset(val) { qualityBox.value = val; validateQualityInput(); }
+
+  function validateDpiInput() {
+    const rawVal = parseInt(dpiBox.value, 10);
+    const isValid = !isNaN(rawVal) && rawVal >= 1 && rawVal <= 1200;
+    dpiInvalidTag.style.display = isValid ? 'none' : 'inline-block';
+    dpiBox.classList.toggle('error', !isValid);
+    if (isValid) localStorage.setItem('mmk_crop_dpi', rawVal);
+    updateExportButtonState();
+    updateCropInspector();
+  }
+
+  function validateQualityInput() {
+    const rawVal = parseInt(qualityBox.value, 10);
+    const isValid = !isNaN(rawVal) && rawVal >= 1 && rawVal <= 100;
+    qualityInvalidTag.style.display = isValid ? 'none' : 'inline-block';
+    qualityBox.classList.toggle('error', !isValid);
+    if (isValid) localStorage.setItem('mmk_crop_quality', rawVal);
+    updateExportButtonState();
+  }
+
+  function updateExportButtonState() {
+    if (exportFormat === 'image') {
+      const dpiVal = parseInt(dpiBox.value, 10);
+      const qVal = parseInt(qualityBox.value, 10);
+      btnMainExport.disabled = isNaN(dpiVal) || dpiVal < 1 || dpiVal > 1200 || (imageType === 'jpg' && (isNaN(qVal) || qVal < 1 || qVal > 100));
+    } else {
+      btnMainExport.disabled = false;
+    }
+  }
+
+  function setExportFormat(fmt, save = true) {
+    exportFormat = fmt;
+    document.getElementById('btnFmtPdf').classList.toggle('active', fmt === 'pdf');
+    document.getElementById('btnFmtImg').classList.toggle('active', fmt === 'image');
+    settingsPanel.style.display = (fmt === 'image' && loadedDocs.length > 0) ? 'flex' : 'none';
+    if (save) localStorage.setItem('mmk_crop_format', fmt);
+    updateExportButtonText();
+    updateExportButtonState();
+  }
+
+  function setExportScope(scope, save = true) {
+    exportScope = scope;
+    document.getElementById('btnScopeCurrent').classList.toggle('active', scope === 'current');
+    document.getElementById('btnScopeAll').classList.toggle('active', scope === 'all');
+    if (save) localStorage.setItem('mmk_crop_scope', scope);
+    updateExportButtonText();
+  }
+
+  function updateExportButtonText() {
+    const fmtLabel = exportFormat === 'pdf' ? 'PDF' : `Image (${imageType.toUpperCase()})`;
+    const scopeLabel = exportScope === 'current' ? 'Current Page' : 'All Pages';
+    btnMainExport.innerText = `Export ${fmtLabel} (${scopeLabel})`;
+  }
+
+  function handleExportClick() {
+    const isAll = (exportScope === 'all');
+    if (exportFormat === 'pdf') saveCroppedPdf(isAll);
+    else saveCroppedImage(isAll);
+  }
+
+  /* IndexedDB Storage */
+  function getDB() {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open('MMK_PDF_Tool_DB', 2);
+      request.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('handles')) db.createObjectStore('handles');
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  async function storeHandle(key, handle) {
+    const db = await getDB();
+    const tx = db.transaction('handles', 'readwrite');
+    tx.objectStore('handles').put(handle, key);
+    return tx.complete;
+  }
+
+  async function removeStoredHandle(key) {
+    try {
+      const db = await getDB();
+      const tx = db.transaction('handles', 'readwrite');
+      tx.objectStore('handles').delete(key);
+    } catch (e) {
+      console.warn("Could not delete handle key:", key, e);
+    }
+  }
+
+  async function getStoredHandle(key) {
+    try {
+      const db = await getDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction('handles', 'readonly');
+        const req = tx.objectStore('handles').get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    } catch {
+      return null;
+    }
+  }
+
+  /* Selection Directory Handlers */
+  async function togglePersistSourceDir(shouldPersist) {
+    localStorage.setItem('mmk_persist_source_dir', shouldPersist ? 'true' : 'false');
+    if (!shouldPersist) {
+      await removeStoredHandle('sourceDir');
+      localStorage.removeItem('mmk_source_dir_name');
+    } else if (sourceDirHandle) {
+      await storeHandle('sourceDir', sourceDirHandle);
+      localStorage.setItem('mmk_source_dir_name', sourceDirHandle.name);
+    }
+  }
+
+  async function openPdfFromDirectory(isMerge = false) {
+    if (!window.showOpenFilePicker) {
+      if (isMerge) mergeFileInput.click();
+      else fileInput.click();
+      return;
+    }
+    try {
+      const pickerOptions = {
+        multiple: true,
+        types: [{ description: 'PDF Documents', accept: { 'application/pdf': ['.pdf'] } }]
+      };
+      if (sourceDirHandle) pickerOptions.startIn = sourceDirHandle;
+
+      const fileHandles = await window.showOpenFilePicker(pickerOptions);
+      if (!fileHandles || fileHandles.length === 0) return;
+
+      if (fileHandles[0]) {
+        sourceDirHandle = fileHandles[0];
+        sourceDirDisplay.innerText = `📁 Saved Selection`;
+        if (chkPersistSourceDir.checked) {
+          await storeHandle('sourceDir', sourceDirHandle);
+          localStorage.setItem('mmk_source_dir_name', 'Saved Selection');
+        }
+      }
+
+      const files = [];
+      for (const fh of fileHandles) files.push(await fh.getFile());
+      await prepareUploadedFiles(files, isMerge);
+    } catch (err) {
+      if (err.name !== 'AbortError') console.error(err);
+    }
+  }
+
+  /* Save Directory Handlers */
+  async function togglePersistSaveDir(shouldPersist) {
+    localStorage.setItem('mmk_persist_directory', shouldPersist ? 'true' : 'false');
+    if (!shouldPersist) {
+      await removeStoredHandle('exportDir');
+      localStorage.removeItem('mmk_saved_dir_name');
+    } else if (selectedDirHandle) {
+      await storeHandle('exportDir', selectedDirHandle);
+      localStorage.setItem('mmk_saved_dir_name', selectedDirHandle.name);
+    }
+  }
+
+  async function chooseSaveDirectory() {
+    if (!('showDirectoryPicker' in window)) {
+      alert("Folder selection is not supported on Android/mobile browsers. Files will download to default Downloads.");
+      return;
+    }
+    try {
+      const pickerOptions = {};
+      if (selectedDirHandle) pickerOptions.startIn = selectedDirHandle;
+
+      const handle = await window.showDirectoryPicker(pickerOptions);
+      selectedDirHandle = handle;
+      dirDisplay.innerText = `📁 ${handle.name}`;
+
+      if (chkPersistSaveDir.checked) {
+        await storeHandle('exportDir', handle);
+        localStorage.setItem('mmk_saved_dir_name', handle.name);
+      }
+    } catch (err) {
+      if (err.name !== 'AbortError') console.error(err);
+    }
+  }
+
+  async function restoreSavedDirectory() {
+    const shouldPersistSave = localStorage.getItem('mmk_persist_directory') === 'true';
+    chkPersistSaveDir.checked = shouldPersistSave;
+    if (shouldPersistSave) {
+      const savedSaveName = localStorage.getItem('mmk_saved_dir_name');
+      const handle = await getStoredHandle('exportDir');
+      if (handle) {
+        selectedDirHandle = handle;
+        dirDisplay.innerText = `📁 ${handle.name}`;
+      } else if (savedSaveName) {
+        dirDisplay.innerText = `📁 ${savedSaveName}`;
+      }
+    }
+
+    const shouldPersistSource = localStorage.getItem('mmk_persist_source_dir') === 'true';
+    chkPersistSourceDir.checked = shouldPersistSource;
+    if (shouldPersistSource) {
+      const savedSourceName = localStorage.getItem('mmk_source_dir_name');
+      const handle = await getStoredHandle('sourceDir');
+      if (handle) {
+        sourceDirHandle = handle;
+        sourceDirDisplay.innerText = `📁 ${handle.name || savedSourceName || 'Saved Selection'}`;
+      } else if (savedSourceName) {
+        sourceDirDisplay.innerText = `📁 ${savedSourceName}`;
+      }
+    }
+  }
+
+  async function exportBlobFile(blob, filename) {
+    if (selectedDirHandle && 'showDirectoryPicker' in window) {
+      try {
+        let permission = await selectedDirHandle.queryPermission({ mode: 'readwrite' });
+        if (permission !== 'granted') {
+          permission = await selectedDirHandle.requestPermission({ mode: 'readwrite' });
+        }
+        if (permission === 'granted') {
+          const fileHandle = await selectedDirHandle.getFileHandle(filename, { create: true });
+          const writableStream = await fileHandle.createWritable();
+          await writableStream.write(blob);
+          await writableStream.close();
+          return;
+        }
+      } catch (err) {
+        console.warn("Direct folder write failed, falling back to download:", err);
+      }
+    }
+
+    const downloadUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = downloadUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(downloadUrl);
+  }
+
+  function loadSavedPreferences() {
+    initTheme();
+    setExportFormat(localStorage.getItem('mmk_crop_format') || 'pdf', false);
+    setExportScope(localStorage.getItem('mmk_crop_scope') || 'current', false);
+    setImageType(localStorage.getItem('mmk_crop_img_type') || 'png', false);
+
+    dpiBox.value = localStorage.getItem('mmk_crop_dpi') || '600';
+    validateDpiInput();
+
+    qualityBox.value = localStorage.getItem('mmk_crop_quality') || '100';
+    validateQualityInput();
+
+    restoreSavedDirectory();
+  }
+
+  window.addEventListener('DOMContentLoaded', loadSavedPreferences);
+
+  /* Drag & Drop Upload Support */
+  uploadDropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadDropZone.classList.add('drag-over');
+  });
+  uploadDropZone.addEventListener('dragleave', () => uploadDropZone.classList.remove('drag-over'));
+  uploadDropZone.addEventListener('drop', async (e) => {
+    e.preventDefault();
+    uploadDropZone.classList.remove('drag-over');
+    const files = Array.from(e.dataTransfer.files).filter(
+      f => f.name.toLowerCase().endsWith('.pdf') || f.type === 'application/pdf'
+    );
+    if (files.length > 0) await prepareUploadedFiles(files, false);
+  });
+
+  async function loadPdfFiles(event) {
+    const files = Array.from(event.target.files).filter(
+      f => f.name.toLowerCase().endsWith('.pdf') || f.type === 'application/pdf'
+    );
+    fileInput.value = '';
+    if (files.length === 0) return;
+    await prepareUploadedFiles(files, false);
+  }
+
+  async function loadMergePdfFiles(event) {
+    const files = Array.from(event.target.files).filter(
+      f => f.name.toLowerCase().endsWith('.pdf') || f.type === 'application/pdf'
+    );
+    mergeFileInput.value = '';
+    if (files.length === 0) return;
+    await prepareUploadedFiles(files, true);
+  }
+
+  /* Parse uploaded PDFs and open All Pages / Select Pages Modal */
+  async function prepareUploadedFiles(files, isMerge = false) {
+    try {
+      infoBar.innerText = isMerge ? "Loading PDF(s) to merge..." : "Loading PDF(s)...";
+      const newDocs = [];
+      const candidates = [];
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const rawBytes = await file.arrayBuffer();
+        const loadingTask = pdfjsLib.getDocument({ data: rawBytes.slice(0) });
+        const pdfDoc = await loadingTask.promise;
+        const numPages = pdfDoc.numPages;
+
+        newDocs.push({
+          fileName: file.name,
+          baseName: file.name.replace(/\.pdf$/i, ''),
+          rawBytes,
+          pdfDoc,
+          numPages
+        });
+
+        for (let p = 1; p <= numPages; p++) {
+          candidates.push({
+            docOffset: i,
+            pageNumInDoc: p,
+            fileName: file.name
+          });
+        }
+      }
+
+      if (candidates.length === 0) {
+        infoBar.innerText = "No pages found in the selected PDF.";
+        return;
+      }
+
+      openImportPagesModal(newDocs, candidates, isMerge);
+    } catch (err) {
+      console.error(err);
+      alert("Error loading PDF: " + err.message);
+      infoBar.innerText = "Failed to load document.";
+    }
+  }
+
+  function openImportPagesModal(docs, candidates, isMerge) {
+    const selectedSet = new Set();
+    candidates.forEach((_, idx) => selectedSet.add(idx));
+
+    pendingImportState = {
+      isMerge,
+      docs,
+      candidates,
+      selectedSet,
+      mode: 'all',
+      lastClickedIdx: null,
+      open: true,
+      thumbsRendered: false
+    };
+
+    document.getElementById('importModalTitle').innerText = isMerge ? 'Merge PDF Pages' : 'Import PDF Pages';
+    document.getElementById('importModalSub').innerText = docs.length === 1
+      ? `${docs[0].fileName} • ${candidates.length} page(s)`
+      : `${docs.length} PDFs • ${candidates.length} total page(s)`;
+    document.getElementById('importAllCountBadge').innerText = `${candidates.length} page${candidates.length > 1 ? 's' : ''}`;
+    document.getElementById('pageRangeInput').value = `1-${candidates.length}`;
+
+    setImportMode('all');
+    document.getElementById('importPagesModal').classList.add('open');
+  }
+
+  function closeImportPagesModal() {
+    if (pendingImportState) pendingImportState.open = false;
+    pendingImportState = null;
+    document.getElementById('importPagesModal').classList.remove('open');
+    if (flattenedPages.length === 0) {
+      infoBar.innerText = "Upload a document, then click or drag on the page to crop.";
+    }
+  }
+
+  function setImportMode(mode) {
+    if (!pendingImportState) return;
+    pendingImportState.mode = mode;
+    document.getElementById('modeCardAll').classList.toggle('active', mode === 'all');
+    document.getElementById('modeCardSelect').classList.toggle('active', mode === 'select');
+
+    const selectArea = document.getElementById('selectPagesArea');
+    if (mode === 'select') {
+      selectArea.style.display = 'flex';
+      if (!pendingImportState.thumbsRendered) {
+        pendingImportState.thumbsRendered = true;
+        buildImportThumbGrid();
+      }
+    } else {
+      selectArea.style.display = 'none';
+    }
+    updateImportSelectionUI();
+  }
+
+  function buildImportThumbGrid() {
+    const grid = document.getElementById('importThumbGrid');
+    grid.innerHTML = '';
+    const state = pendingImportState;
+    if (!state) return;
+
+    const multiDoc = state.docs.length > 1;
+    state.candidates.forEach((cand, idx) => {
+      const card = document.createElement('div');
+      card.className = 'thumb-card' + (state.selectedSet.has(idx) ? ' selected' : '');
+      card.dataset.idx = idx;
+      card.innerHTML = `
+        <div class="thumb-preview-wrap">
+          <canvas id="importThumbCanvas_${idx}"></canvas>
+          <span class="thumb-check">✓</span>
+        </div>
+        <div class="thumb-label">Page ${idx + 1}</div>
+        ${multiDoc ? `<div class="thumb-sub" title="${cand.fileName}">${cand.fileName} (P.${cand.pageNumInDoc})</div>` : ''}
+      `;
+      card.onclick = (e) => handleImportThumbClick(idx, e);
+      grid.appendChild(card);
+    });
+
+    (async () => {
+      for (let idx = 0; idx < state.candidates.length; idx++) {
+        if (!pendingImportState || !pendingImportState.open) break;
+        const cand = state.candidates[idx];
+        const thumbCanvas = document.getElementById(`importThumbCanvas_${idx}`);
+        if (!thumbCanvas) continue;
+        try {
+          const page = await state.docs[cand.docOffset].pdfDoc.getPage(cand.pageNumInDoc);
+          const vp = page.getViewport({ scale: 0.35 });
+          thumbCanvas.width = vp.width;
+          thumbCanvas.height = vp.height;
+          await page.render({ canvasContext: thumbCanvas.getContext('2d'), viewport: vp }).promise;
+        } catch (_) {}
+      }
+    })();
+  }
+
+  function handleImportThumbClick(idx, event) {
+    if (!pendingImportState) return;
+    const { selectedSet } = pendingImportState;
+
+    if (event.shiftKey && pendingImportState.lastClickedIdx !== null) {
+      const start = Math.min(pendingImportState.lastClickedIdx, idx);
+      const end = Math.max(pendingImportState.lastClickedIdx, idx);
+      const shouldSelect = !selectedSet.has(idx);
+      for (let i = start; i <= end; i++) {
+        if (shouldSelect) selectedSet.add(i);
+        else selectedSet.delete(i);
+      }
+    } else {
+      if (selectedSet.has(idx)) selectedSet.delete(idx);
+      else selectedSet.add(idx);
+    }
+    pendingImportState.lastClickedIdx = idx;
+    syncRangeInputFromSelection();
+    updateImportSelectionUI();
+  }
+
+  function quickSelectPages(action) {
+    if (!pendingImportState) return;
+    const total = pendingImportState.candidates.length;
+    const { selectedSet } = pendingImportState;
+
+    if (action === 'all') {
+      for (let i = 0; i < total; i++) selectedSet.add(i);
+    } else if (action === 'none') {
+      selectedSet.clear();
+    } else if (action === 'odd') {
+      selectedSet.clear();
+      for (let i = 0; i < total; i += 2) selectedSet.add(i);
+    } else if (action === 'even') {
+      selectedSet.clear();
+      for (let i = 1; i < total; i += 2) selectedSet.add(i);
+    } else if (action === 'invert') {
+      for (let i = 0; i < total; i++) {
+        if (selectedSet.has(i)) selectedSet.delete(i);
+        else selectedSet.add(i);
+      }
+    }
+    syncRangeInputFromSelection();
+    updateImportSelectionUI();
+  }
+
+  function applyPageRangeInput() {
+    if (!pendingImportState) return;
+    const raw = document.getElementById('pageRangeInput').value.trim();
+    const total = pendingImportState.candidates.length;
+    const newSet = new Set();
+
+    if (raw) {
+      const parts = raw.split(',');
+      for (const part of parts) {
+        const clean = part.trim();
+        if (!clean) continue;
+        if (clean.includes('-')) {
+          const [aStr, bStr] = clean.split('-');
+          let a = parseInt(aStr, 10);
+          let b = parseInt(bStr, 10);
+          if (!isNaN(a) && !isNaN(b)) {
+            if (a > b) [a, b] = [b, a];
+            for (let p = Math.max(1, a); p <= Math.min(total, b); p++) {
+              newSet.add(p - 1);
+            }
+          }
+        } else {
+          const p = parseInt(clean, 10);
+          if (!isNaN(p) && p >= 1 && p <= total) {
+            newSet.add(p - 1);
+          }
+        }
+      }
+    }
+
+    pendingImportState.selectedSet = newSet;
+    updateImportSelectionUI();
+  }
+
+  function syncRangeInputFromSelection() {
+    if (!pendingImportState) return;
+    const sorted = Array.from(pendingImportState.selectedSet).sort((a, b) => a - b).map(i => i + 1);
+    const ranges = [];
+    for (let i = 0; i < sorted.length; i++) {
+      let start = sorted[i];
+      let end = start;
+      while (i + 1 < sorted.length && sorted[i + 1] === end + 1) {
+        end = sorted[i + 1];
+        i++;
+      }
+      ranges.push(start === end ? `${start}` : `${start}-${end}`);
+    }
+    document.getElementById('pageRangeInput').value = ranges.join(', ');
+  }
+
+  function updateImportSelectionUI() {
+    if (!pendingImportState) return;
+    const total = pendingImportState.candidates.length;
+    const count = pendingImportState.mode === 'all' ? total : pendingImportState.selectedSet.size;
+
+    document.querySelectorAll('#importThumbGrid .thumb-card').forEach(card => {
+      const idx = parseInt(card.dataset.idx, 10);
+      card.classList.toggle('selected', pendingImportState.selectedSet.has(idx));
+    });
+
+    const summaryEl = document.getElementById('importSelectionSummary');
+    const confirmBtn = document.getElementById('btnConfirmImport');
+
+    if (pendingImportState.mode === 'all') {
+      summaryEl.innerText = `All ${total} page(s) will be ${pendingImportState.isMerge ? 'merged' : 'imported'}.`;
+      confirmBtn.disabled = false;
+      confirmBtn.innerText = pendingImportState.isMerge ? `Merge All (${total})` : `Import All (${total})`;
+    } else {
+      summaryEl.innerText = `${count} of ${total} page(s) selected`;
+      confirmBtn.disabled = (count === 0);
+      confirmBtn.innerText = pendingImportState.isMerge ? `Merge ${count} Page(s)` : `Import ${count} Page(s)`;
+    }
+  }
+
+  async function confirmImportPages() {
+    if (!pendingImportState) return;
+    const { isMerge, docs, candidates, selectedSet, mode } = pendingImportState;
+
+    const chosenIndices = mode === 'all'
+      ? candidates.map((_, i) => i)
+      : Array.from(selectedSet).sort((a, b) => a - b);
+
+    if (chosenIndices.length === 0) return;
+
+    if (!isMerge) {
+      loadedDocs = [];
+      flattenedPages = [];
+      pageCrops.clear();
+      undoStack.length = 0;
+      redoStack.length = 0;
+      updateUndoRedoButtons();
+      currentGlobalPageIndex = 0;
+      zoomMultiplier = 1.0;
+      setInteractionTool('crop');
+    }
+
+    const baseDocIndex = loadedDocs.length;
+    docs.forEach(d => loadedDocs.push(d));
+
+    const firstNewPageIndex = flattenedPages.length;
+    chosenIndices.forEach(candIdx => {
+      const cand = candidates[candIdx];
+      flattenedPages.push({
+        uid: `pg_${++pageUidCounter}`,
+        docIndex: baseDocIndex + cand.docOffset,
+        pageNumInDoc: cand.pageNumInDoc,
+        globalIndex: flattenedPages.length
+      });
+    });
+
+    pendingImportState.open = false;
+    pendingImportState = null;
+    document.getElementById('importPagesModal').classList.remove('open');
+
+    if (isMerge) {
+      currentGlobalPageIndex = firstNewPageIndex;
+      showToast(`Merged ${chosenIndices.length} page(s) into workspace`);
+    } else {
+      showToast(`Imported ${chosenIndices.length} page(s)`);
+    }
+
+    refreshWorkspaceAfterPageChange();
+    await renderCurrentPage(false);
+
+    if (document.getElementById('managePagesModal').classList.contains('open')) {
+      renderManagePagesModalContent();
+    }
+  }
+
+  function refreshWorkspaceAfterPageChange() {
+    flattenedPages.forEach((p, idx) => { p.globalIndex = idx; });
+    if (currentGlobalPageIndex >= flattenedPages.length) {
+      currentGlobalPageIndex = Math.max(0, flattenedPages.length - 1);
+    }
+
+    document.getElementById('fileLabel').innerHTML = loadedDocs.length === 1
+      ? `Loaded: <strong>${loadedDocs[0].fileName}</strong><span class="upload-sub">${flattenedPages.length} active page(s) in workspace</span>`
+      : `Loaded: <strong>${loadedDocs.length} PDFs</strong><span class="upload-sub">${flattenedPages.length} active page(s) in workspace</span>`;
+
+    appShell.classList.remove('no-doc');
+    appShell.classList.add('has-doc');
+    viewportCard.style.display = 'block';
+    pageStripBar.style.display = 'flex';
+    cropInspector.style.display = 'flex';
+    cropHelpersBar.style.display = 'flex';
+    exportOptionsCard.style.display = 'block';
+    if (exportFormat === 'image') settingsPanel.style.display = 'flex';
+    dirPanel.style.display = 'flex';
+    document.getElementById('controlsBar').style.display = 'flex';
+    document.getElementById('actionsBar').style.display = 'flex';
+    infoBar.innerText = "Click or drag on the page to crop. Use ± Pages or + Merge PDF to add/remove pages.";
+
+    buildPageStrip();
+  }
+
+  /* Manage Pages Modal (Add / Remove / Reorder) */
+  function openManagePagesModal() {
+    if (flattenedPages.length === 0) return;
+    renderManagePagesModalContent();
+    document.getElementById('managePagesModal').classList.add('open');
+  }
+
+  function closeManagePagesModal() {
+    document.getElementById('managePagesModal').classList.remove('open');
+  }
+
+  function renderManagePagesModalContent() {
+    const activeGrid = document.getElementById('manageActiveGrid');
+    const sourceGrid = document.getElementById('manageSourceGrid');
+    document.getElementById('manageActiveCount').innerText = flattenedPages.length;
+
+    activeGrid.innerHTML = '';
+    flattenedPages.forEach((meta, idx) => {
+      const docMeta = loadedDocs[meta.docIndex];
+      const hasCrop = pageCrops.has(meta.uid);
+      const card = document.createElement('div');
+      card.className = 'thumb-card' + (idx === currentGlobalPageIndex ? ' selected' : '');
+      card.innerHTML = `
+        <div class="thumb-preview-wrap" onclick="jumpFromManage(${idx})">
+          <canvas id="manageActiveCanvas_${meta.uid}"></canvas>
+          ${hasCrop ? '<span class="thumb-check" title="Cropped">✓</span>' : ''}
+        </div>
+        <div class="thumb-label">Page ${idx + 1}</div>
+        <div class="thumb-sub" title="${docMeta.fileName}">${docMeta.baseName} • P.${meta.pageNumInDoc}</div>
+        <div class="manage-card-actions">
+          <button type="button" class="mini-act-btn" onclick="moveWorkspacePage(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Move Left">&larr;</button>
+          <button type="button" class="mini-act-btn" onclick="moveWorkspacePage(${idx}, 1)" ${idx === flattenedPages.length - 1 ? 'disabled' : ''} title="Move Right">&rarr;</button>
+          <button type="button" class="mini-act-btn danger" onclick="removeWorkspacePage(${idx})" ${flattenedPages.length <= 1 ? 'disabled' : ''} title="Remove Page">&times;</button>
+        </div>
+      `;
+      activeGrid.appendChild(card);
+    });
+
+    sourceGrid.innerHTML = '';
+    loadedDocs.forEach((docMeta, dIdx) => {
+      for (let p = 1; p <= docMeta.numPages; p++) {
+        const card = document.createElement('div');
+        card.className = 'thumb-card';
+        card.innerHTML = `
+          <div class="thumb-preview-wrap">
+            <canvas id="manageSourceCanvas_${dIdx}_${p}"></canvas>
+          </div>
+          <div class="thumb-label">Source P.${p}</div>
+          <div class="thumb-sub" title="${docMeta.fileName}">${docMeta.baseName}</div>
+          <div class="manage-card-actions">
+            <button type="button" class="mini-act-btn add" onclick="addSourcePageToWorkspace(${dIdx}, ${p})">+ Add Page</button>
+          </div>
+        `;
+        sourceGrid.appendChild(card);
+      }
+    });
+
+    (async () => {
+      for (const meta of flattenedPages) {
+        if (!document.getElementById('managePagesModal').classList.contains('open')) break;
+        const c = document.getElementById(`manageActiveCanvas_${meta.uid}`);
+        if (!c) continue;
+        try {
+          const page = await loadedDocs[meta.docIndex].pdfDoc.getPage(meta.pageNumInDoc);
+          const vp = page.getViewport({ scale: 0.28 });
+          c.width = vp.width;
+          c.height = vp.height;
+          await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+        } catch (_) {}
+      }
+      for (let dIdx = 0; dIdx < loadedDocs.length; dIdx++) {
+        for (let p = 1; p <= loadedDocs[dIdx].numPages; p++) {
+          if (!document.getElementById('managePagesModal').classList.contains('open')) break;
+          const c = document.getElementById(`manageSourceCanvas_${dIdx}_${p}`);
+          if (!c) continue;
+          try {
+            const page = await loadedDocs[dIdx].pdfDoc.getPage(p);
+            const vp = page.getViewport({ scale: 0.28 });
+            c.width = vp.width;
+            c.height = vp.height;
+            await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+          } catch (_) {}
+        }
+      }
+    })();
+  }
+
+  function jumpFromManage(idx) {
+    currentGlobalPageIndex = idx;
+    closeManagePagesModal();
+    renderCurrentPage(false);
+  }
+
+  function moveWorkspacePage(idx, delta) {
+    const target = idx + delta;
+    if (target < 0 || target >= flattenedPages.length) return;
+    const temp = flattenedPages[idx];
+    flattenedPages[idx] = flattenedPages[target];
+    flattenedPages[target] = temp;
+    if (currentGlobalPageIndex === idx) currentGlobalPageIndex = target;
+    else if (currentGlobalPageIndex === target) currentGlobalPageIndex = idx;
+
+    refreshWorkspaceAfterPageChange();
+    renderManagePagesModalContent();
+    renderCurrentPage(false);
+  }
+
+  function removeWorkspacePage(idx) {
+    if (flattenedPages.length <= 1) {
+      showToast("At least 1 page must remain in workspace");
+      return;
+    }
+    const removed = flattenedPages.splice(idx, 1)[0];
+    if (removed) pageCrops.delete(removed.uid);
+    if (currentGlobalPageIndex >= flattenedPages.length) {
+      currentGlobalPageIndex = flattenedPages.length - 1;
+    } else if (idx < currentGlobalPageIndex) {
+      currentGlobalPageIndex--;
+    }
+
+    refreshWorkspaceAfterPageChange();
+    renderManagePagesModalContent();
+    renderCurrentPage(false);
+    showToast("Removed page from workspace");
+  }
+
+  function addSourcePageToWorkspace(docIndex, pageNumInDoc) {
+    flattenedPages.push({
+      uid: `pg_${++pageUidCounter}`,
+      docIndex,
+      pageNumInDoc,
+      globalIndex: flattenedPages.length
+    });
+    refreshWorkspaceAfterPageChange();
+    renderManagePagesModalContent();
+    showToast(`Added Page ${pageNumInDoc} to workspace`);
+  }
+
+  function buildPageStrip() {
+    pageStrip.innerHTML = '';
+    flattenedPages.forEach((meta, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'page-pill';
+      btn.dataset.index = idx;
+      btn.innerHTML = `<span class="crop-dot"></span>P.${idx + 1}`;
+      btn.title = loadedDocs.length > 1 ? `${loadedDocs[meta.docIndex].fileName} (Page ${meta.pageNumInDoc})` : `Page ${idx + 1}`;
+      btn.onclick = () => { currentGlobalPageIndex = idx; renderCurrentPage(false); };
+      pageStrip.appendChild(btn);
+    });
+    updatePageStripStatus();
+  }
+
+  function updatePageStripStatus() {
+    pageStrip.querySelectorAll('.page-pill').forEach((pill) => {
+      const idx = parseInt(pill.dataset.index, 10);
+      const key = getPageKey(idx);
+      pill.classList.toggle('active', idx === currentGlobalPageIndex);
+      pill.classList.toggle('has-crop', pageCrops.has(key));
+      if (idx === currentGlobalPageIndex) {
+        pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    });
+  }
+
+  let activeRenderTask = null;
+  async function renderCurrentPage(keepViewportCenter = false, focusCropCenter = false) {
+    if (flattenedPages.length === 0) return;
+
+    let anchorPtX = null, anchorPtY = null;
+    if (keepViewportCenter && canvas.width > 0 && renderScale > 0) {
+      const key = getPageKey(currentGlobalPageIndex);
+      const crop = pageCrops.get(key);
+      if (focusCropCenter && crop) {
+        anchorPtX = crop.x + crop.width / 2;
+        anchorPtY = crop.y + crop.height / 2;
+      } else {
+        const vpRect = viewportCard.getBoundingClientRect();
+        const cRect = canvasContainer.getBoundingClientRect();
+        anchorPtX = ((vpRect.left + vpRect.width / 2) - cRect.left) / renderScale;
+        anchorPtY = ((vpRect.top + vpRect.height / 2) - cRect.top) / renderScale;
+      }
+    }
+
+    const totalGlobalPages = flattenedPages.length;
+    const pageMeta = flattenedPages[currentGlobalPageIndex];
+    const docMeta = loadedDocs[pageMeta.docIndex];
+
+    document.getElementById('pageIndicator').innerText = `Page ${currentGlobalPageIndex + 1} of ${totalGlobalPages}`;
+    pageJumpInput.value = currentGlobalPageIndex + 1;
+    pageJumpInput.max = totalGlobalPages;
+    pageTotalLabel.innerText = `/ ${totalGlobalPages}`;
+    zoomBadge.innerText = zoomMultiplier === 1 ? 'Fit' : `${Math.round(zoomMultiplier * 100)}%`;
+
+    if (loadedDocs.length > 1) {
+      fileSourceIndicator.innerText = `${docMeta.fileName} (P.${pageMeta.pageNumInDoc}/${docMeta.numPages})`;
+      fileSourceIndicator.style.display = 'block';
+    } else {
+      fileSourceIndicator.style.display = 'none';
+    }
+
+    document.getElementById('prevBtn').disabled = (currentGlobalPageIndex <= 0);
+    document.getElementById('nextBtn').disabled = (currentGlobalPageIndex >= totalGlobalPages - 1);
+
+    const page = await docMeta.pdfDoc.getPage(pageMeta.pageNumInDoc);
+    const unscaledViewport = page.getViewport({ scale: 1.0 });
+
+    const availableWidth = viewportCard.clientWidth ? (viewportCard.clientWidth - 64) : Math.min(560, window.innerWidth - 64);
+    const fitScale = availableWidth / unscaledViewport.width;
+    const baseScale = Math.min(1.5, Math.max(0.3, fitScale));
+    renderScale = baseScale * zoomMultiplier;
+
+    const viewport = page.getViewport({ scale: renderScale });
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+
+    if (activeRenderTask) {
+      try { activeRenderTask.cancel(); } catch (_) {}
+    }
+    activeRenderTask = page.render({ canvasContext: ctx, viewport });
+    try {
+      await activeRenderTask.promise;
+    } catch (e) {
+      if (e?.name !== 'RenderingCancelledException') throw e;
+      return;
+    }
+
+    restoreOverlayForCurrentPage();
+    updatePageStripStatus();
+
+    if (keepViewportCenter && anchorPtX !== null && anchorPtY !== null) {
+      const targetLeft = (canvasContainer.offsetLeft + anchorPtX * renderScale) - (viewportCard.clientWidth / 2);
+      const targetTop = (canvasContainer.offsetTop + anchorPtY * renderScale) - (viewportCard.clientHeight / 2);
+      viewportCard.scrollLeft = Math.max(0, targetLeft);
+      viewportCard.scrollTop = Math.max(0, targetTop);
+    } else if (!keepViewportCenter) {
+      viewportCard.scrollLeft = 0;
+      viewportCard.scrollTop = 0;
+    }
+  }
+
+  function restoreOverlayForCurrentPage() {
+    const key = getPageKey(currentGlobalPageIndex);
+    const existingCrop = pageCrops.get(key);
+
+    if (existingCrop) {
+      cropOverlay.style.left = `${existingCrop.x * renderScale}px`;
+      cropOverlay.style.top = `${existingCrop.y * renderScale}px`;
+      cropOverlay.style.width = `${existingCrop.width * renderScale}px`;
+      cropOverlay.style.height = `${existingCrop.height * renderScale}px`;
+      cropOverlay.style.display = 'block';
+    } else {
+      cropOverlay.style.display = 'none';
+    }
+    updateCropInspector();
+    updatePageStripStatus();
+  }
+
+  function changePage(delta) {
+    const target = currentGlobalPageIndex + delta;
+    if (target >= 0 && target < flattenedPages.length) {
+      currentGlobalPageIndex = target;
+      renderCurrentPage(false);
+    }
+  }
+
+  function jumpToPage(val) {
+    const num = parseInt(val, 10);
+    if (!isNaN(num) && num >= 1 && num <= flattenedPages.length) {
+      currentGlobalPageIndex = num - 1;
+      renderCurrentPage(false);
+    } else {
+      pageJumpInput.value = currentGlobalPageIndex + 1;
+    }
+  }
+
+  function adjustZoom(delta) {
+    const prevZoom = zoomMultiplier;
+    zoomMultiplier = Math.min(3.5, Math.max(0.5, +(zoomMultiplier + delta).toFixed(2)));
+    if (zoomMultiplier === prevZoom) return;
+    const focusCrop = (prevZoom <= 1.0 && zoomMultiplier > 1.0);
+    renderCurrentPage(true, focusCrop);
+  }
+
+  function resetZoomToFit() {
+    zoomMultiplier = 1.0;
+    renderCurrentPage(false);
+  }
+
+  /* Undo / Redo, Inspector & Precision Coordinate Controls */
+  function updateUndoRedoButtons() {
+    btnUndoCrop.disabled = (undoStack.length === 0);
+    btnRedoCrop.disabled = (redoStack.length === 0);
+  }
+
+  function commitUndo(key, cropBefore) {
+    undoStack.push({ key, crop: cropBefore ? { ...cropBefore } : null });
+    if (undoStack.length > 30) undoStack.shift();
+    redoStack.length = 0;
+    updateUndoRedoButtons();
+  }
+
+  function pushUndoState(key) {
+    commitUndo(key, pageCrops.get(key));
+  }
+
+  function undoLastCrop() {
+    if (undoStack.length === 0) return;
+    const entry = undoStack.pop();
+    const current = pageCrops.get(entry.key);
+    redoStack.push({ key: entry.key, crop: current ? { ...current } : null });
+    if (redoStack.length > 30) redoStack.shift();
+
+    if (entry.crop) pageCrops.set(entry.key, entry.crop);
+    else pageCrops.delete(entry.key);
+
+    updateUndoRedoButtons();
+    restoreOverlayForCurrentPage();
+    showToast("Undid last crop change");
+  }
+
+  function redoLastCrop() {
+    if (redoStack.length === 0) return;
+    const entry = redoStack.pop();
+    const current = pageCrops.get(entry.key);
+    undoStack.push({ key: entry.key, crop: current ? { ...current } : null });
+    if (undoStack.length > 30) undoStack.shift();
+
+    if (entry.crop) pageCrops.set(entry.key, entry.crop);
+    else pageCrops.delete(entry.key);
+
+    updateUndoRedoButtons();
+    restoreOverlayForCurrentPage();
+    showToast("Redid crop change");
+  }
+
+  function updateCropInspector(overridePts = null) {
+    if (!canvas.width || !canvas.height) return;
+    const key = getPageKey(currentGlobalPageIndex);
+    const crop = overridePts || pageCrops.get(key);
+    const fullW = canvas.width / renderScale;
+    const fullH = canvas.height / renderScale;
+    const ptX = crop ? crop.x : 0;
+    const ptY = crop ? crop.y : 0;
+    const ptW = crop ? crop.width : fullW;
+    const ptH = crop ? crop.height : fullH;
+    const dpiVal = Math.min(1200, Math.max(1, parseInt(dpiBox.value, 10) || 600));
+
+    cropStatusText.innerText = crop ? 'Active crop region' : 'Full page (no crop applied)';
+    cropPtsBadge.innerText = `${Math.round(ptW)} × ${Math.round(ptH)} pt`;
+    cropPxBadge.innerText = `${Math.round(ptW * (dpiVal / 72))} × ${Math.round(ptH * (dpiVal / 72))} px @ ${dpiVal} DPI`;
+    if (cropHudBadge) {
+      cropHudBadge.innerText = `${Math.round(ptW)} × ${Math.round(ptH)} pt`;
+    }
+
+    if (document.activeElement !== coordX) coordX.value = Math.round(ptX);
+    if (document.activeElement !== coordY) coordY.value = Math.round(ptY);
+    if (document.activeElement !== coordW) coordW.value = Math.round(ptW);
+    if (document.activeElement !== coordH) coordH.value = Math.round(ptH);
+  }
+
+  function applyManualCoords() {
+    if (!canvas.width || !canvas.height) return;
+    const maxW = canvas.width / renderScale;
+    const maxH = canvas.height / renderScale;
+    let x = Math.max(0, Math.min(parseFloat(coordX.value) || 0, maxW - 10));
+    let y = Math.max(0, Math.min(parseFloat(coordY.value) || 0, maxH - 10));
+    let w = Math.max(10, Math.min(parseFloat(coordW.value) || 10, maxW - x));
+    let h = Math.max(10, Math.min(parseFloat(coordH.value) || 10, maxH - y));
+
+    const key = getPageKey(currentGlobalPageIndex);
+    pushUndoState(key);
+    pageCrops.set(key, { x, y, width: w, height: h });
+    restoreOverlayForCurrentPage();
+  }
+
+  function expandToFullPage() {
+    if (!canvas.width || !canvas.height) return;
+    const key = getPageKey(currentGlobalPageIndex);
+    pushUndoState(key);
+    pageCrops.set(key, { x: 0, y: 0, width: canvas.width / renderScale, height: canvas.height / renderScale });
+    restoreOverlayForCurrentPage();
+    infoBar.innerText = "Crop set to full page boundary.";
+  }
+
+  async function autoDetectDataCrop() {
+    if (flattenedPages.length === 0) return;
+    infoBar.innerText = "Detecting page content boundaries...";
+    try {
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const { data, width, height } = imgData;
+      let minX = width, minY = height, maxX = 0, maxY = 0, hasData = false;
+
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const idx = (y * width + x) * 4;
+          if (data[idx + 3] > 30 && (data[idx] < 240 || data[idx + 1] < 240 || data[idx + 2] < 240)) {
+            hasData = true;
+            if (x < minX) minX = x; if (x > maxX) maxX = x;
+            if (y < minY) minY = y; if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      if (!hasData) {
+        infoBar.innerText = "No visible content found on this page.";
+        return;
+      }
+
+      const marginPx = 14;
+      const cropX = Math.max(0, minX - marginPx);
+      const cropY = Math.max(0, minY - marginPx);
+      const cropW = Math.min(canvas.width - cropX, (maxX - minX) + marginPx * 2);
+      const cropH = Math.min(canvas.height - cropY, (maxY - minY) + marginPx * 2);
+
+      const key = getPageKey(currentGlobalPageIndex);
+      pushUndoState(key);
+      pageCrops.set(key, {
+        x: cropX / renderScale, y: cropY / renderScale,
+        width: cropW / renderScale, height: cropH / renderScale
+      });
+      restoreOverlayForCurrentPage();
+      infoBar.innerText = "Auto data crop detected with padding margin.";
+    } catch (e) {
+      console.error(e);
+      infoBar.innerText = "Auto detection failed.";
+    }
+  }
+
+  function copyCurrentCrop() {
+    const key = getPageKey(currentGlobalPageIndex);
+    const crop = pageCrops.get(key);
+    if (!crop) { showToast("No crop on current page to copy"); return; }
+    copiedCrop = { ...crop };
+    btnPasteCrop.disabled = false;
+    showToast("Crop copied! Switch page and click Paste Crop");
+  }
+
+  function pasteCopiedCrop() {
+    if (!copiedCrop || !canvas.width) return;
+    const key = getPageKey(currentGlobalPageIndex);
+    pushUndoState(key);
+    const maxW = canvas.width / renderScale;
+    const maxH = canvas.height / renderScale;
+    const x = Math.max(0, Math.min(copiedCrop.x, maxW - 15));
+    const y = Math.max(0, Math.min(copiedCrop.y, maxH - 15));
+    pageCrops.set(key, {
+      x, y,
+      width: Math.min(copiedCrop.width, maxW - x),
+      height: Math.min(copiedCrop.height, maxH - y)
+    });
+    restoreOverlayForCurrentPage();
+    showToast("Pasted crop onto current page");
+  }
+
+  function applyCropToAllPages() {
+    const key = getPageKey(currentGlobalPageIndex);
+    const currentCrop = pageCrops.get(key);
+    if (!currentCrop) { infoBar.innerText = "Draw or select a crop first before applying to all."; return; }
+    flattenedPages.forEach((_, idx) => pageCrops.set(getPageKey(idx), { ...currentCrop }));
+    updatePageStripStatus();
+    infoBar.innerText = `Applied current crop to all ${flattenedPages.length} pages.`;
+    showToast(`Applied crop to ${flattenedPages.length} pages`);
+  }
+
+  function clearAllCrops() {
+    pageCrops.clear();
+    restoreOverlayForCurrentPage();
+    infoBar.innerText = "Cleared crops on all pages. Full pages will be exported.";
+    showToast("Cleared all page crops");
+  }
+
+  function discardCrop() {
+    const key = getPageKey(currentGlobalPageIndex);
+    if (pageCrops.has(key)) pushUndoState(key);
+    pageCrops.delete(key);
+    restoreOverlayForCurrentPage();
+    infoBar.innerText = "Crop discarded. Full page will be exported.";
+  }
+
+  /* 4-Way Pan, Auto-Edge-Scroll & 8-Handle Cropper */
+  let preInteractionCrop = null;
+
+  function getEventCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    const src = e.touches ? (e.touches[0] || e.changedTouches[0]) : e;
+    const clientX = src.clientX;
+    const clientY = src.clientY;
+    const scaleX = rect.width ? (canvas.width / rect.width) : 1;
+    const scaleY = rect.height ? (canvas.height / rect.height) : 1;
+    return {
+      x: Math.max(0, Math.min((clientX - rect.left) * scaleX, canvas.width)),
+      y: Math.max(0, Math.min((clientY - rect.top) * scaleY, canvas.height)),
+      clientX,
+      clientY
+    };
+  }
+
+  function autoEdgeScroll(clientX, clientY) {
+    const vp = viewportCard.getBoundingClientRect();
+    const edge = 36;
+    const step = 14;
+    if (clientX > vp.right - edge) viewportCard.scrollLeft += step;
+    else if (clientX < vp.left + edge) viewportCard.scrollLeft -= step;
+    if (clientY > vp.bottom - edge) viewportCard.scrollTop += step;
+    else if (clientY < vp.top + edge) viewportCard.scrollTop -= step;
+  }
+
+  function handleCropStart(e) {
+    if (flattenedPages.length === 0) return;
+
+    const isMiddleClick = (e.button === 1);
+    const inPanMode = (activeTool === 'pan' || spacePanning || isMiddleClick);
+
+    if (inPanMode) {
+      if (e.cancelable) e.preventDefault();
+      const src = e.touches ? e.touches[0] : e;
+      interactionMode = 'pan';
+      panStartClientX = src.clientX;
+      panStartClientY = src.clientY;
+      panStartScrollL = viewportCard.scrollLeft;
+      panStartScrollT = viewportCard.scrollTop;
+      canvasContainer.classList.add('panning');
+      return;
+    }
+
+    if (!canvasContainer.contains(e.target)) return;
+
+    const target = e.target;
+    const coords = getEventCoords(e);
+    dragStartX = coords.x;
+    dragStartY = coords.y;
+
+    const key = getPageKey(currentGlobalPageIndex);
+    const cur = pageCrops.get(key);
+    preInteractionCrop = cur ? { ...cur } : null;
+
+    if (target.dataset && target.dataset.handle) {
+      interactionMode = target.dataset.handle;
+      initialRect = {
+        left: parseFloat(cropOverlay.style.left),
+        top: parseFloat(cropOverlay.style.top),
+        width: parseFloat(cropOverlay.style.width),
+        height: parseFloat(cropOverlay.style.height)
+      };
+    } else if (target === cropOverlay) {
+      interactionMode = 'move';
+      initialRect = {
+        left: parseFloat(cropOverlay.style.left),
+        top: parseFloat(cropOverlay.style.top),
+        width: parseFloat(cropOverlay.style.width),
+        height: parseFloat(cropOverlay.style.height)
+      };
+    } else {
+      if (cur) return;
+      interactionMode = 'draw';
+      drawMoved = false;
+    }
+  }
+
+  function handleCropMove(e) {
+    if (!interactionMode) return;
+    if (e.cancelable) e.preventDefault();
+
+    if (interactionMode === 'pan') {
+      const src = e.touches ? e.touches[0] : e;
+      viewportCard.scrollLeft = panStartScrollL - (src.clientX - panStartClientX);
+      viewportCard.scrollTop = panStartScrollT - (src.clientY - panStartClientY);
+      return;
+    }
+
+    const coords = getEventCoords(e);
+    autoEdgeScroll(coords.clientX, coords.clientY);
+
+    const dx = coords.x - dragStartX;
+    const dy = coords.y - dragStartY;
+
+    if (interactionMode === 'draw') {
+      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) drawMoved = true;
+      if (!drawMoved) return;
+
+      let left = Math.min(dragStartX, coords.x);
+      let top = Math.min(dragStartY, coords.y);
+      let width = Math.abs(dx);
+      let height = Math.abs(dy);
+
+      if (lockedAspectRatio) {
+        height = width / lockedAspectRatio;
+        if (coords.y < dragStartY) top = Math.max(0, dragStartY - height);
+        if (top + height > canvas.height) {
+          height = canvas.height - top;
+          width = height * lockedAspectRatio;
+          if (coords.x < dragStartX) left = Math.max(0, dragStartX - width);
+        }
+      }
+
+      cropOverlay.style.left = `${left}px`;
+      cropOverlay.style.top = `${top}px`;
+      cropOverlay.style.width = `${width}px`;
+      cropOverlay.style.height = `${height}px`;
+      cropOverlay.style.display = 'block';
+    } else if (interactionMode === 'move') {
+      const newL = Math.max(0, Math.min(initialRect.left + dx, canvas.width - initialRect.width));
+      const newT = Math.max(0, Math.min(initialRect.top + dy, canvas.height - initialRect.height));
+      cropOverlay.style.left = `${newL}px`;
+      cropOverlay.style.top = `${newT}px`;
+    } else {
+      let { left, top, width, height } = initialRect;
+
+      if (interactionMode.includes('r')) {
+        width = Math.max(20, Math.min(initialRect.width + dx, canvas.width - left));
+      }
+      if (interactionMode.includes('l')) {
+        const potentialLeft = Math.max(0, initialRect.left + dx);
+        width = Math.max(20, initialRect.left + initialRect.width - potentialLeft);
+        left = initialRect.left + initialRect.width - width;
+      }
+      if (interactionMode.includes('b')) {
+        height = Math.max(20, Math.min(initialRect.height + dy, canvas.height - top));
+      }
+      if (interactionMode.includes('t')) {
+        const potentialTop = Math.max(0, initialRect.top + dy);
+        height = Math.max(20, initialRect.top + initialRect.height - potentialTop);
+        top = initialRect.top + initialRect.height - height;
+      }
+
+      if (lockedAspectRatio) {
+        if (interactionMode === 't' || interactionMode === 'b') {
+          width = Math.max(20, Math.min(height * lockedAspectRatio, canvas.width - left));
+          height = width / lockedAspectRatio;
+        } else {
+          const targetH = width / lockedAspectRatio;
+          if (interactionMode.includes('t')) {
+            const bottomAnchor = initialRect.top + initialRect.height;
+            const maxH = bottomAnchor;
+            height = Math.max(20, Math.min(targetH, maxH));
+            top = bottomAnchor - height;
+          } else {
+            height = Math.max(20, Math.min(targetH, canvas.height - top));
+          }
+          width = height * lockedAspectRatio;
+          if (interactionMode.includes('l')) {
+            left = (initialRect.left + initialRect.width) - width;
+          }
+        }
+      }
+
+      cropOverlay.style.left = `${left}px`;
+      cropOverlay.style.top = `${top}px`;
+      cropOverlay.style.width = `${width}px`;
+      cropOverlay.style.height = `${height}px`;
+    }
+
+    const w = parseFloat(cropOverlay.style.width) || 0;
+    const h = parseFloat(cropOverlay.style.height) || 0;
+    const l = parseFloat(cropOverlay.style.left) || 0;
+    const t = parseFloat(cropOverlay.style.top) || 0;
+    if (w > 0 && h > 0) {
+      updateCropInspector({
+        x: l / renderScale,
+        y: t / renderScale,
+        width: w / renderScale,
+        height: h / renderScale
+      });
+    }
+  }
+
+  function handleCropEnd() {
+    if (!interactionMode) return;
+    const mode = interactionMode;
+    interactionMode = null;
+
+    if (mode === 'pan') {
+      canvasContainer.classList.remove('panning');
+      return;
+    }
+
+    const key = getPageKey(currentGlobalPageIndex);
+
+    if (mode === 'draw' && !drawMoved) {
+      const boxW = Math.min(canvas.width * 0.75, 260);
+      const boxH = lockedAspectRatio
+        ? Math.min(boxW / lockedAspectRatio, canvas.height * 0.75)
+        : Math.min(canvas.height * 0.45, 280);
+      const adjW = lockedAspectRatio ? boxH * lockedAspectRatio : boxW;
+      const boxX = Math.max(0, Math.min(dragStartX - adjW / 2, canvas.width - adjW));
+      const boxY = Math.max(0, Math.min(dragStartY - boxH / 2, canvas.height - boxH));
+
+      commitUndo(key, preInteractionCrop);
+
+      pageCrops.set(key, {
+        x: boxX / renderScale, y: boxY / renderScale,
+        width: adjW / renderScale, height: boxH / renderScale
+      });
+      restoreOverlayForCurrentPage();
+      infoBar.innerText = "Crop box created. Adjust handles or Discard.";
+      return;
+    }
+
+    const overlayW = parseFloat(cropOverlay.style.width) || 0;
+    const overlayH = parseFloat(cropOverlay.style.height) || 0;
+    const overlayL = parseFloat(cropOverlay.style.left) || 0;
+    const overlayT = parseFloat(cropOverlay.style.top) || 0;
+
+    if (overlayW >= 15 && overlayH >= 15) {
+      commitUndo(key, preInteractionCrop);
+
+      pageCrops.set(key, {
+        x: overlayL / renderScale, y: overlayT / renderScale,
+        width: overlayW / renderScale, height: overlayH / renderScale
+      });
+      updateCropInspector();
+      updatePageStripStatus();
+      infoBar.innerText = "Crop saved for this page.";
+    } else if (mode === 'draw') {
+      cropOverlay.style.display = 'none';
+      updateCropInspector();
+    }
+  }
+
+  viewportCard.addEventListener('mousedown', handleCropStart);
+  window.addEventListener('mousemove', handleCropMove);
+  window.addEventListener('mouseup', handleCropEnd);
+
+  viewportCard.addEventListener('touchstart', handleCropStart, { passive: false });
+  window.addEventListener('touchmove', handleCropMove, { passive: false });
+  window.addEventListener('touchend', handleCropEnd);
+
+  viewportCard.addEventListener('wheel', (e) => {
+    if (flattenedPages.length === 0) return;
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      adjustZoom(e.deltaY < 0 ? 0.25 : -0.25);
+    }
+  }, { passive: false });
+
+  window.addEventListener('resize', () => {
+    if (flattenedPages.length > 0) renderCurrentPage(true);
+  });
+
+  /* Keyboard Shortcuts & Spacebar Pan */
+  window.addEventListener('keydown', (e) => {
+    if (flattenedPages.length === 0) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+    if (e.code === 'Space' && !e.repeat) {
+      e.preventDefault();
+      spacePanning = true;
+      canvasContainer.classList.add('mode-pan');
+    } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      redoLastCrop();
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+      e.preventDefault();
+      redoLastCrop();
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      undoLastCrop();
+    } else if (e.key === 'ArrowLeft') { e.preventDefault(); changePage(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); changePage(1); }
+    else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); expandToFullPage(); }
+    else if (e.key === 'd' || e.key === 'D') { e.preventDefault(); autoDetectDataCrop(); }
+    else if (e.key === 'Escape') {
+      e.preventDefault();
+      const previewModal = document.getElementById('previewModal');
+      const importModal = document.getElementById('importPagesModal');
+      const manageModal = document.getElementById('managePagesModal');
+      if (importModal.classList.contains('open')) closeImportPagesModal();
+      else if (manageModal.classList.contains('open')) closeManagePagesModal();
+      else if (previewModal.classList.contains('open')) closeCropPreviewModal();
+      else discardCrop();
+    }
+    else if (e.key === '+' || e.key === '=') { e.preventDefault(); adjustZoom(0.25); }
+    else if (e.key === '-' || e.key === '_') { e.preventDefault(); adjustZoom(-0.25); }
+    else if (e.key === '0') { e.preventDefault(); resetZoomToFit(); }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    if (e.code === 'Space') {
+      spacePanning = false;
+      canvasContainer.classList.toggle('mode-pan', activeTool === 'pan');
+    }
+  });
+
+  /* Live Crop Preview Modal */
+  async function openCropPreviewModal() {
+    if (flattenedPages.length === 0) return;
+    const modal = document.getElementById('previewModal');
+    const prevCanvas = document.getElementById('previewCanvas');
+    const prevCtx = prevCanvas.getContext('2d');
+    const prevMeta = document.getElementById('previewMeta');
+
+    const pageMeta = flattenedPages[currentGlobalPageIndex];
+    const docMeta = loadedDocs[pageMeta.docIndex];
+    const key = getPageKey(currentGlobalPageIndex);
+    const crop = pageCrops.get(key);
+    const page = await docMeta.pdfDoc.getPage(pageMeta.pageNumInDoc);
+
+    const previewScale = 1.6;
+    if (crop) {
+      const pw = Math.round(crop.width * previewScale);
+      const ph = Math.round(crop.height * previewScale);
+      prevCanvas.width = pw;
+      prevCanvas.height = ph;
+      prevCtx.fillStyle = '#ffffff';
+      prevCtx.fillRect(0, 0, pw, ph);
+      const vp = page.getViewport({
+        scale: previewScale,
+        offsetX: -Math.round(crop.x * previewScale),
+        offsetY: -Math.round(crop.y * previewScale)
+      });
+      await page.render({ canvasContext: prevCtx, viewport: vp }).promise;
+      prevMeta.innerText = `Page ${currentGlobalPageIndex + 1} Crop Preview • ${Math.round(crop.width)} × ${Math.round(crop.height)} pt`;
+    } else {
+      const vp = page.getViewport({ scale: previewScale });
+      prevCanvas.width = vp.width;
+      prevCanvas.height = vp.height;
+      prevCtx.fillStyle = '#ffffff';
+      prevCtx.fillRect(0, 0, vp.width, vp.height);
+      await page.render({ canvasContext: prevCtx, viewport: vp }).promise;
+      prevMeta.innerText = `Page ${currentGlobalPageIndex + 1} Full Page Preview • ${Math.round(vp.width / previewScale)} × ${Math.round(vp.height / previewScale)} pt`;
+    }
+    modal.classList.add('open');
+  }
+
+  function closeCropPreviewModal() {
+    document.getElementById('previewModal').classList.remove('open');
+  }
+
+  function clearUploadedPdf() {
+    loadedDocs = [];
+    flattenedPages = [];
+    pageCrops.clear();
+    undoStack.length = 0;
+    redoStack.length = 0;
+    copiedCrop = null;
+    currentGlobalPageIndex = 0;
+    zoomMultiplier = 1.0;
+
+    fileInput.value = '';
+    mergeFileInput.value = '';
+    document.getElementById('fileLabel').innerHTML =
+      'Click to upload or drag &amp; drop <strong>PDF Document(s)</strong><span class="upload-sub">Choose All Pages or Select Pages, crop, &amp; merge PDFs</span>';
+
+    appShell.classList.remove('has-doc', 'stage-expanded');
+    appShell.classList.add('no-doc');
+    viewportCard.style.display = 'none';
+    pageStripBar.style.display = 'none';
+    pageStrip.innerHTML = '';
+    cropInspector.style.display = 'none';
+    cropHelpersBar.style.display = 'none';
+    exportOptionsCard.style.display = 'none';
+    settingsPanel.style.display = 'none';
+    dirPanel.style.display = 'none';
+    document.getElementById('controlsBar').style.display = 'none';
+    document.getElementById('actionsBar').style.display = 'none';
+    cropOverlay.style.display = 'none';
+    updateUndoRedoButtons();
+    btnPasteCrop.disabled = true;
+    setProgress(0, false);
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    canvas.width = 0;
+    canvas.height = 0;
+
+    infoBar.innerText = 'Upload a document, then click or drag on the page to crop.';
+  }
+
+  function setButtonsDisabled(state) {
+    document.querySelectorAll('#actionsBar button').forEach(b => b.disabled = state);
+  }
+
+  function setProgress(percent, visible = true) {
+    progressTrack.style.display = visible ? 'block' : 'none';
+    progressFill.style.width = `${Math.max(0, Math.min(100, percent))}%`;
+  }
+
+  async function saveCroppedPdf(applyToAllPages) {
+    if (flattenedPages.length === 0) return;
+
+    setButtonsDisabled(true);
+    setProgress(10, true);
+    infoBar.innerText = "Processing PDF export...";
+
+    try {
+      const { PDFDocument } = PDFLib;
+
+      if (!applyToAllPages) {
+        const pageMeta = flattenedPages[currentGlobalPageIndex];
+        const docMeta = loadedDocs[pageMeta.docIndex];
+
+        const loadedPdf = await PDFDocument.load(docMeta.rawBytes.slice(0));
+        const singlePagePdf = await PDFDocument.create();
+
+        const [copiedPage] = await singlePagePdf.copyPages(loadedPdf, [pageMeta.pageNumInDoc - 1]);
+        const crop = pageCrops.get(pageMeta.uid);
+
+        if (crop) {
+          const { width: pWidth, height: pHeight } = copiedPage.getSize();
+          const nativeX = Math.max(0, crop.x);
+          const nativeY = Math.max(0, pHeight - (crop.y + crop.height));
+          const finalW = Math.min(crop.width, pWidth - nativeX);
+          const finalH = Math.min(crop.height, pHeight - nativeY);
+
+          copiedPage.setCropBox(nativeX, nativeY, finalW, finalH);
+          copiedPage.setMediaBox(nativeX, nativeY, finalW, finalH);
+        }
+
+        singlePagePdf.addPage(copiedPage);
+        setProgress(70, true);
+        const modifiedPdfBytes = await singlePagePdf.save();
+        const blob = new Blob([modifiedPdfBytes], { type: 'application/pdf' });
+
+        const cropTag = crop ? 'Cropped' : 'Full';
+        const finalFileName = `${docMeta.baseName}_${cropTag}_Page_${pageMeta.pageNumInDoc}_${Date.now()}.pdf`;
+        await exportBlobFile(blob, finalFileName);
+      } else {
+        const mergedPdf = await PDFDocument.create();
+        const loadedPdfCache = new Map();
+        let hasAnyCrop = false;
+
+        for (let i = 0; i < flattenedPages.length; i++) {
+          const pageMeta = flattenedPages[i];
+          infoBar.innerText = `Packing page ${i + 1} of ${flattenedPages.length}...`;
+          setProgress(((i + 1) / flattenedPages.length) * 85, true);
+
+          let srcPdf = loadedPdfCache.get(pageMeta.docIndex);
+          if (!srcPdf) {
+            srcPdf = await PDFDocument.load(loadedDocs[pageMeta.docIndex].rawBytes.slice(0));
+            loadedPdfCache.set(pageMeta.docIndex, srcPdf);
+          }
+
+          const [copiedPage] = await mergedPdf.copyPages(srcPdf, [pageMeta.pageNumInDoc - 1]);
+          const crop = pageCrops.get(pageMeta.uid);
+
+          if (crop) {
+            hasAnyCrop = true;
+            const { width: pWidth, height: pHeight } = copiedPage.getSize();
+            const nativeX = Math.max(0, crop.x);
+            const nativeY = Math.max(0, pHeight - (crop.y + crop.height));
+            const finalW = Math.min(crop.width, pWidth - nativeX);
+            const finalH = Math.min(crop.height, pHeight - nativeY);
+
+            copiedPage.setCropBox(nativeX, nativeY, finalW, finalH);
+            copiedPage.setMediaBox(nativeX, nativeY, finalW, finalH);
+          }
+
+          mergedPdf.addPage(copiedPage);
+        }
+
+        setProgress(92, true);
+        const modifiedPdfBytes = await mergedPdf.save();
+        const blob = new Blob([modifiedPdfBytes], { type: 'application/pdf' });
+        const baseLabel = loadedDocs.length > 1 ? 'Merged_Toolkit' : loadedDocs[0].baseName;
+        const cropTag = hasAnyCrop ? 'Cropped_AllPages' : 'Export_AllPages';
+        const finalFileName = `${baseLabel}_${cropTag}_${Date.now()}.pdf`;
+
+        await exportBlobFile(blob, finalFileName);
+      }
+
+      setProgress(100, true);
+      infoBar.innerText = "PDF Export complete!";
+      showToast("PDF Export complete!");
+      setTimeout(() => setProgress(0, false), 1400);
+    } catch (err) {
+      console.error(err);
+      alert("Export failed: " + err.message);
+      infoBar.innerText = "Error during export.";
+      setProgress(0, false);
+    } finally {
+      setButtonsDisabled(false);
+    }
+  }
+
+  async function saveCroppedImage(applyToAllPages) {
+    if (flattenedPages.length === 0) return;
+
+    const targetDpi = parseInt(dpiBox.value, 10);
+    const targetQ = parseInt(qualityBox.value, 10);
+    if (isNaN(targetDpi) || targetDpi < 1 || targetDpi > 1200) {
+      alert("Please ensure DPI is between 1-1200.");
+      return;
+    }
+
+    setButtonsDisabled(true);
+    setProgress(5, true);
+    infoBar.innerText = `Rendering ${targetDpi} DPI direct vector slice...`;
+
+    try {
+      const mimeType = imageType === 'png' ? 'image/png' : 'image/jpeg';
+      const quality = (imageType === 'jpg') ? (targetQ / 100) : 1.0;
+      const targetScale = targetDpi / 72;
+
+      const pagesToProcess = applyToAllPages ? flattenedPages : [flattenedPages[currentGlobalPageIndex]];
+
+      for (let i = 0; i < pagesToProcess.length; i++) {
+        const pageMeta = pagesToProcess[i];
+        const docMeta = loadedDocs[pageMeta.docIndex];
+        const crop = pageCrops.get(pageMeta.uid);
+
+        infoBar.innerText = `Rendering page ${i + 1} of ${pagesToProcess.length} at ${targetDpi} DPI (${imageType.toUpperCase()})...`;
+        setProgress(((i + 0.5) / pagesToProcess.length) * 100, true);
+
+        const page = await docMeta.pdfDoc.getPage(pageMeta.pageNumInDoc);
+        const exportCanvas = document.createElement('canvas');
+        const exportCtx = exportCanvas.getContext('2d');
+
+        exportCtx.imageSmoothingEnabled = true;
+        exportCtx.imageSmoothingQuality = 'high';
+
+        if (crop) {
+          const pixelW = Math.round(crop.width * targetScale);
+          const pixelH = Math.round(crop.height * targetScale);
+          const offsetX = Math.round(crop.x * targetScale);
+          const offsetY = Math.round(crop.y * targetScale);
+
+          exportCanvas.width = pixelW;
+          exportCanvas.height = pixelH;
+          exportCtx.fillStyle = '#ffffff';
+          exportCtx.fillRect(0, 0, pixelW, pixelH);
+
+          const renderViewport = page.getViewport({
+            scale: targetScale,
+            offsetX: -offsetX,
+            offsetY: -offsetY
+          });
+          await page.render({ canvasContext: exportCtx, viewport: renderViewport }).promise;
+        } else {
+          const fullViewport = page.getViewport({ scale: targetScale });
+          exportCanvas.width = fullViewport.width;
+          exportCanvas.height = fullViewport.height;
+          exportCtx.fillStyle = '#ffffff';
+          exportCtx.fillRect(0, 0, fullViewport.width, fullViewport.height);
+
+          await page.render({ canvasContext: exportCtx, viewport: fullViewport }).promise;
+        }
+
+        const cropTag = crop ? 'Cropped' : 'Full';
+        const qualityTag = imageType === 'jpg' ? `_${targetQ}Q` : '_Lossless';
+        const finalImageName = `${docMeta.baseName}_${cropTag}_Page_${pageMeta.pageNumInDoc}_${targetDpi}DPI${qualityTag}.${imageType}`;
+
+        await new Promise((resolve) => {
+          exportCanvas.toBlob(async (blob) => {
+            await exportBlobFile(blob, finalImageName);
+            resolve();
+          }, mimeType, quality);
+        });
+
+        setProgress(((i + 1) / pagesToProcess.length) * 100, true);
+        if (pagesToProcess.length > 1) await new Promise(r => setTimeout(r, 200));
+      }
+
+      infoBar.innerText = "Export complete!";
+      showToast("Image export complete!");
+      setTimeout(() => setProgress(0, false), 1400);
+    } catch (err) {
+      console.error(err);
+      alert("Image export failed: " + err.message);
+      infoBar.innerText = "Error during image export.";
+      setProgress(0, false);
+    } finally {
+      setButtonsDisabled(false);
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Resizer, Cropper & Compressor — Studio | By Adnaan Kelawala</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238b5cf6%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ec4899%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22translate%286.4%206.4%29%20scale%28.8%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2010v34h34M10%2020h34v34%22/%3E%3C/g%3E%3C/svg%3E">
+  <style>
+    /* =========================================
+       DARK NEUMORPHISM (Default: body.theme-black)
+       ========================================= */
+    :root, body.theme-black {
+      --bg-page: #1b1f27;
+      --card-bg: #1b1f27;
+      --inner-card: #1b1f27;
+      --elevated-bg: #1b1f27;
+      --input-bg: #1b1f27;
+      --btn-secondary-bg: #1b1f27;
+      --canvas-stage: #15181f;
+
+      /* Opposing Shadows */
+      --neu-out: 9px 9px 18px #111419, -9px -9px 18px #252a35;
+      --neu-out-sm: 4px 4px 9px #111419, -4px -4px 9px #252a35;
+      --neu-in: inset 4px 4px 9px #111419, inset -4px -4px 9px #252a35;
+      --neu-in-sm: inset 2px 2px 5px #111419, inset -2px -2px 5px #252a35;
+
+      /* Subtle Edge Definition */
+      --border-color: rgba(255, 255, 255, 0.04);
+      --border-strong: rgba(255, 255, 255, 0.09);
+      --border-dashed: rgba(255, 255, 255, 0.14);
+
+      /* Typography & Accents */
+      --text-page: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-sub: #64748b;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --accent-text: #030712;
+      --success: #4ade80;
+      --success-bg: rgba(74, 222, 128, 0.14);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --crop-backdrop: rgba(17, 20, 25, 0.78);
+    }
+
+    /* =========================================
+       LIGHT NEUMORPHISM (body.theme-light)
+       ========================================= */
+    body.theme-light {
+      --bg-page: #e6ecf5;
+      --card-bg: #e6ecf5;
+      --inner-card: #e6ecf5;
+      --elevated-bg: #e6ecf5;
+      --input-bg: #e6ecf5;
+      --btn-secondary-bg: #e6ecf5;
+      --canvas-stage: #dce3ee;
+
+      /* Opposing Shadows */
+      --neu-out: 9px 9px 18px #c3ccd9, -9px -9px 18px #ffffff;
+      --neu-out-sm: 4px 4px 9px #c3ccd9, -4px -4px 9px #ffffff;
+      --neu-in: inset 4px 4px 9px #c3ccd9, inset -4px -4px 9px #ffffff;
+      --neu-in-sm: inset 2px 2px 5px #c3ccd9, inset -2px -2px 5px #ffffff;
+
+      /* Subtle Edge Definition */
+      --border-color: rgba(255, 255, 255, 0.45);
+      --border-strong: rgba(15, 23, 42, 0.12);
+      --border-dashed: rgba(15, 23, 42, 0.18);
+
+      /* Typography & Accents */
+      --text-page: #1e293b;
+      --text-muted: #475569;
+      --text-sub: #64748b;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-glow: rgba(2, 132, 199, 0.22);
+      --accent-text: #ffffff;
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.14);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.14);
+      --crop-backdrop: rgba(220, 227, 238, 0.78);
+    }
+
+    /* =========================================
+       RESET & FULL-PAGE STUDIO SHELL
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-page);
+      color: var(--text-page);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    body {
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1460px;
+      min-height: calc(100vh - 32px);
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 26px;
+      padding: 20px 24px;
+      box-shadow: var(--neu-out);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* =========================================
+       TOP STUDIO HEADER BAR
+       ========================================= */
+    .studio-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--elevated-bg);
+      box-shadow: var(--neu-out-sm);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-page);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--elevated-bg);
+      box-shadow: var(--neu-in-sm);
+      color: var(--accent);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Toggle Track (Theme & Tabs) */
+    .neu-toggle-track {
+      display: inline-flex;
+      align-items: center;
+      background: var(--elevated-bg);
+      box-shadow: var(--neu-in-sm);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      border: 1px solid var(--border-color);
+    }
+
+    .neu-toggle-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 8px 13px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .neu-toggle-btn:hover:not(.active) {
+      color: var(--text-page);
+    }
+
+    .neu-toggle-btn.active {
+      background: var(--elevated-bg);
+      color: var(--accent);
+      box-shadow: var(--neu-out-sm);
+    }
+
+    /* Standard Neumorphic Buttons */
+    .neu-btn {
+      background: var(--btn-secondary-bg);
+      color: var(--text-page);
+      border: 1px solid var(--border-color);
+      border-radius: 11px;
+      padding: 10px 15px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      box-shadow: var(--neu-out-sm);
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .neu-btn:hover:not(:disabled) {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .neu-btn:active:not(:disabled) {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.97);
+    }
+
+    .neu-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .neu-btn-danger:hover:not(:disabled) {
+      color: var(--danger);
+    }
+
+    .neu-btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border: none;
+      box-shadow: var(--neu-out-sm);
+    }
+
+    .neu-btn-primary:hover:not(:disabled) {
+      color: #ffffff;
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .neu-btn-success {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #ffffff;
+      border: none;
+      box-shadow: var(--neu-out-sm);
+    }
+
+    .neu-btn-success:hover:not(:disabled) {
+      color: #ffffff;
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================
+       HERO UPLOAD ZONE (EMPTY STATE)
+       ========================================= */
+    .upload-hero {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0;
+    }
+
+    .upload-zone {
+      width: 100%;
+      max-width: 720px;
+      min-height: 360px;
+      border-radius: 24px;
+      background: var(--canvas-stage);
+      box-shadow: var(--neu-in);
+      border: 2px dashed var(--border-dashed);
+      padding: 40px 24px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .upload-zone:hover,
+    .upload-zone.dragover {
+      border-color: var(--accent);
+      box-shadow: var(--neu-in), 0 0 0 4px var(--accent-glow);
+    }
+
+    .upload-zone input {
+      display: none;
+    }
+
+    .upload-icon-circle {
+      width: 74px;
+      height: 74px;
+      border-radius: 20px;
+      background: var(--card-bg);
+      box-shadow: var(--neu-out-sm);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--accent);
+    }
+
+    .upload-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-page);
+    }
+
+    .upload-text {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 420px;
+      line-height: 1.5;
+    }
+
+    .upload-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .upload-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--card-bg);
+      box-shadow: var(--neu-out-sm);
+      padding: 5px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border-color);
+    }
+
+    /* =========================================
+       ACTIVE STUDIO WORKSPACE (FULL PAGE)
+       ========================================= */
+    .workspace-container {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* Top Toolbar Row: Mode Tabs + Live Stats */
+    .workspace-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: var(--inner-card);
+      box-shadow: var(--neu-out-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .tab-bar {
+      display: inline-flex;
+      background: var(--elevated-bg);
+      box-shadow: var(--neu-in-sm);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 6px;
+      border: 1px solid var(--border-color);
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover:not(.active) {
+      color: var(--text-page);
+    }
+
+    .tab-btn.active {
+      background: var(--elevated-bg);
+      color: var(--accent);
+      box-shadow: var(--neu-out-sm);
+    }
+
+    /* Live Stats Strip */
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stat-pill {
+      background: var(--inner-card);
+      box-shadow: var(--neu-in-sm);
+      border-radius: 12px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .stat-pill .stat-val {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-page);
+    }
+
+    .stat-pill .stat-dim {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .stat-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    /* Split Studio Grid: Stage Left + Inspector Right */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(360px, 460px);
+      gap: 20px;
+      flex: 1;
+      min-height: 0;
+      align-items: start;
+    }
+
+    @media (max-width: 1040px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Stage Card (Left Column) */
+    .stage-card {
+      background: var(--inner-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--neu-out-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stage-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-meta-chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--inner-card);
+      box-shadow: var(--neu-in-sm);
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+
+    /* Preview Well (Resizer Tab) */
+    .preview-well {
+      width: 100%;
+      min-height: clamp(320px, 56vh, 660px);
+      background: var(--canvas-stage);
+      box-shadow: var(--neu-in);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .preview-well img {
+      max-width: 100%;
+      max-height: clamp(280px, 52vh, 620px);
+      border-radius: 10px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+      object-fit: contain;
+    }
+
+    /* Cropper Viewport Well (Cropper Tab) */
+    .crop-viewport-container {
+      position: relative;
+      width: 100%;
+      height: clamp(380px, 58vh, 650px);
+      background: var(--canvas-stage);
+      box-shadow: var(--neu-in);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: none;
+    }
+
+    #cropCanvas {
+      position: absolute;
+      cursor: grab;
+    }
+
+    #cropCanvas:active {
+      cursor: grabbing;
+    }
+
+    .crop-mask-overlay {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .crop-window {
+      position: absolute;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 0 9999px var(--crop-backdrop);
+      pointer-events: none;
+    }
+
+    .crop-window::before,
+    .crop-window::after {
+      content: '';
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .crop-window::before {
+      top: 33.333%;
+      bottom: 33.333%;
+      left: 0;
+      right: 0;
+      border-top: 1px dashed rgba(255, 255, 255, 0.4);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.4);
+    }
+
+    .crop-window::after {
+      left: 33.333%;
+      right: 33.333%;
+      top: 0;
+      bottom: 0;
+      border-left: 1px dashed rgba(255, 255, 255, 0.4);
+      border-right: 1px dashed rgba(255, 255, 255, 0.4);
+    }
+
+    /* Zoom Toolbar inside Stage */
+    .zoom-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--inner-card);
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .zoom-btn {
+      background: var(--btn-secondary-bg);
+      color: var(--text-page);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-out-sm);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .zoom-btn:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .zoom-btn:active {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.96);
+    }
+
+    /* Inspector Panel (Right Column) */
+    .inspector-card {
+      background: var(--inner-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--neu-out-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: block;
+    }
+
+    .sub-section-title {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin: 12px 0 8px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Preset Chips */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .resolution-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .ratio-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .chip, .res-chip, .ratio-chip {
+      background: var(--btn-secondary-bg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-out-sm);
+      border-radius: 11px;
+      padding: 9px 10px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text-page);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .chip {
+      text-align: left;
+    }
+
+    .res-chip, .ratio-chip {
+      text-align: center;
+      padding: 8px 5px;
+      font-size: 0.74rem;
+    }
+
+    .chip span, .res-chip span, .ratio-chip span {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .res-chip .res-est {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .chip:hover, .res-chip:hover, .ratio-chip:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .chip:active, .res-chip:active, .ratio-chip:active {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.97);
+    }
+
+    .chip.active, .res-chip.active, .ratio-chip.active {
+      box-shadow: var(--neu-in);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .chip.active span, .res-chip.active span, .ratio-chip.active span {
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
+    /* Form Controls */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label.field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .dim-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .neu-input, input[type="number"], select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--input-bg);
+      color: var(--text-page);
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      box-shadow: var(--neu-in-sm);
+      transition: box-shadow 0.15s ease;
+    }
+
+    input[type="number"]:focus, select:focus {
+      box-shadow: var(--neu-in-sm), 0 0 0 2px var(--accent-glow);
+    }
+
+    select option {
+      background: var(--bg-page);
+      color: var(--text-page);
+    }
+
+    /* Custom Neumorphic Range Slider */
+    .slider-well {
+      background: var(--inner-card);
+      box-shadow: var(--neu-in-sm);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .dim-est-badge {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--inner-card);
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .output-info-badge {
+      background: var(--inner-card);
+      box-shadow: var(--neu-in-sm);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .output-info-badge b {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    /* Actions Stack */
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .crop-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .crop-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Compact Divider */
+    .neu-divider {
+      height: 1px;
+      background: var(--border-color);
+      margin: 2px 0;
+    }
+
+    /* Mobile Tweaks */
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+      .app-shell {
+        padding: 16px;
+        border-radius: 22px;
+        min-height: calc(100vh - 20px);
+      }
+      .resolution-preset-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .ratio-preset-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .workspace-toolbar {
+        padding: 10px 12px;
+      }
+      .tab-bar {
+        width: 100%;
+      }
+      .tab-btn {
+        flex: 1;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body class="theme-black">
+
+<div class="app-shell">
+  <!-- Studio Header -->
+  <header class="studio-header">
+    <div class="brand-block">
+      <div class="brand-icon">🖼️</div>
+      <div class="brand-text">
+        <h1>
+          Image Resizer, Cropper & Compressor
+          <span class="brand-badge">Neumorphic Studio</span>
+        </h1>
+        <div class="brand-sub" id="headerSubtitle">
+          By Adnaan Kelawala • 100% client-side ratio cropping, smart resizing & compression
+        </div>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <!-- File Actions (Visible when image is loaded) -->
+      <button class="neu-btn" id="changeImgBtn" style="display: none;" onclick="document.getElementById('fileInput').click()">
+        📁 Change Image
+      </button>
+      <button class="neu-btn neu-btn-danger" id="headerResetBtn" style="display: none;" onclick="resetAll()">
+        ↺ Reset
+      </button>
+
+      <!-- Theme Switcher -->
+      <div class="neu-toggle-track" title="Switch Theme">
+        <button class="neu-toggle-btn active" id="themeDarkBtn" onclick="setTheme('black')">🌙 Dark</button>
+        <button class="neu-toggle-btn" id="themeLightBtn" onclick="setTheme('light')">☀️ Light</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hidden File Input -->
+  <input type="file" id="fileInput" accept="image/*" style="display: none;" onchange="handleFileSelect(event)">
+
+  <!-- EMPTY STATE: FULL-PAGE HERO UPLOAD ZONE -->
+  <section class="upload-hero" id="uploadHero">
+    <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+      <div class="upload-icon-circle">📁</div>
+      <div class="upload-title" id="uploadPrompt">Tap or Drop Your Image Here</div>
+      <div class="upload-text">
+        Process photos locally in your browser with instant size estimation, exact aspect-ratio cropping, and lossy/lossless export.
+      </div>
+      <div class="upload-pills">
+        <span class="upload-pill">JPG / PNG / WebP</span>
+        <span class="upload-pill">Ratio Cropper</span>
+        <span class="upload-pill">Live Size Estimator</span>
+        <span class="upload-pill">Private & Offline</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVE STUDIO WORKSPACE -->
+  <main class="workspace-container" id="workspaceContainer">
+    <!-- Toolbar: Mode Switcher + Live File Stats -->
+    <div class="workspace-toolbar" id="statsCard">
+      <div class="tab-bar" id="tabBar">
+        <button class="tab-btn active" id="tabResizerBtn" onclick="switchTab('resizer')">📐 Resize & Compress</button>
+        <button class="tab-btn" id="tabCropperBtn" onclick="switchTab('cropper')">✂️ Crop in Ratio</button>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-pill">
+          <span>Working</span>
+          <span class="stat-val" id="origStat">0 KB</span>
+          <span class="stat-dim" id="workingDimStat">0 × 0 px</span>
+        </div>
+        <div class="stat-pill">
+          <span>Estimated Output</span>
+          <span class="stat-val" id="estStat">0 KB</span>
+          <span class="stat-badge" id="savingsBadge">-0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Split Studio Grid -->
+    <div class="studio-grid">
+      <!-- LEFT: FULL-HEIGHT STAGE (Preview OR Cropper) -->
+      <section class="stage-card">
+        <div class="stage-header">
+          <span class="stage-title" id="stageTitle">🖼️ Live Image Preview</span>
+          <span class="stage-meta-chip" id="stageMetaChip">Original Loaded</span>
+        </div>
+
+        <!-- Preview Box (Resizer Mode) -->
+        <div class="preview-well" id="previewBox">
+          <img id="previewImg" alt="Preview">
+        </div>
+
+        <!-- Cropper Viewport (Cropper Mode) -->
+        <div id="cropStageGroup" style="display: none; flex-direction: column; gap: 12px;">
+          <div class="crop-viewport-container" id="cropContainer">
+            <canvas id="cropCanvas"></canvas>
+            <div class="crop-mask-overlay">
+              <div class="crop-window" id="cropWindow"></div>
+            </div>
+          </div>
+
+          <label class="field-label">
+            <span>Interactive Zoom & Pan (Drag image inside frame)</span>
+            <span id="cropZoomLabel" style="color: var(--accent);">1.00x</span>
+          </label>
+          <div class="zoom-toolbar">
+            <button class="zoom-btn" onclick="stepZoom(-0.15)" title="Zoom Out">−</button>
+            <input type="range" id="cropZoomSlider" min="1" max="4" step="0.01" value="1" oninput="onCropZoom(parseFloat(this.value))">
+            <button class="zoom-btn" onclick="stepZoom(0.15)" title="Zoom In">+</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: INSPECTOR & CONTROLS PANEL -->
+      <aside class="inspector-card">
+        <!-- TAB 1 CONTROLS: RESIZE & COMPRESS -->
+        <div id="resizerPanel" style="display: flex; flex-direction: column; gap: 14px;">
+          <div>
+            <span class="section-label">Quick App Presets</span>
+            <div class="preset-grid">
+              <div class="chip" onclick="applyAppPreset('smart-70-jpg', this)">
+                ⚡ 70% Drop (JPEG)
+                <span>Optimized Quality + Sharp</span>
+              </div>
+              <div class="chip" onclick="applyAppPreset('passport', this)">
+                🪪 Passport / ID
+                <span>600 × 600 px (JPEG)</span>
+              </div>
+              <div class="chip" onclick="applyAppPreset('insta-sq', this)">
+                📷 Instagram Square
+                <span>1080 × 1080 px</span>
+              </div>
+              <div class="chip" onclick="applyAppPreset('insta-story', this)">
+                📱 Story / Status
+                <span>1080 × 1920 px (9:16)</span>
+              </div>
+              <div class="chip" onclick="applyAppPreset('web-hd', this)">
+                🌐 Full HD JPEG
+                <span>1920 px width max</span>
+              </div>
+              <div class="chip" onclick="applyAppPreset('a4-print', this)">
+                🖨️ A4 Print (300 DPI)
+                <span>2480 × 3508 px</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="neu-divider"></div>
+
+          <!-- Mode Selector -->
+          <div class="form-group">
+            <label class="field-label" for="resizeMode">Resize By</label>
+            <select id="resizeMode" onchange="toggleResizeMode()">
+              <option value="scale">Scale Ratio (%)</option>
+              <option value="dimensions">Custom Target Resolution (px)</option>
+            </select>
+          </div>
+
+          <!-- Scale Slider -->
+          <div class="form-group" id="scaleGroup">
+            <label class="field-label">
+              <span>Image Scale</span>
+              <span id="scaleLabel" style="color: var(--accent);">100%</span>
+            </label>
+            <div class="slider-well">
+              <input type="range" id="scaleInput" min="10" max="100" value="100" oninput="onScaleChange(this.value)">
+            </div>
+          </div>
+
+          <!-- Explicit Resolution Inputs -->
+          <div class="form-group" id="dimGroup" style="display: none;">
+            <div class="sub-section-title">📱 Social Media & Web</div>
+            <div class="resolution-preset-grid">
+              <div class="res-chip" onclick="applyResolutionPreset(1080, 1080, this)">
+                Insta Post
+                <span>1080×1080</span>
+                <span class="res-est" id="est-1080-1080">~...</span>
+              </div>
+              <div class="res-chip" onclick="applyResolutionPreset(1080, 1920, this)">
+                Reels / Story
+                <span>1080×1920</span>
+                <span class="res-est" id="est-1080-1920">~...</span>
+              </div>
+              <div class="res-chip" onclick="applyResolutionPreset(1080, 1350, this)">
+                Portrait 4:5
+                <span>1080×1350</span>
+                <span class="res-est" id="est-1080-1350">~...</span>
+              </div>
+              <div class="res-chip" onclick="applyResolutionPreset(1280, 720, this)">
+                YouTube Cover
+                <span>1280×720</span>
+                <span class="res-est" id="est-1280-720">~...</span>
+              </div>
+              <div class="res-chip" onclick="applyResolutionPreset(1200, 675, this)">
+                Twitter / X
+                <span>1200×675</span>
+                <span class="res-est" id="est-1200-675">~...</span>
+              </div>
+              <div class="res-chip" onclick="applyResolutionPreset(820, 312, this)">
+                FB Cover
+                <span>820×312</span>
+                <span class="res-est" id="est-820-312">~...</span>
+              </div>
+            </div>
+
+            <div class="sub-section-title">🖥️ Standard Displays & Screens</div>
+            <div class="resolution-preset-grid">
+              <div class="res-chip" onclick="applyResolutionPreset(3840, 2160, this)">
+                4K UHD
+                <span>3840×2160</span>
+                <span class="res-est" id="est-3840-2160">~...</span>
+              </div>
+              <div class="res-chip" onclick="applyResolutionPreset(2560, 1440, this)">
+                2K QHD
+                <span>2560×1440</span>
+                <span class="res-est" id="est-2560-1440">~...</span>
+              </div>
+              <div class="res-chip" onclick="applyResolutionPreset(1920, 1080, this)">
+                FHD 1080p
+                <span>1920×1080</span>
+                <span class="res-est" id="est-1920-1080">~...</span>
+              </div>
+              <div class="res-chip" onclick="applyResolutionPreset(1280, 720, this)">
+                HD 720p
+                <span>1280×720</span>
+                <span class="res-est" id="est-1280-720-std">~...</span>
+              </div>
+              <div class="res-chip" onclick="applyResolutionPreset(800, 600, this)">
+                SVGA
+                <span>800×600</span>
+                <span class="res-est" id="est-800-600">~...</span>
+              </div>
+              <div class="res-chip" onclick="applyResolutionPreset(640, 480, this)">
+                VGA
+                <span>640×480</span>
+                <span class="res-est" id="est-640-480">~...</span>
+              </div>
+            </div>
+
+            <div class="sub-section-title">🖨️ Prints & Compact Sizes</div>
+            <div class="resolution-preset-grid">
+              <div class="res-chip" onclick="applyResolutionPreset(2480, 3508, this)">
+                A4 Document
+                <span>2480×3508</span>
+                <span class="res-est" id="est-2480-3508">~...</span>
+              </div>
+              <div class="res-chip" onclick="applyResolutionPreset(1748, 2480, this)">
+                A5 Print
+                <span>1748×2480</span>
+                <span class="res-est" id="est-1748-2480">~...</span>
+              </div>
+              <div class="res-chip" onclick="applyResolutionPreset(1200, 1800, this)">
+                Photo 4×6"
+                <span>1200×1800</span>
+                <span class="res-est" id="est-1200-1800">~...</span>
+              </div>
+              <div class="res-chip" onclick="applyResolutionPreset(1500, 2100, this)">
+                Photo 5×7"
+                <span>1500×2100</span>
+                <span class="res-est" id="est-1500-2100">~...</span>
+              </div>
+              <div class="res-chip" onclick="applyResolutionPreset(500, 500, this)">
+                Square Icon
+                <span>500×500</span>
+                <span class="res-est" id="est-500-500">~...</span>
+              </div>
+              <div class="res-chip" onclick="applyResolutionPreset(400, 400, this)">
+                Compact Web
+                <span>400×400</span>
+                <span class="res-est" id="est-400-400">~...</span>
+              </div>
+            </div>
+
+            <div class="sub-section-title">✏️ Manual Input</div>
+            <div class="dim-row">
+              <input type="number" id="targetWidth" placeholder="Width" oninput="syncDimensions('width')">
+              <span style="color: var(--text-sub); font-weight: 800;">×</span>
+              <input type="number" id="targetHeight" placeholder="Height" oninput="syncDimensions('height')">
+            </div>
+            <span class="dim-est-badge" id="customDimEst">Estimated Size: calculating...</span>
+            <label class="checkbox-row" for="aspectRatioCheck" style="cursor: pointer;">
+              <input type="checkbox" id="aspectRatioCheck" checked onchange="refreshAllPresetSizes()">
+              Maintain aspect ratio
+            </label>
+          </div>
+
+          <!-- Quality Slider -->
+          <div class="form-group">
+            <label class="field-label">
+              <span>Compression Quality</span>
+              <span id="qualityLabel" style="color: var(--success);">76% (Optimized)</span>
+            </label>
+            <div class="slider-well">
+              <input type="range" id="qualityInput" min="10" max="100" value="76" oninput="onQualityChange(this.value)">
+            </div>
+          </div>
+
+          <!-- Output Format -->
+          <div class="form-group">
+            <label class="field-label" for="exportFormat">Export Format</label>
+            <select id="exportFormat" onchange="calcEstimatedSize(); refreshAllPresetSizes();">
+              <option value="image/jpeg" selected>JPEG (.jpg) [Default]</option>
+              <option value="image/webp">WebP (.webp)</option>
+              <option value="image/png">PNG (.png)</option>
+            </select>
+          </div>
+
+          <div class="neu-divider"></div>
+
+          <!-- Resizer Action Buttons -->
+          <div class="actions-row" id="actionPanel">
+            <button class="neu-btn neu-btn-danger" onclick="resetAll()">Reset All</button>
+            <button class="neu-btn neu-btn-primary" onclick="downloadResized()">⬇ Download Image</button>
+          </div>
+        </div>
+
+        <!-- TAB 2 CONTROLS: RATIO CROPPER -->
+        <div id="cropperPanel" style="display: none; flex-direction: column; gap: 14px;">
+          <div>
+            <span class="section-label">Select Crop Ratio</span>
+            <div class="ratio-preset-grid">
+              <div class="ratio-chip" onclick="setCropRatio(1, 1, 1080, 1080, this)">
+                1:1
+                <span>1080×1080</span>
+              </div>
+              <div class="ratio-chip" onclick="setCropRatio(4, 5, 1080, 1350, this)">
+                4:5
+                <span>1080×1350</span>
+              </div>
+              <div class="ratio-chip active" onclick="setCropRatio(9, 16, 1620, 2880, this)">
+                9:16
+                <span>1620×2880</span>
+              </div>
+              <div class="ratio-chip" onclick="setCropRatio(16, 9, 1920, 1080, this)">
+                16:9
+                <span>1920×1080</span>
+              </div>
+              <div class="ratio-chip" onclick="setCropRatio(4, 3, 1600, 1200, this)">
+                4:3
+                <span>1600×1200</span>
+              </div>
+              <div class="ratio-chip" onclick="setCropRatio(3, 2, 1800, 1200, this)">
+                3:2
+                <span>1800×1200</span>
+              </div>
+              <div class="ratio-chip" onclick="setCropRatio(2, 3, 1200, 1800, this)">
+                2:3
+                <span>1200×1800</span>
+              </div>
+              <div class="ratio-chip" onclick="setCropRatio('custom', 'custom', 1620, 2880, this)">
+                Custom
+                <span>Target px</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="neu-divider"></div>
+
+          <!-- Custom Target Resolution Input Box -->
+          <div id="customRatioBox" class="form-group">
+            <label class="field-label">Target Crop Resolution (px)</label>
+            <div class="dim-row">
+              <input type="number" id="cropTargetW" value="1620" placeholder="Width (px)" oninput="applyCustomTargetResolution()">
+              <span style="color: var(--text-sub); font-weight: 800;">×</span>
+              <input type="number" id="cropTargetH" value="2880" placeholder="Height (px)" oninput="applyCustomTargetResolution()">
+            </div>
+            <label class="checkbox-row" for="forceExactResolutionCheck" style="cursor: pointer; margin-top: 6px;">
+              <input type="checkbox" id="forceExactResolutionCheck" checked onchange="updateOutputBadge()">
+              Export at exact target resolution (<span id="exactDimDisplay">1620 × 2880 px</span>)
+            </label>
+          </div>
+
+          <!-- Output Dimension Badge -->
+          <div class="output-info-badge">
+            <span>Final Export Resolution:</span>
+            <b id="liveOutputResolution">1620 × 2880 px</b>
+          </div>
+
+          <div class="neu-divider"></div>
+
+          <!-- Cropper Action Buttons -->
+          <div class="crop-actions-stack">
+            <div class="crop-actions-row">
+              <button class="neu-btn" style="color: var(--accent);" onclick="applyAndCommitCrop()">✂️ Apply to Workspace</button>
+              <button class="neu-btn" onclick="revertToRawMaster()">↺ Revert Original</button>
+            </div>
+            <button class="neu-btn neu-btn-success" style="padding: 13px;" onclick="saveDirectCroppedOriginal()">
+              💾 Save Cropped Image Directly
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<script>
+  /* ============================================================
+     THEME PERSISTENCE (DARK / LIGHT NEUMORPHISM)
+     ============================================================ */
+  function setTheme(mode) {
+    const body = document.body;
+    const darkBtn = document.getElementById('themeDarkBtn');
+    const lightBtn = document.getElementById('themeLightBtn');
+
+    if (mode === 'light') {
+      body.classList.remove('theme-black');
+      body.classList.add('theme-light');
+      lightBtn.classList.add('active');
+      darkBtn.classList.remove('active');
+    } else {
+      body.classList.remove('theme-light');
+      body.classList.add('theme-black');
+      darkBtn.classList.add('active');
+      lightBtn.classList.remove('active');
+    }
+    try {
+      localStorage.setItem('img_studio_theme', mode);
+    } catch (e) {}
+  }
+
+  (function initTheme() {
+    try {
+      const savedTheme = localStorage.getItem('img_studio_theme');
+      if (savedTheme === 'light' || savedTheme === 'black') {
+        setTheme(savedTheme);
+      }
+    } catch (e) {}
+  })();
+
+  /* ============================================================
+     APP STATE & PRESETS
+     ============================================================ */
+  let masterOriginalImage = new Image();
+  let workingImage = new Image();
+  let originalFile = null;
+  let activeTab = 'resizer';
+
+  let cropState = {
+    ratioW: 9,
+    ratioH: 16,
+    targetW: 1620,
+    targetH: 2880,
+    zoom: 1,
+    panX: 0,
+    panY: 0,
+    isDragging: false,
+    startX: 0,
+    startY: 0,
+    cropBoxW: 0,
+    cropBoxH: 0
+  };
+
+  const resPresetsList = [
+    { w: 1080, h: 1080, id: 'est-1080-1080' },
+    { w: 1080, h: 1920, id: 'est-1080-1920' },
+    { w: 1080, h: 1350, id: 'est-1080-1350' },
+    { w: 1280, h: 720,  id: 'est-1280-720' },
+    { w: 1200, h: 675,  id: 'est-1200-675' },
+    { w: 820,  h: 312,  id: 'est-820-312' },
+    { w: 3840, h: 2160, id: 'est-3840-2160' },
+    { w: 2560, h: 1440, id: 'est-2560-1440' },
+    { w: 1920, h: 1080, id: 'est-1920-1080' },
+    { w: 1280, h: 720,  id: 'est-1280-720-std' },
+    { w: 800,  h: 600,  id: 'est-800-600' },
+    { w: 640,  h: 480,  id: 'est-640-480' },
+    { w: 2480, h: 3508, id: 'est-2480-3508' },
+    { w: 1748, h: 2480, id: 'est-1748-2480' },
+    { w: 1200, h: 1800, id: 'est-1200-1800' },
+    { w: 1500, h: 2100, id: 'est-1500-2100' },
+    { w: 500,  h: 500,  id: 'est-500-500' },
+    { w: 400,  h: 400,  id: 'est-400-400' }
+  ];
+
+  /* ============================================================
+     FILE UPLOAD & DRAG-AND-DROP
+     ============================================================ */
+  function handleFileSelect(event) {
+    const file = event.target.files[0];
+    if (file) loadImageFile(file);
+  }
+
+  function loadImageFile(file) {
+    if (!file || !file.type.startsWith('image/')) return;
+    originalFile = file;
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+      masterOriginalImage = new Image();
+      masterOriginalImage.onload = function() {
+        workingImage = new Image();
+        workingImage.onload = function() {
+          setupWorkspaceWithImage(file.name);
+        };
+        workingImage.src = masterOriginalImage.src;
+      };
+      masterOriginalImage.src = e.target.result;
+    };
+
+    reader.readAsDataURL(file);
+  }
+
+  // Drag and drop on upload zone + whole page
+  const uploadZoneEl = document.getElementById('uploadZone');
+  ['dragenter', 'dragover'].forEach(evt => {
+    uploadZoneEl.addEventListener(evt, e => {
+      e.preventDefault();
+      e.stopPropagation();
+      uploadZoneEl.classList.add('dragover');
+    });
+  });
+  ['dragleave', 'drop'].forEach(evt => {
+    uploadZoneEl.addEventListener(evt, e => {
+      e.preventDefault();
+      e.stopPropagation();
+      uploadZoneEl.classList.remove('dragover');
+    });
+  });
+  uploadZoneEl.addEventListener('drop', e => {
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) loadImageFile(file);
+  });
+
+  window.addEventListener('dragover', e => e.preventDefault());
+  window.addEventListener('drop', e => {
+    e.preventDefault();
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) loadImageFile(file);
+  });
+
+  function setupWorkspaceWithImage(fileName) {
+    document.getElementById('previewImg').src = workingImage.src;
+    document.getElementById('origStat').innerText = formatBytes(originalFile.size);
+    document.getElementById('workingDimStat').innerText = `${workingImage.width} × ${workingImage.height} px`;
+    document.getElementById('stageMetaChip').innerText = `${fileName} (${workingImage.width} × ${workingImage.height})`;
+
+    document.getElementById('targetWidth').value = workingImage.width;
+    document.getElementById('targetHeight').value = workingImage.height;
+
+    document.getElementById('uploadHero').style.display = 'none';
+    document.getElementById('workspaceContainer').style.display = 'flex';
+    document.getElementById('changeImgBtn').style.display = 'inline-flex';
+    document.getElementById('headerResetBtn').style.display = 'inline-flex';
+    document.getElementById('headerSubtitle').innerText = `Editing: ${fileName}`;
+
+    switchTab('resizer');
+    applyAppPreset('smart-70-jpg', document.querySelector('.preset-grid .chip'));
+    initCropper();
+    refreshAllPresetSizes();
+  }
+
+  function switchTab(tab) {
+    activeTab = tab;
+    const resBtn = document.getElementById('tabResizerBtn');
+    const cropBtn = document.getElementById('tabCropperBtn');
+    const resPanel = document.getElementById('resizerPanel');
+    const cropPanel = document.getElementById('cropperPanel');
+    const previewBox = document.getElementById('previewBox');
+    const cropStageGroup = document.getElementById('cropStageGroup');
+    const stageTitle = document.getElementById('stageTitle');
+
+    if (tab === 'resizer') {
+      resBtn.classList.add('active');
+      cropBtn.classList.remove('active');
+      resPanel.style.display = 'flex';
+      cropPanel.style.display = 'none';
+      previewBox.style.display = 'flex';
+      cropStageGroup.style.display = 'none';
+      stageTitle.innerText = '🖼️ Live Image Preview';
+      calcEstimatedSize();
+    } else {
+      cropBtn.classList.add('active');
+      resBtn.classList.remove('active');
+      resPanel.style.display = 'none';
+      cropPanel.style.display = 'flex';
+      previewBox.style.display = 'none';
+      cropStageGroup.style.display = 'flex';
+      stageTitle.innerText = '✂️ Ratio Framing Stage';
+      requestAnimationFrame(() => initCropper());
+    }
+  }
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1048576) return (bytes / 1024).toFixed(0) + ' KB';
+    return (bytes / 1048576).toFixed(2) + ' MB';
+  }
+
+  /* ============================================================
+     RESIZER & COMPRESSOR ENGINE
+     ============================================================ */
+  function toggleResizeMode() {
+    const mode = document.getElementById('resizeMode').value;
+    document.getElementById('scaleGroup').style.display = (mode === 'scale') ? 'flex' : 'none';
+    document.getElementById('dimGroup').style.display = (mode === 'dimensions') ? 'flex' : 'none';
+    clearChips();
+    calcEstimatedSize();
+    if (mode === 'dimensions') refreshAllPresetSizes();
+  }
+
+  function onScaleChange(val) {
+    document.getElementById('scaleLabel').innerText = val + '%';
+    const factor = val / 100;
+    document.getElementById('targetWidth').value = Math.round(workingImage.width * factor);
+    document.getElementById('targetHeight').value = Math.round(workingImage.height * factor);
+    clearChips();
+    calcEstimatedSize();
+  }
+
+  function onQualityChange(val) {
+    let tag = '';
+    if (val <= 60) tag = ' (High Compression)';
+    else if (val <= 80) tag = ' (Optimized)';
+    else tag = ' (High Quality)';
+    document.getElementById('qualityLabel').innerText = val + '%' + tag;
+    clearChips();
+    calcEstimatedSize();
+    refreshAllPresetSizes();
+  }
+
+  function syncDimensions(changedField) {
+    const keepAspect = document.getElementById('aspectRatioCheck').checked;
+    const wInput = document.getElementById('targetWidth');
+    const hInput = document.getElementById('targetHeight');
+    const currentAspect = workingImage.width / workingImage.height;
+
+    if (keepAspect) {
+      if (changedField === 'width') {
+        const w = parseInt(wInput.value) || 0;
+        hInput.value = Math.round(w / currentAspect);
+      } else {
+        const h = parseInt(hInput.value) || 0;
+        wInput.value = Math.round(h * currentAspect);
+      }
+    }
+    clearChips();
+    calcEstimatedSize();
+  }
+
+  function clearChips() {
+    document.querySelectorAll('.preset-grid .chip, .res-chip').forEach(c => c.classList.remove('active'));
+  }
+
+  function applyAppPreset(type, element) {
+    if (!workingImage.src) return;
+    clearChips();
+    if (element) element.classList.add('active');
+
+    const wInput = document.getElementById('targetWidth');
+    const hInput = document.getElementById('targetHeight');
+    const qInput = document.getElementById('qualityInput');
+    const fmt = document.getElementById('exportFormat');
+    const mode = document.getElementById('resizeMode');
+    const currentAspect = workingImage.width / workingImage.height;
+
+    if (type === 'smart-70-jpg') {
+      mode.value = 'scale';
+      toggleResizeMode();
+      if (element) element.classList.add('active');
+      document.getElementById('scaleInput').value = 80;
+      document.getElementById('scaleLabel').innerText = '80%';
+      wInput.value = Math.round(workingImage.width * 0.80);
+      hInput.value = Math.round(workingImage.height * 0.80);
+      qInput.value = 76;
+      onQualityChange(76);
+      if (element) element.classList.add('active');
+      fmt.value = 'image/jpeg';
+    }
+    else if (type === 'passport') {
+      mode.value = 'dimensions';
+      toggleResizeMode();
+      if (element) element.classList.add('active');
+      document.getElementById('aspectRatioCheck').checked = false;
+      wInput.value = 600;
+      hInput.value = 600;
+      qInput.value = 88;
+      onQualityChange(88);
+      if (element) element.classList.add('active');
+      fmt.value = 'image/jpeg';
+    }
+    else if (type === 'insta-sq') {
+      mode.value = 'dimensions';
+      toggleResizeMode();
+      if (element) element.classList.add('active');
+      document.getElementById('aspectRatioCheck').checked = false;
+      wInput.value = 1080;
+      hInput.value = 1080;
+      qInput.value = 85;
+      onQualityChange(85);
+      if (element) element.classList.add('active');
+      fmt.value = 'image/jpeg';
+    }
+    else if (type === 'insta-story') {
+      mode.value = 'dimensions';
+      toggleResizeMode();
+      if (element) element.classList.add('active');
+      document.getElementById('aspectRatioCheck').checked = false;
+      wInput.value = 1080;
+      hInput.value = 1920;
+      qInput.value = 85;
+      onQualityChange(85);
+      if (element) element.classList.add('active');
+      fmt.value = 'image/jpeg';
+    }
+    else if (type === 'web-hd') {
+      mode.value = 'dimensions';
+      toggleResizeMode();
+      if (element) element.classList.add('active');
+      document.getElementById('aspectRatioCheck').checked = true;
+      if (workingImage.width > 1920) {
+        wInput.value = 1920;
+        hInput.value = Math.round(1920 / currentAspect);
+      } else {
+        wInput.value = workingImage.width;
+        hInput.value = workingImage.height;
+      }
+      qInput.value = 80;
+      onQualityChange(80);
+      if (element) element.classList.add('active');
+      fmt.value = 'image/jpeg';
+    }
+    else if (type === 'a4-print') {
+      mode.value = 'dimensions';
+      toggleResizeMode();
+      if (element) element.classList.add('active');
+      document.getElementById('aspectRatioCheck').checked = false;
+      wInput.value = 2480;
+      hInput.value = 3508;
+      qInput.value = 92;
+      onQualityChange(92);
+      if (element) element.classList.add('active');
+      fmt.value = 'image/jpeg';
+    }
+
+    calcEstimatedSize();
+  }
+
+  function applyResolutionPreset(w, h, element) {
+    if (!workingImage.src) return;
+    clearChips();
+    if (element) element.classList.add('active');
+
+    const wInput = document.getElementById('targetWidth');
+    const hInput = document.getElementById('targetHeight');
+    const keepAspect = document.getElementById('aspectRatioCheck').checked;
+
+    if (keepAspect) {
+      const scaleFactor = Math.min(w / workingImage.width, h / workingImage.height);
+      wInput.value = Math.round(workingImage.width * scaleFactor);
+      hInput.value = Math.round(workingImage.height * scaleFactor);
+    } else {
+      wInput.value = w;
+      hInput.value = h;
+    }
+
+    calcEstimatedSize();
+  }
+
+  function refreshAllPresetSizes() {
+    if (!workingImage.src) return;
+    const quality = parseFloat(document.getElementById('qualityInput').value) / 100;
+    const format = document.getElementById('exportFormat').value;
+    const keepAspect = document.getElementById('aspectRatioCheck').checked;
+
+    resPresetsList.forEach(item => {
+      let finalW = item.w;
+      let finalH = item.h;
+
+      if (keepAspect) {
+        const factor = Math.min(item.w / workingImage.width, item.h / workingImage.height);
+        finalW = Math.round(workingImage.width * factor);
+        finalH = Math.round(workingImage.height * factor);
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, finalW);
+      canvas.height = Math.max(1, finalH);
+      const ctx = canvas.getContext('2d');
+      if (format === 'image/jpeg') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      ctx.drawImage(workingImage, 0, 0, canvas.width, canvas.height);
+
+      canvas.toBlob(blob => {
+        if (blob) {
+          const el = document.getElementById(item.id);
+          if (el) el.innerText = `~${formatBytes(blob.size)}`;
+        }
+      }, format, quality);
+    });
+  }
+
+  let estimateTimeout = null;
+  function calcEstimatedSize() {
+    if (!workingImage.src) return;
+    clearTimeout(estimateTimeout);
+
+    estimateTimeout = setTimeout(() => {
+      const targetW = parseInt(document.getElementById('targetWidth').value) || workingImage.width;
+      const targetH = parseInt(document.getElementById('targetHeight').value) || workingImage.height;
+      const quality = parseFloat(document.getElementById('qualityInput').value) / 100;
+      const format = document.getElementById('exportFormat').value;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, targetW);
+      canvas.height = Math.max(1, targetH);
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      if (format === 'image/jpeg') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      ctx.drawImage(workingImage, 0, 0, canvas.width, canvas.height);
+
+      canvas.toBlob(blob => {
+        if (!blob) return;
+        const formatted = formatBytes(blob.size);
+        document.getElementById('estStat').innerText = formatted;
+        document.getElementById('customDimEst').innerText = `Estimated Size: ~${formatted} (${targetW} × ${targetH} px)`;
+
+        if (activeTab === 'resizer') {
+          document.getElementById('stageMetaChip').innerText = `Output Target: ${targetW} × ${targetH} px`;
+        }
+
+        const baseSize = originalFile ? originalFile.size : blob.size;
+        const diff = ((baseSize - blob.size) / baseSize) * 100;
+        const badge = document.getElementById('savingsBadge');
+
+        if (diff >= 0) {
+          badge.innerText = `-${diff.toFixed(0)}%`;
+          badge.style.background = 'var(--success-bg)';
+          badge.style.color = 'var(--success)';
+        } else {
+          badge.innerText = `+${Math.abs(diff).toFixed(0)}%`;
+          badge.style.background = 'var(--danger-bg)';
+          badge.style.color = 'var(--danger)';
+        }
+      }, format, quality);
+    }, 180);
+  }
+
+  /* ============================================================
+     RATIO CROPPING ENGINE (STRICT BOUNDS - NO OUT OF BORDER)
+     ============================================================ */
+  function initCropper() {
+    if (!workingImage.src) return;
+    const container = document.getElementById('cropContainer');
+    const canvas = document.getElementById('cropCanvas');
+
+    if (!container.clientWidth || !container.clientHeight) return;
+
+    canvas.width = container.clientWidth;
+    canvas.height = container.clientHeight;
+
+    updateCropWindowLayout();
+    cropState.panX = 0;
+    cropState.panY = 0;
+    cropState.zoom = 1;
+    document.getElementById('cropZoomSlider').value = 1;
+    document.getElementById('cropZoomLabel').innerText = '1.00x';
+
+    clampPan();
+    drawCropper();
+    setupCropperEvents();
+    updateOutputBadge();
+  }
+
+  function setCropRatio(w, h, targetW, targetH, elem) {
+    document.querySelectorAll('.ratio-chip').forEach(c => c.classList.remove('active'));
+    if (elem) elem.classList.add('active');
+
+    if (w !== 'custom') {
+      cropState.ratioW = w;
+      cropState.ratioH = h;
+      cropState.targetW = targetW;
+      cropState.targetH = targetH;
+      document.getElementById('cropTargetW').value = targetW;
+      document.getElementById('cropTargetH').value = targetH;
+    } else {
+      applyCustomTargetResolution();
+      return;
+    }
+
+    updateCropWindowLayout();
+    clampPan();
+    drawCropper();
+    updateOutputBadge();
+  }
+
+  function applyCustomTargetResolution() {
+    const tw = parseInt(document.getElementById('cropTargetW').value) || 1080;
+    const th = parseInt(document.getElementById('cropTargetH').value) || 1080;
+    cropState.targetW = tw;
+    cropState.targetH = th;
+    cropState.ratioW = tw;
+    cropState.ratioH = th;
+
+    updateCropWindowLayout();
+    clampPan();
+    drawCropper();
+    updateOutputBadge();
+  }
+
+  function updateCropWindowLayout() {
+    const container = document.getElementById('cropContainer');
+    const win = document.getElementById('cropWindow');
+    const maxW = Math.max(40, container.clientWidth - 36);
+    const maxH = Math.max(40, container.clientHeight - 36);
+
+    const targetRatio = cropState.ratioW / cropState.ratioH;
+    let w = maxW;
+    let h = w / targetRatio;
+
+    if (h > maxH) {
+      h = maxH;
+      w = h * targetRatio;
+    }
+
+    cropState.cropBoxW = Math.round(w);
+    cropState.cropBoxH = Math.round(h);
+
+    win.style.width = `${cropState.cropBoxW}px`;
+    win.style.height = `${cropState.cropBoxH}px`;
+  }
+
+  function clampPan() {
+    if (!workingImage.width || !cropState.cropBoxW) return;
+    const scaleBase = Math.max(cropState.cropBoxW / workingImage.width, cropState.cropBoxH / workingImage.height);
+    const finalScale = scaleBase * cropState.zoom;
+
+    const renderW = workingImage.width * finalScale;
+    const renderH = workingImage.height * finalScale;
+
+    const maxPanX = Math.max(0, (renderW - cropState.cropBoxW) / 2);
+    const maxPanY = Math.max(0, (renderH - cropState.cropBoxH) / 2);
+
+    cropState.panX = Math.max(-maxPanX, Math.min(maxPanX, cropState.panX));
+    cropState.panY = Math.max(-maxPanY, Math.min(maxPanY, cropState.panY));
+  }
+
+  function onCropZoom(val) {
+    cropState.zoom = Math.max(1, Math.min(5, val));
+    document.getElementById('cropZoomLabel').innerText = cropState.zoom.toFixed(2) + 'x';
+    document.getElementById('cropZoomSlider').value = cropState.zoom;
+    clampPan();
+    drawCropper();
+    updateOutputBadge();
+  }
+
+  function stepZoom(delta) {
+    onCropZoom(cropState.zoom + delta);
+  }
+
+  function updateOutputBadge() {
+    if (!workingImage.width || !cropState.cropBoxW) return;
+    const forceExact = document.getElementById('forceExactResolutionCheck').checked;
+    const exactDisplay = `${cropState.targetW} × ${cropState.targetH} px`;
+    document.getElementById('exactDimDisplay').innerText = exactDisplay;
+
+    if (forceExact) {
+      document.getElementById('liveOutputResolution').innerText = exactDisplay;
+      if (activeTab === 'cropper') {
+        document.getElementById('stageMetaChip').innerText = `Crop Target: ${exactDisplay}`;
+      }
+    } else {
+      const scaleBase = Math.max(cropState.cropBoxW / workingImage.width, cropState.cropBoxH / workingImage.height);
+      const finalScale = scaleBase * cropState.zoom;
+      const naturalW = Math.round(cropState.cropBoxW / finalScale);
+      const naturalH = Math.round(cropState.cropBoxH / finalScale);
+      document.getElementById('liveOutputResolution').innerText = `${naturalW} × ${naturalH} px (Native Cut)`;
+      if (activeTab === 'cropper') {
+        document.getElementById('stageMetaChip').innerText = `Native Cut: ${naturalW} × ${naturalH} px`;
+      }
+    }
+  }
+
+  function drawCropper() {
+    const canvas = document.getElementById('cropCanvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+
+    const scaleBase = Math.max(cropState.cropBoxW / workingImage.width, cropState.cropBoxH / workingImage.height);
+    const finalScale = scaleBase * cropState.zoom;
+
+    const renderW = workingImage.width * finalScale;
+    const renderH = workingImage.height * finalScale;
+
+    const drawX = centerX - (renderW / 2) + cropState.panX;
+    const drawY = centerY - (renderH / 2) + cropState.panY;
+
+    ctx.save();
+    ctx.drawImage(workingImage, drawX, drawY, renderW, renderH);
+    ctx.restore();
+  }
+
+  // Keep cropper responsive across full-page resizing
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => {
+      if (activeTab === 'cropper' && workingImage.src) {
+        const container = document.getElementById('cropContainer');
+        const canvas = document.getElementById('cropCanvas');
+        if (container.clientWidth > 0 && container.clientHeight > 0) {
+          canvas.width = container.clientWidth;
+          canvas.height = container.clientHeight;
+          updateCropWindowLayout();
+          clampPan();
+          drawCropper();
+        }
+      }
+    });
+    ro.observe(document.getElementById('cropContainer'));
+  }
+
+  let cropperEventsBound = false;
+  function setupCropperEvents() {
+    if (cropperEventsBound) return;
+    cropperEventsBound = true;
+
+    const container = document.getElementById('cropContainer');
+
+    container.addEventListener('mousedown', (e) => {
+      cropState.isDragging = true;
+      cropState.startX = e.clientX - cropState.panX;
+      cropState.startY = e.clientY - cropState.panY;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!cropState.isDragging) return;
+      cropState.panX = e.clientX - cropState.startX;
+      cropState.panY = e.clientY - cropState.startY;
+      clampPan();
+      drawCropper();
+    });
+
+    window.addEventListener('mouseup', () => {
+      cropState.isDragging = false;
+    });
+
+    container.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        cropState.isDragging = true;
+        cropState.startX = e.touches[0].clientX - cropState.panX;
+        cropState.startY = e.touches[0].clientY - cropState.panY;
+      }
+    }, { passive: true });
+
+    container.addEventListener('touchmove', (e) => {
+      if (!cropState.isDragging || e.touches.length !== 1) return;
+      cropState.panX = e.touches[0].clientX - cropState.startX;
+      cropState.panY = e.touches[0].clientY - cropState.startY;
+      clampPan();
+      drawCropper();
+    }, { passive: true });
+
+    container.addEventListener('touchend', () => {
+      cropState.isDragging = false;
+    });
+
+    container.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const zoomFactor = e.deltaY < 0 ? 0.08 : -0.08;
+      onCropZoom(cropState.zoom + zoomFactor);
+    }, { passive: false });
+  }
+
+  function extractCroppedCanvas() {
+    if (!workingImage.src) return null;
+
+    const container = document.getElementById('cropContainer');
+    const centerX = container.clientWidth / 2;
+    const centerY = container.clientHeight / 2;
+
+    const scaleBase = Math.max(cropState.cropBoxW / workingImage.width, cropState.cropBoxH / workingImage.height);
+    const finalScale = scaleBase * cropState.zoom;
+
+    const renderW = workingImage.width * finalScale;
+    const renderH = workingImage.height * finalScale;
+
+    const imageLeft = centerX - (renderW / 2) + cropState.panX;
+    const imageTop = centerY - (renderH / 2) + cropState.panY;
+
+    const cropBoxLeft = centerX - (cropState.cropBoxW / 2);
+    const cropBoxTop = centerY - (cropState.cropBoxH / 2);
+
+    const sourceCropX = (cropBoxLeft - imageLeft) / finalScale;
+    const sourceCropY = (cropBoxTop - imageTop) / finalScale;
+    const sourceCropW = cropState.cropBoxW / finalScale;
+    const sourceCropH = cropState.cropBoxH / finalScale;
+
+    const forceExact = document.getElementById('forceExactResolutionCheck').checked;
+    const finalOutW = forceExact ? cropState.targetW : Math.round(sourceCropW);
+    const finalOutH = forceExact ? cropState.targetH : Math.round(sourceCropH);
+
+    const offscreenCanvas = document.createElement('canvas');
+    offscreenCanvas.width = Math.max(1, finalOutW);
+    offscreenCanvas.height = Math.max(1, finalOutH);
+
+    const ctx = offscreenCanvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    ctx.drawImage(
+      workingImage,
+      sourceCropX, sourceCropY, sourceCropW, sourceCropH,
+      0, 0, offscreenCanvas.width, offscreenCanvas.height
+    );
+
+    return offscreenCanvas;
+  }
+
+  function saveDirectCroppedOriginal() {
+    const croppedCanvas = extractCroppedCanvas();
+    if (!croppedCanvas) return;
+
+    let exportMime = (originalFile && originalFile.type) ? originalFile.type : 'image/jpeg';
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(exportMime)) {
+      exportMime = 'image/jpeg';
+    }
+
+    croppedCanvas.toBlob((blob) => {
+      if (!blob) return;
+      const ext = exportMime === 'image/jpeg' ? 'jpg' : (exportMime === 'image/webp' ? 'webp' : 'png');
+      const originalName = originalFile ? originalFile.name.substring(0, originalFile.name.lastIndexOf('.')) : 'cropped';
+
+      const link = document.createElement('a');
+      link.download = `${originalName}-cropped-${croppedCanvas.width}x${croppedCanvas.height}.${ext}`;
+      link.href = URL.createObjectURL(blob);
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }, exportMime, 1.0);
+  }
+
+  function applyAndCommitCrop() {
+    const croppedCanvas = extractCroppedCanvas();
+    if (!croppedCanvas) return;
+
+    const croppedDataUrl = croppedCanvas.toDataURL('image/png');
+    const croppedImg = new Image();
+    croppedImg.onload = function() {
+      workingImage = croppedImg;
+      document.getElementById('previewImg').src = croppedDataUrl;
+      document.getElementById('targetWidth').value = workingImage.width;
+      document.getElementById('targetHeight').value = workingImage.height;
+      document.getElementById('workingDimStat').innerText = `${workingImage.width} × ${workingImage.height} px`;
+
+      switchTab('resizer');
+      refreshAllPresetSizes();
+      calcEstimatedSize();
+    };
+    croppedImg.src = croppedDataUrl;
+  }
+
+  function revertToRawMaster() {
+    if (!masterOriginalImage.src) return;
+    workingImage = new Image();
+    workingImage.onload = function() {
+      document.getElementById('previewImg').src = workingImage.src;
+      document.getElementById('targetWidth').value = workingImage.width;
+      document.getElementById('targetHeight').value = workingImage.height;
+      document.getElementById('workingDimStat').innerText = `${workingImage.width} × ${workingImage.height} px`;
+      initCropper();
+      refreshAllPresetSizes();
+      calcEstimatedSize();
+    };
+    workingImage.src = masterOriginalImage.src;
+  }
+
+  function resetAll() {
+    document.getElementById('fileInput').value = '';
+    document.getElementById('workspaceContainer').style.display = 'none';
+    document.getElementById('uploadHero').style.display = 'flex';
+    document.getElementById('changeImgBtn').style.display = 'none';
+    document.getElementById('headerResetBtn').style.display = 'none';
+    document.getElementById('headerSubtitle').innerText = 'By Adnaan Kelawala • 100% client-side ratio cropping, smart resizing & compression';
+    document.getElementById('uploadPrompt').innerText = 'Tap or Drop Your Image Here';
+    document.getElementById('exportFormat').value = 'image/jpeg';
+    masterOriginalImage = new Image();
+    workingImage = new Image();
+    originalFile = null;
+    clearChips();
+  }
+
+  function downloadResized() {
+    if (!workingImage.src) return;
+
+    const targetW = parseInt(document.getElementById('targetWidth').value) || workingImage.width;
+    const targetH = parseInt(document.getElementById('targetHeight').value) || workingImage.height;
+    const quality = parseFloat(document.getElementById('qualityInput').value) / 100;
+    const format = document.getElementById('exportFormat').value;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext('2d');
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    if (format === 'image/jpeg') {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    ctx.drawImage(workingImage, 0, 0, targetW, targetH);
+
+    canvas.toBlob(function(blob) {
+      const ext = format === 'image/jpeg' ? 'jpg' : format === 'image/webp' ? 'webp' : 'png';
+      const originalName = originalFile ? originalFile.name.substring(0, originalFile.name.lastIndexOf('.')) : 'image';
+
+      const link = document.createElement('a');
+      link.download = `${originalName}-resized-${targetW}x${targetH}.${ext}`;
+      link.href = URL.createObjectURL(blob);
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }, format, quality);
+  }
+</script>
+</body>
+</html>

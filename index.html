@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NutterTools — Free Private Browser Tools by Adnaan Kelawala</title>
+<meta name="description" content="Free tools that run in your browser: PDF, photo, video, QR, billing, ledger, payroll and more. No sign-up, your files stay on your device.">
+<meta property="og:title" content="NutterTools">
+<meta property="og:description" content="Free, private, single-file browser tools by Adnaan Kelawala.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nuttertools.adnaankelawala.com/">
+<link rel="canonical" href="https://nuttertools.adnaankelawala.com/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2338bdf8%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23818cf8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22translate%286.4%206.4%29%20scale%28.8%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M40%2012a13%2013%200%200%200-14%2018L12%2044a5.6%205.6%200%200%200%208%208l14-14a13%2013%200%200%200%2018-14l-9%209-9-9z%22/%3E%3C/g%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1f27;--hi:#252a35;--lo:#111419;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8}
+:root[data-theme=light]{--bg:#e6ecf5;--hi:#fff;--lo:#c3ccd9;--text:#1e293b;--muted:#475569;--accent:#0284c7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 48px}
+a{color:inherit;text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.15rem}
+.btn,input,.card{background:var(--bg);box-shadow:5px 5px 10px var(--lo),-5px -5px 10px var(--hi);border:0;color:var(--text);font:inherit}
+.btn{display:inline-block;padding:8px 14px;border-radius:12px;font-weight:600;font-size:.86rem;cursor:pointer}
+.btn:hover{color:var(--accent)}
+.btn:active{box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hero{text-align:center;padding:56px 0 24px}
+h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+h1 span{color:var(--accent)}
+.hero p{color:var(--muted);max-width:560px;margin:14px auto 28px}
+input{width:min(460px,100%);padding:14px 20px;border-radius:16px;box-shadow:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi)}
+h2{font-size:1.15rem;margin:40px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:24px}
+.card{border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.card p{color:var(--muted);font-size:.92rem;flex:1}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+[hidden]{display:none!important}
+#none{text-align:center;color:var(--muted);padding:40px}
+footer{text-align:center;color:var(--muted);font-size:.88rem;margin-top:56px}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="/"><img src="favicon.svg" alt="" width="36" height="36">NutterTools</a>
+  <button class="btn" id="theme" type="button">Light / Dark</button>
+</header>
+<div class="hero">
+  <h1>Everyday tools, <span>right in your browser.</span></h1>
+  <p>Free, single-file apps for files, business and daily life. No sign-up. Your data stays on your device.</p>
+  <input id="q" type="search" placeholder="Search tools…" aria-label="Search tools">
+</div>
+<main>
+<section><h2>Files &amp; Media</h2><div class="grid">
+<article class="card" id="pdftoolkit"><img src="pdftoolkit/favicon.svg" alt="" width="52" height="52"><h3>PDF Toolkit</h3><p>Crop, merge, extract and export PDF pages, all inside the browser.</p><div class="btns"><a class="btn" href="pdftoolkit/pdftoolkit.html">Open</a></div></article>
+<article class="card" id="photo-resizer-cropper-and-compressor"><img src="photo-resizer-cropper-and-compressor/favicon.svg" alt="" width="52" height="52"><h3>Photo Resizer &amp; Cropper</h3><p>Ratio crop, resize with presets and compress photos privately.</p><div class="btns"><a class="btn" href="photo-resizer-cropper-and-compressor/Image%20Resizer%2C%20Cropper%20and%20Compressor.html">Open</a></div></article>
+<article class="card" id="video-compressor"><img src="video-compressor/favicon.svg" alt="" width="52" height="52"><h3>Video Compressor</h3><p>Shrink videos by percentage, target size or platform limit.</p><div class="btns"><a class="btn" href="video-compressor/Video%20Compressor.html">Open</a></div></article>
+<article class="card" id="media-cutter-and-audio-extractor"><img src="media-cutter-and-audio-extractor/favicon.svg" alt="" width="52" height="52"><h3>Media Cutter &amp; Audio Extractor</h3><p>Trim video or audio, change speed and pull out the audio track.</p><div class="btns"><a class="btn" href="media-cutter-and-audio-extractor/Media%20Cutter%20%26%20Audio%20Extractor.html">Open</a></div></article>
+<article class="card" id="qr-code-generator"><img src="qr-code-generator/favicon.svg" alt="" width="52" height="52"><h3>QR Code Generator</h3><p>13 QR types including UPI, WhatsApp, Wi-Fi and vCard.</p><div class="btns"><a class="btn" href="qr-code-generator/QR%20Code%20Generator.html">Open</a></div></article>
+</div></section>
+<section><h2>Business &amp; Money</h2><div class="grid">
+<article class="card" id="financedesk"><img src="financedesk/favicon.svg" alt="" width="52" height="52"><h3>FinanceDesk</h3><p>Invoices, purchase bills, payments, exports and insights.</p><div class="btns"><a class="btn" href="financedesk/Billbook%20Main.html">Billbook</a><a class="btn" href="financedesk/Billbook%20Presets.html">Presets</a><a class="btn" href="financedesk/Sheet.html">Sheet</a><a class="btn" href="financedesk/Insights.html">Insights</a><a class="btn" href="financedesk/Export%20Machine.html">Export</a><a class="btn" href="financedesk/Payment%20Configuration%20Engine.html">Payments</a></div></article>
+<article class="card" id="ledgerbook"><img src="ledgerbook/favicon.svg" alt="" width="52" height="52"><h3>LedgerBook</h3><p>Credit / debit accounts, printable statements and due tracking.</p><div class="btns"><a class="btn" href="ledgerbook/LedgerBook%20.html">LedgerBook</a><a class="btn" href="ledgerbook/LedgerSheet.html">Sheet</a><a class="btn" href="ledgerbook/Ledger%20DueHub.html">DueHub</a></div></article>
+<article class="card" id="payroll"><img src="payroll/favicon.svg" alt="" width="52" height="52"><h3>Payroll</h3><p>Salary ledger, loan balances and multilingual payslips.</p><div class="btns"><a class="btn" href="payroll/Payroll%20Ledger.html">Ledger</a><a class="btn" href="payroll/Payroll%20Sheet.html">Sheet</a></div></article>
+<article class="card" id="currency-counter"><img src="currency-counter/favicon.svg" alt="" width="52" height="52"><h3>Currency Counter</h3><p>Cash denomination counting with shareable deal slips.</p><div class="btns"><a class="btn" href="currency-counter/Indian%20Currency%20Counter.html">Rupee Counter</a><a class="btn" href="currency-counter/Currency%20Counter%20Generator.html">Generator</a></div></article>
+<article class="card" id="oweflow"><img src="oweflow/favicon.svg" alt="" width="52" height="52"><h3>Owe Flow</h3><p>Split group expenses and see who owes whom.</p><div class="btns"><a class="btn" href="oweflow/Owe%20Flow.html">Open</a></div></article>
+<article class="card" id="motodesk"><img src="motodesk/favicon.svg" alt="" width="52" height="52"><h3>MotoDesk</h3><p>Vehicle deal ledger, analytics and deadline monitoring.</p><div class="btns"><a class="btn" href="motodesk/Dealbook%20Main.html">Dealbook</a><a class="btn" href="motodesk/Sheet.html">Sheet</a><a class="btn" href="motodesk/Monitor.html">Monitor</a></div></article>
+</div></section>
+<section><h2>Operations &amp; Life</h2><div class="grid">
+<article class="card" id="goods-room-manager"><img src="goods-room-manager/favicon.svg" alt="" width="52" height="52"><h3>Goods Room Manager</h3><p>Visual cold-storage and warehouse grid with stock logs.</p><div class="btns"><a class="btn" href="goods-room-manager/Goods%20Room%20Manager.html">Open</a></div></article>
+<article class="card" id="remindbook"><img src="remindbook/favicon.svg" alt="" width="52" height="52"><h3>RemindBook</h3><p>Smart reminder cards with email digests and calendar sync.</p><div class="btns"><a class="btn" href="remindbook/RemindBook.html">RemindBook</a><a class="btn" href="remindbook/Remind%20Duehub.html">DueHub</a></div></article>
+<article class="card" id="fitfeed"><img src="fitfeed/favicon.svg" alt="" width="52" height="52"><h3>FitFeed</h3><p>Log workouts, analyze progress and export for AI coaching.</p><div class="btns"><a class="btn" href="fitfeed/FitFeed.html">Log</a><a class="btn" href="fitfeed/FitFeed%20Sheet.html">Sheet</a><a class="btn" href="fitfeed/FitFeed%20with%20AI.html">With AI</a></div></article>
+</div></section>
+<p id="none" hidden>No tool matches that search.</p>
+</main>
+<footer>Built by <a href="https://adnaankelawala.com">Adnaan Kelawala</a></footer>
+</div>
+<script>
+const r=document.documentElement;
+let t;try{t=localStorage.getItem('nt-theme')}catch(e){}
+r.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+document.getElementById('theme').onclick=()=>{r.dataset.theme=r.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('nt-theme',r.dataset.theme)}catch(e){}};
+document.getElementById('q').oninput=e=>{
+  const s=e.target.value.trim().toLowerCase();let n=0;
+  document.querySelectorAll('section').forEach(sec=>{
+    let v=0;sec.querySelectorAll('.card').forEach(c=>{c.hidden=!c.textContent.toLowerCase().includes(s);if(!c.hidden)v++});
+    sec.hidden=!v;n+=v;
+  });
+  document.getElementById('none').hidden=n>0;
+};
+</script>
+</body>
+</html>

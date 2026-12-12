@@ -1,0 +1,3228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinanceDesk Insights</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23059669%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2310b981%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22translate%286.4%206.4%29%20scale%28.8%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%2052V34M28%2052V14M42%2052V26M54%2052H10%22/%3E%3C/g%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari","Noto Sans Gujarati",sans-serif}
+
+/* ============== LIGHT NEUMORPHISM (Default) ============== */
+:root, body.page-theme-light{
+  --bg-page:#e6ecf5; --text-page:#1e293b; --app-bg:#e6ecf5; --card-bg:#e6ecf5; --inner-card:#e6ecf5; --elevated-bg:#e6ecf5;
+  --input-bg:#e6ecf5; --muted-text:#475569; --sub-text:#64748b;
+  --primary-color:#0284c7; --accent:#0284c7; --accent-2:#4f46e5; --accent-glow:rgba(2,132,199,.22); --heading-color:#0284c7;
+  --success:#16a34a; --danger:#dc2626; --warning:#d97706;
+  --neu-out:9px 9px 18px #c3ccd9,-9px -9px 18px #ffffff;
+  --neu-out-sm:4px 4px 9px #c3ccd9,-4px -4px 9px #ffffff;
+  --neu-in:inset 4px 4px 9px #c3ccd9,inset -4px -4px 9px #ffffff;
+  --neu-in-sm:inset 2px 2px 5px #c3ccd9,inset -2px -2px 5px #ffffff;
+  --border-color:rgba(255,255,255,.45); --border-strong:rgba(15,23,42,.12); --border-dashed:rgba(15,23,42,.18);
+  --box-shadow:var(--neu-out);
+  --meta-grid-bg:#e6ecf5; --table-th-bg:#dde4ef; --canvas-stage:#dce3ee;
+  --theme-box-bg:#e6ecf5; --theme-box-border:rgba(255,255,255,.45); --theme-icon-color:#0284c7;
+  --btn-secondary-bg:#e6ecf5; --btn-secondary-hover:#e6ecf5; --sticky-bg:#e6ecf5;
+}
+
+/* ============== DARK SLATE NEUMORPHISM ============== */
+body.page-theme-dark{
+  --bg-page:#212836; --text-page:#f1f5f9; --app-bg:#212836; --card-bg:#212836; --inner-card:#212836; --elevated-bg:#212836;
+  --input-bg:#212836; --muted-text:#94a3b8; --sub-text:#94a3b8;
+  --primary-color:#38bdf8; --accent:#38bdf8; --accent-2:#818cf8; --accent-glow:rgba(56,189,248,.25); --heading-color:#38bdf8;
+  --success:#4ade80; --danger:#f87171; --warning:#fbbf24;
+  --neu-out:9px 9px 18px #141923,-9px -9px 18px #2e3749;
+  --neu-out-sm:4px 4px 9px #141923,-4px -4px 9px #2e3749;
+  --neu-in:inset 4px 4px 9px #141923,inset -4px -4px 9px #2e3749;
+  --neu-in-sm:inset 2px 2px 5px #141923,inset -2px -2px 5px #2e3749;
+  --border-color:rgba(255,255,255,.05); --border-strong:rgba(255,255,255,.10); --border-dashed:rgba(255,255,255,.14);
+  --box-shadow:var(--neu-out);
+  --meta-grid-bg:#212836; --table-th-bg:#1a202c; --canvas-stage:#191f2b;
+  --theme-box-bg:#212836; --theme-box-border:rgba(255,255,255,.05); --theme-icon-color:#38bdf8;
+  --btn-secondary-bg:#212836; --btn-secondary-hover:#212836; --sticky-bg:#212836;
+}
+
+/* ============== DEEP DARK NEUMORPHISM ============== */
+body.page-theme-black{
+  --bg-page:#1b1f27; --text-page:#f1f5f9; --app-bg:#1b1f27; --card-bg:#1b1f27; --inner-card:#1b1f27; --elevated-bg:#1b1f27;
+  --input-bg:#1b1f27; --muted-text:#94a3b8; --sub-text:#64748b;
+  --primary-color:#38bdf8; --accent:#38bdf8; --accent-2:#818cf8; --accent-glow:rgba(56,189,248,.25); --heading-color:#38bdf8;
+  --success:#4ade80; --danger:#f87171; --warning:#fbbf24;
+  --neu-out:9px 9px 18px #111419,-9px -9px 18px #252a35;
+  --neu-out-sm:4px 4px 9px #111419,-4px -4px 9px #252a35;
+  --neu-in:inset 4px 4px 9px #111419,inset -4px -4px 9px #252a35;
+  --neu-in-sm:inset 2px 2px 5px #111419,inset -2px -2px 5px #252a35;
+  --border-color:rgba(255,255,255,.04); --border-strong:rgba(255,255,255,.09); --border-dashed:rgba(255,255,255,.14);
+  --box-shadow:var(--neu-out);
+  --meta-grid-bg:#1b1f27; --table-th-bg:#15181f; --canvas-stage:#15181f;
+  --theme-box-bg:#1b1f27; --theme-box-border:rgba(255,255,255,.04); --theme-icon-color:#38bdf8;
+  --btn-secondary-bg:#1b1f27; --btn-secondary-hover:#1b1f27; --sticky-bg:#1b1f27;
+}
+
+body{background:var(--bg-page);color:var(--text-page);margin:0;padding:0;display:block;min-height:100vh;transition:background-color .25s ease,color .25s ease}
+.app{width:100%;max-width:100%;background:var(--app-bg);border-radius:0;padding:16px;box-shadow:none;border:none;position:relative;margin:0 auto;transition:background-color .25s,border-color .25s,box-shadow .25s,max-width .25s}
+@media (min-width:640px){ .app{padding:22px} }
+@media (min-width:900px){ body{padding:28px 24px;display:flex;justify-content:center;align-items:flex-start} .app{max-width:1100px;padding:30px 38px;border-radius:28px;box-shadow:var(--neu-out);border:1px solid var(--border-color)} }
+@media (min-width:1300px){ .app{max-width:1400px} }
+@media (min-width:1800px){ .app{max-width:1600px} }
+body.screen-size-compact .app{max-width:820px !important}
+body.screen-size-standard .app{max-width:900px !important}
+body.screen-size-wide .app{max-width:1100px !important}
+body.screen-size-xl .app{max-width:1300px !important}
+body.screen-size-fullhd .app{max-width:1600px !important}
+@media (max-width:899px){ body[class*="screen-size-"] .app{max-width:100% !important} }
+
+/* ============== STICKY SUMMARY BAR ============== */
+.sticky-total-bar{
+  position:sticky;top:10px;z-index:50;margin:0 0 18px 0;padding:11px 16px;
+  background:var(--sticky-bg);border:1px solid var(--border-color);border-radius:16px;box-shadow:var(--neu-out-sm);
+  display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.78rem;font-weight:700;
+  transition:background-color .25s,border-color .25s;
+}
+.sticky-total-bar.hidden{display:none!important}
+.sticky-total-bar .st-item{color:var(--muted-text);display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.sticky-total-bar .st-item b{color:var(--primary-color);font-weight:800;font-variant-numeric:tabular-nums}
+.sticky-total-bar .st-item.red b{color:var(--danger)}
+.sticky-total-bar .st-item.amber b{color:var(--warning)}
+.sticky-total-bar .st-item.green b{color:var(--success)}
+.sticky-total-bar .st-spacer{margin-left:auto}
+.sticky-total-bar .st-save{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:.66rem;font-weight:800;letter-spacing:.4px;
+  background:var(--card-bg);border:1px solid var(--border-color);color:var(--muted-text);box-shadow:var(--neu-in-sm);transition:all .25s;margin-left:8px;
+}
+.sticky-total-bar .st-save.saving{border-color:var(--warning);color:var(--warning)}
+.sticky-total-bar .st-save.saved{border-color:var(--success);color:var(--success)}
+.sticky-total-bar .st-save.error{border-color:var(--danger);color:var(--danger)}
+.sticky-total-bar .st-save.hidden{display:none}
+
+.top-header-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;gap:12px;position:relative}
+.header-box{flex:1;text-align:left}
+h1{font-size:1.4rem;letter-spacing:.4px;margin:0;color:var(--heading-color);line-height:1.25;font-weight:800}
+.by-line{font-size:.78rem;color:var(--sub-text);margin-top:4px;font-weight:600;letter-spacing:.3px}
+
+/* ============== SETTINGS GEAR ============== */
+.header-controls-col{display:flex;flex-direction:column;gap:8px;align-items:flex-end;flex-shrink:0;position:relative}
+.icon-changer-box{
+  position:relative;width:40px;min-width:40px;height:40px;border-radius:12px;border:1px solid var(--theme-box-border);
+  background:var(--theme-box-bg);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--primary-color);
+  flex-shrink:0;box-shadow:var(--neu-out-sm);transition:all .15s ease;
+}
+.icon-changer-box:hover{transform:translateY(-1px)}
+.icon-changer-box:active,.icon-changer-box.active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.icon-changer-box svg{width:20px;height:20px;stroke:var(--theme-icon-color);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:transform .35s ease,stroke .2s ease}
+.icon-changer-box.active #settingsIconSvg{transform:rotate(45deg)}
+
+.settings-panel{
+  position:absolute;top:50px;right:0;width:325px;max-width:calc(100vw - 36px);max-height:80vh;overflow-y:auto;
+  background:var(--app-bg);border:1px solid var(--border-color);border-radius:22px;padding:18px;box-shadow:var(--neu-out);z-index:999;display:none;text-align:left;
+}
+.settings-panel.show{display:block;animation:spFade .15s ease}
+@keyframes spFade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.settings-panel-title{
+  font-size:.78rem;font-weight:800;color:var(--heading-color);text-transform:uppercase;letter-spacing:.6px;
+  margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed var(--border-dashed);display:flex;justify-content:space-between;align-items:center;
+}
+.settings-panel-close{
+  background:var(--btn-secondary-bg);border:1px solid var(--border-color);border-radius:10px;box-shadow:var(--neu-out-sm);
+  color:var(--muted-text);cursor:pointer;font-size:1.05rem;line-height:1;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;transition:all .15s ease;
+}
+.settings-panel-close:hover{color:var(--danger);transform:translateY(-1px)}
+.settings-panel-close:active{box-shadow:var(--neu-in-sm);transform:scale(.96)}
+
+.settings-row{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.settings-row:last-child{margin-bottom:0}
+.settings-label{font-size:.7rem;font-weight:700;color:var(--muted-text);text-transform:uppercase;letter-spacing:.4px}
+.settings-select{
+  width:100%;background:var(--input-bg);border:1px solid transparent;color:var(--heading-color);font-weight:700;
+  height:40px;padding:6px 12px;border-radius:11px;font-size:.84rem;cursor:pointer;outline:none;box-shadow:var(--neu-in-sm);transition:box-shadow .2s,border-color .2s;
+}
+.settings-select:focus{border-color:var(--primary-color);box-shadow:var(--neu-in-sm),0 0 0 2px var(--accent-glow)}
+.settings-cb-row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:.78rem;color:var(--text-page)}
+.settings-cb-row input[type="checkbox"]{width:17px;height:17px;accent-color:var(--primary-color);cursor:pointer;margin:0;box-shadow:none;background:transparent}
+.settings-hint{font-size:.68rem;color:var(--muted-text);margin-top:12px;padding-top:10px;border-top:1px dashed var(--border-dashed);line-height:1.4}
+.settings-section{border-top:1px dashed var(--border-dashed);margin-top:14px;padding-top:12px}
+.settings-section-title{font-size:.68rem;font-weight:800;color:var(--heading-color);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.settings-actions{display:none;justify-content:flex-end;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border-dashed)}
+.settings-actions.show{display:flex}
+.settings-save-btn{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border:none;padding:9px 18px;border-radius:11px;
+  font-size:.82rem;font-weight:700;cursor:pointer;letter-spacing:.4px;white-space:nowrap;box-shadow:var(--neu-out-sm);transition:all .15s ease;
+}
+.settings-save-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.settings-save-btn:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.settings-save-btn.saved-flash{background:linear-gradient(135deg,#22c55e,#15803d) !important}
+.settings-reset-btn{
+  background:var(--btn-secondary-bg);color:var(--muted-text);border:1px solid var(--border-color);padding:9px 16px;border-radius:11px;
+  font-size:.8rem;font-weight:700;cursor:pointer;letter-spacing:.4px;box-shadow:var(--neu-out-sm);transition:all .15s ease;
+}
+.settings-reset-btn:hover{color:var(--danger);transform:translateY(-1px)}
+.settings-reset-btn:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+
+/* ============== CARDS ============== */
+.card{
+  background:var(--card-bg);border:1px solid var(--border-color);border-radius:20px;padding:18px;margin-bottom:18px;
+  box-shadow:var(--neu-out-sm);transition:background-color .2s,border-color .2s;
+}
+.net-position-bar{
+  display:flex;justify-content:space-between;align-items:center;background:var(--inner-card);border:1px solid var(--border-color);
+  border-radius:18px;padding:14px 18px;margin-bottom:18px;gap:12px;flex-wrap:wrap;box-shadow:var(--neu-out-sm);
+}
+.net-position-title{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted-text)}
+.net-position-val{font-size:1.2rem;font-weight:800;letter-spacing:-.3px}
+
+.overview-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;flex-wrap:wrap}
+.overview-title{font-size:.84rem;font-weight:800;color:var(--heading-color);text-transform:uppercase;letter-spacing:.7px}
+.collection-rate-tag{
+  font-size:.74rem;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--card-bg);
+  border:1px solid var(--border-color);color:var(--primary-color);box-shadow:var(--neu-in-sm);
+}
+
+.overview-primary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+@media (max-width:600px){ .overview-primary-grid{grid-template-columns:1fr} }
+.overview-card-hero{
+  background:var(--inner-card);border:1px solid var(--border-color);border-radius:16px;padding:14px 16px;
+  display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden;box-shadow:var(--neu-out-sm);
+}
+.overview-card-hero::before{content:"";position:absolute;top:0;left:0;width:4px;height:100%}
+.overview-card-hero.hero-total::before{background:var(--primary-color)}
+.overview-card-hero.hero-paid::before{background:var(--success)}
+.overview-card-hero.hero-unpaid::before{background:var(--danger)}
+.hero-stat-label{font-size:.72rem;font-weight:700;color:var(--muted-text);text-transform:uppercase;letter-spacing:.5px}
+.hero-stat-val{font-size:1.35rem;font-weight:800;letter-spacing:-.5px}
+.hero-stat-sub{font-size:.7rem;color:var(--sub-text)}
+
+.progress-bar-container{
+  background:var(--card-bg);border-radius:999px;height:10px;overflow:hidden;margin-bottom:14px;
+  border:1px solid var(--border-color);display:flex;box-shadow:var(--neu-in-sm);padding:1px;
+}
+.progress-bar-paid{background:linear-gradient(90deg,#22c55e,#4ade80);height:100%;border-radius:999px 0 0 999px;transition:width .3s ease}
+.progress-bar-pending{background:linear-gradient(90deg,#f87171,#ef4444);height:100%;border-radius:0 999px 999px 0;transition:width .3s ease}
+
+.overview-secondary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.secondary-stat-box{
+  background:var(--inner-card);border:1px solid var(--border-color);border-radius:14px;padding:12px 10px;text-align:center;box-shadow:var(--neu-in-sm);
+}
+.secondary-stat-val{font-size:1.12rem;font-weight:800}
+.secondary-stat-label{font-size:.68rem;color:var(--muted-text);text-transform:uppercase;letter-spacing:.5px;margin-top:3px;font-weight:700}
+
+/* ============== ACCORDION ============== */
+.accordion-header{display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none;padding:2px 0}
+.accordion-header-title{font-size:.84rem;font-weight:800;color:var(--heading-color);text-transform:uppercase;letter-spacing:.6px;margin:0}
+.accordion-arrow{font-size:.75rem;color:var(--muted-text);transition:transform .2s ease}
+.accordion-arrow.open{transform:rotate(180deg)}
+.accordion-body{display:none;margin-top:14px;padding-top:14px;border-top:1px dashed var(--border-dashed)}
+.accordion-body.open{display:block}
+
+/* ============== PIPELINE TOP ROW (Import / Export) ============== */
+.pipeline-io-row{display:flex;gap:10px;margin-bottom:12px;width:100%}
+.btn-pipeline-io{
+  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:12px;
+  font-size:.82rem;font-weight:700;cursor:pointer;background:var(--btn-secondary-bg);border:1px solid var(--border-color);
+  color:var(--text-page);box-shadow:var(--neu-out-sm);transition:all .15s ease;white-space:nowrap;
+}
+.btn-pipeline-io:hover{color:var(--primary-color);transform:translateY(-1px)}
+.btn-pipeline-io:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.btn-pipeline-io.is-override{background:linear-gradient(135deg,#22c55e,#15803d);border:none;color:#fff}
+.btn-pipeline-io.is-override:hover{color:#fff;filter:brightness(1.06)}
+
+/* ============== PIPELINE FILE LINK ROW ============== */
+.pipeline-file-link-row{display:flex;gap:10px;align-items:center;margin-bottom:16px;padding-bottom:14px;border-bottom:1px dashed var(--border-dashed)}
+.pipeline-file-name{
+  flex:1;min-width:0;padding:9px 13px;background:var(--inner-card);border:1px solid var(--border-color);border-radius:11px;
+  font-size:.78rem;font-weight:700;color:var(--muted-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2;box-shadow:var(--neu-in-sm);
+}
+.pipeline-file-name.linked{color:var(--success);border-color:rgba(34,197,94,.4)}
+.pipeline-file-name.pending{color:var(--warning);border-color:rgba(245,158,11,.4)}
+.pipeline-file-name.denied{color:var(--danger);border-color:rgba(239,68,68,.4)}
+.btn-grant-perm{
+  width:38px;height:38px;padding:0;background:var(--btn-secondary-bg);color:var(--primary-color);border:1px solid var(--border-color);
+  border-radius:11px;font-size:1rem;cursor:pointer;box-shadow:var(--neu-out-sm);transition:all .15s ease;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.btn-grant-perm:hover:not(:disabled){transform:translateY(-1px)}
+.btn-grant-perm:active:not(:disabled){box-shadow:var(--neu-in-sm);transform:scale(.96)}
+.btn-grant-perm:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.btn-grant-perm.granted{color:var(--success);border-color:rgba(34,197,94,.4);box-shadow:var(--neu-in-sm);cursor:default}
+.btn-grant-perm.denied{color:var(--danger);border-color:rgba(239,68,68,.4)}
+
+/* ============== PIPELINE BOTTOM ACTIONS ============== */
+.pipeline-bottom-actions{display:none;gap:10px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--border-dashed);justify-content:flex-end;flex-wrap:wrap}
+.btn-pipeline-bottom-save{
+  padding:9px 18px;border-radius:11px;font-size:.84rem;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;border:none;cursor:pointer;box-shadow:var(--neu-out-sm);transition:all .15s ease;display:inline-flex;align-items:center;gap:6px;
+}
+.btn-pipeline-bottom-save:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn-pipeline-bottom-save:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.btn-pipeline-bottom-reset{
+  padding:9px 18px;border-radius:11px;font-size:.84rem;font-weight:700;background:var(--btn-secondary-bg);border:1px solid rgba(248,113,113,.35);
+  color:var(--danger);cursor:pointer;box-shadow:var(--neu-out-sm);transition:all .15s ease;display:inline-flex;align-items:center;gap:6px;
+}
+.btn-pipeline-bottom-reset:hover{background:var(--danger);color:#fff;transform:translateY(-1px)}
+.btn-pipeline-bottom-reset:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+
+/* ============== BUILDERS ============== */
+.builder-section{
+  background:var(--inner-card);border:1px solid var(--border-color);border-radius:16px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--neu-out-sm);
+}
+.builder-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.builder-title{font-size:.76rem;font-weight:800;color:var(--heading-color);text-transform:uppercase;letter-spacing:.5px}
+.builder-row{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.builder-row:last-child{margin-bottom:0}
+.row-index-tag{
+  font-size:.7rem;font-weight:800;color:var(--muted-text);background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:9px;padding:7px 9px;min-width:34px;text-align:center;flex-shrink:0;box-shadow:var(--neu-in-sm);
+}
+.auto-toggle-badge{
+  display:inline-flex;align-items:center;gap:5px;background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:10px;padding:5px 10px;font-size:.72rem;font-weight:700;color:var(--heading-color);cursor:pointer;
+  user-select:none;flex-shrink:0;height:38px;box-shadow:var(--neu-out-sm);transition:all .15s ease;
+}
+.auto-toggle-badge:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.auto-toggle-badge input[type="checkbox"]{width:15px;height:15px;accent-color:var(--primary-color);cursor:pointer;margin:0;box-shadow:none;background:transparent}
+.btn-remove-row{
+  background:var(--btn-secondary-bg);border:1px solid var(--border-color);color:var(--danger);border-radius:10px;
+  width:34px;height:38px;cursor:pointer;font-size:.88rem;font-weight:800;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--neu-out-sm);transition:all .15s ease;
+}
+.btn-remove-row:hover{background:var(--danger);color:#fff;transform:translateY(-1px)}
+.btn-remove-row:active{box-shadow:var(--neu-in-sm);transform:scale(.95)}
+.btn-add-level{
+  background:var(--btn-secondary-bg);border:1px dashed var(--primary-color);color:var(--primary-color);
+  padding:7px 14px;border-radius:10px;font-size:.76rem;font-weight:700;cursor:pointer;width:auto;margin-top:6px;
+  display:inline-block;box-shadow:var(--neu-out-sm);transition:all .15s ease;
+}
+.btn-add-level:hover{transform:translateY(-1px)}
+.btn-add-level:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.empty-builder-notice{
+  font-size:.74rem;color:var(--sub-text);font-style:italic;padding:10px 12px;border-radius:11px;box-shadow:var(--neu-in-sm);margin-bottom:6px;
+}
+
+/* ---- Group aggregate UI ---- */
+.group-agg-mode-row,.group-common-agg-row{
+  display:flex;gap:10px;align-items:center;margin-bottom:10px;padding:9px 12px;background:var(--card-bg);
+  border:1px solid var(--border-color);border-radius:12px;flex-wrap:wrap;box-shadow:var(--neu-in-sm);
+}
+.group-agg-mode-label{font-size:.72rem;font-weight:700;color:var(--muted-text);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;flex-shrink:0}
+.group-agg-mode-select{flex:1;min-width:150px;font-weight:700;color:var(--heading-color)}
+.group-common-agg-row .agg-row-label{font-size:.72rem;font-weight:700;color:var(--heading-color);white-space:nowrap;flex-shrink:0}
+.group-common-agg-row .agg-select{flex:1;min-width:100px}
+.group-agg-val{
+  font-size:.72rem;font-weight:800;color:var(--primary-color);background:var(--card-bg);border:1px solid var(--border-color);
+  padding:3px 10px;border-radius:99px;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:var(--neu-in-sm);
+}
+
+/* ============== INPUTS ============== */
+select,input[type="text"]{
+  width:100%;background:var(--input-bg);border:1px solid transparent;color:inherit;padding:7px 12px;border-radius:11px;
+  outline:none;font-size:.84rem;height:38px;box-shadow:var(--neu-in-sm);transition:box-shadow .2s,border-color .2s;
+}
+select:focus,input[type="text"]:focus{border-color:var(--primary-color);box-shadow:var(--neu-in-sm),0 0 0 2px var(--accent-glow)}
+
+/* ============== BUTTONS ============== */
+.btn{
+  width:auto;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border:none;
+  padding:9px 15px;border-radius:11px;font-size:.84rem;font-weight:700;cursor:pointer;box-shadow:var(--neu-out-sm);transition:all .15s ease;
+}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.btn-secondary{
+  background:var(--btn-secondary-bg);color:var(--text-page);border:1px solid var(--border-color);
+}
+.btn-secondary:hover{color:var(--primary-color);filter:none}
+
+/* ============== GROUP BLOCKS ============== */
+.group-block{border-left:3px solid var(--primary-color);margin-bottom:16px;padding-left:14px}
+.group-header-card{
+  background:var(--inner-card);border:1px solid var(--border-color);border-radius:14px;padding:10px 14px;
+  font-size:.82rem;font-weight:700;color:var(--heading-color);display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:12px;gap:8px;flex-wrap:wrap;box-shadow:var(--neu-out-sm);
+}
+.group-summary-tag{
+  font-size:.72rem;font-weight:800;background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:99px;padding:3px 10px;color:var(--text-page);box-shadow:var(--neu-in-sm);
+}
+
+/* ============== DUE CARD ============== */
+.due-card{
+  background:var(--card-bg);border:1px solid var(--border-color);border-radius:18px;padding:16px 18px;margin-bottom:14px;
+  box-shadow:var(--neu-out-sm);transition:background-color .2s,border-color .2s;
+}
+.due-card.alert-red{border-left:4px solid var(--danger)}
+.due-card.alert-yellow{border-left:4px solid var(--warning)}
+.due-card.alert-blue{border-left:4px solid var(--primary-color)}
+.due-card.alert-green{border-left:4px solid var(--success)}
+
+.invoice-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.buyer-name{font-size:1.06rem;font-weight:800;color:var(--heading-color)}
+.invoice-sub{font-size:.74rem;color:var(--muted-text);margin-top:3px;font-weight:500}
+
+.badge-wrap{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.badge{
+  display:inline-block;font-size:.68rem;font-weight:800;padding:4px 10px;border-radius:99px;
+  text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;background:var(--card-bg);
+  border:1px solid var(--border-color);box-shadow:var(--neu-in-sm);
+}
+.badge-red{color:var(--danger);border-color:rgba(248,113,113,.35)}
+.badge-yellow{color:var(--warning);border-color:rgba(251,191,36,.35)}
+.badge-green{color:var(--success);border-color:rgba(74,222,128,.35)}
+.badge-blue{color:var(--primary-color);border-color:rgba(56,189,248,.35)}
+.badge-type{color:var(--primary-color);border-color:rgba(56,189,248,.35);font-size:.64rem}
+.badge-type.purchase{color:var(--warning);border-color:rgba(245,158,11,.35)}
+.badge-sent{color:var(--accent-2);border-color:rgba(99,102,241,.35);font-size:.64rem}
+.badge-category{color:var(--accent-2);border-color:rgba(99,102,241,.35);font-size:.64rem}
+.badge-category.service{color:#ec4899;border-color:rgba(236,72,153,.35)}
+
+.meta-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;background:var(--meta-grid-bg);
+  border:1px solid var(--border-color);padding:12px 14px;border-radius:14px;font-size:.76rem;margin-bottom:10px;box-shadow:var(--neu-in-sm);
+}
+.meta-label{color:var(--muted-text);text-transform:uppercase;font-size:.66rem;font-weight:800;display:block;margin-bottom:2px}
+.meta-val{font-weight:700;color:var(--text-page)}
+
+.custom-identifiers-line{font-size:.72rem;color:var(--muted-text);margin-bottom:10px;line-height:1.5;display:flex;flex-wrap:wrap;gap:8px}
+.custom-identifiers-line span{display:inline-block;background:var(--inner-card);border:1px solid var(--border-color);padding:3px 9px;border-radius:8px;box-shadow:var(--neu-in-sm)}
+
+.party-line{font-size:.74rem;color:var(--muted-text);margin-bottom:10px;line-height:1.45;white-space:pre-line}
+
+/* Detail breakdown toggle */
+.detail-toggle{
+  background:var(--btn-secondary-bg);border:1px solid var(--border-color);color:var(--muted-text);
+  padding:6px 12px;border-radius:9px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;
+  cursor:pointer;margin-top:6px;box-shadow:var(--neu-out-sm);transition:all .15s ease;
+}
+.detail-toggle:hover{color:var(--primary-color);transform:translateY(-1px)}
+.detail-toggle:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+.detail-panel{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--border-dashed)}
+.detail-panel.show{display:block}
+.detail-section{margin-bottom:12px}
+.detail-section:last-child{margin-bottom:0}
+.detail-section-title{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--heading-color);margin-bottom:6px}
+
+.items-mini-table,.payments-table,.breakdown-table{width:100%;border-collapse:collapse;font-size:.74rem}
+.items-mini-table th,.items-mini-table td,
+.payments-table th,.payments-table td,
+.breakdown-table th,.breakdown-table td{border:1px solid var(--border-strong);padding:6px 9px;text-align:left}
+.items-mini-table th,.payments-table th,.breakdown-table th{background:var(--table-th-bg);color:var(--muted-text);font-weight:700}
+.breakdown-table td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+
+.policies-box{font-size:.72rem;color:var(--muted-text);line-height:1.45;padding:10px 12px;border-radius:12px;box-shadow:var(--neu-in-sm)}
+.policies-box .pol-title{font-weight:800;color:var(--text-page);text-transform:uppercase;font-size:.68rem;letter-spacing:.4px;margin-bottom:2px}
+.policies-box .pol-block{margin-bottom:6px}
+.policies-box .pol-block:last-child{margin-bottom:0}
+.policies-box .pol-body{white-space:pre-line}
+
+.item-long-desc{font-size:.72rem;line-height:1.35;color:var(--muted-text);font-style:italic;margin-top:3px;white-space:pre-line;word-break:break-word;overflow-wrap:anywhere;opacity:.85}
+
+.text-red{color:var(--danger)}
+.text-amber{color:var(--warning)}
+.text-sky{color:var(--primary-color)}
+.text-green{color:var(--success)}
+.num{text-align:right}
+
+.empty-state{
+  text-align:center;padding:34px 16px;color:var(--sub-text);font-size:.86rem;border-radius:18px;
+  background:var(--inner-card);border:1px solid var(--border-color);box-shadow:var(--neu-in-sm);
+}
+
+/* ============== IMPORT ============== */
+.import-btn-group{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* ============== BUSY OVERLAY ============== */
+.busy-overlay{position:fixed;inset:0;background:rgba(10,14,22,.62);z-index:2147482000;display:none;align-items:center;justify-content:center;padding:20px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.busy-overlay.show{display:flex;animation:busyIn .15s ease}
+@keyframes busyIn{from{opacity:0}to{opacity:1}}
+.busy-card{
+  background:var(--app-bg);border:1px solid var(--border-color);border-radius:24px;padding:24px 26px;
+  min-width:290px;max-width:min(440px,100%);box-shadow:var(--neu-out);text-align:center;
+}
+.busy-title{font-size:.96rem;font-weight:800;color:var(--primary-color);margin-bottom:8px;letter-spacing:.2px}
+.busy-msg{font-size:.78rem;color:var(--muted-text);font-weight:600;margin-bottom:16px;min-height:1.2em;font-variant-numeric:tabular-nums;line-height:1.4;word-break:break-word}
+.busy-bar{height:10px;background:var(--inner-card);border:1px solid var(--border-color);border-radius:999px;overflow:hidden;box-shadow:var(--neu-in-sm);padding:1px}
+.busy-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .18s ease-out;border-radius:999px}
+.busy-pct{font-size:.72rem;color:var(--muted-text);font-weight:800;margin-top:10px;font-variant-numeric:tabular-nums;letter-spacing:.4px}
+
+/* ============== TOASTS ============== */
+#toastHost{position:fixed;z-index:2147483000;display:flex;flex-direction:column;gap:8px;pointer-events:none;left:12px;right:12px;bottom:14px;align-items:stretch}
+@media(min-width:520px){ #toastHost{left:50%;right:auto;bottom:22px;transform:translateX(-50%);align-items:center;max-width:min(360px,calc(100vw - 32px))} }
+.toast{
+  pointer-events:auto;background:var(--app-bg);color:var(--text-page);border:1px solid var(--border-color);border-left:4px solid var(--muted-text);
+  padding:11px 16px;border-radius:14px;font-size:.84rem;font-weight:700;box-shadow:var(--neu-out);animation:toastIn .22s ease;
+}
+.toast.ok{border-left-color:var(--success);color:var(--success)}
+.toast.warn{border-left-color:var(--warning);color:var(--warning)}
+.toast.bad{border-left-color:var(--danger);color:var(--danger)}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body class="page-theme-light">
+
+<div class="app">
+
+  <!-- ============== STICKY SUMMARY BAR ============== -->
+  <div class="sticky-total-bar hidden" id="stickyTotalBar">
+    <span class="st-item red">⏰ <b id="stOverdue">0</b></span>
+    <span class="st-item green">💰 <b id="stRecv">0.00</b></span>
+    <span class="st-item amber">💳 <b id="stPay">0.00</b></span>
+    <span class="st-item" id="stNetItem">⚖️ <b id="stNet">0.00</b></span>
+    <span class="st-item st-spacer">📄 <b id="stRecords">0 / 0</b></span>
+    <span class="st-save hidden" id="stSaveBadge"><span id="stSaveText">● Saved</span></span>
+  </div>
+
+  <div class="top-header-row">
+    <div class="header-box">
+      <h1 id="uiAppTitle">FinanceDesk Insights</h1>
+      <div class="by-line">by Adnaan Kelawala</div>
+    </div>
+
+    <div class="header-controls-col">
+      <div class="icon-changer-box" id="settingsBtn" title="Open Settings" onclick="toggleSettingsPanel(event)">
+        <svg id="settingsIconSvg" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </div>
+
+      <div class="settings-panel" id="settingsPanel">
+        <div class="settings-panel-title">
+          <span>⚙️ Settings</span>
+          <button class="settings-panel-close" type="button" onclick="closeSettingsPanel()">×</button>
+        </div>
+
+        <div class="settings-row">
+          <label class="settings-label">🎨 Page Theme</label>
+          <select id="pageThemeSelect" class="settings-select" onchange="changePageTheme(this.value);notifyCosmeticChanged()">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="black">Black</option>
+          </select>
+        </div>
+
+        <div class="settings-row">
+          <label class="settings-label">🌐 Page Language</label>
+          <select id="pageLangSelect" class="settings-select" onchange="changePageLanguage(this.value);notifyCosmeticChanged()">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+            <option value="gu">ગુજરાતી</option>
+          </select>
+        </div>
+
+        <div class="settings-row">
+          <label class="settings-label">📐 Screen Size</label>
+          <select id="screenSizeSelect" class="settings-select" onchange="changeScreenSize(this.value);notifyCosmeticChanged()">
+            <option value="auto">Current Screen (Auto)</option>
+            <option value="compact">Compact — 820px</option>
+            <option value="standard">Standard — 900px</option>
+            <option value="wide">Wide — 1100px</option>
+            <option value="xl">Extra Wide — 1300px</option>
+            <option value="fullhd">Full HD — 1600px</option>
+          </select>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">🧾 Display</div>
+          <div class="settings-cb-row">
+            <input type="checkbox" id="setStickyBar" onchange="setStickyBar(this.checked);notifyCosmeticChanged()">
+            <label for="setStickyBar" style="text-transform:none;letter-spacing:0;margin:0;font-weight:500;color:var(--text-page);cursor:pointer" id="lblStickyBar">Show sticky summary bar</label>
+          </div>
+          <div class="settings-cb-row">
+            <input type="checkbox" id="setAutosaveRecords" onchange="setAutosaveRecords(this.checked);notifyCosmeticChanged()">
+            <label style="text-transform:none;letter-spacing:0;margin:0;font-weight:500;color:var(--text-page);cursor:pointer">Auto-save &amp; restore loaded records (survives refresh)</label>
+          </div>
+          <div class="settings-cb-row">
+            <input type="checkbox" id="setShowPaymentTable" onchange="setShowPaymentTable(this.checked);notifyCosmeticChanged()">
+            <label style="text-transform:none;letter-spacing:0;margin:0;font-weight:500;color:var(--text-page);cursor:pointer">Show payment history on records</label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">💾 Data</div>
+          <button class="btn btn-secondary" style="width:100%;justify-content:center" onclick="clearSavedRecords()">🗑 Clear auto-saved records</button>
+        </div>
+
+        <div class="settings-hint">Screen size only applies on desktop. On mobile &lt; 900px layout stays narrow.</div>
+
+        <div class="settings-actions" id="settingsActions">
+          <button type="button" class="settings-reset-btn" onclick="resetCosmeticPrefs()">↺ Reset</button>
+          <button type="button" class="settings-save-btn" id="btnSaveCosmetic" onclick="saveCosmeticPrefs()">💾 Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== IMPORT CARD ============== -->
+  <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div>
+      <label style="margin:0;font-size:.82rem;color:var(--text-page);font-weight:700" id="lblImportTitle">Import Documents</label>
+      <div style="font-size:.72rem;color:var(--sub-text);margin-top:2px" id="lblImportDesc">Select one or more FinanceDesk JSON files, or import an entire folder of records</div>
+    </div>
+    <div class="import-btn-group">
+      <input type="file" id="multiFileInput" accept=".json,application/json" multiple style="display:none" onchange="loadInvoiceFiles(event)">
+      <input type="file" id="folderInput" webkitdirectory directory multiple style="display:none" onchange="loadFolderFiles(event)">
+      <button class="btn btn-secondary" style="padding:8px 15px;font-size:.82rem" onclick="openFilePicker()" id="btnChooseFiles">📄 <span id="lblChooseFiles">Choose Files</span></button>
+      <button class="btn btn-secondary" style="padding:8px 15px;font-size:.82rem" onclick="openFolderPicker()" id="btnImportFolder">📁 <span id="lblImportFolder">Import Folder</span></button>
+    </div>
+  </div>
+
+  <div class="net-position-bar" id="netPositionCard" style="display:none">
+    <div>
+      <span class="net-position-title" id="lblNetTitle">Net Financial Exposure</span>
+      <div style="font-size:.72rem;color:var(--sub-text);margin-top:2px" id="lblNetSub">Total Receivables − Total Payables</div>
+    </div>
+    <div class="net-position-val" id="statNetExposure">0.00</div>
+  </div>
+
+  <div class="card" id="receivableCard" style="display:none">
+    <div class="overview-header">
+      <span class="overview-title" id="lblRecTitle">Accounts Receivable (Sales)</span>
+      <span class="collection-rate-tag" id="statRecCollectionRate">Settlement: 0.0%</span>
+    </div>
+    <div class="overview-primary-grid">
+      <div class="overview-card-hero hero-total">
+        <span class="hero-stat-label" id="lblRecTotalLabel">Total Invoiced</span>
+        <span class="hero-stat-val text-sky" id="statRecTotalInvoiced">0.00</span>
+        <span class="hero-stat-sub" id="statRecTotalBills">0 invoices</span>
+      </div>
+      <div class="overview-card-hero hero-paid">
+        <span class="hero-stat-label" id="lblRecPaidLabel">Total Collected</span>
+        <span class="hero-stat-val text-green" id="statRecTotalPaid">0.00</span>
+        <span class="hero-stat-sub" id="statRecSettledCount">0 settled</span>
+      </div>
+      <div class="overview-card-hero hero-unpaid">
+        <span class="hero-stat-label" id="lblRecUnpaidLabel">Receivable Balance</span>
+        <span class="hero-stat-val text-red" id="statRecTotalUnpaid">0.00</span>
+        <span class="hero-stat-sub" id="statRecPendingCount">0 with balance</span>
+      </div>
+    </div>
+    <div class="progress-bar-container">
+      <div class="progress-bar-paid" id="progressBarRecPaid" style="width:0%"></div>
+      <div class="progress-bar-pending" id="progressBarRecPending" style="width:100%"></div>
+    </div>
+    <div class="overview-secondary-grid">
+      <div class="secondary-stat-box">
+        <div class="secondary-stat-val text-red" id="statRecOverdueAmount">0.00</div>
+        <div class="secondary-stat-label" id="lblRecOverdueLabel">Overdue Balance</div>
+      </div>
+      <div class="secondary-stat-box">
+        <div class="secondary-stat-val text-red" id="statRecOverdueCount">0</div>
+        <div class="secondary-stat-label" id="lblRecOverdueCountLabel">Overdue Invoices</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="payableCard" style="display:none">
+    <div class="overview-header">
+      <span class="overview-title" id="lblPayTitle">Accounts Payable (Purchases)</span>
+      <span class="collection-rate-tag" id="statPayCollectionRate">Settlement: 0.0%</span>
+    </div>
+    <div class="overview-primary-grid">
+      <div class="overview-card-hero hero-total">
+        <span class="hero-stat-label" id="lblPayTotalLabel">Total Billed</span>
+        <span class="hero-stat-val text-sky" id="statPayTotalInvoiced">0.00</span>
+        <span class="hero-stat-sub" id="statPayTotalBills">0 bills</span>
+      </div>
+      <div class="overview-card-hero hero-paid">
+        <span class="hero-stat-label" id="lblPayPaidLabel">Total Paid Out</span>
+        <span class="hero-stat-val text-green" id="statPayTotalPaid">0.00</span>
+        <span class="hero-stat-sub" id="statPaySettledCount">0 settled</span>
+      </div>
+      <div class="overview-card-hero hero-unpaid">
+        <span class="hero-stat-label" id="lblPayUnpaidLabel">Payable Balance</span>
+        <span class="hero-stat-val text-red" id="statPayTotalUnpaid">0.00</span>
+        <span class="hero-stat-sub" id="statPayPendingCount">0 with balance</span>
+      </div>
+    </div>
+    <div class="progress-bar-container">
+      <div class="progress-bar-paid" id="progressBarPayPaid" style="width:0%"></div>
+      <div class="progress-bar-pending" id="progressBarPayPending" style="width:100%"></div>
+    </div>
+    <div class="overview-secondary-grid">
+      <div class="secondary-stat-box">
+        <div class="secondary-stat-val text-red" id="statPayOverdueAmount">0.00</div>
+        <div class="secondary-stat-label" id="lblPayOverdueLabel">Overdue Balance</div>
+      </div>
+      <div class="secondary-stat-box">
+        <div class="secondary-stat-val text-red" id="statPayOverdueCount">0</div>
+        <div class="secondary-stat-label" id="lblPayOverdueCountLabel">Overdue Bills</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="filterControlsCard" style="display:none">
+    <div class="accordion-header" onclick="togglePipelineControls()">
+      <span class="accordion-header-title" id="lblPipelineTitle">Multi-Level Pipeline Controls</span>
+      <span class="accordion-arrow" id="pipelineAccordionArrow">▼</span>
+    </div>
+    <div class="accordion-body" id="pipelineAccordionBody">
+
+      <div class="pipeline-io-row">
+        <button type="button" class="btn-pipeline-io" id="btnPipelineExport" onclick="exportPipeline()">
+          <span id="pipelineExportIcon">📤</span>
+          <span id="lblPipelineExportTop">Export</span>
+        </button>
+        <button type="button" class="btn-pipeline-io" onclick="importPipeline()">
+          📥 <span id="lblPipelineImportTop">Import</span>
+        </button>
+      </div>
+      <input type="file" id="pipelineImportInput" accept=".json,application/json" style="display:none" onchange="handlePipelineImport(event)">
+
+      <div class="pipeline-file-link-row" id="pipelineFileLinkRow">
+        <span class="pipeline-file-name" id="pipelineFileNameDisplay">📎 No preset file linked</span>
+        <button type="button" class="btn-grant-perm" id="btnGrantPipelinePerm" onclick="grantPipelinePermission()" title="Grant Permission">🔓</button>
+      </div>
+
+      <div class="builder-section">
+        <div class="builder-header"><span class="builder-title" id="lblGroupTitle">1. Multi-Level Grouping (Hierarchy)</span></div>
+
+        <div class="group-agg-mode-row">
+          <span class="group-agg-mode-label" id="lblGroupAggMode">📊 Aggregate Mode:</span>
+          <select id="groupAggModeSelect" class="group-agg-mode-select" onchange="setGroupAggMode(this.value)">
+            <option value="common">Common (apply to all levels)</option>
+            <option value="separate">Separate (choose per level)</option>
+          </select>
+        </div>
+        <div id="groupCommonAggRow" class="group-common-agg-row" style="display:none"></div>
+
+        <div id="groupRowsContainer"></div>
+        <button type="button" class="btn-add-level" onclick="addGroupLevelRow()" id="btnAddGroup">+ Add Group Level</button>
+      </div>
+      <div class="builder-section">
+        <div class="builder-header"><span class="builder-title" id="lblSortTitle">2. Multi-Level Sorting (Priority)</span></div>
+        <div id="sortRowsContainer"></div>
+        <button type="button" class="btn-add-level" onclick="addSortLevelRow()" id="btnAddSort">+ Add Sort Level</button>
+      </div>
+      <div class="builder-section" style="margin-bottom:0">
+        <div class="builder-header"><span class="builder-title" id="lblFilterTitle">3. Multi-Level Filters</span></div>
+        <div id="filterRowsContainer"></div>
+        <button type="button" class="btn-add-level" onclick="addFilterLevelRow()" id="btnAddFilter">+ Add Filter Rule</button>
+      </div>
+      <div style="margin-top:14px">
+        <input type="text" id="searchInput" placeholder="Global search..." oninput="handleSearchInput(this.value)">
+      </div>
+
+      <div class="pipeline-bottom-actions" id="pipelineBottomActions">
+        <button type="button" class="btn-pipeline-bottom-save" id="btnPipelineSaveBottom" onclick="savePipelineBottom()">
+          💾 <span id="lblPipelineSaveBottom">Save Pipeline</span>
+        </button>
+        <button type="button" class="btn-pipeline-bottom-reset" id="btnPipelineResetBottom" onclick="resetPipelineBottom()">
+          ↺ <span id="lblPipelineResetBottom">Reset</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultsContainer">
+    <div class="empty-state" id="emptyStateMsg">No files selected. Upload Sales Invoices or Purchase Bills to begin tracking.</div>
+  </div>
+</div>
+
+<!-- ============== BUSY OVERLAY ============== -->
+<div class="busy-overlay" id="busyOverlay" aria-live="polite" aria-busy="true">
+  <div class="busy-card">
+    <div class="busy-title" id="busyTitle">Working…</div>
+    <div class="busy-msg" id="busyMsg">Please wait</div>
+    <div class="busy-bar"><div class="busy-bar-fill" id="busyBarFill"></div></div>
+    <div class="busy-pct" id="busyPct">0%</div>
+  </div>
+</div>
+
+<div id="toastHost" aria-live="polite"></div>
+
+<script>
+const CFG = {
+  THEME_KEY: 'invg_finhub_page_theme',
+  LANG_KEY:  'invg_finhub_page_lang',
+  SIZE_KEY:  'invg_finhub_screen_size',
+  AUTOSAVE_ENABLED_KEY: 'invg_finhub_autosave_enabled',
+  AUTOSAVE_DATA_KEY:    'invg_finhub_autosave_data',
+  SHOW_PAY_KEY:         'invg_finhub_show_payment_table',
+  STICKY_BAR_KEY:       'invg_finhub_sticky_bar',
+  PIPELINE_OPEN_KEY:    'invg_finhub_pipeline_open',
+  GROUP_LEVELS_KEY:     'invg_finhub_group_levels',
+  GROUP_AGG_MODE_KEY:   'invg_finhub_group_agg_mode',
+  GROUP_COMMON_AGG_KEY: 'invg_finhub_group_common_agg',
+  SORT_LEVELS_KEY:      'invg_finhub_sort_levels',
+  FILTER_LEVELS_KEY:    'invg_finhub_filter_levels',
+  SEARCH_KEY:           'invg_finhub_search',
+  DUE_SOON_DAYS: 3,
+  MOBILE_BREAKPOINT: 900,
+  WORDS_UNITS: ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],
+  WORDS_TENS: ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'],
+  JSON_FORMAT_ID: 'financeDeskBillbook',
+  JSON_BATCH_FORMAT_ID: 'financeDeskBillbookBatch',
+  JSON_PRESET_FORMAT_ID: 'financeDeskPreset',
+  INSIGHTS_PIPELINE_FORMAT_ID: 'financeDeskInsightsPipeline',
+  JSON_SCHEMA_VERSION: '7.0',
+  IMPORT_READ_CONCURRENCY: 50,
+  IMPORT_BUILD_YIELD_EVERY: 500,
+  RESTORE_CHUNK: 200,
+  RESTORE_BUSY_THRESHOLD: 200,
+  BUSY_THROTTLE_MS: 40
+};
+
+const DEFAULT_PREFS = {
+  pageTheme: 'light',
+  pageLang: 'en',
+  screenSize: 'auto',
+  autosaveRecords: true,
+  showPaymentTable: true,
+  stickyBar: true
+};
+
+let prefs = Object.assign({}, DEFAULT_PREFS);
+
+const DEFAULT_AGG = { fn: 'none', field: 'pending' };
+
+const AGG_FNS = [
+  { v:'none',  key:'aggNone',  en:'No Aggregate' },
+  { v:'sum',   key:'aggSum',   en:'Sum' },
+  { v:'count', key:'aggCount', en:'Count' },
+  { v:'min',   key:'aggMin',   en:'Min' },
+  { v:'max',   key:'aggMax',   en:'Max' },
+  { v:'avg',   key:'aggAvg',   en:'Average' }
+];
+const AGG_FIELDS = [
+  { v:'pending',     key:'aggFieldPending',     en:'Balance Due' },
+  { v:'grand_total', key:'aggFieldGrandTotal',  en:'Grand Total' },
+  { v:'subtotal',    key:'aggFieldSubtotal',    en:'Subtotal' },
+  { v:'total_paid',  key:'aggFieldTotalPaid',   en:'Total Paid' },
+  { v:'balance_due', key:'aggFieldNetBalance',  en:'Net Balance' }
+];
+
+function safeStorage(){
+  const mem = {};
+  return {
+    getItem:k=>{try{return localStorage.getItem(k)}catch(e){return mem[k]!==undefined?mem[k]:null}},
+    setItem:(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){mem[k]=String(v);return false}},
+    removeItem:k=>{try{localStorage.removeItem(k);return true}catch(e){delete mem[k];return false}}
+  };
+}
+const store = safeStorage();
+
+const T = {
+  en: {
+    appTitle:'FinanceDesk Insights',
+    importTitle:'Import Documents',
+    importDesc:'Select one or more FinanceDesk JSON files, or import an entire folder of records',
+    chooseFiles:'Choose Files',
+    importFolder:'Import Folder',
+    netTitle:'Net Financial Exposure',
+    netSub:'Total Receivables − Total Payables',
+    recTitle:'Accounts Receivable (Sales)',
+    payTitle:'Accounts Payable (Purchases)',
+    totalInvoiced:'Total Invoiced',
+    totalBilled:'Total Billed',
+    totalCollected:'Total Collected',
+    totalPaidOut:'Total Paid Out',
+    recBalance:'Receivable Balance',
+    payBalance:'Payable Balance',
+    overdueBalance:'Overdue Balance',
+    overdueInvoices:'Overdue Invoices',
+    overdueBills:'Overdue Bills',
+    pipelineTitle:'Multi-Level Pipeline Controls',
+    groupTitle:'1. Multi-Level Grouping (Hierarchy)',
+    sortTitle:'2. Multi-Level Sorting (Priority)',
+    filterTitle:'3. Multi-Level Filters',
+    btnAddGroup:'+ Add Group Level',
+    btnAddSort:'+ Add Sort Level',
+    btnAddFilter:'+ Add Filter Rule',
+    lblStickyBar:'Show sticky summary bar',
+    emptyState:'No files selected. Upload Sales Invoices or Purchase Bills to begin tracking.',
+    emptyFiltered:'No records matching the multi-level filter pipeline.',
+    statusPaid:'PAID', statusUnpaid:'UNPAID', statusPartial:'PARTIALLY PAID', statusOverpaid:'OVERPAID',
+    typeSales:'SALES INVOICE', typePurchase:'PURCHASE BILL',
+    sentTag:'SENT',
+    lblGrandTotal:'Grand Total', lblPaidIn:'Paid In', lblPaidOut:'Paid Out',
+    lblDueDate:'Due Date',
+    lblSubtotal:'Subtotal', lblDiscount:'Discount', lblGst:'GST', lblOther:'Other Tax',
+    lblCharges:'Charges', lblAdjustments:'Adjustments', lblRoundOff:'Round Off',
+    lblItems:'Items', lblPayments:'Payment History', lblNotes:'Notes & Policies',
+    lblBreakdown:'Breakdown',
+    toggleDetails:'▾ Show Detail Breakdown',
+    toggleHideDetails:'▴ Hide Detail Breakdown',
+    dateLabel:'Date',
+    toastImported:'Imported {n} record(s)',
+    toastImportedFromFiles:'Imported {n} record(s) from {m} file(s)',
+    toastImportFailed:'Import failed — check the file format',
+    toastRestored:'Auto-restored {n} saved record(s)',
+    toastRecordsCleared:'Saved records cleared',
+    toastStorageFull:'⚠️ Browser storage full — data may not survive refresh',
+    toastSaveOk:'Saved',
+    toastPipelineExported:'Pipeline exported to file',
+    toastPipelineImported:'Pipeline imported from file',
+    toastPipelineInvalid:'Invalid pipeline file',
+    toastPipelineImportFailed:'Failed to read pipeline file',
+    toastPipelineReset:'Pipeline cleared — click Save to persist',
+    toastPipelineSavedSimple:'Pipeline saved',
+    toastPipelineOverrideSuccess:'Pipeline overwritten to linked file',
+    toastPipelineOverrideFailed:'Override failed — please try again',
+    toastPipelinePermissionGranted:'Permission granted — Export will overwrite this file',
+    toastPipelinePermissionDenied:'Permission denied',
+    toastPipelineNoHandle:'Import a preset file first to enable overwrite permission',
+    toastPipelineSavedLinked:'Pipeline exported — file linked for future overrides',
+    toastAutoOn:'Auto-save ON',
+    toastAutoOff:'Auto-save OFF',
+    toastPayTableOn:'Payment history shown',
+    toastPayTableOff:'Payment history hidden',
+    toastStickyOn:'Sticky summary bar shown',
+    toastStickyOff:'Sticky summary bar hidden',
+    toastPrefsSaved:'Preferences saved',
+    toastPrefsReset:'Preferences reset to default',
+    overpaidToSupplier:'Overpaid to Supplier',
+    overpaidByClient:'Overpaid by Client',
+    catProduct:'PRODUCT', catService:'SERVICE',
+    catProductPlain:'Product', catServicePlain:'Service',
+    catAll:'All Categories',
+    defaultWalkInCustomer:'Walk-in Customer',
+    defaultClient:'Client',
+    defaultSupplier:'Supplier',
+    defaultServiceProvider:'Service Provider',
+    groupFieldCategory:'Category (Product / Service)',
+    partyLabel:'Party (Customer / Supplier)',
+    saveIndicatorSaving:'Saving…',
+    saveIndicatorSaved:'Saved',
+    saveIndicatorError:'Save failed',
+    btnPipelineExportTop:'Export',
+    btnPipelineImportTop:'Import',
+    btnPipelineOverrideTop:'Override Preset',
+    btnPipelineSaveBottom:'Save Pipeline',
+    btnPipelineResetBottom:'Reset',
+    fileNameNone:'📎 No preset file linked',
+    busyImportTitle:'Importing files…',
+    busyPreparing:'Preparing {n} file(s)…',
+    busyReading:'Reading files in parallel… ({i}/{n})',
+    busyParsing:'Parsing JSON…',
+    busyProcessing:'Building {name}: {i}/{n}',
+    busyFinalizing:'Finalizing…',
+    busyRendering:'Rendering dashboard…',
+    busyRestoring:'Restoring saved session… ({i}/{n})',
+    busyRestoringFiles:'Restoring linked files…',
+    aggMode:'Aggregate Mode',
+    aggCommon:'Common (apply to all levels)',
+    aggSeparate:'Separate (choose per level)',
+    aggApplyAll:'Apply to all levels:',
+    aggNone:'No Aggregate',
+    aggSum:'Sum',
+    aggCount:'Count',
+    aggMin:'Min',
+    aggMax:'Max',
+    aggAvg:'Average',
+    aggFieldPending:'Balance Due',
+    aggFieldGrandTotal:'Grand Total',
+    aggFieldSubtotal:'Subtotal',
+    aggFieldTotalPaid:'Total Paid',
+    aggFieldNetBalance:'Net Balance'
+  },
+  hi: {
+    appTitle:'फाइनेंस डेस्क इनसाइट्स',
+    importTitle:'दस्तावेज़ आयात करें',
+    importDesc:'एक या अधिक FinanceDesk JSON फ़ाइलें चुनें, या पूरा फ़ोल्डर आयात करें',
+    chooseFiles:'फ़ाइलें चुनें',
+    importFolder:'फ़ोल्डर आयात करें',
+    netTitle:'शुद्ध वित्तीय स्थिति',
+    netSub:'कुल प्राप्य − कुल देय',
+    recTitle:'प्राप्य खाते (बिक्री)',
+    payTitle:'देय खाते (खरीद)',
+    totalInvoiced:'कुल चालान',
+    totalBilled:'कुल बिल',
+    totalCollected:'कुल प्राप्त',
+    totalPaidOut:'कुल भुगतान',
+    recBalance:'प्राप्य शेष',
+    payBalance:'देय शेष',
+    overdueBalance:'अतिदेय शेष',
+    overdueInvoices:'अतिदेय चालान',
+    overdueBills:'अतिदेय बिल',
+    pipelineTitle:'बहु-स्तरीय पाइपलाइन नियंत्रण',
+    groupTitle:'1. बहु-स्तरीय समूहन',
+    sortTitle:'2. बहु-स्तरीय क्रमबद्ध',
+    filterTitle:'3. बहु-स्तरीय फ़िल्टर',
+    btnAddGroup:'+ समूह स्तर जोड़ें',
+    btnAddSort:'+ क्रम स्तर जोड़ें',
+    btnAddFilter:'+ फ़िल्टर नियम जोड़ें',
+    lblStickyBar:'स्टिकी सारांश बार दिखाएं',
+    emptyState:'कोई फ़ाइल नहीं चुनी गई। शुरू करने के लिए चालान/बिल अपलोड करें।',
+    emptyFiltered:'फ़िल्टर से मेल खाता कोई रिकॉर्ड नहीं।',
+    statusPaid:'चुकता', statusUnpaid:'बकाया', statusPartial:'आंशिक', statusOverpaid:'अधिक भुगतान',
+    typeSales:'बिक्री चालान', typePurchase:'खरीद बिल',
+    sentTag:'भेजा',
+    lblGrandTotal:'कुल देय', lblPaidIn:'प्राप्त', lblPaidOut:'भुगतान',
+    lblDueDate:'देय तिथि',
+    lblSubtotal:'उप-योग', lblDiscount:'छूट', lblGst:'जीएसटी', lblOther:'अन्य कर',
+    lblCharges:'शुल्क', lblAdjustments:'समायोजन', lblRoundOff:'राउंड ऑफ',
+    lblItems:'आइटम', lblPayments:'भुगतान इतिहास', lblNotes:'नोट्स और नीतियां',
+    lblBreakdown:'विवरण',
+    toggleDetails:'▾ पूरा विवरण देखें',
+    toggleHideDetails:'▴ विवरण छिपाएं',
+    dateLabel:'दिनांक',
+    toastImported:'{n} रिकॉर्ड आयात हुए',
+    toastImportedFromFiles:'{m} फ़ाइलों से {n} रिकॉर्ड आयात हुए',
+    toastImportFailed:'आयात विफल — फ़ाइल प्रारूप जांचें',
+    toastRestored:'स्वतः {n} सहेजे गए रिकॉर्ड बहाल',
+    toastRecordsCleared:'सहेजे गए रिकॉर्ड हटाए',
+    toastStorageFull:'⚠️ ब्राउज़र स्टोरेज भरा — डेटा रीफ्रेश पर सुरक्षित नहीं रहेगा',
+    toastSaveOk:'सहेजा',
+    toastPipelineExported:'पाइपलाइन फ़ाइल में निर्यात',
+    toastPipelineImported:'पाइपलाइन फ़ाइल से आयात',
+    toastPipelineInvalid:'अमान्य पाइपलाइन फ़ाइल',
+    toastPipelineImportFailed:'पाइपलाइन फ़ाइल पढ़ने में विफल',
+    toastPipelineReset:'पाइपलाइन साफ़ — सहेजने के लिए Save दबाएं',
+    toastPipelineSavedSimple:'पाइपलाइन सहेजी',
+    toastPipelineOverrideSuccess:'पाइपलाइन लिंक्ड फ़ाइल में ओवरराइट',
+    toastPipelineOverrideFailed:'ओवरराइट विफल — पुनः प्रयास करें',
+    toastPipelinePermissionGranted:'अनुमति दी गई — Export इस फ़ाइल को ओवरराइट करेगा',
+    toastPipelinePermissionDenied:'अनुमति अस्वीकृत',
+    toastPipelineNoHandle:'ओवरराइट सक्षम करने के लिए पहले प्रीसेट फ़ाइल आयात करें',
+    toastPipelineSavedLinked:'पाइपलाइन निर्यात — फ़ाइल भविष्य के ओवरराइट के लिए लिंक्ड',
+    toastAutoOn:'ऑटो-सेव चालू',
+    toastAutoOff:'ऑटो-सेव बंद',
+    toastPayTableOn:'भुगतान इतिहास दिखाया',
+    toastPayTableOff:'भुगतान इतिहास छिपाया',
+    toastStickyOn:'स्टिकी सारांश बार दिखाया',
+    toastStickyOff:'स्टिकी सारांश बार छिपाया',
+    toastPrefsSaved:'प्राथमिकताएँ सहेजी',
+    toastPrefsReset:'प्राथमिकताएँ रीसेट',
+    overpaidToSupplier:'सप्लायर को अधिक भुगतान',
+    overpaidByClient:'ग्राहक से अधिक भुगतान',
+    catProduct:'उत्पाद', catService:'सेवा',
+    catProductPlain:'उत्पाद', catServicePlain:'सेवा',
+    catAll:'सभी श्रेणियां',
+    defaultWalkInCustomer:'नियमित ग्राहक',
+    defaultClient:'क्लाइंट',
+    defaultSupplier:'सप्लायर',
+    defaultServiceProvider:'सेवा प्रदाता',
+    groupFieldCategory:'श्रेणी (उत्पाद / सेवा)',
+    partyLabel:'पक्ष (ग्राहक / सप्लायर)',
+    saveIndicatorSaving:'सहेज रहे…',
+    saveIndicatorSaved:'सहेजा',
+    saveIndicatorError:'सहेजना विफल',
+    btnPipelineExportTop:'निर्यात',
+    btnPipelineImportTop:'आयात',
+    btnPipelineOverrideTop:'प्रीसेट ओवरराइड करें',
+    btnPipelineSaveBottom:'पाइपलाइन सहेजें',
+    btnPipelineResetBottom:'रीसेट',
+    fileNameNone:'📎 कोई प्रीसेट फ़ाइल लिंक नहीं',
+    busyImportTitle:'फ़ाइलें आयात हो रही हैं…',
+    busyPreparing:'{n} फ़ाइल(ें) तैयार कर रहे…',
+    busyReading:'फ़ाइलें समानांतर पढ़ रहे… ({i}/{n})',
+    busyParsing:'JSON पार्स हो रही…',
+    busyProcessing:'{name} बना रहे: {i}/{n}',
+    busyFinalizing:'अंतिम रूप दे रहे…',
+    busyRendering:'डैशबोर्ड रेंडर हो रहा…',
+    busyRestoring:'सहेजा सत्र बहाल हो रहा… ({i}/{n})',
+    busyRestoringFiles:'लिंक्ड फ़ाइलें बहाल कर रहे…',
+    aggMode:'एग्रीगेट मोड',
+    aggCommon:'सामान्य (सभी स्तरों पर)',
+    aggSeparate:'अलग (प्रति स्तर)',
+    aggApplyAll:'सभी स्तरों पर लागू करें:',
+    aggNone:'कोई एग्रीगेट नहीं',
+    aggSum:'योग',
+    aggCount:'गिनती',
+    aggMin:'न्यूनतम',
+    aggMax:'अधिकतम',
+    aggAvg:'औसत',
+    aggFieldPending:'बकाया राशि',
+    aggFieldGrandTotal:'कुल योग',
+    aggFieldSubtotal:'उप-योग',
+    aggFieldTotalPaid:'कुल भुगतान',
+    aggFieldNetBalance:'शुद्ध शेष'
+  },
+  gu: {
+    appTitle:'ફાઇનાન્સ ડેસ્ક ઇન્સાઈટસ',
+    importTitle:'દસ્તાવેજો આયાત કરો',
+    importDesc:'એક અથવા વધુ FinanceDesk JSON ફાઇલો પસંદ કરો, અથવા આખું ફોલ્ડર આયાત કરો',
+    chooseFiles:'ફાઇલો પસંદ કરો',
+    importFolder:'ફોલ્ડર આયાત કરો',
+    netTitle:'ચોખ્ખી નાણાકીય સ્થિતિ',
+    netSub:'કુલ લેણી − કુલ દેવી',
+    recTitle:'લેણી ખાતા (વેચાણ)',
+    payTitle:'દેવી ખાતા (ખરીદ)',
+    totalInvoiced:'કુલ ઇન્વોઇસ',
+    totalBilled:'કુલ બિલ',
+    totalCollected:'કુલ મળેલ',
+    totalPaidOut:'કુલ ચૂકવેલ',
+    recBalance:'લેણી બાકી',
+    payBalance:'દેવી બાકી',
+    overdueBalance:'મુદતવીતી બાકી',
+    overdueInvoices:'મુદતવીતી ઇન્વોઇસ',
+    overdueBills:'મુદતવીતી બિલ',
+    pipelineTitle:'મલ્ટી-લેવલ પાઇપલાઇન',
+    groupTitle:'1. મલ્ટી-લેવલ ગ્રુપિંગ',
+    sortTitle:'2. મલ્ટી-લેવલ સોર્ટિંગ',
+    filterTitle:'3. મલ્ટી-લેવલ ફિલ્ટર',
+    btnAddGroup:'+ ગ્રુપ લેવલ ઉમેરો',
+    btnAddSort:'+ સોર્ટ લેવલ ઉમેરો',
+    btnAddFilter:'+ ફિલ્ટર નિયમ ઉમેરો',
+    lblStickyBar:'સ્ટિકી સારાંશ બાર બતાવો',
+    emptyState:'કોઈ ફાઇલ પસંદ કરી નથી. શરૂ કરવા માટે ઇન્વોઇસ/બિલ અપલોડ કરો.',
+    emptyFiltered:'ફિલ્ટર સાથે મેળ ખાતું કોઈ રેકોર્ડ નથી.',
+    statusPaid:'ચૂકવાયેલ', statusUnpaid:'બાકી', statusPartial:'આંશિક', statusOverpaid:'વધારે ચૂકવેલ',
+    typeSales:'વેચાણ ઇન્વોઇસ', typePurchase:'ખરીદ બિલ',
+    sentTag:'મોકલ્યું',
+    lblGrandTotal:'ચૂકવવાપાત્ર', lblPaidIn:'મળેલ', lblPaidOut:'ચૂકવેલ',
+    lblDueDate:'ડ્યૂ તારીખ',
+    lblSubtotal:'કુલ', lblDiscount:'વળતર', lblGst:'જીએસટી', lblOther:'અન્ય ટેક્સ',
+    lblCharges:'ચાર્જ', lblAdjustments:'સમાયોજન', lblRoundOff:'રાઉન્ડ ઓફ',
+    lblItems:'આઇટમ', lblPayments:'ચુકવણી ઇતિહાસ', lblNotes:'નોંધ અને નીતિઓ',
+    lblBreakdown:'વિગત',
+    toggleDetails:'▾ સંપૂર્ણ વિગત જુઓ',
+    toggleHideDetails:'▴ વિગત છુપાવો',
+    dateLabel:'તારીખ',
+    toastImported:'{n} રેકોર્ડ આયાત',
+    toastImportedFromFiles:'{m} ફાઇલોમાંથી {n} રેકોર્ડ આયાત',
+    toastImportFailed:'આયાત નિષ્ફળ — ફાઇલ ફોર્મેટ તપાસો',
+    toastRestored:'સ્વયં {n} સાચવેલા રેકોર્ડ પુનઃસ્થાપિત',
+    toastRecordsCleared:'સાચવેલા રેકોર્ડ સાફ',
+    toastStorageFull:'⚠️ બ્રાઉઝર સ્ટોરેજ ભરાયેલ — ડેટા રિફ્રેશ પર સચવાશે નહીં',
+    toastSaveOk:'સેવ',
+    toastPipelineExported:'પાઇપલાઇન ફાઇલમાં એક્સપોર્ટ',
+    toastPipelineImported:'પાઇપલાઇન ફાઇલમાંથી ઇમ્પોર્ટ',
+    toastPipelineInvalid:'અમાન્ય પાઇપલાઇન ફાઇલ',
+    toastPipelineImportFailed:'પાઇપલાઇન ફાઇલ વાંચવામાં નિષ્ફળ',
+    toastPipelineReset:'પાઇપલાઇન સાફ — સેવ કરવા Save દબાવો',
+    toastPipelineSavedSimple:'પાઇપલાઇન સેવ થઈ',
+    toastPipelineOverrideSuccess:'પાઇપલાઇન લિંક્ડ ફાઇલમાં ઓવરરાઇટ',
+    toastPipelineOverrideFailed:'ઓવરરાઇટ નિષ્ફળ — ફરી પ્રયાસ કરો',
+    toastPipelinePermissionGranted:'પરવાનગી આપી — Export આ ફાઇલ ઓવરરાઇટ કરશે',
+    toastPipelinePermissionDenied:'પરવાનગી નકારી',
+    toastPipelineNoHandle:'ઓવરરાઇટ સક્ષમ કરવા પ્રથમ પ્રીસેટ ફાઇલ આયાત કરો',
+    toastPipelineSavedLinked:'પાઇપલાઇન એક્સપોર્ટ — ફાઇલ ભવિષ્યના ઓવરરાઇડ માટે લિંક્ડ',
+    toastAutoOn:'ઓટો-સેવ ચાલુ',
+    toastAutoOff:'ઓટો-સેવ બંધ',
+    toastPayTableOn:'ચુકવણી ઇતિહાસ દર્શાવ્યો',
+    toastPayTableOff:'ચુકવણી ઇતિહાસ છુપાવ્યો',
+    toastStickyOn:'સ્ટિકી સારાંશ બાર દર્શાવ્યો',
+    toastStickyOff:'સ્ટિકી સારાંશ બાર છુપાવ્યો',
+    toastPrefsSaved:'પ્રાધાન્ય સેવ',
+    toastPrefsReset:'પ્રાધાન્ય રીસેટ',
+    overpaidToSupplier:'સપ્લાયરને વધારે ચૂકવેલ',
+    overpaidByClient:'ગ્રાહક દ્વારા વધારે ચૂકવેલ',
+    catProduct:'ઉત્પાદન', catService:'સેવા',
+    catProductPlain:'ઉત્પાદન', catServicePlain:'સેવા',
+    catAll:'બધી શ્રેણીઓ',
+    defaultWalkInCustomer:'ગ્રાહક',
+    defaultClient:'ક્લાયંટ',
+    defaultSupplier:'સપ્લાયર',
+    defaultServiceProvider:'સેવા પ્રદાતા',
+    groupFieldCategory:'શ્રેણી (ઉત્પાદન / સેવા)',
+    partyLabel:'પક્ષ (ગ્રાહક / સપ્લાયર)',
+    saveIndicatorSaving:'સેવ થઈ રહ્યું…',
+    saveIndicatorSaved:'સેવ થયું',
+    saveIndicatorError:'સેવ નિષ્ફળ',
+    btnPipelineExportTop:'એક્સપોર્ટ',
+    btnPipelineImportTop:'ઇમ્પોર્ટ',
+    btnPipelineOverrideTop:'પ્રીસેટ ઓવરરાઇડ કરો',
+    btnPipelineSaveBottom:'પાઇપલાઇન સેવ કરો',
+    btnPipelineResetBottom:'રીસેટ',
+    fileNameNone:'📎 કોઈ પ્રીસેટ ફાઇલ લિંક નથી',
+    busyImportTitle:'ફાઇલો આયાત થઈ રહી છે…',
+    busyPreparing:'{n} ફાઇલ(ઓ) તૈયાર કરી રહ્યા…',
+    busyReading:'ફાઇલો સમાંતર વાંચી રહ્યા… ({i}/{n})',
+    busyParsing:'JSON પાર્સ થઈ રહ્યું…',
+    busyProcessing:'{name} બનાવી રહ્યા: {i}/{n}',
+    busyFinalizing:'અંતિમ સ્વરૂપ…',
+    busyRendering:'ડેશબોર્ડ રેન્ડર થઈ રહ્યું…',
+    busyRestoring:'સેવ કરેલું સત્ર પુનઃસ્થાપિત… ({i}/{n})',
+    busyRestoringFiles:'લિંક્ડ ફાઇલો પુનઃસ્થાપિત કરી રહ્યા…',
+    aggMode:'એગ્રીગેટ મોડ',
+    aggCommon:'સામાન્ય (બધા સ્તર)',
+    aggSeparate:'અલગ (દરેક સ્તર)',
+    aggApplyAll:'બધા સ્તરો પર લાગુ કરો:',
+    aggNone:'કોઈ એગ્રીગેટ નહીં',
+    aggSum:'સરવાળો',
+    aggCount:'ગણતરી',
+    aggMin:'ન્યૂનતમ',
+    aggMax:'વધુમાં વધુ',
+    aggAvg:'સરેરાશ',
+    aggFieldPending:'બાકી રકમ',
+    aggFieldGrandTotal:'કુલ રકમ',
+    aggFieldSubtotal:'પેટા સરવાળો',
+    aggFieldTotalPaid:'કુલ ચૂકવેલ',
+    aggFieldNetBalance:'ચોખ્ખી બાકી'
+  }
+};
+function t(){ return T[prefs.pageLang] || T.en; }
+function tfmt(key, vars){
+  let msg = t()[key] || key;
+  if(vars) Object.keys(vars).forEach(k => { msg = msg.replace(new RegExp('\\{' + k + '\\}','g'), vars[k]); });
+  return msg;
+}
+
+function aggFnLabel(v){
+  const o = AGG_FNS.find(x => x.v === v);
+  if(!o) return String(v || '');
+  const tt = t();
+  return tt[o.key] || o.en;
+}
+function aggFieldLabel(v){
+  const o = AGG_FIELDS.find(x => x.v === v);
+  if(!o) return String(v || '');
+  const tt = t();
+  return tt[o.key] || o.en;
+}
+function aggLabelFor(fn, field){
+  if(fn === 'count') return aggFnLabel(fn);
+  return aggFnLabel(fn) + ': ' + aggFieldLabel(field);
+}
+
+function normalizeProductService(ps){
+  return ps === 'service' ? 'service' : 'product';
+}
+function getProductServiceLabel(ps){
+  const tt = t();
+  return normalizeProductService(ps) === 'service'
+    ? (tt.catServicePlain || 'Service')
+    : (tt.catProductPlain || 'Product');
+}
+function getProductServiceBadgeLabel(ps){
+  const tt = t();
+  return normalizeProductService(ps) === 'service'
+    ? (tt.catService || 'SERVICE')
+    : (tt.catProduct || 'PRODUCT');
+}
+function getPartyFallbackLabel(docType, productService){
+  const tt = t();
+  const isPurchase = docType === 'purchase_bill';
+  const isService = normalizeProductService(productService) === 'service';
+  if(isPurchase) return isService ? (tt.defaultServiceProvider || 'Service Provider') : (tt.defaultSupplier || 'Supplier');
+  return isService ? (tt.defaultClient || 'Client') : (tt.defaultWalkInCustomer || 'Walk-in Customer');
+}
+function extractProductService(raw){
+  if(!raw || typeof raw !== 'object') return 'product';
+  if(raw.productService === 'service' || raw.productService === 'product') return raw.productService;
+  if(raw.prefs && (raw.prefs.productService === 'service' || raw.prefs.productService === 'product')) return raw.prefs.productService;
+  if(raw.meta && (raw.meta.productService === 'service' || raw.meta.productService === 'product')) return raw.meta.productService;
+  return 'product';
+}
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+function toast(msg, type){
+  const host = document.getElementById('toastHost'); if(!host) return;
+  const el = document.createElement('div');
+  el.className = 'toast' + (type ? ' ' + type : '');
+  el.textContent = msg;
+  host.appendChild(el);
+  setTimeout(()=>{
+    el.style.transition = 'opacity .25s, transform .25s';
+    el.style.opacity = '0'; el.style.transform = 'translateY(8px)';
+    setTimeout(()=>el.remove(), 260);
+  }, 2400);
+}
+function toastT(key, type, vars){ toast(tfmt(key, vars), type || ''); }
+
+let _lastBusyUpdate = 0;
+function showBusy(title, msg){
+  const ov = document.getElementById('busyOverlay'); if(!ov) return;
+  const titleEl = document.getElementById('busyTitle');
+  const msgEl = document.getElementById('busyMsg');
+  const fill = document.getElementById('busyBarFill');
+  const pct = document.getElementById('busyPct');
+  if(titleEl) titleEl.textContent = title || 'Working…';
+  if(msgEl) msgEl.textContent = msg || 'Please wait';
+  if(fill) fill.style.width = '0%';
+  if(pct) pct.textContent = '0%';
+  ov.classList.add('show');
+  _lastBusyUpdate = 0;
+}
+function updateBusy(msg, done, total){
+  const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const isFinal = (typeof done === 'number' && typeof total === 'number' && total > 0 && done >= total);
+  if(!isFinal && now - _lastBusyUpdate < CFG.BUSY_THROTTLE_MS) return;
+  _lastBusyUpdate = now;
+  const msgEl = document.getElementById('busyMsg');
+  if(msg != null && msgEl) msgEl.textContent = msg;
+  if(typeof done === 'number' && typeof total === 'number' && total > 0){
+    const pct = Math.min(100, Math.max(0, Math.round((done / total) * 100)));
+    const fill = document.getElementById('busyBarFill');
+    const pctEl = document.getElementById('busyPct');
+    if(fill) fill.style.width = pct + '%';
+    if(pctEl) pctEl.textContent = pct + '%';
+  }
+}
+function hideBusy(){
+  const ov = document.getElementById('busyOverlay'); if(ov) ov.classList.remove('show');
+}
+function yieldFrame(){
+  return new Promise(resolve => {
+    if(typeof requestAnimationFrame === 'function') requestAnimationFrame(() => setTimeout(resolve, 0));
+    else setTimeout(resolve, 0);
+  });
+}
+function yieldQuick(){
+  return new Promise(resolve => setTimeout(resolve, 0));
+}
+
+let _saveIndicatorTimer = null;
+function flashSaveIndicator(state, text){
+  const badge = document.getElementById('stSaveBadge');
+  const textEl = document.getElementById('stSaveText');
+  if(!badge) return;
+  badge.classList.remove('hidden','saving','saved','error');
+  if(state) badge.classList.add(state);
+  if(textEl) textEl.textContent = text || '';
+  clearTimeout(_saveIndicatorTimer);
+  if(state === 'saved'){
+    _saveIndicatorTimer = setTimeout(()=>{ badge.classList.add('hidden'); }, 2000);
+  } else if(state === 'error'){
+    _saveIndicatorTimer = setTimeout(()=>{ badge.classList.add('hidden'); }, 4000);
+  }
+}
+function notifySaveStarted(){ flashSaveIndicator('saving', '● ' + (t().saveIndicatorSaving || 'Saving…')); }
+function notifySaveOk(){ flashSaveIndicator('saved', '● ' + (t().saveIndicatorSaved || 'Saved')); }
+function notifySaveError(){ flashSaveIndicator('error', '⚠ ' + (t().saveIndicatorError || 'Save failed')); }
+
+function escapeHtml(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function formatAmount(val){
+  return Number(val || 0).toLocaleString('en-IN', { minimumFractionDigits:2, maximumFractionDigits:2 });
+}
+function formatDateDisplay(dateStr){
+  if(dateStr === null || dateStr === undefined) return '-';
+  const s = String(dateStr).trim();
+  if(!s || s === '-') return '-';
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m) return `${String(m[3]).padStart(2,'0')}/${String(m[2]).padStart(2,'0')}/${m[1]}`;
+  m = s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})/);
+  if(m) return `${String(m[3]).padStart(2,'0')}/${String(m[2]).padStart(2,'0')}/${m[1]}`;
+  return s;
+}
+function normalizeDateString(val){
+  if(val === undefined || val === null || val === '') return '';
+  if(typeof val === 'number'){
+    const d = new Date((val - (25567 + 2)) * 86400 * 1000);
+    if(!isNaN(d.getTime())) return d.toISOString().slice(0,10);
+  }
+  const s = String(val).trim();
+  if(!s || s === '-') return '';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const parts = s.split(/[\/\-\.]/);
+  if(parts.length === 3){
+    if(parts[0].length === 4) return `${parts[0]}-${parts[1].padStart(2,'0')}-${parts[2].padStart(2,'0')}`;
+    if(parts[2].length === 4) return `${parts[2]}-${parts[1].padStart(2,'0')}-${parts[0].padStart(2,'0')}`;
+  }
+  return s;
+}
+
+function computeTotals(raw){
+  const srcMeta = raw.meta || {};
+  const perRow    = (raw.taxMode            !== undefined ? raw.taxMode            : srcMeta.taxMode)            === 'per_row';
+  const gstRate   = parseFloat(raw.gstRate  !== undefined ? raw.gstRate  : srcMeta.gstRate)   || 0;
+  const otherRate = parseFloat(raw.otherRate!== undefined ? raw.otherRate: srcMeta.otherRate) || 0;
+  const isGstOn   = !!(raw.overallGstEnable   !== undefined ? raw.overallGstEnable   : srcMeta.overallGstEnable);
+  const isOtherOn = !!(raw.overallOtherEnable !== undefined ? raw.overallOtherEnable : srcMeta.overallOtherEnable);
+
+  let subtotal = 0, perItemDiscountTotal = 0, perItemBaseTotal = 0, perItemChargeTotal = 0;
+  let perItemAddLessTotal = 0;
+  let totalGst = 0, totalOther = 0;
+  const itemRows = [];
+
+  (raw.items||[]).forEach((item, idx) => {
+    let itemTotal = 0, qtyDisp = '-', priceDisp = '-';
+    if(item.isManualAmount) itemTotal = parseFloat(item.manualAmount)||0;
+    else { const q = parseFloat(item.qty)||0, p = parseFloat(item.price)||0; itemTotal = q*p; qtyDisp = q; priceDisp = p; }
+    subtotal += itemTotal;
+
+    if(perRow){
+      const rG = parseFloat(item.rowGst)||0;
+      const rO = parseFloat(item.rowOther)||0;
+      const rD = parseFloat(item.rowDiscount)||0;
+      const rowDiscAmt = (itemTotal * rD) / 100;
+      let base = itemTotal - rowDiscAmt;
+      perItemDiscountTotal += rowDiscAmt;
+
+      const extras = Array.isArray(item.extraRows) ? item.extraRows : [];
+      let btDiscPct = 0, chargePct = 0, atDiscPct = 0, addLessAmt = 0;
+      extras.forEach(x => {
+        if(x.kind === 'addless'){
+          const amt = parseFloat(x.amount)||0;
+          if(amt <= 0) return;
+          addLessAmt += (x.sign === '-') ? -amt : amt;
+          return;
+        }
+        const r = parseFloat(x.rate)||0;
+        if(r <= 0) return;
+        if(x.kind === 'charge') chargePct += r;
+        else if(x.kind === 'discount'){
+          if(x.timing === 'after') atDiscPct += r;
+          else btDiscPct += r;
+        }
+      });
+      perItemAddLessTotal += addLessAmt;
+
+      const baseBeforeBt = base;
+      const btDiscAmt = (baseBeforeBt * btDiscPct) / 100;
+      base -= btDiscAmt;
+      perItemDiscountTotal += btDiscAmt;
+
+      const chargeAmt = (base * chargePct) / 100;
+      perItemChargeTotal += chargeAmt;
+
+      const g = (base * rG) / 100;
+      const o = (base * rO) / 100;
+      totalGst += g;
+      totalOther += o;
+
+      const preAt = base + chargeAmt + g + o;
+      const atDiscAmt = (preAt * atDiscPct) / 100;
+      perItemDiscountTotal += atDiscAmt;
+
+      perItemBaseTotal += base;
+    }
+
+    itemRows.push({ item, itemTotal, qtyDisp, priceDisp, idx });
+  });
+
+  const baseForOverall = perRow ? perItemBaseTotal : subtotal;
+
+  let beforePct = 0;
+  const discBeforeLines = [];
+  (raw.overallDiscounts||[]).forEach(d => {
+    const r = parseFloat(d.rate)||0;
+    if(r <= 0 || d.timing === 'after') return;
+    beforePct += r;
+    discBeforeLines.push({ label: d.label||'', rate: r, amount: (baseForOverall*r)/100 });
+  });
+  const beforeDiscAmt = (baseForOverall * beforePct) / 100;
+
+  const taxableBaseForCharges = Math.max(0, baseForOverall - beforeDiscAmt);
+
+  if(!perRow){
+    if(isGstOn && gstRate > 0) totalGst = (taxableBaseForCharges * gstRate) / 100;
+    if(isOtherOn && otherRate > 0) totalOther = (taxableBaseForCharges * otherRate) / 100;
+  }
+
+  let totalCharges = 0;
+  const chargeLines = [];
+  const blankChargeCount = (raw.overallCharges||[]).filter(c => !(c.label||'').trim()).length;
+  (raw.overallCharges||[]).forEach((c, ci) => {
+    const r = parseFloat(c.rate)||0;
+    const lbl = (c.label||'').trim();
+    if(r <= 0 && !lbl) return;
+    const amt = (taxableBaseForCharges * r) / 100;
+    totalCharges += amt;
+    const defaultName = blankChargeCount > 1 ? ('Charge ' + (ci+1)) : 'Charge';
+    chargeLines.push({ label: lbl, rate: r, amount: amt, defaultName });
+  });
+
+  const preAfter = taxableBaseForCharges + perItemChargeTotal + perItemAddLessTotal + totalGst + totalOther + totalCharges;
+  const discAfterLines = [];
+  (raw.overallDiscounts||[]).forEach(d => {
+    const r = parseFloat(d.rate)||0; if(r <= 0 || d.timing !== 'after') return;
+    discAfterLines.push({ label: d.label||'', rate: r, amount: (preAfter*r)/100 });
+  });
+  let afterTotal = 0; discAfterLines.forEach(l => afterTotal += l.amount);
+
+  const runningTotal = subtotal
+    - perItemDiscountTotal
+    + perItemChargeTotal
+    + perItemAddLessTotal
+    - beforeDiscAmt
+    + totalCharges
+    + totalGst
+    + totalOther
+    - afterTotal;
+
+  const adjLines = []; let totalAdjustments = 0;
+  (raw.adjustments||[]).forEach(a => {
+    const rawAmt = parseFloat(a.amount);
+    if(isNaN(rawAmt) || rawAmt === 0) return;
+    const isDed = a.sign === '-';
+    totalAdjustments += isDed ? -Math.abs(rawAmt) : Math.abs(rawAmt);
+    adjLines.push({ isDed, amount: Math.abs(rawAmt), label: (a.desc||'').trim() || (isDed ? 'Less' : 'Add') });
+  });
+
+  const preRound = runningTotal + totalAdjustments;
+  let roundDiff = 0;
+  if(raw.roundOffEnabled) roundDiff = Math.round(preRound) - preRound;
+  const grandTotal = Math.max(0, preRound + roundDiff);
+
+  let totalPaid = 0; const validPayments = [];
+  (raw.payments||[]).forEach(p => {
+    const amt = parseFloat(p.amount);
+    if(isNaN(amt) || amt === 0) return;
+    const signed = p.sign === '-' ? -Math.abs(amt) : Math.abs(amt);
+    totalPaid += signed;
+    validPayments.push({ date: p.date, ref: (p.ref||'').trim(), amount: signed, sign: p.sign||'+' });
+  });
+  const balance = grandTotal - totalPaid;
+
+  return {
+    subtotal, perItemDiscountTotal, perItemAddLessTotal,
+    totalGst, totalOther, totalCharges, runningTotal,
+    totalAdjustments, roundDiff, preRound, grandTotal, totalPaid, balance,
+    itemRows, chargeLines, discBeforeLines, discAfterLines, adjLines, validPayments,
+    perRow, gstRate, otherRate, isGstOn, isOtherOn
+  };
+}
+
+function loadPrefs(){
+  try{ prefs.pageTheme = store.getItem(CFG.THEME_KEY) || DEFAULT_PREFS.pageTheme; }catch(e){}
+  try{ prefs.pageLang  = store.getItem(CFG.LANG_KEY)  || DEFAULT_PREFS.pageLang;  }catch(e){}
+  try{ prefs.screenSize= store.getItem(CFG.SIZE_KEY)  || DEFAULT_PREFS.screenSize;}catch(e){}
+  try{
+    const a = store.getItem(CFG.AUTOSAVE_ENABLED_KEY);
+    prefs.autosaveRecords = a === null ? DEFAULT_PREFS.autosaveRecords : (a === 'true');
+  }catch(e){}
+  try{
+    const p = store.getItem(CFG.SHOW_PAY_KEY);
+    prefs.showPaymentTable = p === null ? DEFAULT_PREFS.showPaymentTable : (p === 'true');
+  }catch(e){}
+  try{
+    const sb = store.getItem(CFG.STICKY_BAR_KEY);
+    prefs.stickyBar = sb === null ? DEFAULT_PREFS.stickyBar : (sb === 'true');
+  }catch(e){}
+}
+function savePrefs(){
+  store.setItem(CFG.THEME_KEY, prefs.pageTheme);
+  store.setItem(CFG.LANG_KEY, prefs.pageLang);
+  store.setItem(CFG.SIZE_KEY, prefs.screenSize);
+  store.setItem(CFG.AUTOSAVE_ENABLED_KEY, prefs.autosaveRecords ? 'true' : 'false');
+  store.setItem(CFG.SHOW_PAY_KEY, prefs.showPaymentTable ? 'true' : 'false');
+  store.setItem(CFG.STICKY_BAR_KEY, prefs.stickyBar ? 'true' : 'false');
+}
+function changePageTheme(theme){
+  if(!theme) theme = 'light';
+  prefs.pageTheme = theme;
+  document.body.classList.remove('page-theme-light','page-theme-dark','page-theme-black');
+  document.body.classList.add('page-theme-' + theme);
+  const s = document.getElementById('pageThemeSelect'); if(s) s.value = theme;
+  savePrefs();
+}
+function changePageLanguage(lang){
+  if(!lang) lang = 'en';
+  prefs.pageLang = lang;
+  const s = document.getElementById('pageLangSelect'); if(s) s.value = lang;
+  savePrefs();
+  applyPageLanguage();
+  renderGroupRowsUI();
+  if(rawInvoiceRecords.length) renderDashboardPipeline();
+}
+function changeScreenSize(size){
+  if(!size) size = 'auto';
+  prefs.screenSize = size;
+  applyScreenSize();
+  const s = document.getElementById('screenSizeSelect'); if(s) s.value = size;
+  savePrefs();
+}
+function applyScreenSize(){
+  document.body.classList.remove('screen-size-compact','screen-size-standard','screen-size-wide','screen-size-xl','screen-size-fullhd');
+  if(window.innerWidth < CFG.MOBILE_BREAKPOINT) return;
+  const s = prefs.screenSize;
+  if(s && s !== 'auto') document.body.classList.add('screen-size-' + s);
+}
+let _rt;
+window.addEventListener('resize', ()=>{ clearTimeout(_rt); _rt = setTimeout(()=>{ applyScreenSize(); }, 100); });
+
+function applyPageLanguage(){
+  const tt = t();
+  document.title = tt.appTitle;
+  const h = document.getElementById('uiAppTitle'); if(h) h.textContent = tt.appTitle;
+  const map = {
+    lblImportTitle:tt.importTitle, lblImportDesc:tt.importDesc, lblChooseFiles:tt.chooseFiles, lblImportFolder:tt.importFolder,
+    lblNetTitle:tt.netTitle, lblNetSub:tt.netSub,
+    lblRecTitle:tt.recTitle, lblPayTitle:tt.payTitle,
+    lblRecTotalLabel:tt.totalInvoiced, lblPayTotalLabel:tt.totalBilled,
+    lblRecPaidLabel:tt.totalCollected, lblPayPaidLabel:tt.totalPaidOut,
+    lblRecUnpaidLabel:tt.recBalance, lblPayUnpaidLabel:tt.payBalance,
+    lblRecOverdueLabel:tt.overdueBalance, lblPayOverdueLabel:tt.overdueBalance,
+    lblRecOverdueCountLabel:tt.overdueInvoices, lblPayOverdueCountLabel:tt.overdueBills,
+    lblPipelineTitle:tt.pipelineTitle, lblGroupTitle:tt.groupTitle, lblSortTitle:tt.sortTitle, lblFilterTitle:tt.filterTitle,
+    btnAddGroup:tt.btnAddGroup, btnAddSort:tt.btnAddSort, btnAddFilter:tt.btnAddFilter,
+    lblStickyBar:tt.lblStickyBar,
+    lblPipelineExportTop:tt.btnPipelineExportTop,
+    lblPipelineImportTop:tt.btnPipelineImportTop,
+    lblPipelineSaveBottom:tt.btnPipelineSaveBottom,
+    lblPipelineResetBottom:tt.btnPipelineResetBottom,
+    lblGroupAggMode:'📊 ' + (tt.aggMode || 'Aggregate Mode') + ':'
+  };
+  Object.keys(map).forEach(id => { const el = document.getElementById(id); if(el) el.textContent = map[id]; });
+  const search = document.getElementById('searchInput');
+  if(search) search.placeholder = prefs.pageLang === 'en' ? 'Global search across party, company, notes, items...' :
+                                  prefs.pageLang === 'hi' ? 'ग्राहक, कंपनी, नोट्स, आइटम में खोजें...' :
+                                  'ગ્રાહક, કંપની, નોંધ, આઇટમમાં શોધો...';
+  updatePipelineFileUI();
+}
+
+function setAutosaveRecords(on){
+  prefs.autosaveRecords = !!on;
+  savePrefs();
+  if(prefs.autosaveRecords) { persistRecords(); }
+  else { store.removeItem(CFG.AUTOSAVE_DATA_KEY); }
+  toastT(prefs.autosaveRecords ? 'toastAutoOn' : 'toastAutoOff', prefs.autosaveRecords ? 'ok' : 'warn');
+}
+function setShowPaymentTable(on){
+  prefs.showPaymentTable = !!on;
+  savePrefs();
+  toastT(prefs.showPaymentTable ? 'toastPayTableOn' : 'toastPayTableOff', 'ok');
+  if(rawInvoiceRecords.length) renderDashboardPipeline();
+}
+function setStickyBar(on){
+  prefs.stickyBar = !!on;
+  savePrefs();
+  const bar = document.getElementById('stickyTotalBar');
+  if(bar){
+    if(!prefs.stickyBar || rawInvoiceRecords.length === 0) bar.classList.add('hidden');
+    else bar.classList.remove('hidden');
+  }
+  toastT(prefs.stickyBar ? 'toastStickyOn' : 'toastStickyOff', prefs.stickyBar ? 'ok' : 'warn');
+}
+function clearSavedRecords(){
+  if(!confirm('Clear auto-saved records from browser?')) return;
+  store.removeItem(CFG.AUTOSAVE_DATA_KEY);
+  toastT('toastRecordsCleared','warn');
+}
+function resetCosmeticPrefs(){
+  prefs = Object.assign({}, DEFAULT_PREFS);
+  savePrefs();
+  changePageTheme('light');
+  changePageLanguage('en');
+  changeScreenSize('auto');
+  const a = document.getElementById('setAutosaveRecords'); if(a) a.checked = prefs.autosaveRecords;
+  const p = document.getElementById('setShowPaymentTable'); if(p) p.checked = prefs.showPaymentTable;
+  const sb = document.getElementById('setStickyBar'); if(sb) sb.checked = prefs.stickyBar;
+  const bar = document.getElementById('stickyTotalBar');
+  if(bar){
+    if(!prefs.stickyBar || rawInvoiceRecords.length === 0) bar.classList.add('hidden');
+    else bar.classList.remove('hidden');
+  }
+  hideSettingsActions();
+  toastT('toastPrefsReset','warn');
+}
+
+function toggleSettingsPanel(e){
+  if(e) e.stopPropagation();
+  const p = document.getElementById('settingsPanel'), b = document.getElementById('settingsBtn');
+  const willOpen = !p.classList.contains('show');
+  p.classList.toggle('show', willOpen);
+  b.classList.toggle('active', willOpen);
+}
+function closeSettingsPanel(){
+  const p = document.getElementById('settingsPanel');
+  const b = document.getElementById('settingsBtn');
+  if(p) p.classList.remove('show');
+  if(b) b.classList.remove('active');
+}
+document.addEventListener('click', e => {
+  const p = document.getElementById('settingsPanel'), b = document.getElementById('settingsBtn');
+  if(!p || !p.classList.contains('show')) return;
+  if(p.contains(e.target)) return;
+  if(b && b.contains(e.target)) return;
+  p.classList.remove('show'); b.classList.remove('active');
+});
+function notifyCosmeticChanged(){ const el = document.getElementById('settingsActions'); if(el) el.classList.add('show'); }
+function hideSettingsActions(){ const el = document.getElementById('settingsActions'); if(el) el.classList.remove('show'); }
+function saveCosmeticPrefs(){
+  savePrefs();
+  const b = document.getElementById('btnSaveCosmetic');
+  b.textContent = 'Saved ✓'; b.classList.add('saved-flash');
+  setTimeout(()=>{ b.textContent = '💾 Save'; b.classList.remove('saved-flash'); hideSettingsActions(); }, 1100);
+  toastT('toastPrefsSaved','ok');
+}
+
+let rawInvoiceRecords = [];
+let groupLevels = [];
+let sortLevels = [];
+let filterLevels = [];
+let globalSearchQuery = '';
+
+let groupAggMode = 'common';
+let groupCommonAgg = { fn:'none', field:'pending' };
+
+let pipelineDirty = false;
+let resetBtnHiddenAfterReset = false;
+
+let pipelineFileHandle = null;
+let pipelineFilePermission = 'no-handle';
+let pipelineFileName = '';
+
+function savePipelineBuilders(){
+  try{
+    store.setItem(CFG.GROUP_LEVELS_KEY, JSON.stringify(groupLevels));
+    store.setItem(CFG.GROUP_AGG_MODE_KEY, groupAggMode);
+    store.setItem(CFG.GROUP_COMMON_AGG_KEY, JSON.stringify(groupCommonAgg));
+    store.setItem(CFG.SORT_LEVELS_KEY, JSON.stringify(sortLevels));
+    store.setItem(CFG.FILTER_LEVELS_KEY, JSON.stringify(filterLevels));
+    store.setItem(CFG.SEARCH_KEY, globalSearchQuery);
+  }catch(e){}
+}
+
+function loadSavedPipelineBuilders(){
+  try{ groupLevels = JSON.parse(store.getItem(CFG.GROUP_LEVELS_KEY) || '[]'); }catch(e){ groupLevels = []; }
+  try{
+    const m = store.getItem(CFG.GROUP_AGG_MODE_KEY);
+    groupAggMode = (m === 'separate') ? 'separate' : 'common';
+  }catch(e){ groupAggMode = 'common'; }
+  try{
+    const c = JSON.parse(store.getItem(CFG.GROUP_COMMON_AGG_KEY) || 'null');
+    groupCommonAgg = (c && typeof c === 'object')
+      ? { fn: c.fn || 'none', field: c.field || 'pending' }
+      : { fn:'none', field:'pending' };
+  }catch(e){ groupCommonAgg = { fn:'none', field:'pending' }; }
+  try{ sortLevels = JSON.parse(store.getItem(CFG.SORT_LEVELS_KEY) || '[]'); }catch(e){ sortLevels = []; }
+  try{ filterLevels = JSON.parse(store.getItem(CFG.FILTER_LEVELS_KEY) || '[]'); }catch(e){ filterLevels = []; }
+  try{
+    globalSearchQuery = store.getItem(CFG.SEARCH_KEY) || '';
+    const s = document.getElementById('searchInput'); if(s) s.value = globalSearchQuery;
+  }catch(e){}
+}
+
+function markPipelineDirty(){
+  pipelineDirty = true;
+  resetBtnHiddenAfterReset = false;
+  updatePipelineActionButtons();
+}
+function updatePipelineActionButtons(){
+  const wrap = document.getElementById('pipelineBottomActions');
+  const saveBtn = document.getElementById('btnPipelineSaveBottom');
+  const resetBtn = document.getElementById('btnPipelineResetBottom');
+  if(!wrap || !saveBtn || !resetBtn) return;
+  const showSave = pipelineDirty;
+  const showReset = pipelineDirty && !resetBtnHiddenAfterReset;
+  saveBtn.style.display = showSave ? 'inline-flex' : 'none';
+  resetBtn.style.display = showReset ? 'inline-flex' : 'none';
+  wrap.style.display = (showSave || showReset) ? 'flex' : 'none';
+}
+function savePipelineBottom(){
+  savePipelineBuilders();
+  pipelineDirty = false;
+  resetBtnHiddenAfterReset = false;
+  updatePipelineActionButtons();
+  toastT('toastPipelineSavedSimple','ok');
+}
+function resetPipelineBottom(){
+  groupLevels = [];
+  sortLevels = [];
+  filterLevels = [];
+  globalSearchQuery = '';
+  groupAggMode = 'common';
+  groupCommonAgg = { fn:'none', field:'pending' };
+  const searchEl = document.getElementById('searchInput');
+  if(searchEl) searchEl.value = '';
+  renderGroupRowsUI();
+  renderSortRowsUI();
+  renderFilterRowsUI();
+  renderDashboardPipeline();
+  resetBtnHiddenAfterReset = true;
+  updatePipelineActionButtons();
+  toastT('toastPipelineReset','warn');
+}
+
+function togglePipelineControls(){
+  const body = document.getElementById('pipelineAccordionBody');
+  const arrow = document.getElementById('pipelineAccordionArrow');
+  const isOpen = body.classList.toggle('open');
+  arrow.classList.toggle('open', isOpen);
+  try{ store.setItem(CFG.PIPELINE_OPEN_KEY, isOpen ? 'true' : 'false'); }catch(e){}
+}
+function applySavedAccordionState(){
+  try{
+    const st = store.getItem(CFG.PIPELINE_OPEN_KEY);
+    if(st === 'true'){
+      document.getElementById('pipelineAccordionBody').classList.add('open');
+      document.getElementById('pipelineAccordionArrow').classList.add('open');
+    }
+  }catch(e){}
+}
+
+function updatePipelineFileUI(){
+  const nameEl   = document.getElementById('pipelineFileNameDisplay');
+  const grantBtn = document.getElementById('btnGrantPipelinePerm');
+  const exportBtn= document.getElementById('btnPipelineExport');
+  const iconEl   = document.getElementById('pipelineExportIcon');
+  const labelEl  = document.getElementById('lblPipelineExportTop');
+  const tt = t();
+
+  if(nameEl){
+    nameEl.classList.remove('linked','pending','denied');
+    if(!pipelineFileHandle && !pipelineFileName){
+      nameEl.textContent = tt.fileNameNone || '📎 No preset file linked';
+    } else if(!pipelineFileHandle && pipelineFileName){
+      nameEl.textContent = '📎 ' + pipelineFileName + ' (read-only)';
+    } else if(pipelineFilePermission === 'granted'){
+      nameEl.textContent = '📎 ' + (pipelineFileName || 'Preset') + ' ✓';
+      nameEl.classList.add('linked');
+    } else if(pipelineFilePermission === 'denied'){
+      nameEl.textContent = '📎 ' + (pipelineFileName || 'Preset');
+      nameEl.classList.add('denied');
+    } else {
+      nameEl.textContent = '📎 ' + (pipelineFileName || 'Preset');
+      nameEl.classList.add('pending');
+    }
+  }
+
+  if(grantBtn){
+    grantBtn.classList.remove('granted','denied');
+    if(!pipelineFileHandle){
+      grantBtn.style.display = 'none';
+      grantBtn.disabled = true;
+      grantBtn.textContent = '🔓';
+    } else if(pipelineFilePermission === 'granted'){
+      grantBtn.style.display = '';
+      grantBtn.textContent = '✓';
+      grantBtn.classList.add('granted');
+      grantBtn.disabled = true;
+      grantBtn.title = 'Permission granted';
+    } else if(pipelineFilePermission === 'denied'){
+      grantBtn.style.display = '';
+      grantBtn.textContent = '⚠️';
+      grantBtn.classList.add('denied');
+      grantBtn.disabled = false;
+      grantBtn.title = 'Permission denied — click to retry';
+    } else {
+      grantBtn.style.display = '';
+      grantBtn.textContent = '🔓';
+      grantBtn.disabled = false;
+      grantBtn.title = 'Grant Permission';
+    }
+  }
+
+  if(exportBtn){
+    const isOverride = !!pipelineFileHandle && pipelineFilePermission === 'granted';
+    if(isOverride){
+      exportBtn.classList.add('is-override');
+      if(iconEl) iconEl.textContent = '🔄';
+      if(labelEl) labelEl.textContent = tt.btnPipelineOverrideTop || 'Override Preset';
+      exportBtn.title = 'Overwrite the linked preset file';
+    } else {
+      exportBtn.classList.remove('is-override');
+      if(iconEl) iconEl.textContent = '📤';
+      if(labelEl) labelEl.textContent = tt.btnPipelineExportTop || 'Export';
+      exportBtn.title = 'Export pipeline to a file (choose location)';
+    }
+  }
+}
+
+async function updatePipelinePermissionStatus(){
+  if(!pipelineFileHandle){
+    pipelineFilePermission = 'no-handle';
+    updatePipelineFileUI();
+    return;
+  }
+  try {
+    if(typeof pipelineFileHandle.queryPermission === 'function'){
+      const state = await pipelineFileHandle.queryPermission({ mode: 'readwrite' });
+      pipelineFilePermission = (state === 'granted') ? 'granted' : 'pending';
+    } else {
+      pipelineFilePermission = 'pending';
+    }
+  } catch(e){
+    pipelineFilePermission = 'pending';
+  }
+  updatePipelineFileUI();
+}
+
+async function grantPipelinePermission(){
+  if(!pipelineFileHandle){
+    toastT('toastPipelineNoHandle', 'warn');
+    return;
+  }
+  try {
+    if(typeof pipelineFileHandle.queryPermission === 'function'){
+      const state = await pipelineFileHandle.queryPermission({ mode: 'readwrite' });
+      if(state === 'granted'){
+        pipelineFilePermission = 'granted';
+        updatePipelineFileUI();
+        toastT('toastPipelinePermissionGranted', 'ok');
+        return;
+      }
+    }
+    if(typeof pipelineFileHandle.requestPermission === 'function'){
+      const result = await pipelineFileHandle.requestPermission({ mode: 'readwrite' });
+      if(result === 'granted'){
+        pipelineFilePermission = 'granted';
+        updatePipelineFileUI();
+        toastT('toastPipelinePermissionGranted', 'ok');
+      } else {
+        pipelineFilePermission = 'denied';
+        updatePipelineFileUI();
+        toastT('toastPipelinePermissionDenied', 'warn');
+      }
+    } else {
+      pipelineFilePermission = 'denied';
+      updatePipelineFileUI();
+      toast('File handle does not support permission requests', 'warn');
+    }
+  } catch(err){
+    console.error('Permission request failed', err);
+    pipelineFilePermission = 'denied';
+    updatePipelineFileUI();
+    toast('Permission request failed: ' + (err && err.message || err), 'bad');
+  }
+}
+
+async function exportPipeline(){
+  const baseName = (pipelineFileName || '').replace(/\.json$/i, '').trim();
+  const safeName = baseName.replace(/[^\w\-]+/g, '_').replace(/^_+|_+$/g, '') || 'FinanceDesk_Insights_Pipeline';
+  const data = {
+    format: CFG.INSIGHTS_PIPELINE_FORMAT_ID,
+    name: baseName || 'Untitled Pipeline',
+    savedAt: new Date().toISOString(),
+    groupLevels: clone(groupLevels),
+    groupAggMode: groupAggMode,
+    groupCommonAgg: clone(groupCommonAgg),
+    sortLevels: clone(sortLevels),
+    filterLevels: clone(filterLevels),
+    search: globalSearchQuery
+  };
+  const json = JSON.stringify(data, null, 2);
+  const suggestedFileName = safeName + '_' + new Date().toISOString().slice(0,10) + '.json';
+
+  if(pipelineFileHandle && pipelineFilePermission === 'granted'){
+    try {
+      const writable = await pipelineFileHandle.createWritable();
+      await writable.write(json);
+      await writable.close();
+      toastT('toastPipelineOverrideSuccess', 'ok');
+      return;
+    } catch(err){
+      console.error('Override failed', err);
+      pipelineFilePermission = 'pending';
+      updatePipelineFileUI();
+      toastT('toastPipelineOverrideFailed', 'bad');
+    }
+  }
+
+  if(window.showSaveFilePicker){
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: suggestedFileName,
+        types: [{
+          description: 'FinanceDesk Insights Pipeline',
+          accept: { 'application/json': ['.json'] }
+        }]
+      });
+      const writable = await handle.createWritable();
+      await writable.write(json);
+      await writable.close();
+
+      pipelineFileHandle = handle;
+      pipelineFileName = handle.name || suggestedFileName;
+      pipelineFilePermission = 'granted';
+      updatePipelineFileUI();
+
+      toastT('toastPipelineSavedLinked', 'ok');
+      return;
+    } catch(err){
+      if(err && err.name === 'AbortError') return;
+      console.warn('showSaveFilePicker failed, falling back to download', err);
+    }
+  }
+
+  const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = suggestedFileName;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toastT('toastPipelineExported','ok');
+}
+
+async function importPipeline(){
+  if(window.showOpenFilePicker){
+    try {
+      const [handle] = await window.showOpenFilePicker({
+        types: [{
+          description: 'FinanceDesk Insights Pipeline',
+          accept: { 'application/json': ['.json'] }
+        }],
+        multiple: false
+      });
+      const file = await handle.getFile();
+      const text = await file.text();
+      await processPipelineImport(text, file.name);
+      pipelineFileHandle = handle;
+      pipelineFileName = file.name || (handle.name || 'preset.json');
+      await updatePipelinePermissionStatus();
+      return;
+    } catch(err){
+      if(err && err.name === 'AbortError') return;
+      console.warn('showOpenFilePicker failed, falling back to <input>', err);
+    }
+  }
+  const inp = document.getElementById('pipelineImportInput');
+  if(inp){ inp.value = ''; inp.click(); }
+}
+
+async function processPipelineImport(text, fileName){
+  const data = JSON.parse(text);
+  if(!data || typeof data !== 'object'){
+    toastT('toastPipelineInvalid','bad');
+    throw new Error('Invalid pipeline data');
+  }
+  if(!Array.isArray(data.groupLevels) && !Array.isArray(data.sortLevels) && !Array.isArray(data.filterLevels)){
+    toastT('toastPipelineInvalid','bad');
+    throw new Error('Invalid pipeline structure');
+  }
+  groupLevels = Array.isArray(data.groupLevels) ? data.groupLevels : [];
+  sortLevels = Array.isArray(data.sortLevels) ? data.sortLevels : [];
+  filterLevels = Array.isArray(data.filterLevels) ? data.filterLevels : [];
+  globalSearchQuery = data.search || '';
+
+  groupAggMode = (data.groupAggMode === 'separate') ? 'separate' : 'common';
+  if(data.groupCommonAgg && typeof data.groupCommonAgg === 'object'){
+    groupCommonAgg = {
+      fn: data.groupCommonAgg.fn || 'none',
+      field: data.groupCommonAgg.field || 'pending'
+    };
+  } else {
+    groupCommonAgg = { fn:'none', field:'pending' };
+  }
+
+  const searchEl = document.getElementById('searchInput');
+  if(searchEl) searchEl.value = globalSearchQuery;
+  renderGroupRowsUI();
+  renderSortRowsUI();
+  renderFilterRowsUI();
+  renderDashboardPipeline();
+  markPipelineDirty();
+  toastT('toastPipelineImported','ok');
+}
+
+function handlePipelineImport(event){
+  const file = event.target.files[0];
+  if(!file){ event.target.value = ''; return; }
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    try {
+      await processPipelineImport(e.target.result, file.name);
+      pipelineFileHandle = null;
+      pipelineFilePermission = 'no-handle';
+      pipelineFileName = file.name;
+      updatePipelineFileUI();
+    } catch(err){
+      console.error('Pipeline import failed', err);
+      if(!String(err && err.message || '').toLowerCase().includes('invalid')){
+        toastT('toastPipelineImportFailed','bad');
+      }
+    }
+    event.target.value = '';
+  };
+  reader.onerror = () => { toastT('toastPipelineImportFailed','bad'); event.target.value = ''; };
+  reader.readAsText(file);
+}
+
+function setGroupAggMode(mode){
+  groupAggMode = (mode === 'separate') ? 'separate' : 'common';
+  markPipelineDirty();
+  renderGroupRowsUI();
+  renderDashboardPipeline();
+}
+
+function setCommonAggFn(fn){
+  groupCommonAgg.fn = fn || 'none';
+  markPipelineDirty();
+  renderDashboardPipeline();
+}
+function setCommonAggField(field){
+  groupCommonAgg.field = field || 'pending';
+  markPipelineDirty();
+  renderDashboardPipeline();
+}
+function setLevelAggFn(i, fn){
+  if(!groupLevels[i]) return;
+  if(!groupLevels[i].agg) groupLevels[i].agg = { fn:'none', field:'pending' };
+  groupLevels[i].agg.fn = fn || 'none';
+  markPipelineDirty();
+  renderDashboardPipeline();
+}
+function setLevelAggField(i, field){
+  if(!groupLevels[i]) return;
+  if(!groupLevels[i].agg) groupLevels[i].agg = { fn:'none', field:'pending' };
+  groupLevels[i].agg.field = field || 'pending';
+  markPipelineDirty();
+  renderDashboardPipeline();
+}
+
+function resolveAggForLevel(levelIndex){
+  if(groupAggMode === 'common') return groupCommonAgg || { fn:'none', field:'pending' };
+  const g = groupLevels[levelIndex];
+  if(!g) return { fn:'none', field:'pending' };
+  return g.agg || { fn:'none', field:'pending' };
+}
+
+function getAggFieldValue(record, field){
+  if(field === 'pending')      return Math.max(0, record.balanceDue);
+  if(field === 'grand_total')  return record.grandTotal;
+  if(field === 'subtotal')     return record.subtotal;
+  if(field === 'total_paid')   return record.totalPaid;
+  if(field === 'balance_due')  return record.balanceDue;
+  return 0;
+}
+
+function computeAggregate(records, fn, field){
+  if(!records || !records.length) return { value: 0, formatted: fn === 'count' ? '0' : formatAmount(0) };
+  if(fn === 'count'){
+    return { value: records.length, formatted: String(records.length) };
+  }
+  const vals = records.map(r => getAggFieldValue(r, field)).filter(v => typeof v === 'number' && !isNaN(v));
+  if(!vals.length) return { value: 0, formatted: formatAmount(0) };
+  let val;
+  if(fn === 'sum')      val = vals.reduce((a, b) => a + b, 0);
+  else if(fn === 'min') val = Math.min.apply(null, vals);
+  else if(fn === 'max') val = Math.max.apply(null, vals);
+  else if(fn === 'avg') val = vals.reduce((a, b) => a + b, 0) / vals.length;
+  else return { value: 0, formatted: '-' };
+  return { value: val, formatted: formatAmount(val) };
+}
+
+function buildAggSelectorsHtml(prefix, agg){
+  const fn = (agg && agg.fn) || 'none';
+  const field = (agg && agg.field) || 'pending';
+  const fnOpts = AGG_FNS.map(o =>
+    `<option value="${o.v}" ${o.v === fn ? 'selected' : ''}>${escapeHtml(aggFnLabel(o.v))}</option>`
+  ).join('');
+  const fieldOpts = AGG_FIELDS.map(o =>
+    `<option value="${o.v}" ${o.v === field ? 'selected' : ''}>${escapeHtml(aggFieldLabel(o.v))}</option>`
+  ).join('');
+  return `
+    <select style="flex:1;min-width:95px" onchange="onAggFnChange('${prefix}', this.value)">
+      ${fnOpts}
+    </select>
+    <select style="flex:1;min-width:95px" onchange="onAggFieldChange('${prefix}', this.value)">
+      ${fieldOpts}
+    </select>`;
+}
+
+function onAggFnChange(prefix, val){
+  if(prefix === 'common') setCommonAggFn(val);
+  else setLevelAggFn(parseInt(prefix, 10), val);
+}
+function onAggFieldChange(prefix, val){
+  if(prefix === 'common') setCommonAggField(val);
+  else setLevelAggField(parseInt(prefix, 10), val);
+}
+
+function renderGroupRowsUI(){
+  const c = document.getElementById('groupRowsContainer');
+  if(!c) return;
+  c.innerHTML = '';
+  const tt = t();
+
+  const modeLabel = document.getElementById('lblGroupAggMode');
+  if(modeLabel) modeLabel.textContent = '📊 ' + (tt.aggMode || 'Aggregate Mode') + ':';
+
+  const modeSel = document.getElementById('groupAggModeSelect');
+  if(modeSel){
+    modeSel.innerHTML = `
+      <option value="common">${escapeHtml(tt.aggCommon || 'Common (apply to all levels)')}</option>
+      <option value="separate">${escapeHtml(tt.aggSeparate || 'Separate (choose per level)')}</option>`;
+    modeSel.value = groupAggMode;
+  }
+
+  const commonRow = document.getElementById('groupCommonAggRow');
+  if(commonRow){
+    if(groupAggMode === 'common'){
+      commonRow.style.display = 'flex';
+      commonRow.innerHTML = `
+        <span class="agg-row-label">${escapeHtml(tt.aggApplyAll || 'Apply to all levels:')}</span>
+        ${buildAggSelectorsHtml('common', groupCommonAgg)}`;
+    } else {
+      commonRow.style.display = 'none';
+      commonRow.innerHTML = '';
+    }
+  }
+
+  if(!groupLevels.length){
+    c.innerHTML = `<div class="empty-builder-notice">No grouping levels added. Records will render in a continuous list.</div>`;
+    return;
+  }
+
+  groupLevels.forEach((g, i) => {
+    const row = document.createElement('div');
+    row.className = 'builder-row';
+
+    let aggHtml = '';
+    if(groupAggMode === 'separate'){
+      const agg = g.agg || { fn:'none', field:'pending' };
+      aggHtml = buildAggSelectorsHtml(String(i), agg);
+    }
+
+    row.innerHTML = `
+      <span class="row-index-tag">G${i+1}</span>
+      <select style="flex:2;min-width:130px" onchange="updateGroupLevel(${i}, this.value)">
+        <option value="doc_type" ${g.field==='doc_type'?'selected':''}>Document Type (Sales / Purchase)</option>
+        <option value="category" ${g.field==='category'?'selected':''}>${escapeHtml(tt.groupFieldCategory || 'Category (Product / Service)')}</option>
+        <option value="company" ${g.field==='company'?'selected':''}>Company</option>
+        <option value="buyer" ${g.field==='buyer'?'selected':''}>${escapeHtml(tt.partyLabel || 'Party (Customer / Supplier)')}</option>
+        <option value="date" ${g.field==='date'?'selected':''}>Date</option>
+        <option value="due_date" ${g.field==='due_date'?'selected':''}>Due Date</option>
+        <option value="due_status" ${g.field==='due_status'?'selected':''}>Due Urgency Category</option>
+        <option value="status" ${g.field==='status'?'selected':''}>Payment Status</option>
+      </select>
+      ${aggHtml}
+      <button type="button" class="btn-remove-row" onclick="removeGroupLevel(${i})">✕</button>`;
+    c.appendChild(row);
+  });
+}
+function addGroupLevelRow(){
+  groupLevels.push({ field:'doc_type', agg: { fn:'none', field:'pending' } });
+  markPipelineDirty(); renderGroupRowsUI(); renderDashboardPipeline();
+}
+function updateGroupLevel(i, f){
+  if(!groupLevels[i]) return;
+  groupLevels[i].field = f;
+  if(!groupLevels[i].agg) groupLevels[i].agg = { fn:'none', field:'pending' };
+  markPipelineDirty(); renderDashboardPipeline();
+}
+function removeGroupLevel(i){
+  groupLevels.splice(i,1);
+  markPipelineDirty(); renderGroupRowsUI(); renderDashboardPipeline();
+}
+
+function renderSortRowsUI(){
+  const c = document.getElementById('sortRowsContainer'); c.innerHTML = '';
+  if(!sortLevels.length){
+    c.innerHTML = `<div class="empty-builder-notice">No sorting levels added. Default file order applies.</div>`;
+    return;
+  }
+  const tt = t();
+  sortLevels.forEach((s, i) => {
+    const row = document.createElement('div'); row.className = 'builder-row';
+    row.innerHTML = `
+      <span class="row-index-tag">S${i+1}</span>
+      <select style="flex:2" onchange="updateSortLevelField(${i}, this.value)">
+        <option value="doc_type" ${s.field==='doc_type'?'selected':''}>Document Type</option>
+        <option value="category" ${s.field==='category'?'selected':''}>${escapeHtml(tt.groupFieldCategory || 'Category (Product / Service)')}</option>
+        <option value="buyer" ${s.field==='buyer'?'selected':''}>${escapeHtml(tt.partyLabel || 'Party (Customer / Supplier)')}</option>
+        <option value="company" ${s.field==='company'?'selected':''}>Company</option>
+        <option value="date" ${s.field==='date'?'selected':''}>Date</option>
+        <option value="due_date" ${s.field==='due_date'?'selected':''}>Due Date / Urgency</option>
+        <option value="pending" ${s.field==='pending'?'selected':''}>Pending / Balance Amount</option>
+        <option value="grand_total" ${s.field==='grand_total'?'selected':''}>Grand Total Amount</option>
+      </select>
+      <select style="flex:1.2" onchange="updateSortLevelOrder(${i}, this.value)">
+        <option value="asc" ${s.order==='asc'?'selected':''}>Ascending</option>
+        <option value="desc" ${s.order==='desc'?'selected':''}>Descending</option>
+      </select>
+      <button type="button" class="btn-remove-row" onclick="removeSortLevel(${i})">✕</button>`;
+    c.appendChild(row);
+  });
+}
+function addSortLevelRow(){ sortLevels.push({ field:'buyer', order:'asc' }); markPipelineDirty(); renderSortRowsUI(); renderDashboardPipeline(); }
+function updateSortLevelField(i, f){ sortLevels[i].field = f; markPipelineDirty(); renderDashboardPipeline(); }
+function updateSortLevelOrder(i, o){ sortLevels[i].order = o; markPipelineDirty(); renderDashboardPipeline(); }
+function removeSortLevel(i){ sortLevels.splice(i,1); markPipelineDirty(); renderSortRowsUI(); renderDashboardPipeline(); }
+
+function getContextAwareOptions(upToIndex, targetField){
+  let pool = rawInvoiceRecords;
+  for(let i = 0; i < upToIndex; i++){
+    const rule = filterLevels[i];
+    if(!rule) continue;
+    const val = (rule.value || '').trim().toLowerCase();
+    if(!val && rule.field !== 'status' && rule.field !== 'doc_type' && rule.field !== 'category') continue;
+    pool = pool.filter(item => {
+      if(rule.field === 'doc_type'){
+        if(rule.value && rule.value !== 'all') return item.docType === rule.value;
+      }
+      if(rule.field === 'category'){
+        if(rule.value && rule.value !== 'all') return item.productService === rule.value;
+      }
+      if(rule.field === 'company') return item.companyName.toLowerCase().includes(val);
+      if(rule.field === 'buyer') return item.buyerName.toLowerCase().includes(val);
+      if(rule.field === 'date') return item.invoiceDate.toLowerCase().includes(val);
+      if(rule.field === 'due_date') return item.dueDate.toLowerCase().includes(val);
+      if(rule.field === 'due_status') return item.dueStatusCategory.toLowerCase().includes(val);
+      return true;
+    });
+  }
+  const set = new Set();
+  pool.forEach(item => {
+    if(targetField === 'company' && item.companyName) set.add(item.companyName);
+    if(targetField === 'buyer' && item.buyerName) set.add(item.buyerName);
+    if(targetField === 'date' && item.invoiceDate) set.add(item.invoiceDate);
+    if(targetField === 'due_date' && item.dueDate) set.add(item.dueDate);
+    if(targetField === 'due_status' && item.dueStatusCategory) set.add(item.dueStatusCategory);
+  });
+  return Array.from(set).sort();
+}
+function renderFilterRowsUI(){
+  const c = document.getElementById('filterRowsContainer'); c.innerHTML = '';
+  if(!filterLevels.length){
+    c.innerHTML = `<div class="empty-builder-notice">No filter criteria added. Showing all records.</div>`;
+    return;
+  }
+  const tt = t();
+  filterLevels.forEach((f, index) => {
+    const row = document.createElement('div'); row.className = 'builder-row';
+    const isAuto = (f.auto !== false);
+    let valueFieldHtml = '';
+
+    if(f.field === 'doc_type'){
+      valueFieldHtml = `
+        <select style="flex:2" onchange="updateFilterValue(${index}, this.value)">
+          <option value="all" ${f.value==='all'?'selected':''}>All Types</option>
+          <option value="sales_invoice" ${f.value==='sales_invoice'?'selected':''}>Sales Invoices Only</option>
+          <option value="purchase_bill" ${f.value==='purchase_bill'?'selected':''}>Purchase Bills Only</option>
+        </select>`;
+    } else if(f.field === 'category'){
+      valueFieldHtml = `
+        <select style="flex:2" onchange="updateFilterValue(${index}, this.value)">
+          <option value="all" ${f.value==='all'?'selected':''}>${escapeHtml(tt.catAll || 'All Categories')}</option>
+          <option value="product" ${f.value==='product'?'selected':''}>${escapeHtml(tt.catProductPlain || 'Product')}</option>
+          <option value="service" ${f.value==='service'?'selected':''}>${escapeHtml(tt.catServicePlain || 'Service')}</option>
+        </select>`;
+    } else if(f.field === 'status'){
+      valueFieldHtml = `
+        <select style="flex:2" onchange="updateFilterValue(${index}, this.value)">
+          <option value="all" ${f.value==='all'?'selected':''}>All</option>
+          <option value="unpaid" ${f.value==='unpaid'?'selected':''}>Unpaid</option>
+          <option value="partially_paid" ${f.value==='partially_paid'?'selected':''}>Partially Paid</option>
+          <option value="paid" ${f.value==='paid'?'selected':''}>Paid</option>
+          <option value="overpaid" ${f.value==='overpaid'?'selected':''}>Overpaid / Change Due</option>
+          <option value="overdue" ${f.value==='overdue'?'selected':''}>Overdue (Pending)</option>
+          <option value="pending_only" ${f.value==='pending_only'?'selected':''}>Any Pending Balance</option>
+        </select>`;
+    } else if(f.field === 'pending' || f.field === 'grand_total'){
+      valueFieldHtml = `
+        <select style="width:90px;flex-shrink:0" onchange="updateFilterOp(${index}, this.value)">
+          <option value="gte" ${f.op==='gte'?'selected':''}>&ge;</option>
+          <option value="lte" ${f.op==='lte'?'selected':''}>&le;</option>
+          <option value="equals" ${f.op==='equals'?'selected':''}>=</option>
+        </select>
+        <input type="text" style="flex:2" placeholder="Amount" value="${escapeHtml(f.value||'')}" oninput="updateFilterValue(${index}, this.value)">`;
+    } else {
+      const isDateField = (f.field === 'date' || f.field === 'due_date');
+      if(isAuto){
+        const opts = getContextAwareOptions(index, f.field);
+        const optsHtml = [`<option value="">-- All / Select --</option>`]
+          .concat(opts.map(o => {
+            const label = isDateField ? formatDateDisplay(o) : o;
+            return `<option value="${escapeHtml(o)}" ${f.value===o?'selected':''}>${escapeHtml(label)}</option>`;
+          })).join('');
+        valueFieldHtml = `<select style="flex:2" onchange="updateFilterValue(${index}, this.value)">${optsHtml}</select>`;
+      } else {
+        const manual = isDateField ? formatDateDisplay(f.value) : (f.value || '');
+        valueFieldHtml = `<input type="text" style="flex:2" placeholder="Enter manually..." value="${escapeHtml(manual)}" oninput="updateFilterValue(${index}, this.value)">`;
+      }
+    }
+
+    row.innerHTML = `
+      <label class="auto-toggle-badge" title="Auto for cascaded dropdown">
+        <input type="checkbox" ${isAuto?'checked':''} onchange="toggleFilterAuto(${index}, this.checked)">
+        <span>Auto</span>
+      </label>
+      <select style="flex:1.5" onchange="updateFilterField(${index}, this.value)">
+        <option value="doc_type" ${f.field==='doc_type'?'selected':''}>Doc Type</option>
+        <option value="category" ${f.field==='category'?'selected':''}>Category</option>
+        <option value="company" ${f.field==='company'?'selected':''}>Company</option>
+        <option value="buyer" ${f.field==='buyer'?'selected':''}>${escapeHtml(tt.partyLabel || 'Party (Customer/Supplier)')}</option>
+        <option value="status" ${f.field==='status'?'selected':''}>Payment Status</option>
+        <option value="due_status" ${f.field==='due_status'?'selected':''}>Due Urgency</option>
+        <option value="date" ${f.field==='date'?'selected':''}>Date</option>
+        <option value="due_date" ${f.field==='due_date'?'selected':''}>Due Date</option>
+        <option value="pending" ${f.field==='pending'?'selected':''}>Balance Due</option>
+        <option value="grand_total" ${f.field==='grand_total'?'selected':''}>Grand Total</option>
+      </select>
+      ${valueFieldHtml}
+      <button type="button" class="btn-remove-row" onclick="removeFilterLevel(${index})">✕</button>`;
+    c.appendChild(row);
+  });
+}
+function toggleFilterAuto(i, on){ filterLevels[i].auto = !!on; filterLevels[i].value = ''; markPipelineDirty(); renderFilterRowsUI(); renderDashboardPipeline(); }
+function addFilterLevelRow(){ filterLevels.push({ field:'doc_type', op:'equals', value:'all', auto:true }); markPipelineDirty(); renderFilterRowsUI(); renderDashboardPipeline(); }
+function updateFilterField(i, f){
+  filterLevels[i].field = f;
+  filterLevels[i].value = (f === 'doc_type' || f === 'status' || f === 'category') ? 'all' : '';
+  filterLevels[i].op = (f === 'pending' || f === 'grand_total') ? 'gte' : 'contains';
+  markPipelineDirty(); renderFilterRowsUI(); renderDashboardPipeline();
+}
+function updateFilterOp(i, op){ filterLevels[i].op = op; markPipelineDirty(); renderDashboardPipeline(); }
+function updateFilterValue(i, v){ filterLevels[i].value = v; markPipelineDirty(); renderFilterRowsUI(); renderDashboardPipeline(); }
+function removeFilterLevel(i){ filterLevels.splice(i,1); markPipelineDirty(); renderFilterRowsUI(); renderDashboardPipeline(); }
+function handleSearchInput(val){ globalSearchQuery = val; markPipelineDirty(); renderDashboardPipeline(); }
+
+function extractPayloadsFromJson(parsed){
+  const raw = [];
+  if(parsed == null) return [];
+  if(Array.isArray(parsed)){
+    parsed.forEach(x => { if(x && typeof x === 'object') raw.push(x); });
+  } else if(parsed && Array.isArray(parsed.records)){
+    parsed.records.forEach(x => { if(x && typeof x === 'object') raw.push(x); });
+  } else if(parsed && typeof parsed === 'object'){
+    if(parsed.docType || parsed.meta || parsed.items) raw.push(parsed);
+  }
+  return raw
+    .map(p => (p && p.docType === 'payment_slip' && p.sourceInvoice) ? p.sourceInvoice : p)
+    .filter(Boolean);
+}
+
+let _pickerTimeout = null;
+
+function openFilePicker(){
+  showBusy('Waiting for files…', 'Select one or more JSON files in the dialog.');
+  clearTimeout(_pickerTimeout);
+  _pickerTimeout = setTimeout(() => {
+    const inp = document.getElementById('multiFileInput');
+    if(!inp.files || inp.files.length === 0) hideBusy();
+  }, 30000);
+  document.getElementById('multiFileInput').click();
+}
+
+function openFolderPicker(){
+  showBusy(
+    'Waiting for folder…',
+    'Select a folder. If it contains 10,000+ files, the browser may take 30–90 seconds to enumerate them before import can start. The screen may look frozen — please wait and do NOT close the tab.'
+  );
+  clearTimeout(_pickerTimeout);
+  _pickerTimeout = setTimeout(() => {
+    const inp = document.getElementById('folderInput');
+    if(!inp.files || inp.files.length === 0) hideBusy();
+  }, 180000);
+  document.getElementById('folderInput').click();
+}
+
+function loadInvoiceFiles(event){
+  clearTimeout(_pickerTimeout);
+  const files = Array.from(event.target.files || []);
+  if(!files.length){ event.target.value = ''; hideBusy(); return; }
+  event.target.value = '';
+  processImportedFiles(files);
+}
+
+function loadFolderFiles(event){
+  clearTimeout(_pickerTimeout);
+  const files = Array.from(event.target.files || []);
+  if(!files.length){ event.target.value = ''; hideBusy(); return; }
+  event.target.value = '';
+  processImportedFiles(files);
+}
+
+async function processImportedFiles(files){
+  const validFiles = files.filter(f => f && f.name && f.name.toLowerCase().endsWith('.json'));
+  if(!validFiles.length){
+    toastT('toastImportFailed', 'bad');
+    return;
+  }
+
+  showBusy('Importing JSON…', `${validFiles.length.toLocaleString()} file(s) received — starting import…`);
+  await yieldFrame();
+
+  const importStartTime = performance.now();
+  let done = 0;
+  let totalImported = 0;
+  let filesWithRecords = 0;
+
+  try {
+    const CONCURRENCY = validFiles.length > 5000 ? 500
+                      : validFiles.length > 500  ? 200
+                      : 50;
+
+    for(let start = 0; start < validFiles.length; start += CONCURRENCY){
+      const batch = validFiles.slice(start, start + CONCURRENCY);
+      const results = await Promise.all(batch.map(async (file) => {
+        try {
+          const text = await file.text();
+          const trimmed = String(text || '').trim();
+          if(!trimmed) return { file, records: [] };
+
+          const parsed = JSON.parse(trimmed);
+          if(parsed && (parsed.format === CFG.JSON_PRESET_FORMAT_ID ||
+             (parsed.presetType && !parsed.meta && !parsed.items))){
+            return { file, records: [] };
+          }
+          const payloads = extractPayloadsFromJson(parsed);
+          const built = [];
+          for(let i = 0; i < payloads.length; i++){
+            try {
+              built.push(buildRecord(payloads[i]));
+            } catch(e){
+              console.error('Bad record in', file.name, e);
+            }
+          }
+          return { file, records: built };
+        } catch(err){
+          console.error('Bad file', file.name, err);
+          return { file, records: [] };
+        }
+      }));
+
+      results.forEach(r => {
+        if(r && r.records && r.records.length){
+          for(let i = 0; i < r.records.length; i++) rawInvoiceRecords.push(r.records[i]);
+          totalImported += r.records.length;
+          filesWithRecords++;
+        }
+      });
+
+      done = Math.min(start + batch.length, validFiles.length);
+      const elapsed = (performance.now() - importStartTime) / 1000;
+      const rate = elapsed > 0 ? Math.round(done / elapsed) : 0;
+      updateBusy(
+        `Files ${done.toLocaleString()}/${validFiles.length.toLocaleString()} · ${totalImported.toLocaleString()} records · ${rate.toLocaleString()}/s · ${elapsed.toFixed(1)}s elapsed`,
+        done,
+        validFiles.length
+      );
+      if(done < validFiles.length) await yieldQuick();
+    }
+
+    updateBusy('Rendering…', 0, 1);
+    await yieldFrame();
+
+    renderGroupRowsUI();
+    renderSortRowsUI();
+    renderFilterRowsUI();
+    renderDashboardPipeline();
+
+    hideBusy();
+    scheduleDeferredPersist();
+
+    if(totalImported > 0){
+      if(filesWithRecords > 1) toastT('toastImportedFromFiles', 'ok', { n: totalImported, m: filesWithRecords });
+      else toastT('toastImported', 'ok', { n: totalImported });
+    } else {
+      toastT('toastImportFailed', 'bad');
+    }
+  } catch(err){
+    console.error('Import failed', err);
+    hideBusy();
+    toastT('toastImportFailed', 'bad');
+  }
+}
+
+function buildRecord(raw){
+  const docType = raw.docType === 'purchase_bill' ? 'purchase_bill' : 'sales_invoice';
+  const isPurchase = (docType === 'purchase_bill');
+
+  const productService = extractProductService(raw);
+  const productServiceLabel = getProductServiceLabel(productService);
+
+  const totals = computeTotals(raw);
+  const meta = raw.meta || {};
+
+  const dueEnabled = !!meta.dueDateEnabled;
+  const dueDate = dueEnabled ? normalizeDateString(meta.dueDate) : '';
+
+  const today = new Date(); today.setHours(0,0,0,0);
+  let isOverdue = false, isNearDue = false, dueDays = null;
+  let dueStatusText = 'No Due Date', dueStatusClass = 'text-sky';
+  let cardSeverity = totals.balance > 0.005 ? 'blue' : 'green';
+  let dueStatusCategory = totals.balance > 0.005 ? 'No Due Date' : 'Settled / Paid';
+
+  let statusCategory = 'unpaid';
+  if(totals.balance < -0.005) statusCategory = 'overpaid';
+  else if(Math.abs(totals.balance) <= 0.005 && totals.grandTotal > 0) statusCategory = 'paid';
+  else if(totals.totalPaid > 0) statusCategory = 'partially_paid';
+
+  if(dueEnabled && dueDate){
+    const parts = dueDate.split('-');
+    let dueObj = null;
+    if(parts.length === 3) dueObj = new Date(parseInt(parts[0],10), parseInt(parts[1],10)-1, parseInt(parts[2],10));
+    else dueObj = new Date(dueDate + 'T00:00:00');
+    dueDays = Math.ceil((dueObj - today) / 86400000);
+
+    if(dueDays < 0){
+      isOverdue = true;
+      dueStatusText = `Overdue by ${Math.abs(dueDays)}d`;
+      dueStatusClass = 'text-red';
+      dueStatusCategory = 'Overdue';
+      if(totals.balance > 0.005) cardSeverity = 'red';
+    } else if(dueDays === 0){
+      isNearDue = true;
+      dueStatusText = 'Due Today!';
+      dueStatusClass = 'text-amber';
+      dueStatusCategory = 'Due Today';
+      if(totals.balance > 0.005) cardSeverity = 'yellow';
+    } else if(dueDays <= CFG.DUE_SOON_DAYS){
+      isNearDue = true;
+      dueStatusText = `${dueDays}d left`;
+      dueStatusClass = 'text-amber';
+      dueStatusCategory = `Due in <= ${CFG.DUE_SOON_DAYS} Days`;
+      if(totals.balance > 0.005) cardSeverity = 'yellow';
+    } else {
+      dueStatusText = `${dueDays}d left`;
+      dueStatusClass = 'text-sky';
+      dueStatusCategory = `Upcoming Due (> ${CFG.DUE_SOON_DAYS} Days)`;
+    }
+  }
+
+  const defaultParty = getPartyFallbackLabel(docType, productService);
+  const rawParty = (meta.custName || '').trim();
+
+  const party = meta.partyDetails || {};
+  const partyExtras = Array.isArray(meta.partyExtras) ? meta.partyExtras : [];
+
+  const b = raw.business || {};
+  const companyName = (b.companyName || '').trim() || (isPurchase ? 'Buyer Entity' : "Adnaan's Company");
+  const companyAddress = b.companyAddress || '';
+  const signatoryName = b.signatoryName || '';
+
+  const customFields = Array.isArray(raw.customFields) ? raw.customFields : [];
+  const policies = Array.isArray(raw.policies) ? raw.policies : [];
+
+  const roundOffEnabled = !!raw.roundOffEnabled;
+
+  const trackPayment = (meta.trackPayment !== false);
+  const includePaymentsInSlip = (meta.includePaymentsInSlip !== false);
+  const showPaymentTable = (meta.showPaymentTable !== false);
+
+  return {
+    raw,
+    docType, isPurchase,
+    productService, productServiceLabel,
+    buyerName: rawParty || defaultParty,
+    companyName, companyAddress, signatoryName,
+    partyAddress: party.address || '',
+    partyMobile: party.mobile || '',
+    partyExtras,
+    customFields,
+    policies,
+    invoiceNo: (meta.invoiceNo || '').trim() || '-',
+    invoiceDate: normalizeDateString(meta.invoiceDate),
+    dueDate: dueDate,
+    dueDateEnabled: dueEnabled,
+    markSent: !!meta.markSent,
+    showTaxInvoice: meta.showTaxInvoice !== false,
+    trackPayment,
+    includePaymentsInSlip,
+    showPaymentTable: showPaymentTable,
+    addDescription: meta.addDescription === true,
+    totals,
+    subtotal: totals.subtotal,
+    grandTotal: totals.grandTotal,
+    totalPaid: totals.totalPaid,
+    balanceDue: totals.balance,
+    hasBalance: totals.balance > 0.005,
+    isOverdue, isNearDue, dueDays,
+    cardSeverity, dueStatusCategory, dueStatusText, dueStatusClass,
+    statusCategory,
+    perItemDiscountTotal: totals.perItemDiscountTotal,
+    discBeforeLines: totals.discBeforeLines,
+    discAfterLines: totals.discAfterLines,
+    chargeLines: totals.chargeLines,
+    adjLines: totals.adjLines,
+    roundDiff: totals.roundDiff,
+    gstRateDisplay: totals.perRow ? 'Per-Row' : (totals.isGstOn ? (totals.gstRate || '0') + '%' : 'Off'),
+    otherRateDisplay: totals.perRow ? 'Per-Row' : (totals.isOtherOn ? (totals.otherRate || '0') + '%' : 'Off'),
+    taxMode: totals.perRow ? 'Item-wise' : 'Overall'
+  };
+}
+
+function persistRecords(){
+  if(!prefs.autosaveRecords) return;
+  try{
+    const payload = rawInvoiceRecords.map(r => ({ ...r.raw }));
+    const json = JSON.stringify(payload);
+    notifySaveStarted();
+    const ok = store.setItem(CFG.AUTOSAVE_DATA_KEY, json);
+    if(!ok){
+      notifySaveError();
+      toastT('toastStorageFull', 'warn');
+      return;
+    }
+    notifySaveOk();
+  }catch(e){
+    console.warn('Persist records failed', e);
+    notifySaveError();
+  }
+}
+
+let _pendingPersist = false;
+function scheduleDeferredPersist(){
+  if(_pendingPersist) return;
+  _pendingPersist = true;
+  const run = () => {
+    _pendingPersist = false;
+    try { persistRecords(); } catch(e){ console.warn(e); }
+  };
+  if(typeof requestIdleCallback === 'function'){
+    requestIdleCallback(run, { timeout: 2000 });
+  } else {
+    setTimeout(run, 100);
+  }
+}
+
+async function restoreRecordsChunked(){
+  if(!prefs.autosaveRecords) return;
+  try{
+    const raw = store.getItem(CFG.AUTOSAVE_DATA_KEY);
+    if(!raw) return;
+    const arr = JSON.parse(raw);
+    if(!Array.isArray(arr) || !arr.length) return;
+
+    const needsBusy = arr.length >= CFG.RESTORE_BUSY_THRESHOLD;
+    if(needsBusy){
+      showBusy(t().busyRestoring ? t().busyRestoring.replace('{i}','0').replace('{n}', arr.length) : 'Restoring…',
+               tfmt('busyRestoring', { i: 0, n: arr.length }));
+      await yieldFrame();
+    }
+
+    const restored = [];
+    const CHUNK = CFG.RESTORE_CHUNK;
+
+    for(let i = 0; i < arr.length; i += CHUNK){
+      const end = Math.min(i + CHUNK, arr.length);
+      for(let j = i; j < end; j++){
+        const p = arr[j];
+        try {
+          const record = buildRecord(p);
+          restored.push(record);
+        } catch(e){ console.warn('Restore record failed', e); }
+      }
+      if(end < arr.length && needsBusy){
+        updateBusy(tfmt('busyRestoring', { i: end, n: arr.length }), end, arr.length);
+        await yieldFrame();
+      }
+    }
+
+    rawInvoiceRecords = restored;
+    if(needsBusy) hideBusy();
+    toastT('toastRestored','ok',{ n: rawInvoiceRecords.length });
+  }catch(e){ console.warn('Restore failed', e); }
+}
+
+function updateStickyBar(opts){
+  const bar = document.getElementById('stickyTotalBar');
+  if(!bar) return;
+
+  const hasRecords = (opts && opts.totalRecords > 0);
+  if(!prefs.stickyBar || !hasRecords){
+    bar.classList.add('hidden');
+    return;
+  }
+  bar.classList.remove('hidden');
+
+  const overdueEl = document.getElementById('stOverdue');
+  const recvEl    = document.getElementById('stRecv');
+  const payEl     = document.getElementById('stPay');
+  const netEl     = document.getElementById('stNet');
+  const recsEl    = document.getElementById('stRecords');
+  const netItem   = document.getElementById('stNetItem');
+
+  if(overdueEl) overdueEl.textContent = opts.overdueCount || 0;
+  if(recvEl)    recvEl.textContent    = formatAmount(opts.recvUnpaid || 0);
+  if(payEl)     payEl.textContent     = formatAmount(opts.payUnpaid || 0);
+
+  if(netEl){
+    const n = opts.net || 0;
+    netEl.textContent = (n >= 0 ? '+' : '−') + formatAmount(Math.abs(n));
+  }
+  if(netItem){
+    netItem.classList.remove('green','red');
+    netItem.classList.add((opts.net || 0) >= 0 ? 'green' : 'red');
+  }
+  if(recsEl){
+    recsEl.textContent = (opts.shownCount != null ? opts.shownCount : opts.totalRecords) + ' / ' + opts.totalRecords;
+  }
+}
+
+function renderDashboardPipeline(){
+  const netCard = document.getElementById('netPositionCard');
+  const recCard = document.getElementById('receivableCard');
+  const payCard = document.getElementById('payableCard');
+  const filterCard = document.getElementById('filterControlsCard');
+  const container = document.getElementById('resultsContainer');
+
+  if(rawInvoiceRecords.length === 0){
+    netCard.style.display = 'none';
+    recCard.style.display = 'none';
+    payCard.style.display = 'none';
+    filterCard.style.display = 'none';
+    container.innerHTML = `<div class="empty-state">${escapeHtml(t().emptyState)}</div>`;
+    updateStickyBar({ totalRecords:0 });
+    return;
+  }
+  netCard.style.display = 'flex';
+  recCard.style.display = 'block';
+  payCard.style.display = 'block';
+  filterCard.style.display = 'block';
+
+  const salesRecords = rawInvoiceRecords.filter(r => !r.isPurchase);
+  let recTotalInvoiced = 0, recTotalPaid = 0, recTotalUnpaid = 0;
+  let recSettledCount = 0, recPendingCount = 0, recOverdueCount = 0, recOverdueAmount = 0;
+  salesRecords.forEach(it => {
+    recTotalInvoiced += it.grandTotal;
+    recTotalPaid += it.totalPaid;
+    const bal = Math.max(0, it.balanceDue);
+    recTotalUnpaid += bal;
+    if(it.hasBalance){ recPendingCount++; if(it.isOverdue){ recOverdueCount++; recOverdueAmount += bal; } }
+    else recSettledCount++;
+  });
+  const recCount = salesRecords.length;
+  const recRate = recTotalInvoiced > 0 ? ((recTotalPaid / recTotalInvoiced) * 100).toFixed(1) : '0.0';
+  document.getElementById('statRecTotalInvoiced').textContent = formatAmount(recTotalInvoiced);
+  document.getElementById('statRecTotalBills').textContent = `${recCount} invoice${recCount===1?'':'s'}`;
+  document.getElementById('statRecTotalPaid').textContent = formatAmount(recTotalPaid);
+  document.getElementById('statRecSettledCount').textContent = `${recSettledCount} fully settled`;
+  document.getElementById('statRecTotalUnpaid').textContent = formatAmount(recTotalUnpaid);
+  document.getElementById('statRecPendingCount').textContent = `${recPendingCount} with balance`;
+  document.getElementById('statRecCollectionRate').textContent = `Settlement: ${recRate}%`;
+  const recPaidPercent = Math.min(100, Math.max(0, parseFloat(recRate)));
+  document.getElementById('progressBarRecPaid').style.width = recPaidPercent + '%';
+  document.getElementById('progressBarRecPending').style.width = (100 - recPaidPercent) + '%';
+  document.getElementById('statRecOverdueAmount').textContent = formatAmount(recOverdueAmount);
+  document.getElementById('statRecOverdueCount').textContent = recOverdueCount;
+
+  const purchaseRecords = rawInvoiceRecords.filter(r => r.isPurchase);
+  let payTotalInvoiced = 0, payTotalPaid = 0, payTotalUnpaid = 0;
+  let paySettledCount = 0, payPendingCount = 0, payOverdueCount = 0, payOverdueAmount = 0;
+  purchaseRecords.forEach(it => {
+    payTotalInvoiced += it.grandTotal;
+    payTotalPaid += it.totalPaid;
+    const bal = Math.max(0, it.balanceDue);
+    payTotalUnpaid += bal;
+    if(it.hasBalance){ payPendingCount++; if(it.isOverdue){ payOverdueCount++; payOverdueAmount += bal; } }
+    else paySettledCount++;
+  });
+  const payCount = purchaseRecords.length;
+  const payRate = payTotalInvoiced > 0 ? ((payTotalPaid / payTotalInvoiced) * 100).toFixed(1) : '0.0';
+  document.getElementById('statPayTotalInvoiced').textContent = formatAmount(payTotalInvoiced);
+  document.getElementById('statPayTotalBills').textContent = `${payCount} bill${payCount===1?'':'s'}`;
+  document.getElementById('statPayTotalPaid').textContent = formatAmount(payTotalPaid);
+  document.getElementById('statPaySettledCount').textContent = `${paySettledCount} fully settled`;
+  document.getElementById('statPayTotalUnpaid').textContent = formatAmount(payTotalUnpaid);
+  document.getElementById('statPayPendingCount').textContent = `${payPendingCount} with balance`;
+  document.getElementById('statPayCollectionRate').textContent = `Settlement: ${payRate}%`;
+  const payPaidPercent = Math.min(100, Math.max(0, parseFloat(payRate)));
+  document.getElementById('progressBarPayPaid').style.width = payPaidPercent + '%';
+  document.getElementById('progressBarPayPending').style.width = (100 - payPaidPercent) + '%';
+  document.getElementById('statPayOverdueAmount').textContent = formatAmount(payOverdueAmount);
+  document.getElementById('statPayOverdueCount').textContent = payOverdueCount;
+
+  const net = recTotalUnpaid - payTotalUnpaid;
+  const netEl = document.getElementById('statNetExposure');
+  netEl.textContent = (net >= 0 ? '+' : '') + formatAmount(net);
+  netEl.className = 'net-position-val ' + (net >= 0 ? 'text-green' : 'text-red');
+
+  const search = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+  let filtered = rawInvoiceRecords.filter(item => {
+    for(const rule of filterLevels){
+      const val = (rule.value || '').trim().toLowerCase();
+      if(!val && rule.field !== 'status' && rule.field !== 'doc_type' && rule.field !== 'category') continue;
+
+      if(rule.field === 'doc_type'){
+        if(rule.value && rule.value !== 'all' && item.docType !== rule.value) return false;
+      } else if(rule.field === 'category'){
+        if(rule.value && rule.value !== 'all' && item.productService !== rule.value) return false;
+      } else if(rule.field === 'company'){
+        if(!item.companyName.toLowerCase().includes(val)) return false;
+      } else if(rule.field === 'buyer'){
+        if(!item.buyerName.toLowerCase().includes(val)) return false;
+      } else if(rule.field === 'date'){
+        const raw = item.invoiceDate.toLowerCase();
+        const disp = formatDateDisplay(item.invoiceDate).toLowerCase();
+        if(!raw.includes(val) && !disp.includes(val)) return false;
+      } else if(rule.field === 'due_date'){
+        const raw = item.dueDate.toLowerCase();
+        const disp = formatDateDisplay(item.dueDate).toLowerCase();
+        if(!raw.includes(val) && !disp.includes(val)) return false;
+      } else if(rule.field === 'due_status'){
+        if(!item.dueStatusCategory.toLowerCase().includes(val)) return false;
+      } else if(rule.field === 'status'){
+        if(rule.value === 'unpaid' && item.statusCategory !== 'unpaid') return false;
+        if(rule.value === 'partially_paid' && item.statusCategory !== 'partially_paid') return false;
+        if(rule.value === 'paid' && item.statusCategory !== 'paid') return false;
+        if(rule.value === 'overpaid' && item.statusCategory !== 'overpaid') return false;
+        if(rule.value === 'overdue' && (!item.isOverdue || !item.hasBalance)) return false;
+        if(rule.value === 'pending_only' && !item.hasBalance) return false;
+      } else if(rule.field === 'pending'){
+        const numVal = parseFloat(rule.value) || 0;
+        const bal = Math.max(0, item.balanceDue);
+        if(rule.op === 'gte' && !(bal >= numVal)) return false;
+        if(rule.op === 'lte' && !(bal <= numVal)) return false;
+        if(rule.op === 'equals' && !(Math.abs(bal - numVal) < 0.01)) return false;
+      } else if(rule.field === 'grand_total'){
+        const numVal = parseFloat(rule.value) || 0;
+        const gt = item.grandTotal;
+        if(rule.op === 'gte' && !(gt >= numVal)) return false;
+        if(rule.op === 'lte' && !(gt <= numVal)) return false;
+        if(rule.op === 'equals' && !(Math.abs(gt - numVal) < 0.01)) return false;
+      }
+    }
+
+    if(search){
+      const matchBuyer = item.buyerName.toLowerCase().includes(search);
+      const matchComp = item.companyName.toLowerCase().includes(search);
+      const matchInvNo = (item.invoiceNo || '').toLowerCase().includes(search);
+      const matchType = (item.docType === 'purchase_bill' ? 'purchase' : 'invoice').includes(search);
+      const matchCategory = (item.productServiceLabel || '').toLowerCase().includes(search) ||
+                            (item.productService || '').toLowerCase().includes(search);
+      const matchPayments = (item.totals.validPayments || []).some(p => (p.ref || '').toLowerCase().includes(search));
+      const matchItems = (item.raw.items || []).some(it => (it.desc || '').toLowerCase().includes(search) || (it.hsn || '').toLowerCase().includes(search));
+      const matchCF = (item.customFields || []).some(cf => (cf.label || '').toLowerCase().includes(search) || (cf.value || '').toLowerCase().includes(search));
+      const matchDates = formatDateDisplay(item.invoiceDate).toLowerCase().includes(search) ||
+                         formatDateDisplay(item.dueDate).toLowerCase().includes(search) ||
+                         (item.totals.validPayments || []).some(p => formatDateDisplay(p.date).toLowerCase().includes(search));
+      if(!matchBuyer && !matchComp && !matchInvNo && !matchType && !matchCategory && !matchPayments && !matchItems && !matchCF && !matchDates) return false;
+    }
+    return true;
+  });
+
+  if(sortLevels.length > 0){
+    filtered.sort((a, b) => {
+      for(const s of sortLevels){
+        let vA, vB;
+        if(s.field === 'doc_type'){ vA = a.docType; vB = b.docType; }
+        else if(s.field === 'category'){ vA = a.productServiceLabel.toLowerCase(); vB = b.productServiceLabel.toLowerCase(); }
+        else if(s.field === 'date'){ vA = a.invoiceDate || ''; vB = b.invoiceDate || ''; }
+        else if(s.field === 'pending'){ vA = Math.max(0, a.balanceDue); vB = Math.max(0, b.balanceDue); }
+        else if(s.field === 'buyer'){ vA = a.buyerName.toLowerCase(); vB = b.buyerName.toLowerCase(); }
+        else if(s.field === 'company'){ vA = a.companyName.toLowerCase(); vB = b.companyName.toLowerCase(); }
+        else if(s.field === 'grand_total'){ vA = a.grandTotal; vB = b.grandTotal; }
+        else if(s.field === 'due_date'){ vA = a.dueDays !== null ? a.dueDays : 999999; vB = b.dueDays !== null ? b.dueDays : 999999; }
+        if(vA < vB) return s.order === 'asc' ? -1 : 1;
+        if(vA > vB) return s.order === 'asc' ? 1 : -1;
+      }
+      return 0;
+    });
+  }
+
+  updateStickyBar({
+    totalRecords: rawInvoiceRecords.length,
+    shownCount: filtered.length,
+    overdueCount: recOverdueCount + payOverdueCount,
+    recvUnpaid: recTotalUnpaid,
+    payUnpaid: payTotalUnpaid,
+    net: net
+  });
+
+  container.innerHTML = '';
+  if(filtered.length === 0){
+    container.innerHTML = `<div class="empty-state">${escapeHtml(t().emptyFiltered)}</div>`;
+    return;
+  }
+
+  if(groupLevels.length === 0){
+    filtered.forEach(item => container.appendChild(createInvoiceCardElement(item)));
+  } else {
+    renderGroupTier(filtered, 0, container);
+  }
+}
+
+function getGroupFieldValue(item, field){
+  if(field === 'doc_type') return item.isPurchase ? 'Purchase Bills' : 'Sales Invoices';
+  if(field === 'category') return item.productServiceLabel;
+  if(field === 'company') return item.companyName;
+  if(field === 'buyer') return item.buyerName;
+  if(field === 'date') return item.invoiceDate ? formatDateDisplay(item.invoiceDate) : 'No Date';
+  if(field === 'due_date') return item.dueDate ? formatDateDisplay(item.dueDate) : 'No Due Date';
+  if(field === 'due_status') return item.dueStatusCategory;
+  if(field === 'status'){
+    if(item.statusCategory === 'paid') return 'Fully Paid';
+    if(item.statusCategory === 'partially_paid') return 'Partially Paid';
+    if(item.statusCategory === 'overpaid') return 'Overpaid';
+    return 'Unpaid';
+  }
+  return 'Other';
+}
+
+function renderGroupTier(itemsList, levelIndex, parentContainer){
+  if(levelIndex >= groupLevels.length){
+    itemsList.forEach(item => parentContainer.appendChild(createInvoiceCardElement(item)));
+    return;
+  }
+  const field = groupLevels[levelIndex].field;
+  const agg = resolveAggForLevel(levelIndex);
+  const groups = {};
+  itemsList.forEach(item => {
+    const key = getGroupFieldValue(item, field);
+    if(!groups[key]) groups[key] = [];
+    groups[key].push(item);
+  });
+  Object.keys(groups).forEach(key => {
+    const sub = groups[key];
+    const subTotalPending = sub.reduce((a, it) => a + Math.max(0, it.balanceDue), 0);
+
+    let aggHtml;
+    if(agg && agg.fn && agg.fn !== 'none'){
+      const result = computeAggregate(sub, agg.fn, agg.field);
+      aggHtml = `<span class="group-agg-val">${escapeHtml(aggLabelFor(agg.fn, agg.field))}: ${escapeHtml(result.formatted)}</span>`;
+    } else {
+      aggHtml = `<span style="font-size:.72rem;color:var(--danger);font-weight:700">${formatAmount(subTotalPending)}</span>`;
+    }
+
+    const block = document.createElement('div'); block.className = 'group-block';
+    let title = field.toUpperCase();
+    if(field === 'buyer') title = 'PARTY';
+    if(field === 'doc_type') title = 'DOC TYPE';
+    if(field === 'category') title = 'CATEGORY';
+    const head = document.createElement('div'); head.className = 'group-header-card';
+    head.innerHTML = `
+      <div>📁 Level ${levelIndex+1} (${title}): <strong>${escapeHtml(key)}</strong></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        ${aggHtml}
+        <span class="group-summary-tag">${sub.length}</span>
+      </div>`;
+    block.appendChild(head);
+    renderGroupTier(sub, levelIndex + 1, block);
+    parentContainer.appendChild(block);
+  });
+}
+
+function createInvoiceCardElement(item){
+  const raw = item.raw;
+  const card = document.createElement('div');
+  card.className = 'due-card alert-' + item.cardSeverity;
+  const tt = t();
+
+  let statusBadge = '';
+  if(item.trackPayment){
+    if(item.balanceDue < -0.005) statusBadge = `<span class="badge badge-blue">${tt.statusOverpaid}</span>`;
+    else if(Math.abs(item.balanceDue) <= 0.005 && item.grandTotal > 0) statusBadge = `<span class="badge badge-green">${tt.statusPaid}</span>`;
+    else if(item.totalPaid > 0) statusBadge = `<span class="badge badge-yellow">${tt.statusPartial}</span>`;
+    else statusBadge = `<span class="badge badge-red">${tt.statusUnpaid}</span>`;
+  }
+
+  const typeBadge = item.isPurchase
+    ? `<span class="badge badge-type purchase">${tt.typePurchase}</span>`
+    : `<span class="badge badge-type">${tt.typeSales}</span>`;
+
+  const isService = item.productService === 'service';
+  const categoryBadge = `<span class="badge badge-category ${isService?'service':''}">${escapeHtml(getProductServiceBadgeLabel(item.productService))}</span>`;
+
+  const sentBadge = item.markSent ? `<span class="badge badge-sent">✓ ${tt.sentTag}</span>` : '';
+
+  const noLabel = item.isPurchase ? 'Bill' : 'Inv';
+
+  let identifiersHtml = '';
+  if(item.customFields && item.customFields.length){
+    const valid = item.customFields.filter(cf => (cf.label || '').trim() || (cf.value || '').trim());
+    if(valid.length){
+      identifiersHtml = `<div class="custom-identifiers-line">` +
+        valid.map(cf => `<span><strong>${escapeHtml(cf.label || 'ID')}:</strong> ${escapeHtml(cf.value || '-')}</span>`).join('') +
+        `</div>`;
+    }
+  }
+
+  let partyLine = '';
+  const partyParts = [];
+  if(item.partyAddress) partyParts.push(item.partyAddress);
+  if(item.partyMobile) partyParts.push('☎ ' + item.partyMobile);
+  (item.partyExtras || []).forEach(pe => {
+    const l = (pe.label || '').trim(), v = (pe.value || '').trim();
+    if(!l && !v) return;
+    if(l && v) partyParts.push(`${l}: ${v}`);
+    else partyParts.push(l || v);
+  });
+  if(partyParts.length) partyLine = `<div class="party-line">${escapeHtml(partyParts.join(' · '))}</div>`;
+
+  const isOverpaid = item.balanceDue < -0.005;
+  const balanceLabel = isOverpaid
+    ? (item.isPurchase ? tt.overpaidToSupplier : tt.overpaidByClient)
+    : (item.isPurchase ? tt.payBalance : tt.recBalance);
+  const balanceDisplay = isOverpaid ? formatAmount(-item.balanceDue) : formatAmount(Math.max(0, item.balanceDue));
+  const balanceColorClass = item.balanceDue > 0.005 ? 'text-red' : (isOverpaid ? 'text-sky' : 'text-green');
+
+  const detailHtml = buildDetailBreakdown(item);
+
+  const metaGridCells = `
+    <div><span class="meta-label">${tt.lblGrandTotal}</span><span class="meta-val">${formatAmount(item.grandTotal)}</span></div>
+    ${item.trackPayment ? `<div><span class="meta-label">${item.isPurchase ? tt.lblPaidOut : tt.lblPaidIn}</span><span class="meta-val text-green">${formatAmount(item.totalPaid)}</span></div>` : ''}
+    ${item.trackPayment ? `<div><span class="meta-label">${balanceLabel}</span><span class="meta-val ${balanceColorClass}">${balanceDisplay}</span></div>` : ''}
+    <div>
+      <span class="meta-label">${tt.lblDueDate}</span>
+      <span class="meta-val ${item.dueStatusClass}">
+        ${item.dueDate ? `${escapeHtml(formatDateDisplay(item.dueDate))} (${escapeHtml(item.dueStatusText)})` : '—'}
+      </span>
+    </div>
+  `;
+
+  card.innerHTML = `
+    <div class="invoice-header">
+      <div>
+        <div class="buyer-name">${escapeHtml(item.buyerName)}</div>
+        <div class="invoice-sub">🏢 ${escapeHtml(item.companyName)} &bull; ${noLabel}: ${escapeHtml(item.invoiceNo)} &bull; ${tt.dateLabel}: ${escapeHtml(formatDateDisplay(item.invoiceDate))}</div>
+      </div>
+      <div class="badge-wrap">${typeBadge}${categoryBadge}${statusBadge}${sentBadge}</div>
+    </div>
+
+    ${identifiersHtml}
+    ${partyLine}
+
+    <div class="meta-grid">${metaGridCells}</div>
+
+    ${buildPaymentTable(item)}
+
+    <button type="button" class="detail-toggle" onclick="toggleDetailPanel(this)">${tt.toggleDetails}</button>
+    <div class="detail-panel">${detailHtml}</div>
+  `;
+  return card;
+}
+
+function toggleDetailPanel(btn){
+  const panel = btn.nextElementSibling;
+  const shown = panel.classList.toggle('show');
+  const tt = t();
+  btn.textContent = shown ? tt.toggleHideDetails : tt.toggleDetails;
+}
+
+function buildPaymentTable(item){
+  if(!prefs.showPaymentTable) return '';
+  if(!item.trackPayment) return '';
+  if(!item.includePaymentsInSlip) return '';
+  if(!item.showPaymentTable) return '';
+  const tt = t();
+  const pays = item.totals.validPayments || [];
+  if(!pays.length) return '';
+  return `
+    <div class="detail-section">
+      <div class="detail-section-title">${tt.lblPayments}</div>
+      <table class="payments-table">
+        <thead><tr>
+          <th style="width:25%">Date</th>
+          <th>Reference / Note</th>
+          <th class="num" style="width:25%">${item.isPurchase ? tt.lblPaidOut : tt.lblPaidIn}</th>
+        </tr></thead>
+        <tbody>
+          ${pays.map(p => `
+            <tr>
+              <td style="color:var(--muted-text)">${escapeHtml(formatDateDisplay(p.date))}</td>
+              <td>${escapeHtml(p.ref || '-')}</td>
+              <td class="num text-green" style="font-weight:600">${formatAmount(p.amount)}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function buildDetailBreakdown(item){
+  const tt = t();
+  const t2 = item.totals;
+  const out = [];
+
+  if(t2.itemRows && t2.itemRows.length){
+    const rowsHtml = t2.itemRows.map((row, i) => {
+      const it = row.item;
+      const hsn = (it.hsn || '').trim();
+      const qty = it.isManualAmount ? '—' : row.qtyDisp;
+      const price = it.isManualAmount ? '—' : row.priceDisp;
+      const longDescRaw = (it.longDesc || '').trim();
+      const longDescHtml = (item.addDescription && longDescRaw)
+        ? `<div class="item-long-desc">${escapeHtml(longDescRaw)}</div>`
+        : '';
+
+      let extrasLine = '';
+      if(Array.isArray(it.extraRows) && it.extraRows.length){
+        const pctLines = it.extraRows
+          .filter(x => x.kind !== 'addless' && ((x.label || '').trim() || parseFloat(x.rate) > 0))
+          .map(x => `${escapeHtml(x.label || (x.kind === 'discount' ? 'Disc' : 'Chg'))} ${escapeHtml(String(x.rate || 0))}%${x.kind === 'discount' ? (x.timing === 'after' ? ' (AT)' : ' (BT)') : ''}`);
+        const addLessLines = it.extraRows
+          .filter(x => x.kind === 'addless' && parseFloat(x.amount) > 0)
+          .map(x => {
+            const sign = x.sign === '-' ? '−' : '+';
+            const lbl = (x.label || '').trim() || 'Add/Less';
+            return `${escapeHtml(lbl)}: ${sign}${formatAmount(parseFloat(x.amount)||0)}`;
+          });
+        const allLines = pctLines.concat(addLessLines);
+        if(allLines.length) extrasLine = `<div style="font-size:.68rem;color:var(--muted-text);margin-top:2px">${allLines.join(' · ')}</div>`;
+      }
+
+      const rowTaxes = t2.perRow ? `<div style="font-size:.68rem;color:var(--muted-text);margin-top:2px">Disc ${escapeHtml(String(it.rowDiscount||0))}% · GST ${escapeHtml(String(it.rowGst||0))}% · Cess ${escapeHtml(String(it.rowOther||0))}%</div>` : '';
+      return `<tr>
+        <td>${i+1}</td>
+        <td><strong>${escapeHtml(it.desc || 'Item')}</strong>${hsn ? ` <span style="font-size:.66rem;color:var(--muted-text)">[HSN: ${escapeHtml(hsn)}]</span>` : ''}${longDescHtml}${extrasLine}${rowTaxes}</td>
+        <td class="num">${escapeHtml(String(qty))}</td>
+        <td class="num">${escapeHtml(String(price))}</td>
+        <td class="num" style="font-weight:600">${formatAmount(row.itemTotal)}</td>
+      </tr>`;
+    }).join('');
+    out.push(`
+      <div class="detail-section">
+        <div class="detail-section-title">${tt.lblItems}</div>
+        <table class="items-mini-table">
+          <thead><tr>
+            <th style="width:30px">#</th>
+            <th>Description</th>
+            <th class="num" style="width:60px">Qty</th>
+            <th class="num" style="width:80px">Price</th>
+            <th class="num" style="width:100px">Total</th>
+          </tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>`);
+  }
+
+  const bd = [];
+  bd.push([tt.lblSubtotal, formatAmount(t2.subtotal)]);
+  if(t2.perRow && t2.perItemDiscountTotal > 0.001){
+    bd.push(['Item-wise Discount', '-' + formatAmount(t2.perItemDiscountTotal)]);
+  }
+  if(t2.perRow && Math.abs(t2.perItemAddLessTotal || 0) > 0.001){
+    const amt = t2.perItemAddLessTotal;
+    const sign = amt >= 0 ? '+' : '-';
+    bd.push(['Item-wise Add/Less', sign + formatAmount(Math.abs(amt))]);
+  }
+  (t2.discBeforeLines || []).forEach(l => bd.push([
+    (l.label || tt.lblDiscount) + (l.rate > 0 ? ` (${l.rate}%, BT)` : ''),
+    '-' + formatAmount(l.amount)
+  ]));
+  (t2.chargeLines || []).forEach(l => {
+    const name = (l.label || '').trim() || l.defaultName || 'Charge';
+    bd.push([name + (l.rate > 0 ? ` (${l.rate}%)` : ''), '+' + formatAmount(l.amount)]);
+  });
+  if(t2.totalGst > 0.001) bd.push([tt.lblGst + (t2.gstRate > 0 ? ` (${t2.gstRate}%)` : ''), formatAmount(t2.totalGst)]);
+  if(t2.totalOther > 0.001) bd.push([tt.lblOther + (t2.otherRate > 0 ? ` (${t2.otherRate}%)` : ''), formatAmount(t2.totalOther)]);
+  (t2.discAfterLines || []).forEach(l => bd.push([
+    (l.label || tt.lblDiscount) + (l.rate > 0 ? ` (${l.rate}%, AT)` : ''),
+    '-' + formatAmount(l.amount)
+  ]));
+  (t2.adjLines || []).forEach(a => bd.push([a.label, (a.isDed ? '-' : '+') + formatAmount(a.amount)]));
+  if(Math.abs(t2.roundDiff) > 0.001) bd.push([tt.lblRoundOff, (t2.roundDiff >= 0 ? '+' : '-') + formatAmount(Math.abs(t2.roundDiff))]);
+  bd.push([tt.lblGrandTotal, formatAmount(t2.grandTotal)]);
+
+  out.push(`
+    <div class="detail-section">
+      <div class="detail-section-title">${tt.lblBreakdown}</div>
+      <table class="breakdown-table">
+        <tbody>${bd.map(([k,v]) => `<tr><td>${escapeHtml(k)}</td><td>${escapeHtml(v)}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>`);
+
+  const validPol = (item.policies || []).filter(p => (p.heading || '').trim() || (p.body || '').trim());
+  if(validPol.length){
+    const polHtml = validPol.map(p => `
+      <div class="pol-block">
+        ${(p.heading || '').trim() ? `<div class="pol-title">${escapeHtml(p.heading.trim())}</div>` : ''}
+        ${(p.body || '').trim() ? `<div class="pol-body">${escapeHtml(p.body.trim())}</div>` : ''}
+      </div>`).join('');
+    out.push(`
+      <div class="detail-section">
+        <div class="detail-section-title">${tt.lblNotes}</div>
+        <div class="policies-box">${polHtml}</div>
+      </div>`);
+  }
+
+  return out.join('');
+}
+
+window.addEventListener('beforeunload', () => {
+  if(_pendingPersist){
+    try { persistRecords(); _pendingPersist = false; } catch(e){}
+  }
+});
+window.addEventListener('pagehide', () => {
+  if(_pendingPersist){
+    try { persistRecords(); _pendingPersist = false; } catch(e){}
+  }
+});
+
+window.addEventListener('DOMContentLoaded', async () => {
+  loadPrefs();
+
+  changePageTheme(prefs.pageTheme || 'light');
+  const langSel = document.getElementById('pageLangSelect'); if(langSel) langSel.value = prefs.pageLang;
+  const sizeSel = document.getElementById('screenSizeSelect'); if(sizeSel) sizeSel.value = prefs.screenSize;
+  const autoCb = document.getElementById('setAutosaveRecords'); if(autoCb) autoCb.checked = prefs.autosaveRecords;
+  const payCb = document.getElementById('setShowPaymentTable'); if(payCb) payCb.checked = prefs.showPaymentTable;
+  const stickyCb = document.getElementById('setStickyBar'); if(stickyCb) stickyCb.checked = prefs.stickyBar;
+
+  applyScreenSize();
+  applyPageLanguage();
+  hideSettingsActions();
+
+  applySavedAccordionState();
+  loadSavedPipelineBuilders();
+  renderGroupRowsUI();
+  renderSortRowsUI();
+  renderFilterRowsUI();
+  updatePipelineActionButtons();
+  updatePipelineFileUI();
+
+  await restoreRecordsChunked();
+  renderDashboardPipeline();
+});
+</script>
+</body>
+</html>

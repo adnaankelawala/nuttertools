@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinanceDesk Billbook Presets</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23059669%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2310b981%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22translate%286.4%206.4%29%20scale%28.8%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%2052V34M28%2052V14M42%2052V26M54%2052H10%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari","Noto Sans Gujarati",sans-serif}
+
+  /* =========================================
+     LIGHT NEUMORPHISM (Default: body.page-theme-light)
+     ========================================= */
+  :root, body.page-theme-light{
+    --bg-page:#e6ecf5;
+    --card-bg:#e6ecf5;
+    --inner-card:#e6ecf5;
+    --elevated-bg:#e6ecf5;
+    --input-bg:#e6ecf5;
+    --input-disabled:#dde4ef;
+    --btn-sign-bg:#e6ecf5;
+    --btn-top-sec-bg:#e6ecf5;
+    --btn-top-sec-hover:#e6ecf5;
+    --accordion-head-bg:#e6ecf5;
+    --theme-box-bg:#e6ecf5;
+    --theme-box-border:rgba(255,255,255,.45);
+
+    --neu-out:9px 9px 18px #c3ccd9,-9px -9px 18px #ffffff;
+    --neu-out-sm:4px 4px 9px #c3ccd9,-4px -4px 9px #ffffff;
+    --neu-in:inset 4px 4px 9px #c3ccd9,inset -4px -4px 9px #ffffff;
+    --neu-in-sm:inset 2px 2px 5px #c3ccd9,inset -2px -2px 5px #ffffff;
+
+    --border-color:rgba(255,255,255,.45);
+    --border-strong:rgba(15,23,42,.12);
+    --border-dashed:rgba(15,23,42,.18);
+
+    --text-page:#1e293b;
+    --muted-text:#475569;
+    --byline-text:#64748b;
+    --heading-color:#0284c7;
+    --accent:#0284c7;
+    --accent-2:#4f46e5;
+    --accent-glow:rgba(2,132,199,.22);
+    --accent-text:#ffffff;
+    --success:#16a34a;
+    --danger:#dc2626;
+    --warning:#d97706;
+    --box-shadow:var(--neu-out);
+  }
+
+  /* =========================================
+     DARK SLATE NEUMORPHISM (body.page-theme-dark)
+     ========================================= */
+  body.page-theme-dark{
+    --bg-page:#212836;
+    --card-bg:#212836;
+    --inner-card:#212836;
+    --elevated-bg:#212836;
+    --input-bg:#212836;
+    --input-disabled:#1b212d;
+    --btn-sign-bg:#212836;
+    --btn-top-sec-bg:#212836;
+    --btn-top-sec-hover:#212836;
+    --accordion-head-bg:#212836;
+    --theme-box-bg:#212836;
+    --theme-box-border:rgba(255,255,255,.05);
+
+    --neu-out:9px 9px 18px #141923,-9px -9px 18px #2e3749;
+    --neu-out-sm:4px 4px 9px #141923,-4px -4px 9px #2e3749;
+    --neu-in:inset 4px 4px 9px #141923,inset -4px -4px 9px #2e3749;
+    --neu-in-sm:inset 2px 2px 5px #141923,inset -2px -2px 5px #2e3749;
+
+    --border-color:rgba(255,255,255,.05);
+    --border-strong:rgba(255,255,255,.10);
+    --border-dashed:rgba(255,255,255,.14);
+
+    --text-page:#f1f5f9;
+    --muted-text:#94a3b8;
+    --byline-text:#94a3b8;
+    --heading-color:#38bdf8;
+    --accent:#38bdf8;
+    --accent-2:#818cf8;
+    --accent-glow:rgba(56,189,248,.25);
+    --accent-text:#030712;
+    --success:#4ade80;
+    --danger:#f87171;
+    --warning:#fbbf24;
+    --box-shadow:var(--neu-out);
+  }
+
+  /* =========================================
+     DEEP DARK NEUMORPHISM (body.page-theme-black)
+     ========================================= */
+  body.page-theme-black{
+    --bg-page:#1b1f27;
+    --card-bg:#1b1f27;
+    --inner-card:#1b1f27;
+    --elevated-bg:#1b1f27;
+    --input-bg:#1b1f27;
+    --input-disabled:#161920;
+    --btn-sign-bg:#1b1f27;
+    --btn-top-sec-bg:#1b1f27;
+    --btn-top-sec-hover:#1b1f27;
+    --accordion-head-bg:#1b1f27;
+    --theme-box-bg:#1b1f27;
+    --theme-box-border:rgba(255,255,255,.04);
+
+    --neu-out:9px 9px 18px #111419,-9px -9px 18px #252a35;
+    --neu-out-sm:4px 4px 9px #111419,-4px -4px 9px #252a35;
+    --neu-in:inset 4px 4px 9px #111419,inset -4px -4px 9px #252a35;
+    --neu-in-sm:inset 2px 2px 5px #111419,inset -2px -2px 5px #252a35;
+
+    --border-color:rgba(255,255,255,.04);
+    --border-strong:rgba(255,255,255,.09);
+    --border-dashed:rgba(255,255,255,.14);
+
+    --text-page:#f1f5f9;
+    --muted-text:#94a3b8;
+    --byline-text:#64748b;
+    --heading-color:#38bdf8;
+    --accent:#38bdf8;
+    --accent-2:#818cf8;
+    --accent-glow:rgba(56,189,248,.25);
+    --accent-text:#030712;
+    --success:#4ade80;
+    --danger:#f87171;
+    --warning:#fbbf24;
+    --box-shadow:var(--neu-out);
+  }
+
+  body{
+    background:var(--bg-page);
+    color:var(--text-page);
+    margin:0;
+    padding:0;
+    min-height:100vh;
+    transition:background-color .25s ease,color .25s ease;
+  }
+
+  /* ── Main App Shell ── */
+  .app{
+    width:100%;
+    max-width:100%;
+    background:var(--card-bg);
+    border-radius:0;
+    padding:16px;
+    box-shadow:none;
+    position:relative;
+    border:none;
+    margin:0 auto;
+    transition:max-width .25s,background-color .25s;
+  }
+  @media(min-width:640px){.app{padding:22px}}
+  @media(min-width:900px){
+    body{padding:28px 24px;display:flex;justify-content:center;align-items:flex-start}
+    .app{
+      max-width:1000px;
+      padding:30px 38px;
+      border-radius:28px;
+      box-shadow:var(--neu-out);
+      border:1px solid var(--border-color);
+    }
+  }
+  @media(min-width:1300px){.app{max-width:1150px}}
+
+  body.screen-size-compact .app{max-width:650px!important}
+  body.screen-size-standard .app{max-width:900px!important}
+  body.screen-size-wide .app{max-width:1100px!important}
+  body.screen-size-xl .app{max-width:1300px!important}
+  @media(max-width:899px){body[class*="screen-size-"] .app{max-width:100%!important}}
+
+  /* ── Top Header & Settings ── */
+  .top-header-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;gap:12px;position:relative}
+  h1{font-size:1.4rem;letter-spacing:.4px;margin:0;color:var(--heading-color);line-height:1.25;font-weight:800}
+  .by-line{font-size:.78rem;color:var(--byline-text);margin-top:4px;font-weight:600}
+  .header-controls-col{display:flex;flex-direction:column;gap:8px;align-items:flex-end;position:relative}
+  .icon-changer-box{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:40px;
+    height:40px;
+    background:var(--btn-top-sec-bg);
+    border:1px solid var(--border-color);
+    border-radius:12px;
+    box-shadow:var(--neu-out-sm);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .icon-changer-box:hover{transform:translateY(-1px)}
+  .icon-changer-box:active,.icon-changer-box.active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+  .icon-changer-box svg{width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:transform .35s}
+  .icon-changer-box.active #settingsIconSvg{transform:rotate(45deg)}
+
+  .settings-panel{
+    position:absolute;
+    top:50px;
+    right:0;
+    width:320px;
+    max-width:calc(100vw - 36px);
+    background:var(--card-bg);
+    border:1px solid var(--border-color);
+    border-radius:22px;
+    padding:18px;
+    box-shadow:var(--neu-out);
+    z-index:999;
+    display:none;
+  }
+  .settings-panel.show{display:block;animation:spFade .15s ease}
+  @keyframes spFade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+  .settings-panel-title{
+    font-size:.78rem;
+    font-weight:800;
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:.6px;
+    margin-bottom:14px;
+    padding-bottom:10px;
+    border-bottom:1px dashed var(--border-dashed);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .settings-panel-close{
+    background:var(--btn-top-sec-bg);
+    border:1px solid var(--border-color);
+    border-radius:10px;
+    box-shadow:var(--neu-out-sm);
+    color:var(--muted-text);
+    cursor:pointer;
+    font-size:1.05rem;
+    width:28px;
+    height:28px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    transition:all .15s ease;
+  }
+  .settings-panel-close:hover{color:var(--danger);transform:translateY(-1px)}
+  .settings-panel-close:active{box-shadow:var(--neu-in-sm);transform:scale(.96)}
+
+  .settings-row{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+  .settings-label{font-size:.7rem;font-weight:700;color:var(--muted-text);text-transform:uppercase;letter-spacing:.4px}
+  .settings-select{
+    width:100%;
+    background:var(--input-bg);
+    border:1px solid transparent;
+    color:var(--accent);
+    font-weight:700;
+    height:40px;
+    padding:6px 12px;
+    border-radius:11px;
+    font-size:.84rem;
+    outline:none;
+    box-shadow:var(--neu-in-sm);
+  }
+
+  /* ── Top Action Card & Profile Card ── */
+  .top-action-card{
+    background:var(--inner-card);
+    border:1px solid var(--border-color);
+    border-radius:18px;
+    padding:14px 16px;
+    margin-bottom:18px;
+    box-shadow:var(--neu-out-sm);
+  }
+  .top-action-flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .top-btn-group{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+  .btn-top-secondary,.btn-top-new,.btn-grant-perm,.btn-grant-perm-top{
+    background:var(--btn-top-sec-bg);
+    color:var(--text-page);
+    border:1px solid var(--border-color);
+    padding:8px 14px;
+    border-radius:11px;
+    font-size:.8rem;
+    font-weight:700;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    white-space:nowrap;
+    box-shadow:var(--neu-out-sm);
+    transition:all .15s ease;
+  }
+  .btn-top-secondary:hover,.btn-top-new:hover,.btn-grant-perm:hover,.btn-grant-perm-top:hover{
+    color:var(--accent);
+    transform:translateY(-1px);
+  }
+  .btn-top-secondary:active,.btn-top-new:active,.btn-grant-perm:active,.btn-grant-perm-top:active{
+    box-shadow:var(--neu-in-sm);
+    transform:scale(.97);
+  }
+  .btn-top-new{
+    color:var(--accent);
+    border-color:rgba(56,189,248,.3);
+  }
+
+  .btn-grant-perm,.btn-grant-perm-top{
+    display:none;
+    border-color:var(--warning);
+    color:var(--warning);
+    letter-spacing:.3px;
+    animation:grantPulse 2.2s ease-in-out infinite;
+  }
+  .btn-grant-perm-top{height:36px;padding:0 13px;font-size:.76rem}
+  @keyframes grantPulse{0%,100%{box-shadow:var(--neu-out-sm),0 0 0 0 rgba(251,191,36,0)}50%{box-shadow:var(--neu-out-sm),0 0 0 4px rgba(251,191,36,.2)}}
+
+  .preset-profile-card{
+    background:var(--inner-card);
+    border:1px solid var(--border-color);
+    border-radius:18px;
+    padding:14px 16px;
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    box-shadow:var(--neu-out-sm);
+  }
+  .preset-profile-label{font-size:.78rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;flex-shrink:0}
+  .preset-profile-input{flex:1;min-width:180px;height:40px}
+
+  /* ── Accordions ── */
+  .official-accordion{
+    background:var(--inner-card);
+    border:1px solid var(--border-color);
+    border-radius:20px;
+    margin-bottom:18px;
+    box-shadow:var(--neu-out-sm);
+    overflow:visible;
+  }
+  .official-accordion-header{
+    padding:13px 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+    user-select:none;
+    background:var(--accordion-head-bg);
+    border-radius:20px;
+    transition:color .15s;
+  }
+  .official-accordion-header span{font-size:.84rem;font-weight:800;color:var(--accent);letter-spacing:.6px;text-transform:uppercase}
+  .official-accordion-arrow{font-size:.75rem;color:var(--muted-text);transition:transform .2s}
+  .official-accordion-body{padding:16px 18px 18px 18px;display:block;border-top:1px dashed var(--border-dashed)}
+
+  /* ── Form Controls ── */
+  label{display:block;font-size:.76rem;color:var(--muted-text);margin-bottom:5px;text-transform:uppercase;font-weight:700;letter-spacing:.5px}
+  input,select,textarea{
+    width:100%;
+    background:var(--input-bg);
+    border:1px solid transparent;
+    color:inherit;
+    padding:9px 12px;
+    border-radius:11px;
+    outline:none;
+    font-size:.9rem;
+    height:41px;
+    box-shadow:var(--neu-in-sm);
+    transition:box-shadow .2s ease,border-color .2s ease;
+  }
+  input[type="checkbox"]{width:17px;height:17px;accent-color:var(--accent);cursor:pointer;margin:0;box-shadow:none;background:transparent}
+  textarea{resize:vertical;min-height:72px;height:auto;line-height:1.45}
+  input::placeholder,textarea::placeholder{color:var(--muted-text);opacity:.65}
+  input:focus,select:focus,textarea:focus{
+    border-color:var(--accent);
+    box-shadow:var(--neu-in-sm),0 0 0 2px var(--accent-glow);
+  }
+  .form-group{margin-bottom:13px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+  @media(max-width:560px){.grid-2{grid-template-columns:1fr}}
+
+  .field-header-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
+  .field-header-row label{margin-bottom:0}
+  .inline-toggle-label{text-transform:none;color:var(--muted-text);display:inline-flex;align-items:center;gap:7px;cursor:pointer;margin:0;font-size:.82rem;font-weight:600}
+
+  .calc-mode-container{
+    background:var(--card-bg);
+    border:1px solid var(--border-color);
+    padding:14px 16px;
+    border-radius:16px;
+    margin-bottom:12px;
+    box-shadow:var(--neu-out-sm);
+  }
+  .calc-mode-options{display:flex;gap:24px;margin-top:6px}
+  .radio-label{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;color:var(--text-page);cursor:pointer;text-transform:none;font-weight:600}
+  .radio-label input[type="radio"]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer;margin:0;box-shadow:none;background:transparent}
+
+  /* ── Sub Cards ── */
+  .custom-field-card,.policy-card,.adjustment-card{
+    background:var(--card-bg);
+    border:1px solid var(--border-color);
+    padding:12px 14px;
+    border-radius:14px;
+    margin-bottom:12px;
+    position:relative;
+    box-shadow:var(--neu-out-sm);
+  }
+  .custom-field-grid{display:grid;grid-template-columns:140px 1fr;gap:10px;padding-right:32px;align-items:center}
+  @media(max-width:500px){.custom-field-grid{grid-template-columns:1fr}}
+
+  .remove-btn{
+    position:absolute;
+    top:10px;
+    right:10px;
+    background:var(--btn-top-sec-bg);
+    border:1px solid var(--border-color);
+    color:var(--danger);
+    border-radius:9px;
+    width:26px;
+    height:26px;
+    cursor:pointer;
+    font-size:.9rem;
+    font-weight:800;
+    line-height:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:var(--neu-out-sm);
+    transition:all .15s ease;
+  }
+  .remove-btn:hover{background:var(--danger);color:#fff;transform:translateY(-1px)}
+  .remove-btn:active{box-shadow:var(--neu-in-sm);transform:scale(.95)}
+
+  .charge-row-flex,.discount-row-flex,.adjustment-row-flex{display:flex;gap:10px;align-items:center;padding-right:32px}
+  .charge-row-flex .charge-label,.discount-row-flex .disc-label,.adjustment-row-flex .adj-label{flex:1;min-width:0;height:41px}
+  .charge-row-flex .charge-rate,.discount-row-flex .disc-rate{flex:0 0 92px;width:92px;height:41px;text-align:right}
+  .adjustment-row-flex .adj-amount{flex:0 0 112px;width:112px;height:41px;text-align:right}
+
+  .btn-sign-toggle{
+    width:38px;
+    min-width:38px;
+    height:41px;
+    border-radius:11px;
+    border:1px solid var(--border-color);
+    background:var(--btn-sign-bg);
+    box-shadow:var(--neu-out-sm);
+    font-size:1.15rem;
+    font-weight:800;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    user-select:none;
+    transition:all .15s ease;
+  }
+  .btn-sign-toggle:active{box-shadow:var(--neu-in-sm);transform:scale(.96)}
+  .btn-sign-toggle.is-add{color:var(--success);border-color:rgba(34,197,94,.35)}
+  .btn-sign-toggle.is-less{color:var(--danger);border-color:rgba(248,113,113,.35)}
+
+  .disc-timing-toggle{
+    flex:0 0 46px;
+    width:46px;
+    height:41px;
+    border-radius:11px;
+    border:1px solid var(--border-color);
+    background:var(--btn-sign-bg);
+    box-shadow:var(--neu-out-sm);
+    font-size:.7rem;
+    font-weight:800;
+    cursor:pointer;
+    color:var(--muted-text);
+    transition:all .15s ease;
+  }
+  .disc-timing-toggle:active{box-shadow:var(--neu-in-sm);transform:scale(.96)}
+  .disc-timing-toggle.bt{color:var(--success);border-color:rgba(34,197,94,.35)}
+  .disc-timing-toggle.at{color:var(--warning);border-color:rgba(251,191,36,.35)}
+
+  button.btn-secondary{
+    background:var(--btn-top-sec-bg);
+    color:var(--accent);
+    border:1px dashed var(--accent);
+    padding:9px 14px;
+    border-radius:11px;
+    font-weight:700;
+    font-size:.82rem;
+    cursor:pointer;
+    width:100%;
+    margin-top:6px;
+    box-shadow:var(--neu-out-sm);
+    transition:all .15s ease;
+  }
+  button.btn-secondary:hover{transform:translateY(-1px)}
+  button.btn-secondary:active{box-shadow:var(--neu-in-sm);transform:scale(.98)}
+
+  /* ── Section-Level Save Bar ── */
+  .section-save-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:16px;
+    padding-top:12px;
+    border-top:1px dashed var(--border-dashed);
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .section-save-hint{font-size:.72rem;color:var(--muted-text);font-style:italic}
+  .btn-section-save{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;
+    border:none;
+    padding:9px 18px;
+    border-radius:11px;
+    font-size:.82rem;
+    font-weight:700;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    box-shadow:var(--neu-out-sm);
+    transition:all .15s ease;
+    white-space:nowrap;
+  }
+  .btn-section-save:hover{transform:translateY(-1px);filter:brightness(1.06)}
+  .btn-section-save:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+  .btn-section-save.saved-flash{background:linear-gradient(135deg,#22c55e,#15803d)!important}
+
+  /* ── Master File Action Area ── */
+  .file-action-section{
+    background:var(--inner-card);
+    border:1px solid var(--border-color);
+    border-radius:20px;
+    padding:18px;
+    margin-top:22px;
+    box-shadow:var(--neu-out-sm);
+  }
+  .filename-card{
+    background:var(--card-bg);
+    border:1px solid var(--border-color);
+    border-radius:14px;
+    padding:12px 15px;
+    margin-bottom:14px;
+    box-shadow:var(--neu-in-sm);
+  }
+  .filename-bar-row{display:flex;align-items:flex-start;gap:8px}
+  .filename-preview-label{font-size:.74rem;color:var(--muted-text);font-weight:700;text-transform:uppercase;letter-spacing:.5px;flex-shrink:0;padding-top:2px}
+  .file-preview{font-family:monospace;font-size:.85rem;color:var(--accent);white-space:normal;overflow-wrap:anywhere;word-break:break-all;line-height:1.4;flex:1;min-width:0}
+  .export-action-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .btn-main{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;
+    border:none;
+    padding:12px 26px;
+    border-radius:12px;
+    font-size:.88rem;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:var(--neu-out-sm);
+    transition:all .15s ease;
+  }
+  .btn-main:hover{transform:translateY(-1px);filter:brightness(1.06)}
+  .btn-main:active{box-shadow:var(--neu-in-sm);transform:scale(.97)}
+
+  .file-status-badge{
+    padding:10px 14px;
+    border-radius:11px;
+    font-size:.78rem;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    border:1px solid var(--border-color);
+    box-shadow:var(--neu-in-sm);
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .file-status-badge.saved{color:var(--success);border-color:rgba(34,197,94,.35)}
+  .file-status-badge.unsaved{color:var(--danger);border-color:rgba(248,113,113,.35)}
+  .file-status-badge.unchanged{color:var(--muted-text)}
+
+  /* ── Modals ── */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(10,14,22,.62);backdrop-filter:blur(4px);z-index:2000;display:none;align-items:center;justify-content:center;padding:16px}
+  .modal-backdrop.show{display:flex}
+  .modal{
+    background:var(--card-bg);
+    border:1px solid var(--border-color);
+    border-radius:24px;
+    max-width:580px;
+    width:100%;
+    max-height:85vh;
+    overflow-y:auto;
+    padding:22px 24px;
+    box-shadow:var(--neu-out);
+  }
+  .modal-title{font-size:1.02rem;font-weight:800;color:var(--accent);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+  .modal-close{
+    background:var(--btn-top-sec-bg);
+    border:1px solid var(--border-color);
+    border-radius:10px;
+    box-shadow:var(--neu-out-sm);
+    color:var(--muted-text);
+    font-size:1.2rem;
+    cursor:pointer;
+    width:32px;
+    height:32px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    transition:all .15s ease;
+  }
+  .modal-close:hover{color:var(--danger);transform:translateY(-1px)}
+  .modal-close:active{box-shadow:var(--neu-in-sm);transform:scale(.96)}
+
+  .import-summary-card{
+    background:var(--inner-card);
+    border:1px solid var(--border-color);
+    border-radius:16px;
+    padding:14px 16px;
+    margin-bottom:14px;
+    font-size:.82rem;
+    line-height:1.5;
+    box-shadow:var(--neu-in-sm);
+  }
+  .import-badge{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:99px;
+    font-size:.7rem;
+    font-weight:800;
+    text-transform:uppercase;
+    margin-bottom:6px;
+    box-shadow:var(--neu-out-sm);
+  }
+  .badge-bundle{color:var(--accent-2);border:1px solid rgba(99,102,241,.35)}
+  .badge-section{color:var(--success);border:1px solid rgba(16,185,129,.35)}
+  .import-details-list{margin:8px 0 0 0;padding-left:18px;font-size:.78rem;color:var(--muted-text)}
+  .import-details-list li{margin-bottom:4px}
+  .modal-action-row{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+
+  /* ── Toasts ── */
+  #toastHost{position:fixed;z-index:2147483000;display:flex;flex-direction:column;gap:8px;pointer-events:none;left:12px;right:12px;bottom:14px;align-items:stretch}
+  @media(min-width:520px){#toastHost{left:50%;right:auto;bottom:22px;transform:translateX(-50%);align-items:center;max-width:min(360px,calc(100vw - 32px))}}
+  .toast{
+    pointer-events:auto;
+    background:var(--card-bg);
+    color:var(--text-page);
+    border:1px solid var(--border-color);
+    border-left:4px solid var(--muted-text);
+    padding:11px 16px;
+    border-radius:14px;
+    font-size:.84rem;
+    font-weight:700;
+    box-shadow:var(--neu-out);
+    animation:toastIn .22s ease;
+  }
+  .toast.ok{border-left-color:var(--success);color:var(--success)}
+  .toast.warn{border-left-color:var(--warning);color:var(--warning)}
+  .toast.bad{border-left-color:var(--danger);color:var(--danger)}
+  @keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body class="page-theme-light">
+
+<div class="app">
+  <!-- TOP HEADER -->
+  <div class="top-header-row">
+    <div class="header-box">
+      <h1 id="uiAppTitle">FinanceDesk Billbook Presets</h1>
+      <div class="by-line">by Adnaan Kelawala</div>
+    </div>
+    <div class="header-controls-col">
+      <div class="icon-changer-box" id="settingsBtn" onclick="toggleSettingsPanel(event)">
+        <svg id="settingsIconSvg" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </div>
+      <div class="settings-panel" id="settingsPanel">
+        <div class="settings-panel-title">
+          <span data-i18n="settingsTitle">⚙️ Settings</span>
+          <button class="settings-panel-close" onclick="closeSettingsPanel()">×</button>
+        </div>
+        <div class="settings-row">
+          <label class="settings-label" data-i18n="pageThemeLabel">🎨 Page Theme</label>
+          <select id="pageThemeSelect" class="settings-select" onchange="changePageTheme(this.value)">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="black">Black</option>
+          </select>
+        </div>
+        <div class="settings-row">
+          <label class="settings-label" data-i18n="pageLangLabel">🌐 Page Language</label>
+          <select id="pageLangSelect" class="settings-select" onchange="changePageLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+            <option value="gu">ગુજરાતી</option>
+          </select>
+        </div>
+        <div class="settings-row">
+          <label class="settings-label" data-i18n="screenSizeLabel">📐 Screen Size</label>
+          <select id="screenSizeSelect" class="settings-select" onchange="changeScreenSize(this.value)">
+            <option value="auto">Auto</option>
+            <option value="compact">Compact</option>
+            <option value="standard">Standard</option>
+            <option value="wide">Wide</option>
+            <option value="xl">Extra Wide</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP ACTION BAR -->
+  <div class="top-action-card">
+    <div class="top-action-flex">
+      <div class="top-btn-group">
+        <input type="file" id="presetImportInput" accept=".json,application/json" style="display:none" onchange="handlePresetFileImport(event)">
+        <button class="btn-top-secondary" onclick="triggerPresetImport()">
+          <span>📥</span> <span data-i18n="importPresetBtn">Import Preset</span>
+        </button>
+        <button class="btn-grant-perm-top" id="btnGrantPermTop" onclick="grantFilePermission()">
+          <span>🔒</span> <span data-i18n="grantPermBtn">Grant Permission</span>
+        </button>
+        <button class="btn-top-secondary" onclick="resetFormToDefaults()">
+          <span>↺</span> <span data-i18n="clearAllBtn">Clear All</span>
+        </button>
+      </div>
+      <button class="btn-top-new" onclick="startNewPresetProfile()" data-i18n="newProfileBtn">+ New Preset</button>
+    </div>
+  </div>
+
+  <!-- PRESET PROFILE IDENTIFIER -->
+  <div class="preset-profile-card">
+    <span class="preset-profile-label" data-i18n="profileNameLabel">Preset Name:</span>
+    <input type="text" id="presetProfileName" class="preset-profile-input" placeholder="e.g. Standard GST Retail Preset" oninput="PresetState.name = this.value; markDirty()">
+  </div>
+
+  <!-- ========================================== -->
+  <!-- SECTION 1: BUSINESS DETAILS -->
+  <!-- ========================================== -->
+  <div class="official-accordion" data-section="business">
+    <div class="official-accordion-header" onclick="toggleAccordion('business')">
+      <span data-i18n="sellerHeading">🏢 BUSINESS &amp; SELLER DETAILS</span>
+      <span class="official-accordion-arrow" id="arr-business">▲</span>
+    </div>
+    <div class="official-accordion-body" id="body-business">
+      <div class="form-group">
+        <label data-i18n="companyFirmNameLabel">Company / Firm Name</label>
+        <input type="text" id="companyInput" placeholder="eg. Adnaan's Enterprise" oninput="PresetState.business.companyName = this.value; markDirty()">
+      </div>
+      <div class="form-group">
+        <label data-i18n="companyAddressLabel">Company Address</label>
+        <textarea id="addressInput" placeholder="Shop / Street&#10;Area / City - PIN" oninput="PresetState.business.companyAddress = this.value; markDirty()"></textarea>
+      </div>
+      <div style="margin-top:14px;border-top:1px dashed var(--border-dashed);padding-top:12px">
+        <div class="field-header-row">
+          <label style="color:var(--accent)" data-i18n="subheadingsLabel">Subheadings &amp; Business Identifiers</label>
+        </div>
+        <div id="customFieldsList" style="margin-top:8px"></div>
+        <button class="btn-secondary" onclick="addCustomFieldRow()" data-i18n="addIdentifierRowBtn">+ Add Identifier Row</button>
+      </div>
+      <div class="form-group" style="margin-top:14px;border-top:1px dashed var(--border-dashed);padding-top:12px">
+        <label data-i18n="signatoryNameLabel">Authorised Signatory Name</label>
+        <input type="text" id="signatoryInput" placeholder="eg. Adnaan Kelawala" oninput="PresetState.business.signatoryName = this.value; markDirty()">
+      </div>
+      <div style="margin-top:16px;border-top:1px dashed var(--border-dashed);padding-top:12px">
+        <label style="color:var(--accent)" data-i18n="termsDeclarationsLabel">Terms, Declarations &amp; Notes</label>
+        <div id="policiesList" style="margin-top:8px"></div>
+        <button class="btn-secondary" onclick="addPolicyBlock()" data-i18n="addNoteBlockBtn">+ Add Note Block</button>
+      </div>
+      
+      <div class="section-save-bar">
+        <span class="section-save-hint" data-i18n="saveSectionHint">Export only Business &amp; Seller configuration</span>
+        <button class="btn-section-save" id="btnSaveBusinessSection" onclick="exportSectionPreset('business')">
+          <span>💾</span> <span data-i18n="saveBusinessSectionBtn">Save Business Preset (.json)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- SECTION 2: INVOICE DETAILS -->
+  <!-- ========================================== -->
+  <div class="official-accordion" data-section="invoicedetails">
+    <div class="official-accordion-header" onclick="toggleAccordion('invoicedetails')">
+      <span data-i18n="invoiceDetailsHeader">🧾 INVOICE &amp; CLIENT DEFAULTS</span>
+      <span class="official-accordion-arrow" id="arr-invoicedetails">▲</span>
+    </div>
+    <div class="official-accordion-body" id="body-invoicedetails">
+      <div class="grid-2">
+        <div class="form-group" style="margin-bottom:0">
+          <label style="font-size:.72rem;margin-bottom:4px" data-i18n="documentTypeLabel">Default Document Type</label>
+          <select id="docTypeSelect" onchange="PresetState.invoiceDetails.docType = this.value; markDirty()">
+            <option value="sales_invoice" data-i18n="salesInvoiceOpt">Sales Invoice</option>
+            <option value="purchase_bill" data-i18n="purchaseBillOpt">Purchase Bill</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label style="font-size:.72rem;margin-bottom:4px" data-i18n="productServiceLabel">Default Category</label>
+          <select id="productServiceSelect" onchange="PresetState.invoiceDetails.productService = this.value; markDirty()">
+            <option value="product" data-i18n="productOpt">Product</option>
+            <option value="service" data-i18n="serviceOpt">Service</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:12px">
+        <div class="form-group" style="margin-bottom:0">
+          <label data-i18n="invNoModeLabel">Default Invoice No Mode</label>
+          <select id="invNoModeSelect" onchange="PresetState.invoiceDetails.invNoMode = this.value; markDirty()">
+            <option value="time" data-i18n="timeBasedOpt">Time Based</option>
+            <option value="increment" data-i18n="incrementBasedOpt">Increment Based</option>
+            <option value="manual" data-i18n="manualOpt">Manual</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:14px;border-top:1px dashed var(--border-dashed);padding-top:12px">
+        <label data-i18n="defaultClientLabel">Default Client / Buyer Name</label>
+        <input type="text" id="custNameInput" placeholder="Leave empty for walk-in or enter frequent client" oninput="PresetState.invoiceDetails.custName = this.value; markDirty()">
+      </div>
+      <div class="form-group">
+        <label data-i18n="addressLabel">Default Client Address</label>
+        <textarea id="partyAddressInput" placeholder="Area / City" oninput="PresetState.invoiceDetails.partyAddress = this.value; markDirty()"></textarea>
+      </div>
+      <div class="form-group">
+        <label data-i18n="mobileLabel">Default Mobile Number</label>
+        <input type="tel" id="partyMobileInput" placeholder="+91 98765 43210" oninput="PresetState.invoiceDetails.partyMobile = this.value; markDirty()">
+      </div>
+      <div style="margin-top:14px;border-top:1px dashed var(--border-dashed);padding-top:12px">
+        <div class="field-header-row">
+          <label style="color:var(--accent)" data-i18n="additionalDetailsLabel">Default Client Extra Fields</label>
+        </div>
+        <div id="partyExtraList" style="margin-top:8px"></div>
+        <button class="btn-secondary" onclick="addPartyExtraRow()" data-i18n="addDetailRowBtn">+ Add Client Detail Row</button>
+      </div>
+
+      <div class="section-save-bar">
+        <span class="section-save-hint" data-i18n="saveSectionHint">Export only Invoice &amp; Client default rules</span>
+        <button class="btn-section-save" id="btnSaveInvoiceSection" onclick="exportSectionPreset('invoicedetails')">
+          <span>💾</span> <span data-i18n="saveInvoiceSectionBtn">Save Invoice Defaults Preset (.json)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- SECTION 3: ITEM SETTINGS -->
+  <!-- ========================================== -->
+  <div class="official-accordion" data-section="itemsettings">
+    <div class="official-accordion-header" onclick="toggleAccordion('itemsettings')">
+      <span data-i18n="itemSettingsHeader">📋 ITEM SETTINGS</span>
+      <span class="official-accordion-arrow" id="arr-itemsettings">▲</span>
+    </div>
+    <div class="official-accordion-body" id="body-itemsettings">
+      <div class="calc-mode-container">
+        <div class="inline-toggle-label" style="font-size:.85rem;display:inline-flex;margin-bottom:6px;cursor:default"><span><b>1)</b> <span data-i18n="taxDiscountModeLabel">Tax &amp; Discount</span></span></div>
+        <div class="calc-mode-options">
+          <label class="radio-label"><input type="radio" name="presetTaxMode" value="overall" id="modeOverall" onchange="PresetState.itemSettings.taxMode = this.value; markDirty()"><span data-i18n="overallOpt">Overall</span></label>
+          <label class="radio-label"><input type="radio" name="presetTaxMode" value="per_row" id="modePerRow" onchange="PresetState.itemSettings.taxMode = this.value; markDirty()"><span data-i18n="itemWiseOpt">Item-wise</span></label>
+        </div>
+      </div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border-dashed)">
+        <label class="inline-toggle-label" style="font-size:.85rem;display:inline-flex">
+          <input type="checkbox" id="showHsnToggle" onchange="PresetState.itemSettings.showHsn = this.checked; markDirty()">
+          <span><b>2)</b> <span data-i18n="showHsnLabel">Show HSN / SAC column on slip</span></span>
+        </label>
+      </div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border-dashed)">
+        <label class="inline-toggle-label" style="font-size:.85rem;display:inline-flex">
+          <input type="checkbox" id="addDescToggle" onchange="PresetState.itemSettings.addDescription = this.checked; markDirty()">
+          <span><b>3)</b> <span data-i18n="addDescLabel">Add Description</span></span>
+        </label>
+      </div>
+      <div class="section-save-bar">
+        <span class="section-save-hint" data-i18n="saveSectionHint">Export only Item configuration</span>
+        <button class="btn-section-save" id="btnSaveItemSettingsSection" onclick="exportSectionPreset('itemsettings')">
+          <span>💾</span> <span data-i18n="saveItemSettingsSectionBtn">Save Item Settings Preset (.json)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- SECTION 4: BILLING OPTIONS -->
+  <!-- ========================================== -->
+  <div class="official-accordion" data-section="billing">
+    <div class="official-accordion-header" onclick="toggleAccordion('billing')">
+      <span data-i18n="billingOptionsHeader">💰 BILLING &amp; TAXATION DEFAULTS</span>
+      <span class="official-accordion-arrow" id="arr-billing">▲</span>
+    </div>
+    <div class="official-accordion-body" id="body-billing">
+      <div id="overallChargesSection">
+        <div id="overallRatesSection">
+          <div id="overallGstRatesRow">
+            <label data-i18n="taxSurchargeRates">Default Tax &amp; Surcharge Rates</label>
+            <div class="grid-2" style="margin-top:6px">
+              <div class="form-group" style="margin-bottom:0">
+                <div class="field-header-row">
+                  <label data-i18n="gstRateLabel">GST Rate (%)</label>
+                  <label class="inline-toggle-label"><input type="checkbox" id="overallGstEnable" onchange="PresetState.billing.overallGstEnable = this.checked; markDirty()"> <span data-i18n="enableLabel">Enable</span></label>
+                </div>
+                <input type="number" id="gstRateInput" placeholder="0" step="0.1" oninput="PresetState.billing.gstRate = this.value; markDirty()">
+              </div>
+              <div class="form-group" style="margin-bottom:0">
+                <div class="field-header-row">
+                  <label data-i18n="otherTaxRateLabel">Other Tax / Cess (%)</label>
+                  <label class="inline-toggle-label"><input type="checkbox" id="overallOtherEnable" onchange="PresetState.billing.overallOtherEnable = this.checked; markDirty()"> <span data-i18n="enableLabel">Enable</span></label>
+                </div>
+                <input type="number" id="otherRateInput" placeholder="0" step="0.1" oninput="PresetState.billing.otherRate = this.value; markDirty()">
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;border-top:1px dashed var(--border-dashed);padding-top:14px">
+            <div class="field-header-row">
+              <label style="color:var(--accent)" data-i18n="chargesLabel">Default Charges</label>
+              <span style="font-size:.72rem;color:var(--muted-text)" data-i18n="chargesPctHint">(% of taxable base)</span>
+            </div>
+            <div id="overallChargesList" style="margin-top:8px"></div>
+            <button class="btn-secondary" onclick="addOverallChargeRow()" data-i18n="addChargeRowBtn">+ Add Charge Row</button>
+          </div>
+
+          <div style="margin-top:14px;border-top:1px dashed var(--border-dashed);padding-top:14px">
+            <div class="field-header-row">
+              <label style="color:var(--accent)" data-i18n="discountsLabel">Default Discounts</label>
+              <button type="button" class="btn-top-secondary" style="font-size:.68rem;padding:4px 10px" onclick="clearAllDiscounts()" data-i18n="clearAllBtn">Clear All</button>
+            </div>
+            <div id="overallDiscountsList" style="margin-top:8px"></div>
+            <button class="btn-secondary" onclick="addOverallDiscountRow()" data-i18n="addDiscountRowBtn">+ Add Discount Row</button>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;border-top:1px dashed var(--border-dashed);padding-top:14px">
+          <div class="field-header-row">
+            <label style="color:var(--accent)" data-i18n="addLessLabel">Default ADD / LESS Adjustments</label>
+            <span style="font-size:.72rem;color:var(--muted-text)" data-i18n="addLessHint">(tap +/- or type value)</span>
+          </div>
+          <div id="adjustmentsList"></div>
+          <button class="btn-secondary" onclick="addAdjustmentRow()" data-i18n="addAddLessRowBtn">+ Add ADD / LESS Row</button>
+        </div>
+
+        <div style="margin-top:14px;border-top:1px dashed var(--border-dashed);padding-top:14px">
+          <label class="inline-toggle-label" style="font-size:.85rem;display:inline-flex">
+            <input type="checkbox" id="setRoundOff" onchange="PresetState.billing.roundOffEnabled = this.checked; markDirty()">
+            <span data-i18n="autoRoundOffLabel">Default auto round-off grand total to nearest rupee</span>
+          </label>
+        </div>
+
+        <div class="section-save-bar">
+          <span class="section-save-hint" data-i18n="saveSectionHint">Export only Taxes, Surcharges &amp; Discount defaults</span>
+          <button class="btn-section-save" id="btnSaveBillingSection" onclick="exportSectionPreset('billing')">
+            <span>💾</span> <span data-i18n="saveBillingSectionBtn">Save Billing Preset (.json)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- SECTION 5: PAYMENT OPTIONS -->
+  <!-- ========================================== -->
+  <div class="official-accordion" data-section="payments">
+    <div class="official-accordion-header" onclick="toggleAccordion('payments')">
+      <span data-i18n="paymentOptionsHeader">💳 PAYMENT DEFAULTS &amp; RULES</span>
+      <span class="official-accordion-arrow" id="arr-payments">▲</span>
+    </div>
+    <div class="official-accordion-body" id="body-payments">
+      <div class="form-group">
+        <label data-i18n="defaultDueDateSpan">Default Due Date Offset (Days After Invoice Date)</label>
+        <input type="number" id="defaultDueDays" min="0" placeholder="e.g. 7 (Leave empty for no strict due date)" oninput="PresetState.payments.dueDaysOffset = this.value; markDirty()">
+      </div>
+
+      <div style="margin-top:14px;border-top:1px dashed var(--border-dashed);padding-top:12px">
+        <label class="inline-toggle-label" style="font-size:.85rem;display:inline-flex;margin-bottom:8px">
+          <input type="checkbox" id="defaultTrackPaymentToggle" onchange="PresetState.payments.trackPayment = this.checked; markDirty()">
+          <span data-i18n="trackPaidUnpaidLabel">Default Track Paid / Unpaid Status</span>
+        </label>
+        <div style="font-size:.72rem;color:var(--muted-text);margin-left:24px;margin-bottom:12px" data-i18n="trackPaidUnpaidHint">
+          When ON: automatically computes paid amounts, outstanding balances and status badges.
+        </div>
+
+        <label class="inline-toggle-label" style="font-size:.85rem;display:inline-flex;margin-bottom:8px">
+          <input type="checkbox" id="defaultIncludePaymentsToggle" onchange="PresetState.payments.includePaymentsInSlip = this.checked; markDirty()">
+          <span data-i18n="includePaymentLabel">Default Include Payments in Slip</span>
+        </label>
+        <div style="font-size:.72rem;color:var(--muted-text);margin-left:24px;margin-bottom:12px" data-i18n="includePaymentHint">
+          When OFF: slip will display only the Grand Total without paid amounts and payment breakdown.
+        </div>
+
+        <label class="inline-toggle-label" style="font-size:.85rem;display:inline-flex">
+          <input type="checkbox" id="defaultShowPaymentTableToggle" onchange="PresetState.payments.showPaymentTable = this.checked; markDirty()">
+          <span data-i18n="showPaymentTableLabel">Default Show Payment History Table on Slip</span>
+        </label>
+      </div>
+
+      <div class="section-save-bar">
+        <span class="section-save-hint" data-i18n="saveSectionHint">Export only Payment rules &amp; Due date defaults</span>
+        <button class="btn-section-save" id="btnSavePaymentsSection" onclick="exportSectionPreset('payments')">
+          <span>💾</span> <span data-i18n="savePaymentSectionBtn">Save Payment Preset (.json)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MASTER / ALL-SECTIONS SAVE & FILE LINK BAR -->
+  <!-- ========================================== -->
+  <div class="file-action-section">
+    <div class="filename-card">
+      <div class="filename-bar-row">
+        <span class="filename-preview-label" data-i18n="fileLabel">File:</span>
+        <span class="file-preview" id="fileNamePreview">-</span>
+      </div>
+    </div>
+    <div class="export-action-bar">
+      <button class="btn-main" onclick="exportMasterPreset()" data-i18n="saveFileBtn">SAVE PRESET FILE (Ctrl+S)</button>
+      <div class="file-status-badge unchanged" id="fileStatusBadge">
+        <span>●</span><span id="fileStatusText" data-i18n="unchangedStatus">UNCHANGED</span>
+      </div>
+      <button class="btn-grant-perm" id="btnGrantPermSave" onclick="grantFilePermission()">
+        <span>🔒</span> <span data-i18n="grantPermBtn">Grant Permission</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- IMPORT PREVIEW & CONFIRMATION MODAL -->
+<!-- ========================================== -->
+<div class="modal-backdrop" id="importModal">
+  <div class="modal">
+    <div class="modal-title">
+      <span>📥 <span data-i18n="importReviewTitle">Import Preset Review</span></span>
+      <button class="modal-close" onclick="closeImportModal()">×</button>
+    </div>
+    
+    <div id="importModalBody"></div>
+
+    <div class="modal-action-row">
+      <button class="btn-top-secondary" onclick="closeImportModal()" data-i18n="cancelBtn">Cancel</button>
+      <button class="btn-section-save" id="btnConfirmImport" onclick="applyPendingImport()" data-i18n="confirmImportBtn">Apply Preset</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastHost" aria-live="polite"></div>
+
+<script>
+const PRESET_FORMAT_ID = 'financeDeskPreset';
+const PRESET_SCHEMA_VERSION = '1.0';
+const STORAGE_PRESET_DRAFT = 'fd_presets_state_draft';
+
+const IDB_NAME = 'FinanceDeskPresetsDB';
+const IDB_STORE = 'handles';
+const IDB_KEY = 'currentPresetFileHandle';
+
+const FileLink = { state: 'new', handle: null, fileName: '', imported: false, hasWritePermission: false };
+let currentFileState = 'unchanged';
+
+const T = {
+  en: {
+    appTitle: 'FinanceDesk Billbook Presets',
+    settingsTitle: '⚙️ Settings', pageThemeLabel: '🎨 Page Theme', pageLangLabel: '🌐 Page Language', screenSizeLabel: '📐 Screen Size',
+    importPresetBtn: 'Import Preset', clearAllBtn: 'Clear All', newProfileBtn: '+ New Preset', profileNameLabel: 'Preset Name:',
+    sellerHeading: '🏢 BUSINESS & SELLER DETAILS', companyFirmNameLabel: 'Company / Firm Name', companyAddressLabel: 'Company Address',
+    subheadingsLabel: 'Subheadings & Business Identifiers', addIdentifierRowBtn: '+ Add Identifier Row', signatoryNameLabel: 'Authorised Signatory Name',
+    termsDeclarationsLabel: 'Terms, Declarations & Notes', addNoteBlockBtn: '+ Add Note Block', saveSectionHint: 'Export only this section as a modular preset',
+    saveBusinessSectionBtn: 'Save Business Preset (.json)',
+    invoiceDetailsHeader: '🧾 INVOICE & CLIENT DEFAULTS', productServiceLabel: 'Default Category', documentTypeLabel: 'Default Document Type',
+    productOpt: 'Product', serviceOpt: 'Service', salesInvoiceOpt: 'Sales Invoice', purchaseBillOpt: 'Purchase Bill',
+    invNoModeLabel: 'Default Invoice No Mode', timeBasedOpt: 'Time Based', incrementBasedOpt: 'Increment Based', manualOpt: 'Manual',
+    defaultClientLabel: 'Default Client / Buyer Name', addressLabel: 'Default Client Address',
+    mobileLabel: 'Default Mobile Number', additionalDetailsLabel: 'Default Client Extra Fields', addDetailRowBtn: '+ Add Client Detail Row',
+    saveInvoiceSectionBtn: 'Save Invoice Defaults Preset (.json)',
+    billingOptionsHeader: '💰 BILLING & TAXATION DEFAULTS', taxSurchargeRates: 'Default Tax & Surcharge Rates', gstRateLabel: 'GST Rate (%)',
+    otherTaxRateLabel: 'Other Tax / Cess (%)', enableLabel: 'Enable', chargesLabel: 'Default Charges', chargesPctHint: '(% of taxable base)',
+    addChargeRowBtn: '+ Add Charge Row', discountsLabel: 'Default Discounts', addDiscountRowBtn: '+ Add Discount Row',
+    addLessLabel: 'Default ADD / LESS Adjustments', addLessHint: '(tap +/- or type value)', addAddLessRowBtn: '+ Add ADD / LESS Row',
+    autoRoundOffLabel: 'Default auto round-off grand total to nearest rupee', showHsnLabel: 'Default show HSN / SAC column',
+    saveBillingSectionBtn: 'Save Billing Preset (.json)',
+    itemSettingsHeader: '📋 ITEM SETTINGS',
+    taxDiscountModeLabel: 'Tax & Discount',
+    addDescLabel: 'Add Description',
+    overallOpt: 'Overall',
+    itemWiseOpt: 'Item-wise',
+    saveItemSettingsSectionBtn: 'Save Item Settings Preset (.json)',
+    paymentOptionsHeader: '💳 PAYMENT DEFAULTS & RULES', defaultDueDateSpan: 'Default Due Date Offset (Days After Invoice Date)',
+    trackPaidUnpaidLabel: 'Default Track Paid / Unpaid Status',
+    trackPaidUnpaidHint: 'When ON: automatically computes paid amounts, outstanding balances and status badges.',
+    includePaymentLabel: 'Default Include Payments in Slip',
+    includePaymentHint: 'When OFF: slip will display only the Grand Total without paid amounts and payment breakdown.',
+    showPaymentTableLabel: 'Default Show Payment History Table on Slip',
+    savePaymentSectionBtn: 'Save Payment Preset (.json)',
+    fileLabel: 'File:', saveFileBtn: 'SAVE PRESET FILE (Ctrl+S)', unchangedStatus: 'UNCHANGED', savedStatus: 'SAVED', unsavedStatus: 'UNSAVED',
+    grantPermBtn: 'Grant Permission', relinkBtn: '🔗 Re-link File',
+    importReviewTitle: 'Import Preset Review', cancelBtn: 'Cancel', confirmImportBtn: 'Apply Preset',
+    linkedSuffix: 'linked', unlinkedSuffix: 'unlinked'
+  },
+  hi: {
+    appTitle: 'FinanceDesk Billbook Presets',
+    settingsTitle: '⚙️ सेटिंग्स', pageThemeLabel: '🎨 पेज थीम', pageLangLabel: '🌐 पेज भाषा', screenSizeLabel: '📐 स्क्रीन आकार',
+    importPresetBtn: 'प्रीसेट आयात करें', clearAllBtn: 'सभी हटाएं', newProfileBtn: '+ नया प्रीसेट', profileNameLabel: 'प्रीसेट नाम:',
+    sellerHeading: '🏢 व्यवसाय और विक्रेता विवरण', companyFirmNameLabel: 'कंपनी / फर्म का नाम', companyAddressLabel: 'कंपनी का पता',
+    subheadingsLabel: 'उप-शीर्षक और व्यवसाय पहचानकर्ता', addIdentifierRowBtn: '+ पहचान पंक्ति जोड़ें', signatoryNameLabel: 'अधिकृत हस्ताक्षरकर्ता का नाम',
+    termsDeclarationsLabel: 'नियम, घोषणाएं और नोट्स', addNoteBlockBtn: '+ नोट ब्लॉक जोड़ें', saveSectionHint: 'केवल इस अनुभाग को प्रीसेट के रूप में निर्यात करें',
+    saveBusinessSectionBtn: 'व्यवसाय प्रीसेट सहेजें (.json)',
+    invoiceDetailsHeader: '🧾 बिल एवं ग्राहक डिफ़ॉल्ट', productServiceLabel: 'डिफ़ॉल्ट श्रेणी', documentTypeLabel: 'दस्तावेज़ प्रकार',
+    productOpt: 'उत्पाद', serviceOpt: 'सेवा', salesInvoiceOpt: 'बिक्री बिल', purchaseBillOpt: 'खरीद बिल',
+    invNoModeLabel: 'बिल संख्या मोड', timeBasedOpt: 'समय आधारित', incrementBasedOpt: 'वृद्धि आधारित', manualOpt: 'मैन्युअल',
+    defaultClientLabel: 'डिफ़ॉल्ट ग्राहक का नाम', addressLabel: 'डिफ़ॉल्ट पता',
+    mobileLabel: 'डिफ़ॉल्ट मोबाइल नंबर', additionalDetailsLabel: 'ग्राहक अतिरिक्त फ़ील्ड्स', addDetailRowBtn: '+ विवरण पंक्ति जोड़ें',
+    saveInvoiceSectionBtn: 'बिल डिफ़ॉल्ट प्रीसेट सहेजें (.json)',
+    billingOptionsHeader: '💰 बिलिंग और कर डिफ़ॉल्ट', taxSurchargeRates: 'कर एवं अधिभार दरें', gstRateLabel: 'जीएसटी दर (%)',
+    otherTaxRateLabel: 'अन्य कर / सेस (%)', enableLabel: 'सक्षम', chargesLabel: 'डिफ़ॉल्ट शुल्क', chargesPctHint: '(कर आधार का %)',
+    addChargeRowBtn: '+ शुल्क पंक्ति जोड़ें', discountsLabel: 'डिफ़ॉल्ट छूट', addDiscountRowBtn: '+ छूट पंक्ति जोड़ें',
+    addLessLabel: 'डिफ़ॉल्ट जोड़ें / घटाएं', addLessHint: '(टैप करें +/-)', addAddLessRowBtn: '+ पंक्ति जोड़ें',
+    autoRoundOffLabel: 'कुल राशि स्वतः राउंड-ऑफ करें', showHsnLabel: 'HSN / SAC कॉलम दिखाएं',
+    saveBillingSectionBtn: 'बिलिंग प्रीसेट सहेजें (.json)',
+    itemSettingsHeader: '📋 आइटम सेटिंग्स',
+    taxDiscountModeLabel: 'कर और छूट',
+    addDescLabel: 'विवरण जोड़ें',
+    overallOpt: 'कुल',
+    itemWiseOpt: 'मद-वार',
+    saveItemSettingsSectionBtn: 'आइटम सेटिंग्स प्रीसेट सहेजें (.json)',
+    paymentOptionsHeader: '💳 भुगतान डिफ़ॉल्ट एवं नियम', defaultDueDateSpan: 'डिफ़ॉल्ट देय दिन (बिल तिथि के बाद)',
+    trackPaidUnpaidLabel: 'डिफ़ॉल्ट भुगतान स्थिति ट्रैक करें',
+    trackPaidUnpaidHint: 'चालू होने पर: प्राप्त राशि और बकाया स्वचालित रूप से गिने जाते हैं।',
+    includePaymentLabel: 'डिफ़ॉल्ट स्लिप में भुगतान शामिल करें',
+    includePaymentHint: 'बंद होने पर: स्लिप पर केवल कुल देय राशि दिखाई देगी।',
+    showPaymentTableLabel: 'स्लिप पर भुगतान इतिहास तालिका दिखाएं',
+    savePaymentSectionBtn: 'भुगतान प्रीसेट सहेजें (.json)',
+    fileLabel: 'फ़ाइल:', saveFileBtn: 'प्रीसेट फ़ाइल सहेजें (Ctrl+S)', unchangedStatus: 'अपरिवर्तित', savedStatus: 'सहेजा गया', unsavedStatus: 'असहेजा',
+    grantPermBtn: 'अनुमति दें', relinkBtn: '🔗 फ़ाइल पुनः लिंक करें',
+    importReviewTitle: 'प्रीसेट पूर्वावलोकन', cancelBtn: 'रद्द करें', confirmImportBtn: 'प्रीसेट लागू करें',
+    linkedSuffix: 'लिंक्ड', unlinkedSuffix: 'अनलिंक्ड'
+  },
+  gu: {
+    appTitle: 'FinanceDesk Billbook Presets',
+    settingsTitle: '⚙️ સેટિંગ્સ', pageThemeLabel: '🎨 પેજ થીમ', pageLangLabel: '🌐 પેજ ભાષા', screenSizeLabel: '📐 સ્ક્રીન સાઇઝ',
+    importPresetBtn: 'પ્રીસેટ આયાત કરો', clearAllBtn: 'બધું સાફ કરો', newProfileBtn: '+ નવું પ્રીસેટ', profileNameLabel: 'પ્રીસેટ નામ:',
+    sellerHeading: '🏢 વ્યવસાય અને વિક્રેતા વિગતો', companyFirmNameLabel: 'કંપની / ફર્મનું નામ', companyAddressLabel: 'કંપનીનું સરનામું',
+    subheadingsLabel: 'ઉપ-શીર્ષક અને ઓળખકર્તા', addIdentifierRowBtn: '+ ઓળખ પંક્તિ ઉમેરો', signatoryNameLabel: 'સહીકર્તાનું નામ',
+    termsDeclarationsLabel: 'શરતો, ઘોષણાઓ અને નોંધો', addNoteBlockBtn: '+ નોંધ બ્લોક ઉમેરો', saveSectionHint: 'માત્ર આ વિભાગને પ્રીસેટ તરીકે ડાઉનલોડ કરો',
+    saveBusinessSectionBtn: 'વ્યવસાય પ્રીસેટ સેવ કરો (.json)',
+    invoiceDetailsHeader: '🧾 બિલ અને ગ્રાહક ડિફૉલ્ટ', productServiceLabel: 'કેટેગરી', documentTypeLabel: 'દસ્તાવેજ પ્રકાર',
+    productOpt: 'ઉત્પાદન', serviceOpt: 'સેવા', salesInvoiceOpt: 'વેચાણ બિલ', purchaseBillOpt: 'ખરીદ બિલ',
+    invNoModeLabel: 'બિલ નંબર મોડ', timeBasedOpt: 'સમય આધારિત', incrementBasedOpt: 'વૃદ્ધિ આધારિત', manualOpt: 'મેન્યુઅલ',
+    defaultClientLabel: 'ડિફૉલ્ટ ગ્રાહકનું નામ', addressLabel: 'ડિફૉલ્ટ સરનામું',
+    mobileLabel: 'ડિફૉલ્ટ મોબાઇલ નંબર', additionalDetailsLabel: 'ગ્રાહક વધારાની વિગતો', addDetailRowBtn: '+ વિગત પંક્તિ ઉમેરો',
+    saveInvoiceSectionBtn: 'બિલ ડિફૉલ્ટ પ્રીસેટ સેવ કરો (.json)',
+    billingOptionsHeader: '💰 બિલિંગ અને કર ડિફૉલ્ટ', taxSurchargeRates: 'ટેક્સ દરો', gstRateLabel: 'જીએસટી દર (%)',
+    otherTaxRateLabel: 'અન્ય ટેક્સ (%)', enableLabel: 'સક્ષમ', chargesLabel: 'ડિફૉલ્ટ ચાર્જ', chargesPctHint: '(કર આધારના %)',
+    addChargeRowBtn: '+ ચાર્જ પંક્તિ ઉમેરો', discountsLabel: 'ડિફૉલ્ટ વળતર', addDiscountRowBtn: '+ વળતર પંક્તિ ઉમેરો',
+    addLessLabel: 'ડિફૉલ્ટ ઉમેરો / બાદ કરો', addLessHint: '(ટેપ કરો +/-)', addAddLessRowBtn: '+ પંક્તિ ઉમેરો',
+    autoRoundOffLabel: 'કુલ રકમ રાઉન્ડ-ઓફ કરો', showHsnLabel: 'HSN કૉલમ દર્શાવો',
+    saveBillingSectionBtn: 'બિલિંગ પ્રીસેટ સેવ કરો (.json)',
+    itemSettingsHeader: '📋 આઇટમ સેટિંગ્સ',
+    taxDiscountModeLabel: 'ટેક્સ અને વળતર',
+    addDescLabel: 'વિગત ઉમેરો',
+    overallOpt: 'કુલ',
+    itemWiseOpt: 'આઇટમ પ્રમાણે',
+    saveItemSettingsSectionBtn: 'આઇટમ સેટિંગ્સ પ્રીસેટ સેવ કરો (.json)',
+    paymentOptionsHeader: '💳 ચુકવણી ડિફૉલ્ટ અને નિયમો', defaultDueDateSpan: 'ડિફૉલ્ટ મુદત દિવસો (બિલ તારીખ પછી)',
+    trackPaidUnpaidLabel: 'ડિફૉલ્ટ ચુકવણી સ્થિતિ ટ્રૅક કરો',
+    trackPaidUnpaidHint: 'ચાલુ હોય ત્યારે: બાકી રકમ અને બેજ આપમેળે ગણાય છે.',
+    includePaymentLabel: 'સ્લિપમાં ચુકવણી દર્શાવો',
+    includePaymentHint: 'બંધ હોય ત્યારે: સ્લિપમાં માત્ર કુલ રકમ દર્શાવશે.',
+    showPaymentTableLabel: 'સ્લિપ પર ચુકવણી ઇતિહાસ ટેબલ દર્શાવો',
+    savePaymentSectionBtn: 'ચુકવણી પ્રીસેટ સેવ કરો (.json)',
+    fileLabel: 'ફાઇલ:', saveFileBtn: 'પ્રીસેટ ફાઇલ સેવ કરો (Ctrl+S)', unchangedStatus: 'અપરિવર્તિત', savedStatus: 'સેવ થયું', unsavedStatus: 'અસેવ',
+    grantPermBtn: 'પરવાનગી આપો', relinkBtn: '🔗 ફાઇલ ફરી લિંક કરો',
+    importReviewTitle: 'પ્રીસેટ રિવ્યૂ', cancelBtn: 'રદ કરો', confirmImportBtn: 'પ્રીસેટ લાગુ કરો',
+    linkedSuffix: 'લિંક્ડ', unlinkedSuffix: 'અનલિંક્ડ'
+  }
+};
+
+const $ = id => document.getElementById(id);
+const clone = o => JSON.parse(JSON.stringify(o));
+function uid(p){ return p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function escapeHtml(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+
+let pendingImportPayload = null;
+
+const PresetState = {
+  name: 'Default Preset Profile',
+  theme: 'light',
+  lang: 'en',
+  screenSize: 'auto',
+  business: {
+    companyName: '',
+    companyAddress: '',
+    signatoryName: '',
+    customFields: [],
+    policies: []
+  },
+  invoiceDetails: {
+    docType: 'sales_invoice',
+    productService: 'product',
+    invNoMode: 'time',
+    custName: '',
+    partyAddress: '',
+    partyMobile: '',
+    partyExtras: []
+  },
+  itemSettings: {
+    taxMode: 'overall',
+    showHsn: false,
+    addDescription: false
+  },
+  billing: {
+    gstRate: '0',
+    otherRate: '0',
+    overallGstEnable: false,
+    overallOtherEnable: false,
+    overallCharges: [],
+    overallDiscounts: [],
+    adjustments: [],
+    roundOffEnabled: false
+  },
+  payments: {
+    dueDaysOffset: '',
+    trackPayment: true,
+    includePaymentsInSlip: true,
+    showPaymentTable: true
+  }
+};
+
+/* ==========================================
+   INDEXEDDB FILE STORAGE (Matching Billbook)
+   ========================================== */
+function idbOpen(){
+  return new Promise((res, rej) => {
+    if(!('indexedDB' in window)) return rej(new Error('IndexedDB not supported'));
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => { const db = req.result; if(!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE); };
+    req.onsuccess = () => res(req.result);
+    req.onerror = () => rej(req.error);
+  });
+}
+async function idbSet(key, val){ const db = await idbOpen(); return new Promise((res, rej) => { const tx = db.transaction(IDB_STORE, 'readwrite'); tx.objectStore(IDB_STORE).put(val, key); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
+async function idbGet(key){ const db = await idbOpen(); return new Promise((res, rej) => { const tx = db.transaction(IDB_STORE, 'readonly'); const req = tx.objectStore(IDB_STORE).get(key); req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error); }); }
+async function idbDel(key){ try{ const db = await idbOpen(); return new Promise((res, rej) => { const tx = db.transaction(IDB_STORE, 'readwrite'); tx.objectStore(IDB_STORE).delete(key); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }catch(e){} }
+
+async function refreshFileLinkPermission(){
+  if(!FileLink.handle){ FileLink.hasWritePermission = false; return; }
+  try{ const p = await FileLink.handle.queryPermission({mode:'readwrite'}); FileLink.hasWritePermission = (p === 'granted'); }
+  catch(e){ FileLink.hasWritePermission = false; }
+}
+
+function updateFileLinkState(){
+  if(!FileLink.imported) FileLink.state = 'new';
+  else if(FileLink.handle && FileLink.hasWritePermission) FileLink.state = 'linked';
+  else FileLink.state = 'unlinked';
+  updateFileLinkUI();
+  updateFileNamePreview();
+}
+
+function updateFileLinkUI(){
+  const isImported = FileLink.imported, hasHandle = !!FileLink.handle, hasPerm = FileLink.hasWritePermission;
+  const showGrant = isImported && !(hasHandle && hasPerm);
+  const t = T[PresetState.lang] || T.en;
+  ['btnGrantPermTop','btnGrantPermSave'].forEach(id => {
+    const el = $(id);
+    if(!el) return;
+    el.style.display = showGrant ? 'inline-flex' : 'none';
+    el.textContent = hasHandle ? t.grantPermBtn : t.relinkBtn;
+  });
+}
+
+async function restoreFileLinkFromIDB(){
+  try{
+    if(!('indexedDB' in window)) return;
+    const handle = await idbGet(IDB_KEY);
+    if(!handle) return;
+    if(typeof handle.queryPermission !== 'function' || typeof handle.requestPermission !== 'function'){
+      await idbDel(IDB_KEY).catch(()=>{});
+      return;
+    }
+    FileLink.handle = handle;
+    FileLink.fileName = handle.name || '';
+    await refreshFileLinkPermission();
+  }catch(e){}
+}
+
+async function grantFilePermission(){
+  if(FileLink.handle){
+    try{
+      const r = await FileLink.handle.requestPermission({mode:'readwrite'});
+      if(r === 'granted'){
+        FileLink.hasWritePermission = true;
+        await idbSet(IDB_KEY, FileLink.handle).catch(()=>{});
+        updateFileLinkState();
+        toast('✅ Permission granted — silent saves enabled', 'ok');
+        return;
+      }
+      toast('Permission denied. Click again to retry.', 'warn');
+      return;
+    }catch(err){
+      FileLink.handle = null;
+      FileLink.hasWritePermission = false;
+      await idbDel(IDB_KEY).catch(()=>{});
+      updateFileLinkState();
+    }
+  }
+
+  if(!window.showOpenFilePicker){
+    toast('Your browser does not support file linking', 'warn');
+    return;
+  }
+  try{
+    const [handle] = await window.showOpenFilePicker({
+      types: [{ description:'JSON file', accept:{ 'application/json':['.json'] } }],
+      multiple: false
+    });
+    FileLink.handle = handle;
+    FileLink.fileName = handle.name || '';
+    FileLink.imported = true;
+    await idbSet(IDB_KEY, handle).catch(()=>{});
+    let granted = false;
+    try{
+      const r = await handle.requestPermission({mode:'readwrite'});
+      granted = (r === 'granted');
+    }catch(e){}
+    FileLink.hasWritePermission = granted;
+    updateFileLinkState();
+    if(granted) toast('✅ File linked — silent saves enabled', 'ok');
+    else toast('File linked, but write permission was denied', 'warn');
+  }catch(err){
+    if(err && err.name === 'AbortError') return;
+    toast('Could not link file', 'bad');
+  }
+}
+
+function resetFileLink(){
+  FileLink.state = 'new';
+  FileLink.handle = null;
+  FileLink.fileName = '';
+  FileLink.imported = false;
+  FileLink.hasWritePermission = false;
+  idbDel(IDB_KEY).catch(()=>{});
+  updateFileLinkState();
+}
+
+function setFileState(s){
+  currentFileState = s;
+  const badge = $('fileStatusBadge'), txt = $('fileStatusText');
+  const t = T[PresetState.lang] || T.en;
+  if(badge) badge.className = 'file-status-badge ' + s;
+  if(txt) txt.textContent = s === 'saved' ? t.savedStatus : s === 'unsaved' ? t.unsavedStatus : t.unchangedStatus;
+}
+
+function markDirty(){
+  setFileState('unsaved');
+  saveDraftState();
+}
+
+function sanitizeFileName(s){
+  return String(s||'').trim().replace(/[^a-zA-Z0-9_-]/g,'_').replace(/_+/g,'_');
+}
+
+function generateBaseFileName(){
+  const clean = sanitizeFileName(PresetState.name) || 'PresetProfile';
+  return `${clean}_Preset_FinanceDesk`;
+}
+
+function updateFileNamePreview(){
+  const el = $('fileNamePreview');
+  if(!el) return;
+  const t = T[PresetState.lang] || T.en;
+  if(FileLink.state === 'linked' && FileLink.fileName){
+    el.textContent = FileLink.fileName + ' (' + t.linkedSuffix + ')';
+  } else if(FileLink.state === 'unlinked' && FileLink.fileName){
+    el.textContent = FileLink.fileName + ' (' + t.unlinkedSuffix + ')';
+  } else {
+    el.textContent = generateBaseFileName() + '.json';
+  }
+}
+
+/* TOAST */
+function toast(msg, type){
+  const host = $('toastHost'); if(!host) return;
+  const el = document.createElement('div');
+  el.className = 'toast' + (type ? ' ' + type : '');
+  el.textContent = msg;
+  host.appendChild(el);
+  setTimeout(()=>{
+    el.style.transition = 'opacity .25s, transform .25s';
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(8px)';
+    setTimeout(()=>el.remove(), 260);
+  }, 1900);
+}
+
+/* SETTINGS & THEMES */
+function toggleSettingsPanel(e){ if(e) e.stopPropagation(); $('settingsPanel').classList.toggle('show'); $('settingsBtn').classList.toggle('active'); }
+function closeSettingsPanel(){ $('settingsPanel').classList.remove('show'); $('settingsBtn').classList.remove('active'); }
+document.addEventListener('click', e => {
+  const p = $('settingsPanel'), b = $('settingsBtn');
+  if(p && p.classList.contains('show') && !p.contains(e.target) && !b.contains(e.target)){
+    closeSettingsPanel();
+  }
+});
+
+function changePageTheme(v){
+  PresetState.theme = v;
+  document.body.classList.remove('page-theme-light','page-theme-dark','page-theme-black');
+  document.body.classList.add('page-theme-' + v);
+  $('pageThemeSelect').value = v;
+  saveDraftState();
+}
+
+function changePageLanguage(v){
+  PresetState.lang = v;
+  $('pageLangSelect').value = v;
+  applyLanguage();
+  updateFileLinkUI();
+  updateFileNamePreview();
+  setFileState(currentFileState);
+  saveDraftState();
+}
+
+function changeScreenSize(v){
+  PresetState.screenSize = v;
+  document.body.classList.remove('screen-size-compact','screen-size-standard','screen-size-wide','screen-size-xl');
+  if(v !== 'auto') document.body.classList.add('screen-size-' + v);
+  $('screenSizeSelect').value = v;
+  saveDraftState();
+}
+
+function applyLanguage(){
+  const t = T[PresetState.lang] || T.en;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if(t[k] !== undefined){
+      if(el.tagName === 'OPTION') el.textContent = t[k];
+      else el.textContent = t[k];
+    }
+  });
+}
+
+function toggleAccordion(key){
+  const body = $('body-' + key), arr = $('arr-' + key);
+  const open = body.style.display !== 'none';
+  body.style.display = open ? 'none' : 'block';
+  arr.textContent = open ? '▼' : '▲';
+}
+
+/* ==========================================
+   ROW BUILDERS
+   ========================================== */
+function addCustomFieldRow(label, value){
+  PresetState.business.customFields.push({ id: uid('cf'), label: label || '', value: value || '' });
+  renderCustomFields();
+  markDirty();
+}
+function removeCustomFieldRow(id){
+  PresetState.business.customFields = PresetState.business.customFields.filter(x => x.id !== id);
+  renderCustomFields();
+  markDirty();
+}
+function updateCustomField(id, key, val){
+  const item = PresetState.business.customFields.find(x => x.id === id);
+  if(item){ item[key] = val; markDirty(); }
+}
+function renderCustomFields(){
+  const list = $('customFieldsList');
+  if(!list) return;
+  list.innerHTML = PresetState.business.customFields.map(cf => `
+    <div class="custom-field-card">
+      <button class="remove-btn" onclick="removeCustomFieldRow('${cf.id}')">×</button>
+      <div class="custom-field-grid">
+        <input type="text" placeholder="Label (e.g. GSTIN)" value="${escapeHtml(cf.label)}" oninput="updateCustomField('${cf.id}','label',this.value)">
+        <input type="text" placeholder="Value (e.g. 24AAAAA0000A1Z5)" value="${escapeHtml(cf.value)}" oninput="updateCustomField('${cf.id}','value',this.value)">
+      </div>
+    </div>
+  `).join('');
+}
+
+function addPolicyBlock(heading, body){
+  PresetState.business.policies.push({ id: uid('pol'), heading: heading || '', body: body || '' });
+  renderPolicies();
+  markDirty();
+}
+function removePolicyBlock(id){
+  PresetState.business.policies = PresetState.business.policies.filter(x => x.id !== id);
+  renderPolicies();
+  markDirty();
+}
+function updatePolicy(id, key, val){
+  const item = PresetState.business.policies.find(x => x.id === id);
+  if(item){ item[key] = val; markDirty(); }
+}
+function renderPolicies(){
+  const list = $('policiesList');
+  if(!list) return;
+  list.innerHTML = PresetState.business.policies.map((p, i) => `
+    <div class="policy-card">
+      <button class="remove-btn" onclick="removePolicyBlock('${p.id}')">×</button>
+      <div class="form-group" style="margin-bottom:6px">
+        <label style="font-size:.72rem">Heading #${i+1}</label>
+        <input type="text" placeholder="Terms & Conditions" value="${escapeHtml(p.heading)}" oninput="updatePolicy('${p.id}','heading',this.value)">
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label style="font-size:.72rem">Body Content</label>
+        <textarea placeholder="Write terms or notes…" oninput="updatePolicy('${p.id}','body',this.value)">${escapeHtml(p.body)}</textarea>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addPartyExtraRow(label, value){
+  PresetState.invoiceDetails.partyExtras.push({ id: uid('px'), label: label || '', value: value || '' });
+  renderPartyExtras();
+  markDirty();
+}
+function removePartyExtraRow(id){
+  PresetState.invoiceDetails.partyExtras = PresetState.invoiceDetails.partyExtras.filter(x => x.id !== id);
+  renderPartyExtras();
+  markDirty();
+}
+function updatePartyExtra(id, key, val){
+  const item = PresetState.invoiceDetails.partyExtras.find(x => x.id === id);
+  if(item){ item[key] = val; markDirty(); }
+}
+function renderPartyExtras(){
+  const list = $('partyExtraList');
+  if(!list) return;
+  list.innerHTML = PresetState.invoiceDetails.partyExtras.map(pe => `
+    <div class="custom-field-card">
+      <button class="remove-btn" onclick="removePartyExtraRow('${pe.id}')">×</button>
+      <div class="custom-field-grid">
+        <input type="text" placeholder="Label (e.g. PAN No)" value="${escapeHtml(pe.label)}" oninput="updatePartyExtra('${pe.id}','label',this.value)">
+        <input type="text" placeholder="Value (e.g. ABCDE1234F)" value="${escapeHtml(pe.value)}" oninput="updatePartyExtra('${pe.id}','value',this.value)">
+      </div>
+    </div>
+  `).join('');
+}
+
+function addOverallChargeRow(label, rate){
+  PresetState.billing.overallCharges.push({ id: uid('oc'), label: label || '', rate: rate || '' });
+  renderCharges();
+  markDirty();
+}
+function removeOverallChargeRow(id){
+  PresetState.billing.overallCharges = PresetState.billing.overallCharges.filter(x => x.id !== id);
+  renderCharges();
+  markDirty();
+}
+function updateOverallCharge(id, key, val){
+  const item = PresetState.billing.overallCharges.find(x => x.id === id);
+  if(item){ item[key] = val; markDirty(); }
+}
+function renderCharges(){
+  const list = $('overallChargesList');
+  if(!list) return;
+  list.innerHTML = PresetState.billing.overallCharges.map(c => `
+    <div class="adjustment-card">
+      <button class="remove-btn" onclick="removeOverallChargeRow('${c.id}')">×</button>
+      <div class="charge-row-flex">
+        <input type="text" class="charge-label" placeholder="Charge Name (e.g. Freight)" value="${escapeHtml(c.label)}" oninput="updateOverallCharge('${c.id}','label',this.value)">
+        <input type="number" class="charge-rate" min="0" step="0.1" placeholder="Rate %" value="${escapeHtml(c.rate)}" oninput="updateOverallCharge('${c.id}','rate',this.value)">
+      </div>
+    </div>
+  `).join('');
+}
+
+function addOverallDiscountRow(label, rate, timing){
+  PresetState.billing.overallDiscounts.push({ id: uid('od'), label: label || '', rate: rate || '', timing: timing || 'before' });
+  renderDiscounts();
+  markDirty();
+}
+function removeOverallDiscountRow(id){
+  PresetState.billing.overallDiscounts = PresetState.billing.overallDiscounts.filter(x => x.id !== id);
+  renderDiscounts();
+  markDirty();
+}
+function updateOverallDiscount(id, key, val){
+  const item = PresetState.billing.overallDiscounts.find(x => x.id === id);
+  if(item){ item[key] = val; markDirty(); }
+}
+function toggleDiscountTiming(id){
+  const item = PresetState.billing.overallDiscounts.find(x => x.id === id);
+  if(item){ item.timing = (item.timing === 'after') ? 'before' : 'after'; renderDiscounts(); markDirty(); }
+}
+function clearAllDiscounts(){
+  PresetState.billing.overallDiscounts = [];
+  renderDiscounts();
+  markDirty();
+}
+function renderDiscounts(){
+  const list = $('overallDiscountsList');
+  if(!list) return;
+  list.innerHTML = PresetState.billing.overallDiscounts.map(d => {
+    const isAfter = d.timing === 'after';
+    return `
+      <div class="adjustment-card">
+        <button class="remove-btn" onclick="removeOverallDiscountRow('${d.id}')">×</button>
+        <div class="discount-row-flex">
+          <button type="button" class="disc-timing-toggle ${isAfter?'at':'bt'}" onclick="toggleDiscountTiming('${d.id}')" title="BT: Before Tax, AT: After Tax">${isAfter?'AT':'BT'}</button>
+          <input type="text" class="disc-label" placeholder="Discount Name (e.g. Trade Discount)" value="${escapeHtml(d.label)}" oninput="updateOverallDiscount('${d.id}','label',this.value)">
+          <input type="number" class="disc-rate" min="0" step="0.1" placeholder="Rate %" value="${escapeHtml(d.rate)}" oninput="updateOverallDiscount('${d.id}','rate',this.value)">
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function addAdjustmentRow(desc, amount, sign){
+  PresetState.billing.adjustments.push({ id: uid('adj'), desc: desc || '', amount: amount || '', sign: sign || '+' });
+  renderAdjustments();
+  markDirty();
+}
+function removeAdjustmentRow(id){
+  PresetState.billing.adjustments = PresetState.billing.adjustments.filter(x => x.id !== id);
+  renderAdjustments();
+  markDirty();
+}
+function toggleAdjustmentSign(id){
+  const item = PresetState.billing.adjustments.find(x => x.id === id);
+  if(item){ item.sign = (item.sign === '-') ? '+' : '-'; renderAdjustments(); markDirty(); }
+}
+function updateAdjustment(id, key, val){
+  const item = PresetState.billing.adjustments.find(x => x.id === id);
+  if(item){ item[key] = val; markDirty(); }
+}
+function renderAdjustments(){
+  const list = $('adjustmentsList');
+  if(!list) return;
+  list.innerHTML = PresetState.billing.adjustments.map(a => {
+    const minus = a.sign === '-';
+    return `
+      <div class="adjustment-card">
+        <button class="remove-btn" onclick="removeAdjustmentRow('${a.id}')">×</button>
+        <div class="adjustment-row-flex">
+          <button type="button" class="btn-sign-toggle ${minus?'is-less':'is-add'}" onclick="toggleAdjustmentSign('${a.id}')">${minus?'−':'+'}</button>
+          <input type="text" class="adj-label" placeholder="Description (e.g. Rounding adjustment)" value="${escapeHtml(a.desc)}" oninput="updateAdjustment('${a.id}','desc',this.value)">
+          <input type="number" class="adj-amount" step="any" min="0" placeholder="Amount" value="${escapeHtml(a.amount)}" oninput="updateAdjustment('${a.id}','amount',this.value)">
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ==========================================
+   SYNC UI & PERSISTENCE
+   ========================================== */
+function syncUIFromState(){
+  $('presetProfileName').value = PresetState.name || '';
+  
+  // Business
+  $('companyInput').value = PresetState.business.companyName || '';
+  $('addressInput').value = PresetState.business.companyAddress || '';
+  $('signatoryInput').value = PresetState.business.signatoryName || '';
+  renderCustomFields();
+  renderPolicies();
+
+  // Invoice Details
+  $('docTypeSelect').value = PresetState.invoiceDetails.docType || 'sales_invoice';
+  $('productServiceSelect').value = PresetState.invoiceDetails.productService || 'product';
+  $('invNoModeSelect').value = PresetState.invoiceDetails.invNoMode || 'time';
+  $('custNameInput').value = PresetState.invoiceDetails.custName || '';
+  $('partyAddressInput').value = PresetState.invoiceDetails.partyAddress || '';
+  $('partyMobileInput').value = PresetState.invoiceDetails.partyMobile || '';
+  renderPartyExtras();
+
+  // Item Settings
+  const taxMode = PresetState.itemSettings?.taxMode || 'overall';
+  $('modeOverall').checked = taxMode !== 'per_row';
+  $('modePerRow').checked = taxMode === 'per_row';
+  $('showHsnToggle').checked = !!PresetState.itemSettings?.showHsn;
+  $('addDescToggle').checked = !!PresetState.itemSettings?.addDescription;
+
+  // Billing
+  $('gstRateInput').value = PresetState.billing.gstRate || '0';
+  $('otherRateInput').value = PresetState.billing.otherRate || '0';
+  $('overallGstEnable').checked = !!PresetState.billing.overallGstEnable;
+  $('overallOtherEnable').checked = !!PresetState.billing.overallOtherEnable;
+  $('setRoundOff').checked = !!PresetState.billing.roundOffEnabled;
+  renderCharges();
+  renderDiscounts();
+  renderAdjustments();
+
+  // Payments
+  $('defaultDueDays').value = PresetState.payments.dueDaysOffset || '';
+  $('defaultTrackPaymentToggle').checked = PresetState.payments.trackPayment !== false;
+  $('defaultIncludePaymentsToggle').checked = PresetState.payments.includePaymentsInSlip !== false;
+  $('defaultShowPaymentTableToggle').checked = PresetState.payments.showPaymentTable !== false;
+
+  updateFileNamePreview();
+  updateFileLinkUI();
+}
+
+function saveDraftState(){
+  try{
+    localStorage.setItem(STORAGE_PRESET_DRAFT, JSON.stringify(PresetState));
+  }catch(e){}
+}
+
+function restoreDraftState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_PRESET_DRAFT);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      Object.assign(PresetState, parsed);
+    }
+  }catch(e){}
+}
+
+function resetFormToDefaults(){
+  if(!confirm('Reset all fields to blank / default settings?')) return;
+  PresetState.name = 'Default Preset Profile';
+  PresetState.business = { companyName:'', companyAddress:'', signatoryName:'', customFields:[], policies:[] };
+  PresetState.invoiceDetails = { docType:'sales_invoice', productService:'product', invNoMode:'time', custName:'', partyAddress:'', partyMobile:'', partyExtras:[] };
+  PresetState.itemSettings = { taxMode:'overall', showHsn:false, addDescription:false };
+  PresetState.billing = { gstRate:'0', otherRate:'0', overallGstEnable:false, overallOtherEnable:false, overallCharges:[], overallDiscounts:[], adjustments:[], roundOffEnabled:false };
+  PresetState.payments = { dueDaysOffset:'', trackPayment:true, includePaymentsInSlip:true, showPaymentTable:true };
+  resetFileLink();
+  syncUIFromState();
+  setFileState('unchanged');
+  saveDraftState();
+  toast('All sections reset', 'ok');
+}
+
+function startNewPresetProfile(){
+  const name = prompt('Enter a name for the new Preset Profile:', 'New Preset');
+  if(name === null) return;
+  resetFormToDefaults();
+  PresetState.name = name.trim() || 'Untitled Preset';
+  $('presetProfileName').value = PresetState.name;
+  saveDraftState();
+  toast('New Preset profile started', 'ok');
+}
+
+/* ==========================================
+   EXPORT & SAVE ENGINE (Matching Billbook)
+   ========================================== */
+async function saveJsonWithPicker(suggestedName, jsonStr){
+  if(window.showSaveFilePicker){
+    try{
+      const handle = await window.showSaveFilePicker({
+        suggestedName,
+        types: [{ description:'JSON file', accept:{ 'application/json':['.json'] } }]
+      });
+      FileLink.handle = handle;
+      FileLink.fileName = handle.name || '';
+      FileLink.imported = true;
+      FileLink.hasWritePermission = true;
+      await idbSet(IDB_KEY, handle).catch(()=>{});
+      const writable = await handle.createWritable();
+      await writable.write(jsonStr);
+      await writable.close();
+      setFileState('saved');
+      updateFileLinkState();
+      toast('Preset saved & linked successfully', 'ok');
+      return true;
+    }catch(err){
+      if(err && err.name === 'AbortError') return false;
+    }
+  }
+
+  const blob = new Blob([jsonStr], { type:'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = suggestedName;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setFileState('saved');
+  toast('Preset file downloaded', 'ok');
+  return true;
+}
+
+async function exportSectionPreset(sectionKey){
+  const base = sanitizeFileName(PresetState.name) || 'Preset';
+  let payload = {
+    format: PRESET_FORMAT_ID,
+    schemaVersion: PRESET_SCHEMA_VERSION,
+    presetType: sectionKey,
+    presetName: PresetState.name,
+    savedAt: new Date().toISOString()
+  };
+
+  let btnId = '';
+  let filename = '';
+
+  if(sectionKey === 'business'){
+    btnId = 'btnSaveBusinessSection';
+    filename = `${base}_BusinessPreset_FinanceDesk.json`;
+    payload.data = clone(PresetState.business);
+  } else if(sectionKey === 'invoicedetails'){
+    btnId = 'btnSaveInvoiceSection';
+    filename = `${base}_InvoicePreset_FinanceDesk.json`;
+    payload.data = clone(PresetState.invoiceDetails);
+  } else if(sectionKey === 'itemsettings'){
+    btnId = 'btnSaveItemSettingsSection';
+    filename = `${base}_ItemSettingsPreset_FinanceDesk.json`;
+    payload.data = clone(PresetState.itemSettings);
+  } else if(sectionKey === 'billing'){
+    btnId = 'btnSaveBillingSection';
+    filename = `${base}_BillingPreset_FinanceDesk.json`;
+    payload.data = clone(PresetState.billing);
+  } else if(sectionKey === 'payments'){
+    btnId = 'btnSavePaymentsSection';
+    filename = `${base}_PaymentPreset_FinanceDesk.json`;
+    payload.data = clone(PresetState.payments);
+  }
+
+  const jsonStr = JSON.stringify(payload, null, 2);
+  const ok = await saveJsonWithPicker(filename, jsonStr);
+  if(ok && btnId && $(btnId)){
+    $(btnId).classList.add('saved-flash');
+    setTimeout(() => $(btnId).classList.remove('saved-flash'), 1000);
+  }
+}
+
+async function exportMasterPreset(){
+  const base = sanitizeFileName(PresetState.name) || 'FullPreset';
+  const suggestedName = `${base}_FullBundle_FinanceDesk.json`;
+  const payload = {
+    format: PRESET_FORMAT_ID,
+    schemaVersion: PRESET_SCHEMA_VERSION,
+    presetType: 'bundle',
+    presetName: PresetState.name,
+    savedAt: new Date().toISOString(),
+    data: {
+      business: clone(PresetState.business),
+      invoiceDetails: clone(PresetState.invoiceDetails),
+      itemSettings: clone(PresetState.itemSettings),
+      billing: clone(PresetState.billing),
+      payments: clone(PresetState.payments)
+    }
+  };
+
+  const jsonStr = JSON.stringify(payload, null, 2);
+
+  if(FileLink.handle){
+    try{
+      let perm = await FileLink.handle.queryPermission({mode:'readwrite'});
+      if(perm !== 'granted'){ perm = await FileLink.handle.requestPermission({mode:'readwrite'}); }
+      if(perm === 'granted'){
+        FileLink.hasWritePermission = true;
+        const writable = await FileLink.handle.createWritable();
+        await writable.write(jsonStr);
+        await writable.close();
+        setFileState('saved');
+        updateFileLinkState();
+        toast('Saved — overwrote linked preset file', 'ok');
+        return;
+      }
+    }catch(err){}
+  }
+
+  await saveJsonWithPicker(suggestedName, jsonStr);
+}
+
+/* ==========================================
+   IMPORT & PREVIEW INSPECTOR
+   ========================================== */
+async function triggerPresetImport(){
+  if(window.showOpenFilePicker){
+    try{
+      const [handle] = await window.showOpenFilePicker({
+        types: [{ description:'JSON file', accept:{ 'application/json':['.json'] } }],
+        multiple: false
+      });
+      FileLink.handle = handle;
+      FileLink.fileName = handle.name || '';
+      FileLink.imported = true;
+      await idbSet(IDB_KEY, handle).catch(()=>{});
+      try{
+        const q = await handle.queryPermission({mode:'readwrite'});
+        FileLink.hasWritePermission = (q === 'granted');
+      }catch(e){ FileLink.hasWritePermission = false; }
+      
+      const file = await handle.getFile();
+      const text = await file.text();
+      processImportedText(text);
+      updateFileLinkState();
+      return;
+    }catch(err){
+      if(err && err.name === 'AbortError') return;
+    }
+  }
+
+  const inp = $('presetImportInput');
+  inp.value = '';
+  inp.click();
+}
+
+function handlePresetFileImport(e){
+  const f = e.target.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    FileLink.handle = null;
+    FileLink.hasWritePermission = false;
+    FileLink.fileName = f.name || '';
+    FileLink.imported = true;
+    processImportedText(ev.target.result);
+    updateFileLinkState();
+  };
+  reader.readAsText(f);
+}
+
+function processImportedText(text){
+  try{
+    const parsed = JSON.parse(text);
+    inspectImportedData(parsed);
+  }catch(err){
+    toast('Invalid JSON file format', 'bad');
+  }
+}
+
+function inspectImportedData(json){
+  if(!json || typeof json !== 'object'){
+    toast('Corrupted or empty file', 'bad');
+    return;
+  }
+
+  pendingImportPayload = json;
+  const modal = $('importModal');
+  const body = $('importModalBody');
+  const isPresetFormat = json.format === PRESET_FORMAT_ID;
+  const type = json.presetType || (isPresetFormat ? 'unknown' : 'billbook_file');
+  const pName = json.presetName || 'Imported Profile';
+
+  let badgeHtml = '';
+  let itemsSummaryHtml = '';
+
+  if(type === 'bundle'){
+    badgeHtml = `<span class="import-badge badge-bundle">Full Preset Bundle</span>`;
+    const d = json.data || {};
+    itemsSummaryHtml = `
+      <ul class="import-details-list">
+        <li><strong>Business:</strong> ${escapeHtml(d.business?.companyName || 'Not specified')} (${(d.business?.customFields||[]).length} identifiers, ${(d.business?.policies||[]).length} note blocks)</li>
+        <li><strong>Invoice Defaults:</strong> Doc Type: ${d.invoiceDetails?.docType || 'sales_invoice'}, Category: ${d.invoiceDetails?.productService || 'product'}, Client: ${d.invoiceDetails?.custName || 'None'}</li>
+        <li><strong>Item Settings:</strong> Mode: ${d.itemSettings?.taxMode === 'per_row' ? 'Item-wise' : 'Overall'}, HSN: ${d.itemSettings?.showHsn ? 'On' : 'Off'}, Add Desc: ${d.itemSettings?.addDescription ? 'On' : 'Off'}</li>
+        <li><strong>Billing Defaults:</strong> GST: ${d.billing?.gstRate || 0}%, Charges: ${(d.billing?.overallCharges||[]).length}, Discounts: ${(d.billing?.overallDiscounts||[]).length}</li>
+        <li><strong>Payments:</strong> Due Days: ${d.payments?.dueDaysOffset || 'None'}, Track Status: ${d.payments?.trackPayment ? 'Yes' : 'No'}</li>
+      </ul>
+    `;
+  } else if(type === 'business'){
+    badgeHtml = `<span class="import-badge badge-section">Section: Business Details</span>`;
+    const d = json.data || {};
+    itemsSummaryHtml = `
+      <ul class="import-details-list">
+        <li><strong>Company:</strong> ${escapeHtml(d.companyName || 'Empty')}</li>
+        <li><strong>Address:</strong> ${escapeHtml(d.companyAddress ? d.companyAddress.replace(/\n/g, ', ') : 'Empty')}</li>
+        <li><strong>Signatory:</strong> ${escapeHtml(d.signatoryName || 'Empty')}</li>
+        <li><strong>Identifiers:</strong> ${(d.customFields||[]).length} rows</li>
+        <li><strong>Notes:</strong> ${(d.policies||[]).length} blocks</li>
+      </ul>
+    `;
+  } else if(type === 'invoicedetails'){
+    badgeHtml = `<span class="import-badge badge-section">Section: Invoice Defaults</span>`;
+    const d = json.data || {};
+    itemsSummaryHtml = `
+      <ul class="import-details-list">
+        <li><strong>Document Type:</strong> ${d.docType || 'sales_invoice'}</li>
+        <li><strong>Category:</strong> ${d.productService || 'product'}</li>
+        <li><strong>Invoice Mode:</strong> ${d.invNoMode || 'time'}</li>
+        <li><strong>Client Name:</strong> ${escapeHtml(d.custName || 'None')}</li>
+        <li><strong>Extra Client Fields:</strong> ${(d.partyExtras||[]).length} rows</li>
+      </ul>
+    `;
+  } else if(type === 'itemsettings'){
+    badgeHtml = `<span class="import-badge badge-section">Section: Item Settings</span>`;
+    const d = json.data || {};
+    itemsSummaryHtml = `
+      <ul class="import-details-list">
+        <li><strong>Tax &amp; Discount Mode:</strong> ${d.taxMode === 'per_row' ? 'Item-wise' : 'Overall'}</li>
+        <li><strong>Show HSN / SAC column:</strong> ${d.showHsn ? 'Enabled' : 'Disabled'}</li>
+        <li><strong>Add Description:</strong> ${d.addDescription ? 'Enabled' : 'Disabled'}</li>
+      </ul>
+    `;
+  } else if(type === 'billing'){
+    badgeHtml = `<span class="import-badge badge-section">Section: Billing Options</span>`;
+    const d = json.data || {};
+    itemsSummaryHtml = `
+      <ul class="import-details-list">
+        <li><strong>GST Rate:</strong> ${d.gstRate || 0}% (${d.overallGstEnable ? 'Enabled' : 'Disabled'})</li>
+        <li><strong>Charges:</strong> ${(d.overallCharges||[]).length} configured</li>
+        <li><strong>Discounts:</strong> ${(d.overallDiscounts||[]).length} configured</li>
+        <li><strong>ADD/LESS:</strong> ${(d.adjustments||[]).length} rows</li>
+        <li><strong>Auto Round-off:</strong> ${d.roundOffEnabled ? 'Active' : 'Off'}</li>
+      </ul>
+    `;
+  } else if(type === 'payments'){
+    badgeHtml = `<span class="import-badge badge-section">Section: Payment Defaults</span>`;
+    const d = json.data || {};
+    itemsSummaryHtml = `
+      <ul class="import-details-list">
+        <li><strong>Default Due Offset:</strong> ${d.dueDaysOffset ? d.dueDaysOffset + ' days' : 'None'}</li>
+        <li><strong>Track Paid / Unpaid:</strong> ${d.trackPayment !== false ? 'Enabled' : 'Disabled'}</li>
+        <li><strong>Include Payment in Slip:</strong> ${d.includePaymentsInSlip !== false ? 'Enabled' : 'Disabled'}</li>
+        <li><strong>Show Payment Table:</strong> ${d.showPaymentTable !== false ? 'Enabled' : 'Disabled'}</li>
+      </ul>
+    `;
+  } else if(json.format === 'financeDeskBillbook'){
+    badgeHtml = `<span class="import-badge badge-bundle" style="color:var(--warning);border-color:rgba(251,191,36,.4)">Billbook Invoice File</span>`;
+    itemsSummaryHtml = `
+      <ul class="import-details-list">
+        <li><strong>Detected Billbook Record:</strong> Business data (${escapeHtml(json.business?.companyName||'Company')}), Billing options (${json.meta?.gstRate||0}% GST).</li>
+        <li>Applying this will populate Business, Billing and Payment baselines directly from this invoice record.</li>
+      </ul>
+    `;
+  } else {
+    badgeHtml = `<span class="import-badge badge-section" style="color:var(--danger);border-color:rgba(248,113,113,.4)">Unrecognized File</span>`;
+    itemsSummaryHtml = `<p style="color:var(--danger);margin:6px 0 0 0">This JSON does not follow the standard preset or billbook specification.</p>`;
+  }
+
+  body.innerHTML = `
+    <div class="import-summary-card">
+      ${badgeHtml}
+      <div style="font-size:.9rem;font-weight:700;margin-top:4px">${escapeHtml(pName)}</div>
+      <div style="font-size:.7rem;color:var(--muted-text)">Saved: ${json.savedAt ? new Date(json.savedAt).toLocaleString() : 'Unknown'}</div>
+      ${itemsSummaryHtml}
+    </div>
+    <div style="font-size:.76rem;color:var(--muted-text)">
+      Applying will overwrite corresponding fields in this editor with values from the preset.
+    </div>
+  `;
+
+  modal.classList.add('show');
+}
+
+function closeImportModal(){
+  $('importModal').classList.remove('show');
+  pendingImportPayload = null;
+}
+
+function applyPendingImport(){
+  if(!pendingImportPayload) return;
+  const p = pendingImportPayload;
+  const type = p.presetType;
+
+  if(type === 'bundle'){
+    if(p.presetName) PresetState.name = p.presetName;
+    if(p.data?.business) PresetState.business = clone(p.data.business);
+    if(p.data?.invoiceDetails) PresetState.invoiceDetails = clone(p.data.invoiceDetails);
+    if(p.data?.itemSettings) PresetState.itemSettings = clone(p.data.itemSettings);
+    if(p.data?.billing) PresetState.billing = clone(p.data.billing);
+    if(p.data?.payments) PresetState.payments = clone(p.data.payments);
+  } else if(type === 'business'){
+    if(p.data) PresetState.business = clone(p.data);
+  } else if(type === 'invoicedetails'){
+    if(p.data) PresetState.invoiceDetails = clone(p.data);
+  } else if(type === 'itemsettings'){
+    if(p.data) PresetState.itemSettings = clone(p.data);
+  } else if(type === 'billing'){
+    if(p.data) PresetState.billing = clone(p.data);
+  } else if(type === 'payments'){
+    if(p.data) PresetState.payments = clone(p.data);
+  } else if(p.format === 'financeDeskBillbook'){
+    if(p.business) PresetState.business = clone(p.business);
+    if(p.meta){
+      PresetState.invoiceDetails.docType = p.docType || 'sales_invoice';
+      PresetState.invoiceDetails.productService = p.productService || 'product';
+      PresetState.invoiceDetails.invNoMode = p.meta.invNoMode || 'time';
+      PresetState.billing.gstRate = p.meta.gstRate || '0';
+      PresetState.billing.otherRate = p.meta.otherRate || '0';
+      PresetState.billing.overallGstEnable = !!p.meta.overallGstEnable;
+      PresetState.billing.overallOtherEnable = !!p.meta.overallOtherEnable;
+      PresetState.itemSettings.taxMode = p.meta.taxMode || 'overall';
+      PresetState.itemSettings.showHsn = !!p.meta.showHsn;
+      PresetState.itemSettings.addDescription = !!p.meta.addDescription;
+      PresetState.payments.trackPayment = p.meta.trackPayment !== false;
+      PresetState.payments.includePaymentsInSlip = p.meta.includePaymentsInSlip !== false;
+      PresetState.payments.showPaymentTable = p.meta.showPaymentTable !== false;
+    }
+    if(p.overallCharges) PresetState.billing.overallCharges = clone(p.overallCharges);
+    if(p.overallDiscounts) PresetState.billing.overallDiscounts = clone(p.overallDiscounts);
+    if(p.adjustments) PresetState.billing.adjustments = clone(p.adjustments);
+  }
+
+  closeImportModal();
+  syncUIFromState();
+  setFileState('saved');
+  saveDraftState();
+  toast('Preset applied successfully!', 'ok');
+}
+
+/* KEYBOARD SHORTCUTS */
+document.addEventListener('keydown', e => {
+  const mod = e.ctrlKey || e.metaKey;
+  if(!mod) return;
+  if(e.key === 's'){
+    e.preventDefault();
+    exportMasterPreset();
+  }
+});
+
+/* INITIALIZATION */
+window.addEventListener('DOMContentLoaded', async () => {
+  restoreDraftState();
+  changePageTheme(PresetState.theme || 'light');
+  changeScreenSize(PresetState.screenSize || 'auto');
+  applyLanguage();
+  syncUIFromState();
+  await restoreFileLinkFromIDB();
+  updateFileLinkState();
+});
+</script>
+</body>
+</html>

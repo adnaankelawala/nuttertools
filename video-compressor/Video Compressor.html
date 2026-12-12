@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Resizer & Compressor for MM Kelawala</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%236366f1%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233b82f6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22translate%286.4%206.4%29%20scale%28.8%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%2210%22%20y%3D%2218%22%20width%3D%2230%22%20height%3D%2228%22%20rx%3D%225%22/%3E%3Cpath%20d%3D%22M40%2028l14-8v24l-14-8%22/%3E%3C/g%3E%3C/svg%3E">
+  <style>
+    /* =========================================
+       DARK NEUMORPHISM (Default: body.theme-black)
+       ========================================= */
+    :root, body.theme-black {
+      --bg-page: #1b1f27;
+      --card-bg: #1b1f27;
+      --inner-card: #1b1f27;
+      --elevated-bg: #1b1f27;
+      --input-bg: #1b1f27;
+      --btn-secondary-bg: #1b1f27;
+      --canvas-stage: #15181f;
+
+      /* Opposing Shadows */
+      --neu-out: 9px 9px 18px #111419, -9px -9px 18px #252a35;
+      --neu-out-sm: 4px 4px 9px #111419, -4px -4px 9px #252a35;
+      --neu-in: inset 4px 4px 9px #111419, inset -4px -4px 9px #252a35;
+      --neu-in-sm: inset 2px 2px 5px #111419, inset -2px -2px 5px #252a35;
+
+      /* Subtle Edge Definition */
+      --border-color: rgba(255, 255, 255, 0.04);
+      --border-strong: rgba(255, 255, 255, 0.09);
+      --border-dashed: rgba(255, 255, 255, 0.14);
+
+      /* Typography & Accents */
+      --text-page: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-sub: #64748b;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --accent-text: #030712;
+      --success: #4ade80;
+      --success-bg: rgba(74, 222, 128, 0.12);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.12);
+    }
+
+    /* =========================================
+       LIGHT NEUMORPHISM (body.theme-light)
+       ========================================= */
+    body.theme-light {
+      --bg-page: #e6ecf5;
+      --card-bg: #e6ecf5;
+      --inner-card: #e6ecf5;
+      --elevated-bg: #e6ecf5;
+      --input-bg: #e6ecf5;
+      --btn-secondary-bg: #e6ecf5;
+      --canvas-stage: #dce3ee;
+
+      /* Opposing Shadows */
+      --neu-out: 9px 9px 18px #c3ccd9, -9px -9px 18px #ffffff;
+      --neu-out-sm: 4px 4px 9px #c3ccd9, -4px -4px 9px #ffffff;
+      --neu-in: inset 4px 4px 9px #c3ccd9, inset -4px -4px 9px #ffffff;
+      --neu-in-sm: inset 2px 2px 5px #c3ccd9, inset -2px -2px 5px #ffffff;
+
+      /* Subtle Edge Definition */
+      --border-color: rgba(255, 255, 255, 0.45);
+      --border-strong: rgba(15, 23, 42, 0.12);
+      --border-dashed: rgba(15, 23, 42, 0.18);
+
+      /* Typography & Accents */
+      --text-page: #1e293b;
+      --text-muted: #475569;
+      --text-sub: #64748b;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-glow: rgba(2, 132, 199, 0.22);
+      --accent-text: #ffffff;
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg-page);
+      color: var(--text-page);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Full-Page Shell */
+    .app {
+      width: 100%;
+      min-height: 100vh;
+      padding: 22px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: var(--bg-page);
+    }
+
+    /* Top Studio Header */
+    .studio-header {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 18px 24px;
+      box-shadow: var(--neu-out);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .header-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      letter-spacing: 0.4px;
+      margin: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .by-line {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Theme Toggle Track (Neumorphic Segment Control) */
+    .neu-toggle-track {
+      display: inline-flex;
+      background: var(--elevated-bg);
+      box-shadow: var(--neu-in-sm);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 6px;
+    }
+
+    .neu-toggle-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 8px 14px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      box-shadow: none;
+      transition: all 0.2s ease;
+    }
+
+    .neu-toggle-btn:hover:not(.active) {
+      color: var(--accent);
+      transform: none;
+    }
+
+    .neu-toggle-btn.active {
+      background: var(--elevated-bg);
+      color: var(--accent);
+      box-shadow: var(--neu-out-sm);
+    }
+
+    /* Full-Page Workspace Grid */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .app.has-video .workspace {
+      grid-template-columns: minmax(340px, 0.95fr) minmax(420px, 1.35fr);
+    }
+
+    .left-column, .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .app:not(.has-video) .right-column {
+      display: none;
+    }
+
+    .app:not(.has-video) .left-column {
+      height: 100%;
+    }
+
+    /* Upload Dropzone (Recessed Stage Well) */
+    .upload-zone {
+      border: 2px dashed var(--border-dashed);
+      border-radius: 24px;
+      padding: 48px 24px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--canvas-stage);
+      box-shadow: var(--neu-in);
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .app:not(.has-video) .upload-zone {
+      min-height: calc(100vh - 170px);
+    }
+
+    .app.has-video .upload-zone {
+      padding: 18px 20px;
+      border-radius: 18px;
+    }
+
+    .upload-zone:hover, .upload-zone.drag-over {
+      border-color: var(--accent);
+      box-shadow: var(--neu-in), 0 0 0 2px var(--accent-glow);
+    }
+
+    .upload-zone input {
+      display: none;
+    }
+
+    .upload-icon {
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+
+    .app.has-video .upload-icon {
+      display: none;
+    }
+
+    .upload-text {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .upload-hint {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .app.has-video .upload-hint {
+      display: none;
+    }
+
+    /* Live Stats Card */
+    .stats-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--neu-out);
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: var(--inner-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--neu-in-sm);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-page);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stat-meta {
+      font-size: 0.73rem;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    .stat-meta-accent {
+      font-size: 0.73rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .stat-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    /* Video Preview Stage */
+    .preview-container {
+      background: var(--canvas-stage);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: var(--neu-in);
+      text-align: center;
+      display: none;
+    }
+
+    .preview-container video {
+      width: 100%;
+      max-height: 400px;
+      border-radius: 12px;
+      background: #000;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Controls Shell */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--neu-out);
+      display: none;
+    }
+
+    .presets-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .preset-block {
+      background: var(--inner-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--neu-out-sm);
+    }
+
+    .preset-block-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    /* Preset Chips (Raised by default -> Recessed when active) */
+    .chip {
+      background: var(--btn-secondary-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-page);
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--neu-out-sm);
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .chip span {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .chip .chip-est {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .chip:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .chip:active {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.97);
+    }
+
+    .chip.active {
+      box-shadow: var(--neu-in);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: none;
+    }
+
+    .chip.active span {
+      color: var(--text-page);
+      opacity: 0.85;
+    }
+
+    /* Form Controls */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .form-group {
+      background: var(--inner-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--neu-out-sm);
+      margin-bottom: 0;
+    }
+
+    .form-group.full-span {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--input-bg);
+      color: var(--text-page);
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      box-shadow: var(--neu-in-sm);
+      transition: box-shadow 0.15s ease;
+    }
+
+    select:focus, input[type="number"]:focus {
+      box-shadow: var(--neu-in-sm), 0 0 0 2px var(--accent-glow);
+    }
+
+    /* Custom Neumorphic Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      background: var(--input-bg);
+      border-radius: 99px;
+      outline: none;
+      box-shadow: var(--neu-in-sm);
+      margin: 6px 0;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg-page);
+      box-shadow: var(--neu-out-sm), 0 0 8px var(--accent-glow);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg-page);
+      box-shadow: var(--neu-out-sm), 0 0 8px var(--accent-glow);
+      cursor: pointer;
+    }
+
+    .slider-scale-hints {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-sub);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .target-mb-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .target-mb-row select {
+      width: 150px;
+      flex-shrink: 0;
+    }
+
+    /* Progress Bar Container */
+    .progress-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--neu-out-sm);
+      display: none;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: var(--canvas-stage);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 10px;
+      padding: 2px;
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.1s linear;
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: none;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 12px;
+    }
+
+    .neu-action-btn {
+      padding: 14px 18px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.92rem;
+      box-shadow: var(--neu-out-sm);
+      transition: all 0.15s ease;
+    }
+
+    .neu-action-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .neu-action-btn:active:not(:disabled) {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.97);
+    }
+
+    .neu-action-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-reset {
+      background: var(--btn-secondary-bg);
+      color: var(--danger);
+    }
+
+    .btn-compress {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #ffffff;
+      border: none;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .app.has-video .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app {
+        padding: 14px;
+        gap: 14px;
+      }
+      .studio-header {
+        padding: 14px 16px;
+        border-radius: 20px;
+      }
+      .controls-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-card {
+        grid-template-columns: 1fr;
+      }
+      .preset-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="theme-black">
+
+<div class="app" id="appRoot">
+  <!-- Full-Page Studio Header -->
+  <header class="studio-header">
+    <div class="header-box">
+      <div class="title-row">
+        <h1>Video Resizer & Compressor</h1>
+        <span class="by-line">by Adnaan Kelawala</span>
+      </div>
+      <div class="subtitle">Dynamic 0–100% Size Reduction Slider • Targeted Preset Modules • 100% Client-Side</div>
+    </div>
+
+    <div class="neu-toggle-track" role="group" aria-label="Theme Switcher">
+      <button type="button" class="neu-toggle-btn active" id="btnThemeDark" onclick="setTheme('black')">🌙 Dark</button>
+      <button type="button" class="neu-toggle-btn" id="btnThemeLight" onclick="setTheme('light')">☀️ Light</button>
+    </div>
+  </header>
+
+  <!-- Full-Page Workspace -->
+  <main class="workspace">
+    <!-- Left Column: Dropzone, Live Stats, Preview Stage, Progress & Actions -->
+    <section class="left-column">
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+        <input type="file" id="fileInput" accept="video/*" onchange="handleFileSelect(event)">
+        <div class="upload-icon">🎥</div>
+        <div class="upload-text" id="uploadPrompt">Tap or drop video here</div>
+        <div class="upload-hint">Supports MP4, WebM, MOV, MKV — Processed locally in your browser</div>
+      </div>
+
+      <!-- Live Stats -->
+      <div class="stats-card" id="statsCard">
+        <div class="stat-box">
+          Original File
+          <div class="stat-val" id="origStat">0 MB</div>
+          <div class="stat-meta" id="origDimStat">0×0 px</div>
+          <div class="stat-meta-accent" id="origBitrateStat">Bitrate: ~0 kbps</div>
+        </div>
+        <div class="stat-box">
+          Estimated Output
+          <div class="stat-val">
+            <span id="estStat">~0 MB</span>
+            <span class="stat-badge" id="savingsBadge">-0%</span>
+          </div>
+          <div class="stat-meta" id="durationStat">0s duration</div>
+        </div>
+      </div>
+
+      <!-- Video Preview Stage -->
+      <div class="preview-container" id="previewBox">
+        <video id="previewVideo" playsinline muted controls></video>
+      </div>
+
+      <!-- Progress Bar Container -->
+      <div class="progress-box" id="progressBox">
+        <div class="progress-header">
+          <span id="progressText">Encoding video and audio...</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="actions" id="actionPanel">
+        <button class="neu-action-btn btn-reset" id="resetBtn" onclick="resetAll()">Reset</button>
+        <button class="neu-action-btn btn-compress" id="compressBtn" onclick="startCompression()">Compress & Download</button>
+      </div>
+    </section>
+
+    <!-- Right Column: Presets & Fine-Grained Compression Controls -->
+    <section class="right-column">
+      <div class="card" id="controlPanel">
+        <div class="presets-wrapper">
+          <!-- Block 1: Percentage & Relative Reductions -->
+          <div class="preset-block">
+            <div class="preset-block-title">📊 Percent Drop Presets</div>
+            <div class="preset-grid">
+              <div class="chip" onclick="applyPercentReductionPreset(30, this)">
+                🔹 Light Clean (-30%)
+                <span>Retains max detail</span>
+                <div class="chip-est" id="est-p-30">~...</div>
+              </div>
+              <div class="chip" onclick="applyPercentReductionPreset(50, this)">
+                ⚡ Balanced Half (-50%)
+                <span>Optimal size vs clarity</span>
+                <div class="chip-est" id="est-p-50">~...</div>
+              </div>
+              <div class="chip" onclick="applyPercentReductionPreset(70, this)">
+                📉 High Savings (-70%)
+                <span>Great for quick shares</span>
+                <div class="chip-est" id="est-p-70">~...</div>
+              </div>
+              <div class="chip" onclick="applyPercentReductionPreset(85, this)">
+                📦 Extreme Tiny (-85%)
+                <span>Smallest storage footprint</span>
+                <div class="chip-est" id="est-p-85">~...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Block 2: Platform & App Limits -->
+          <div class="preset-block">
+            <div class="preset-block-title">💬 Platform & Sharing Limits</div>
+            <div class="preset-grid">
+              <div class="chip" onclick="applyFixedSizePreset(16, this)">
+                💬 WhatsApp (16 MB)
+                <span>Direct chat limit</span>
+                <div class="chip-est" id="est-wa-16">~...</div>
+              </div>
+              <div class="chip" onclick="applyFixedSizePreset(25, this)">
+                🎮 Discord / Mail (25 MB)
+                <span>Standard email attachment</span>
+                <div class="chip-est" id="est-disc-25">~...</div>
+              </div>
+              <div class="chip" onclick="applyFixedSizePreset(10, this)">
+                📧 Email Quick (10 MB)
+                <span>Safe for corporate mail</span>
+                <div class="chip-est" id="est-mail-10">~...</div>
+              </div>
+              <div class="chip" onclick="applyFixedSizePreset(50, this)">
+                ✈️ Telegram Web (50 MB)
+                <span>High-speed cloud share</span>
+                <div class="chip-est" id="est-tg-50">~...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Block 3: Resolution & Frame Rate Standards -->
+          <div class="preset-block">
+            <div class="preset-block-title">🎬 Resolution & Refresh Presets</div>
+            <div class="preset-grid">
+              <div class="chip" onclick="applyStandardPreset('144', 100, 15, this)">
+                📉 144p Micro
+                <span>144p • 15 FPS • Ultra Saver</span>
+                <div class="chip-est" id="est-std-144">~...</div>
+              </div>
+              <div class="chip" onclick="applyStandardPreset('360', 380, 24, this)">
+                📱 360p Data Saver
+                <span>360p • 24 FPS • Lightweight</span>
+                <div class="chip-est" id="est-std-360">~...</div>
+              </div>
+              <div class="chip" onclick="applyStandardPreset('720', 1200, 30, this)">
+                🌐 720p HD Balanced
+                <span>720p • 30 FPS • Web Crisp</span>
+                <div class="chip-est" id="est-std-720">~...</div>
+              </div>
+              <div class="chip" onclick="applyStandardPreset('1080', 2600, 60, this)">
+                ⚡ 1080p 60 FPS Smooth
+                <span>1080p • 60 FPS • Fluid Motion</span>
+                <div class="chip-est" id="est-std-1080">~...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <!-- 0 to 100% Size Reduction Slider -->
+          <div class="form-group full-span">
+            <label>
+              <span>Size Reduction Scale</span>
+              <span id="reductionScaleLabel" style="color: var(--accent); font-weight:700;">-50% Reduction (50% of Source)</span>
+            </label>
+            <input type="range" id="reductionSlider" min="5" max="95" step="1" value="50" oninput="onReductionSliderChange(this.value)">
+            <div class="slider-scale-hints">
+              <span>5% (Near Source)</span>
+              <span>50% (Half Size)</span>
+              <span>95% (Extreme Drop)</span>
+            </div>
+          </div>
+
+          <!-- Manual Target Size in MB -->
+          <div class="form-group full-span">
+            <label>
+              <span>Or Set Exact Target Size</span>
+              <span id="targetSizeLabel" style="color: var(--accent);">Custom MB</span>
+            </label>
+            <div class="target-mb-row">
+              <input type="number" id="targetMbInput" step="0.5" min="0.2" placeholder="e.g. 8.5" oninput="onTargetMbChange(this.value)">
+              <select id="autoDimSelect" onchange="recalcFromTargetMb()">
+                <option value="auto" selected>Auto Scale</option>
+                <option value="fixed">Keep Res</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Resolution Scale -->
+          <div class="form-group">
+            <label>
+              <span>Resolution Max Dimension</span>
+              <span id="resLabel" style="color: var(--accent);">Auto Matched</span>
+            </label>
+            <select id="maxDimension" onchange="calcEstimatedSize(); clearChips();">
+              <option value="144">144p (Extreme Mini)</option>
+              <option value="240">240p (Very Low)</option>
+              <option value="360">360p (Data Saver)</option>
+              <option value="480">480p (SD Standard)</option>
+              <option value="720" selected>720p (HD Balanced)</option>
+              <option value="1080">1080p (Full HD)</option>
+              <option value="1440">1440p (2K QHD)</option>
+              <option value="2160">2160p (4K UHD Cinema)</option>
+              <option value="original">Original Resolution</option>
+            </select>
+          </div>
+
+          <!-- Frame Rate Option -->
+          <div class="form-group">
+            <label>
+              <span>Frame Rate</span>
+              <span id="fpsBadge" style="color: var(--accent); font-size: 0.75rem;">30 FPS</span>
+            </label>
+            <select id="frameRateSelect" onchange="onFpsChange(this.value)">
+              <option value="15">15 FPS (Lowest bandwidth / docs / speech)</option>
+              <option value="24">24 FPS (Cinematic standard)</option>
+              <option value="30" selected>30 FPS (Standard smooth)</option>
+              <option value="60">60 FPS (Ultra Fluid)</option>
+              <option value="120">120 FPS (High Refresh / Esports)</option>
+            </select>
+          </div>
+
+          <!-- Video Bitrate Slider -->
+          <div class="form-group">
+            <label>
+              <span>Video Bitrate</span>
+              <span id="bitrateLabel" style="color: var(--success);">Calculated</span>
+            </label>
+            <input type="range" id="bitrateInput" min="50" max="40000" step="10" value="800" oninput="onBitrateSliderChange(this.value)">
+          </div>
+
+          <!-- Audio Stream Controls (Default 96 kbps) -->
+          <div class="form-group">
+            <label>
+              <span>Audio Bitrate</span>
+              <span id="audioBadge" style="color: var(--accent); font-size:0.75rem;">96 kbps (Default)</span>
+            </label>
+            <select id="audioOption" onchange="onAudioChange()">
+              <option value="0">Mute Audio (Max Size Reduction)</option>
+              <option value="48">48 kbps Opus (Low Data Voice)</option>
+              <option value="64">64 kbps Opus (Compact Stereo)</option>
+              <option value="96" selected>96 kbps Opus (Standard Web Balance) [Default]</option>
+              <option value="128">128 kbps Opus (High Fidelity CD Quality)</option>
+              <option value="192">192 kbps Opus (Audiophile Stereo)</option>
+              <option value="256">256 kbps Opus (Studio Master)</option>
+              <option value="320">320 kbps Opus (Maximum Quality)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  let originalFile = null;
+  let videoEl = document.getElementById('previewVideo');
+  let isProcessing = false;
+  let videoObjectUrl = null;
+  let originalBitrateKbps = 2000;
+  let currentTargetMb = null;
+
+  // Neumorphic Theme Switcher (persisted)
+  function setTheme(theme) {
+    const isLight = theme === 'light';
+    document.body.classList.toggle('theme-light', isLight);
+    document.body.classList.toggle('theme-black', !isLight);
+    document.getElementById('btnThemeLight').classList.toggle('active', isLight);
+    document.getElementById('btnThemeDark').classList.toggle('active', !isLight);
+    try {
+      localStorage.setItem('mmk_vc_theme', isLight ? 'light' : 'black');
+    } catch (e) {}
+  }
+
+  (function initTheme() {
+    try {
+      const saved = localStorage.getItem('mmk_vc_theme');
+      if (saved === 'light' || saved === 'black') setTheme(saved);
+    } catch (e) {}
+  })();
+
+  // Drag & Drop support on the upload zone
+  const uploadZone = document.getElementById('uploadZone');
+  uploadZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadZone.classList.add('drag-over');
+  });
+  uploadZone.addEventListener('dragleave', () => {
+    uploadZone.classList.remove('drag-over');
+  });
+  uploadZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadZone.classList.remove('drag-over');
+    const file = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file && file.type.startsWith('video/')) {
+      processSelectedFile(file);
+    }
+  });
+
+  function handleFileSelect(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    processSelectedFile(file);
+  }
+
+  function processSelectedFile(file) {
+    if (videoObjectUrl) URL.revokeObjectURL(videoObjectUrl);
+
+    originalFile = file;
+    videoObjectUrl = URL.createObjectURL(file);
+    videoEl.src = videoObjectUrl;
+
+    videoEl.onloadedmetadata = function() {
+      const duration = Math.max(1, videoEl.duration);
+      originalBitrateKbps = Math.round((originalFile.size * 8) / (duration * 1000));
+
+      document.getElementById('origStat').innerText = formatBytes(originalFile.size);
+      document.getElementById('origDimStat').innerText = `${videoEl.videoWidth} × ${videoEl.videoHeight} px`;
+      document.getElementById('origBitrateStat').innerText = `Bitrate: ~${originalBitrateKbps} kbps`;
+      document.getElementById('durationStat').innerText = `${Math.round(duration)}s duration`;
+
+      document.getElementById('appRoot').classList.add('has-video');
+      document.getElementById('statsCard').style.display = 'grid';
+      document.getElementById('previewBox').style.display = 'block';
+      document.getElementById('controlPanel').style.display = 'block';
+      document.getElementById('actionPanel').style.display = 'grid';
+      document.getElementById('uploadPrompt').innerText = `Uploaded: ${file.name} (Tap or drop to replace)`;
+
+      refreshAllPresetEstimates();
+
+      // Default to 50% slider reduction
+      document.getElementById('reductionSlider').value = 50;
+      onReductionSliderChange(50);
+      document.querySelectorAll('.preset-block:first-child .chip')[1].classList.add('active');
+    };
+  }
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1048576) return (bytes / 1024).toFixed(0) + ' KB';
+    return (bytes / 1048576).toFixed(2) + ' MB';
+  }
+
+  function clearChips() {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  }
+
+  function onFpsChange(val) {
+    const fps = parseInt(val);
+    const badge = document.getElementById('fpsBadge');
+    if (fps >= 120) badge.innerText = `${fps} FPS (Ultra High Refresh)`;
+    else if (fps >= 60) badge.innerText = `${fps} FPS (Fluid Motion)`;
+    else if (fps <= 15) badge.innerText = `${fps} FPS (Size Saver)`;
+    else badge.innerText = `${fps} FPS (Standard)`;
+
+    clearChips();
+    calcEstimatedSize();
+  }
+
+  function onAudioChange() {
+    const val = document.getElementById('audioOption').value;
+    document.getElementById('audioBadge').innerText = val === '0' ? 'Muted' : `${val} kbps`;
+    if (currentTargetMb) recalcFromTargetMb();
+    else calcEstimatedSize();
+  }
+
+  function onBitrateSliderChange(val) {
+    currentTargetMb = null;
+    document.getElementById('targetMbInput').value = '';
+    onBitrateUpdate(parseInt(val));
+    clearChips();
+    calcEstimatedSize();
+  }
+
+  function onBitrateUpdate(kbps) {
+    let label = `${kbps} Kbps`;
+    if (kbps >= 1000) label = `${(kbps / 1000).toFixed(1)} Mbps`;
+
+    let qualityTag = '';
+    if (kbps > originalBitrateKbps) qualityTag = ' (⚠️ Higher than source)';
+    else if (kbps <= originalBitrateKbps * 0.4) qualityTag = ' (High Compression)';
+    else qualityTag = ' (Optimized)';
+
+    document.getElementById('bitrateLabel').innerText = `${label}${qualityTag}`;
+    document.getElementById('bitrateInput').value = kbps;
+  }
+
+  // Scale Slider: 0 to 100% Size Reduction
+  function onReductionSliderChange(reductionPercent) {
+    if (!originalFile) return;
+    clearChips();
+
+    const keepRatio = (100 - reductionPercent) / 100;
+    const origMb = originalFile.size / (1024 * 1024);
+    const targetMb = Math.max(0.2, origMb * keepRatio);
+
+    document.getElementById('reductionScaleLabel').innerText =
+      `-${reductionPercent}% Reduction (${Math.round(keepRatio * 100)}% of Source)`;
+
+    document.getElementById('targetMbInput').value = targetMb.toFixed(2);
+    currentTargetMb = targetMb;
+    recalcFromTargetMb();
+  }
+
+  function calculateBitrateForTargetMb(targetMb) {
+    const duration = Math.max(1, videoEl.duration);
+    const totalBits = targetMb * 1024 * 1024 * 8;
+    const totalBitrateKbps = totalBits / duration / 1000;
+    const audioBitrateKbps = parseInt(document.getElementById('audioOption').value);
+
+    let vBitrate = Math.round(totalBitrateKbps - audioBitrateKbps);
+
+    // Hard ceiling: never allow bitrate to exceed 85% of source when compressing
+    if (vBitrate > originalBitrateKbps * 0.85) {
+      vBitrate = Math.round(originalBitrateKbps * 0.85);
+    }
+
+    return Math.max(50, vBitrate);
+  }
+
+  function autoSelectResolutionForBitrate(kbps) {
+    const select = document.getElementById('maxDimension');
+    if (document.getElementById('autoDimSelect').value === 'fixed') return;
+
+    if (kbps < 180) select.value = '144';
+    else if (kbps < 320) select.value = '240';
+    else if (kbps < 600) select.value = '360';
+    else if (kbps < 1100) select.value = '480';
+    else if (kbps < 2400) select.value = '720';
+    else select.value = '1080';
+  }
+
+  function onTargetMbChange(val) {
+    const mb = parseFloat(val);
+    if (!mb || mb <= 0 || !videoEl.duration) return;
+
+    currentTargetMb = mb;
+    clearChips();
+
+    const origMb = originalFile.size / (1024 * 1024);
+    const reduction = Math.max(0, Math.min(99, Math.round(((origMb - mb) / origMb) * 100)));
+    document.getElementById('reductionSlider').value = reduction;
+    document.getElementById('reductionScaleLabel').innerText = `-${reduction}% Reduction (${100 - reduction}% of Source)`;
+
+    recalcFromTargetMb();
+  }
+
+  function recalcFromTargetMb() {
+    if (!currentTargetMb || !videoEl.duration) {
+      calcEstimatedSize();
+      return;
+    }
+    const neededBitrate = calculateBitrateForTargetMb(currentTargetMb);
+    onBitrateUpdate(neededBitrate);
+    autoSelectResolutionForBitrate(neededBitrate);
+    calcEstimatedSize();
+  }
+
+  // Preset Handlers
+  function applyPercentReductionPreset(reductionPercent, el) {
+    if (!originalFile) return;
+    clearChips();
+    if (el) el.classList.add('active');
+
+    document.getElementById('reductionSlider').value = reductionPercent;
+    onReductionSliderChange(reductionPercent);
+  }
+
+  function applyFixedSizePreset(targetMb, el) {
+    if (!originalFile) return;
+    clearChips();
+    if (el) el.classList.add('active');
+
+    const origMb = originalFile.size / (1024 * 1024);
+    const finalTarget = (origMb <= targetMb) ? origMb * 0.65 : targetMb;
+
+    document.getElementById('targetMbInput').value = finalTarget.toFixed(2);
+    currentTargetMb = finalTarget;
+
+    const reduction = Math.max(0, Math.min(99, Math.round(((origMb - finalTarget) / origMb) * 100)));
+    document.getElementById('reductionSlider').value = reduction;
+    document.getElementById('reductionScaleLabel').innerText = `-${reduction}% Reduction (${100 - reduction}% of Source)`;
+
+    recalcFromTargetMb();
+  }
+
+  function applyStandardPreset(res, vBitrate, fps, el) {
+    if (!originalFile) return;
+    clearChips();
+    if (el) el.classList.add('active');
+
+    currentTargetMb = null;
+    document.getElementById('targetMbInput').value = '';
+
+    // Clamp bitrate to not exceed 85% of source
+    let finalBitrate = vBitrate;
+    if (finalBitrate > originalBitrateKbps * 0.85) {
+      finalBitrate = Math.round(originalBitrateKbps * 0.85);
+    }
+
+    document.getElementById('maxDimension').value = res;
+    document.getElementById('frameRateSelect').value = fps;
+    onFpsChange(fps);
+    onBitrateUpdate(finalBitrate);
+    calcEstimatedSize();
+  }
+
+  function refreshAllPresetEstimates() {
+    if (!videoEl.duration) return;
+    const origMb = originalFile.size / (1024 * 1024);
+
+    // Block 1: Percent Drop estimates
+    [30, 50, 70, 85].forEach(pct => {
+      const targetMb = origMb * ((100 - pct) / 100);
+      const el = document.getElementById(`est-p-${pct}`);
+      if (el) el.innerText = `~${targetMb.toFixed(1)} MB (-${pct}%)`;
+    });
+
+    // Block 2: Platform limits
+    const limits = [
+      { id: 'est-wa-16', limit: 16 },
+      { id: 'est-disc-25', limit: 25 },
+      { id: 'est-mail-10', limit: 10 },
+      { id: 'est-tg-50', limit: 50 }
+    ];
+    limits.forEach(item => {
+      const target = (origMb <= item.limit) ? origMb * 0.65 : item.limit;
+      const el = document.getElementById(item.id);
+      if (el) el.innerText = `~${target.toFixed(1)} MB`;
+    });
+
+    // Block 3: Standard resolution estimates (with 96k audio)
+    const stds = [
+      { id: 'est-std-144', v: 100 },
+      { id: 'est-std-360', v: 380 },
+      { id: 'est-std-720', v: 1200 },
+      { id: 'est-std-1080', v: 2600 }
+    ];
+    stds.forEach(item => {
+      let v = item.v;
+      if (v > originalBitrateKbps * 0.85) v = Math.round(originalBitrateKbps * 0.85);
+      const bytes = ((v + 96) * 1000 * videoEl.duration) / 8;
+      const el = document.getElementById(item.id);
+      if (el) el.innerText = `~${formatBytes(bytes)}`;
+    });
+  }
+
+  function calcEstimatedSize() {
+    if (!videoEl.duration) return;
+
+    const vBitrate = parseInt(document.getElementById('bitrateInput').value) * 1000;
+    const aBitrate = parseInt(document.getElementById('audioOption').value) * 1000;
+
+    const totalBitrate = vBitrate + aBitrate;
+    const estBytes = (totalBitrate * videoEl.duration) / 8;
+    const formatted = formatBytes(estBytes);
+    document.getElementById('estStat').innerText = `~${formatted}`;
+
+    const diff = ((originalFile.size - estBytes) / originalFile.size) * 100;
+    const badge = document.getElementById('savingsBadge');
+
+    if (diff >= 0) {
+      badge.innerText = `-${diff.toFixed(0)}%`;
+      badge.style.background = 'var(--success-bg)';
+      badge.style.color = 'var(--success)';
+    } else {
+      badge.innerText = `+${Math.abs(diff).toFixed(0)}%`;
+      badge.style.background = 'var(--danger-bg)';
+      badge.style.color = 'var(--danger)';
+    }
+  }
+
+  function getTargetDimensions(srcW, srcH, maxLimit) {
+    if (maxLimit === 'original') {
+      let w = srcW % 2 !== 0 ? srcW - 1 : srcW;
+      let h = srcH % 2 !== 0 ? srcH - 1 : srcH;
+      return { w: Math.max(2, w), h: Math.max(2, h) };
+    }
+
+    const limit = parseInt(maxLimit);
+    const aspect = srcW / srcH;
+    let targetW = srcW;
+    let targetH = srcH;
+
+    if (srcW > srcH) {
+      if (srcH > limit) {
+        targetH = limit;
+        targetW = Math.round(limit * aspect);
+      }
+    } else {
+      if (srcW > limit) {
+        targetW = limit;
+        targetH = Math.round(limit / aspect);
+      }
+    }
+
+    if (targetW % 2 !== 0) targetW--;
+    if (targetH % 2 !== 0) targetH--;
+
+    return { w: Math.max(2, targetW), h: Math.max(2, targetH) };
+  }
+
+  async function startCompression() {
+    if (isProcessing || !originalFile) return;
+    isProcessing = true;
+
+    const compressBtn = document.getElementById('compressBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const progressBox = document.getElementById('progressBox');
+    const progressBar = document.getElementById('progressBar');
+    const progressPercent = document.getElementById('progressPercent');
+    const progressText = document.getElementById('progressText');
+
+    compressBtn.disabled = true;
+    resetBtn.disabled = true;
+    progressBox.style.display = 'block';
+    progressText.innerText = 'Initializing pipelines...';
+    progressBar.style.width = '0%';
+    progressPercent.innerText = '0%';
+
+    videoEl.pause();
+
+    const processVideo = document.createElement('video');
+    processVideo.src = videoObjectUrl;
+    processVideo.playsInline = true;
+    processVideo.crossOrigin = 'anonymous';
+    processVideo.muted = false;
+
+    await new Promise(res => {
+      processVideo.onloadedmetadata = () => res();
+    });
+
+    const maxDimChoice = document.getElementById('maxDimension').value;
+    const { w, h } = getTargetDimensions(processVideo.videoWidth, processVideo.videoHeight, maxDimChoice);
+    const fps = parseInt(document.getElementById('frameRateSelect').value);
+    const vBitrate = parseInt(document.getElementById('bitrateInput').value) * 1000;
+    const aBitrate = parseInt(document.getElementById('audioOption').value) * 1000;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
+    const canvasStream = canvas.captureStream(fps);
+
+    // Audio stream isolation
+    let audioCtx = null;
+    let audioTrack = null;
+
+    if (aBitrate > 0) {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        await audioCtx.resume();
+
+        const sourceNode = audioCtx.createMediaElementSource(processVideo);
+        const destination = audioCtx.createMediaStreamDestination();
+        sourceNode.connect(destination);
+
+        const tracks = destination.stream.getAudioTracks();
+        if (tracks.length > 0) audioTrack = tracks[0];
+      } catch (err) {
+        const stream = processVideo.captureStream ? processVideo.captureStream() : processVideo.mozCaptureStream();
+        if (stream && stream.getAudioTracks().length > 0) {
+          audioTrack = stream.getAudioTracks()[0];
+        }
+      }
+    }
+
+    const combinedStream = new MediaStream();
+    canvasStream.getVideoTracks().forEach(track => combinedStream.addTrack(track));
+    if (audioTrack && aBitrate > 0) {
+      combinedStream.addTrack(audioTrack);
+    }
+
+    let selectedMime = 'video/webm;codecs=vp9,opus';
+    if (!MediaRecorder.isTypeSupported(selectedMime)) {
+      selectedMime = 'video/webm;codecs=vp8,opus';
+      if (!MediaRecorder.isTypeSupported(selectedMime)) {
+        selectedMime = 'video/webm';
+      }
+    }
+
+    const recorderOptions = {
+      mimeType: selectedMime,
+      videoBitsPerSecond: vBitrate
+    };
+    if (aBitrate > 0) {
+      recorderOptions.audioBitsPerSecond = aBitrate;
+    }
+
+    const recorder = new MediaRecorder(combinedStream, recorderOptions);
+
+    const recordedChunks = [];
+    recorder.ondataavailable = e => {
+      if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+    };
+
+    recorder.onstop = () => {
+      const blob = new Blob(recordedChunks, { type: 'video/webm' });
+      const dotIdx = originalFile.name.lastIndexOf('.');
+      const originalName = dotIdx > 0 ? originalFile.name.substring(0, dotIdx) : originalFile.name;
+
+      const link = document.createElement('a');
+      link.download = `${originalName}-compressed-${w}x${h}.webm`;
+      link.href = URL.createObjectURL(blob);
+      link.click();
+      URL.revokeObjectURL(link.href);
+
+      progressPercent.innerText = '100%';
+      progressBar.style.width = '100%';
+      progressText.innerText = 'Compression complete! File downloaded.';
+
+      processVideo.removeAttribute('src');
+      processVideo.load();
+
+      setTimeout(() => {
+        isProcessing = false;
+        compressBtn.disabled = false;
+        resetBtn.disabled = false;
+      }, 1000);
+    };
+
+    processVideo.playbackRate = 1.0;
+    processVideo.currentTime = 0;
+    await new Promise(r => processVideo.onseeked = r);
+
+    recorder.start();
+    await processVideo.play();
+    progressText.innerText = `Encoding at ${w}×${h} • ${(vBitrate / 1000).toFixed(0)} kbps video...`;
+
+    function renderLoop() {
+      if (processVideo.paused || processVideo.ended) return;
+
+      ctx.drawImage(processVideo, 0, 0, w, h);
+
+      const progress = Math.min(100, (processVideo.currentTime / processVideo.duration) * 100);
+      progressBar.style.width = `${progress.toFixed(1)}%`;
+      progressPercent.innerText = `${Math.round(progress)}%`;
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    renderLoop();
+
+    processVideo.onended = () => {
+      recorder.stop();
+      if (audioCtx && audioCtx.state !== 'closed') {
+        audioCtx.close();
+      }
+    };
+  }
+
+  function resetAll() {
+    if (isProcessing) return;
+    document.getElementById('fileInput').value = '';
+    videoEl.pause();
+    videoEl.removeAttribute('src');
+    videoEl.load();
+
+    if (videoObjectUrl) {
+      URL.revokeObjectURL(videoObjectUrl);
+      videoObjectUrl = null;
+    }
+
+    document.getElementById('appRoot').classList.remove('has-video');
+    document.getElementById('previewBox').style.display = 'none';
+    document.getElementById('statsCard').style.display = 'none';
+    document.getElementById('controlPanel').style.display = 'none';
+    document.getElementById('actionPanel').style.display = 'none';
+    document.getElementById('progressBox').style.display = 'none';
+    document.getElementById('uploadPrompt').innerText = 'Tap or drop video here';
+    document.getElementById('targetMbInput').value = '';
+    document.getElementById('reductionSlider').value = 50;
+    document.getElementById('audioOption').value = '96';
+    document.getElementById('audioBadge').innerText = '96 kbps (Default)';
+    currentTargetMb = null;
+    originalFile = null;
+    clearChips();
+  }
+</script>
+</body>
+</html>
