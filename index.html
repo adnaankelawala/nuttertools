@@ -36,6 +36,7 @@ h2{font-size:1.15rem;margin:40px 0 18px}
 .card{border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px}
 .card p{color:var(--muted);font-size:.92rem;flex:1}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
+.lead{color:var(--muted);max-width:640px;margin:-8px 0 22px}
 [hidden]{display:none!important}
 #none{text-align:center;color:var(--muted);padding:40px}
 footer{text-align:center;color:var(--muted);font-size:.88rem;margin-top:56px}
@@ -76,6 +77,15 @@ footer a{color:var(--accent)}
 </div></section>
 <p id="none" hidden>No tool matches that search.</p>
 </main>
+<section id="feedback" aria-labelledby="feedback-title">
+<h2 id="feedback-title">Suggestions &amp; Modifications</h2>
+<p class="lead">NutterTools is on GitHub. Use the repository to suggest a new tool, report a problem or propose a change to an existing one. A free GitHub account is needed to post.</p>
+<div class="grid">
+<article class="card"><h3>Suggest an idea</h3><p>Missing a tool or a feature? Describe what you want to do and how you would expect it to work.</p><div class="btns"><a class="btn" href="https://github.com/adnaankelawala/nuttertools/issues/new?title=Suggestion%3A%20" target="_blank" rel="noopener">Send a suggestion</a></div></article>
+<article class="card"><h3>Report a problem</h3><p>Something not working? Name the tool, your browser and device, and the steps that led to the problem. Leave out private data.</p><div class="btns"><a class="btn" href="https://github.com/adnaankelawala/nuttertools/issues/new?title=Problem%3A%20" target="_blank" rel="noopener">Report a problem</a></div></article>
+<article class="card"><h3>Make a modification</h3><p>Know some HTML or JavaScript? Fork the repository, edit the tool and open a pull request explaining your change.</p><div class="btns"><a class="btn" href="https://github.com/adnaankelawala/nuttertools" target="_blank" rel="noopener">View on GitHub</a></div></article>
+</div>
+</section>
 <footer>Built by <a href="https://adnaankelawala.com">Adnaan Kelawala</a></footer>
 </div>
 <script>
@@ -85,7 +95,7 @@ r.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':
 document.getElementById('theme').onclick=()=>{r.dataset.theme=r.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('nt-theme',r.dataset.theme)}catch(e){}};
 document.getElementById('q').oninput=e=>{
   const s=e.target.value.trim().toLowerCase();let n=0;
-  document.querySelectorAll('section').forEach(sec=>{
+  document.querySelectorAll('main section').forEach(sec=>{
     let v=0;sec.querySelectorAll('.card').forEach(c=>{c.hidden=!c.textContent.toLowerCase().includes(s);if(!c.hidden)v++});
     sec.hidden=!v;n+=v;
   });
