@@ -1034,7 +1034,7 @@ body.no-warmup-highlight .history-table tr.warmup-row .set-cell{color:var(--prim
       <div class="settings-panel-title"><span>⚙️ Settings</span><button class="settings-close" onclick="closeSettingsPanel()">×</button></div>
       <div class="settings-row"><label class="settings-label">🎨 Page Theme</label>
         <select id="pageThemeSelect" class="settings-select" onchange="onSettingChange('pageTheme', this.value)">
-          <option value="light">Light</option><option value="dark">Dark</option><option value="black">Black</option>
+          <option value="light">Light</option><option value="black">Black</option>
         </select></div>
       <div class="settings-row"><label class="settings-label">⚖️ Weight Units</label>
         <select id="unitsSelect" class="settings-select" onchange="onSettingChange('units', this.value)">
@@ -3404,6 +3404,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   updateFilePill();
 });
 </script>
+<script src="../nt-ui.js"></script>
 </body>
 </html>
 

@@ -1048,7 +1048,7 @@
         <div class="settings-panel-title"><span data-i18n="settingsTitle">⚙️ Settings</span><button class="settings-panel-close" onclick="closeSettingsPanel()">×</button></div>
         <div class="settings-row"><label class="settings-label" data-i18n="pageThemeLabel">🎨 Page Theme</label>
           <select id="pageThemeSelect" class="settings-select" onchange="changePageTheme(this.value);notifyCosmeticChanged()">
-            <option value="light" selected data-i18n="lightOpt">Light</option><option value="dark" data-i18n="darkOpt">Dark</option><option value="black" data-i18n="blackOpt">Black</option>
+            <option value="light" selected data-i18n="lightOpt">Light</option><option value="black" data-i18n="blackOpt">Black</option>
           </select>
         </div>
         <div class="settings-row"><label class="settings-label" data-i18n="pageLangLabel">🌐 Page Language</label>
@@ -1779,7 +1779,7 @@
       <div class="slip-theme-lang-row">
         <div class="slip-setting-col"><label data-i18n="slipThemeLabel">Theme</label>
           <select id="themeOption" class="theme-select" onchange="changeReceiptTheme(this.value);notifySlipChanged()">
-            <option value="light" selected data-i18n="lightOpt">Light</option><option value="dark" data-i18n="darkOpt">Dark</option><option value="black" data-i18n="blackOpt">Black</option>
+            <option value="light" selected data-i18n="lightOpt">Light</option><option value="black" data-i18n="blackOpt">Black</option>
           </select>
         </div>
         <div class="slip-setting-col"><label data-i18n="slipLangLabel">Language</label>
@@ -6850,6 +6850,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   }
 });
 </script>
+<script src="../nt-ui.js"></script>
 </body>
 </html>
 

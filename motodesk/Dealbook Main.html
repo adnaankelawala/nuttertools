@@ -1328,7 +1328,7 @@
         <div class="settings-panel-title"><span>⚙️ Settings</span><button class="settings-panel-close" onclick="closeSettingsPanel()">×</button></div>
         <div class="settings-row"><label class="settings-label">🎨 Theme</label>
           <select id="appThemeSelect" class="settings-select" onchange="setAppTheme(this.value);notifyCosmeticChanged()">
-            <option value="light" selected>Light</option><option value="dark">Dark</option><option value="black">Black</option>
+            <option value="light" selected>Light</option><option value="black">Black</option>
           </select></div>
         <div class="settings-row"><label class="settings-label">🌐 Page Language</label>
           <select id="pageLangSelect" class="settings-select" onchange="changePageLanguage(this.value);notifyCosmeticChanged()">
@@ -1694,7 +1694,7 @@
         <div class="slip-theme-lang-row">
           <div class="slip-setting-col"><label id="lblSlipTheme">Slip Theme</label>
             <select id="slipThemeSelect" class="theme-select" onchange="changeSlipTheme(this.value);notifySlipChanged();">
-              <option value="light" selected>Light</option><option value="dark">Dark</option><option value="black">Black</option>
+              <option value="light" selected>Light</option><option value="black">Black</option>
             </select></div>
           <div class="slip-setting-col"><label id="lblSlipLang">Slip Language</label>
             <select id="slipLangSelect" class="theme-select" onchange="changeSlipLanguage(this.value);notifySlipChanged();">
@@ -4742,5 +4742,6 @@ window.addEventListener('DOMContentLoaded', async ()=>{
   }
 });
 </script>
+<script src="../nt-ui.js"></script>
 </body>
 </html>

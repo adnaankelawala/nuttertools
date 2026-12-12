@@ -457,7 +457,7 @@ td.folder-path-cell{color:var(--text-muted);font-size:.73rem;font-family:ui-mono
       <div class="settings-panel-title"><span>⚙️ Settings</span><button class="settings-panel-close" onclick="closeSettingsPanel()">×</button></div>
       <div class="settings-row"><label class="settings-label">🎨 Page Theme</label>
         <select id="pageThemeSelect" class="settings-select" onchange="changePageTheme(this.value)">
-          <option value="light">Light</option><option value="dark">Dark</option><option value="black">Black</option>
+          <option value="light">Light</option><option value="black">Black</option>
         </select></div>
       <div class="settings-section">
         <div class="settings-section-title">🧾 Display</div>
@@ -705,7 +705,7 @@ td.folder-path-cell{color:var(--text-muted);font-size:.73rem;font-family:ui-mono
           <div>
             <label class="settings-label">Slip Theme</label>
             <select id="slipThemeSelect" class="settings-select" onchange="changeSlipTheme(this.value);notifySlipChanged()">
-              <option value="light" selected>Light</option><option value="dark">Dark</option><option value="black">Black</option>
+              <option value="light" selected>Light</option><option value="black">Black</option>
             </select>
           </div>
           <div>
@@ -3441,5 +3441,6 @@ window.addEventListener('DOMContentLoaded', async () => {
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => scaleSlipToFit());
 });
 </script>
+<script src="../nt-ui.js"></script>
 </body>
 </html>

@@ -491,7 +491,6 @@ select:focus,input[type="text"]:focus{border-color:var(--primary-color);box-shad
           <label class="settings-label">🎨 Page Theme</label>
           <select id="pageThemeSelect" class="settings-select" onchange="changePageTheme(this.value);notifyCosmeticChanged()">
             <option value="light">Light</option>
-            <option value="dark">Dark</option>
             <option value="black">Black</option>
           </select>
         </div>
@@ -3224,5 +3223,6 @@ window.addEventListener('DOMContentLoaded', async () => {
   renderDashboardPipeline();
 });
 </script>
+<script src="../nt-ui.js"></script>
 </body>
 </html>

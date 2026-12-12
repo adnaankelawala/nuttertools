@@ -592,7 +592,7 @@ input:focus,select:focus,textarea:focus{
       <div class="settings-panel-title"><span>⚙️ Settings</span><button class="settings-panel-close" onclick="closeSettingsPanel()">×</button></div>
       <div class="settings-row"><label class="settings-label">🎨 Page Theme</label>
         <select id="pageThemeSelect" class="settings-select" onchange="onSettingChange('pageTheme', this.value)">
-          <option value="light">Light</option><option value="dark">Dark</option><option value="black">Black</option>
+          <option value="light">Light</option><option value="black">Black</option>
         </select></div>
       <div class="settings-row"><label class="settings-label">📐 Screen Size</label>
         <select id="screenSizeSelect" class="settings-select" onchange="onSettingChange('screenSize', this.value)">
@@ -1907,5 +1907,6 @@ window.addEventListener('DOMContentLoaded', async () => {
   if(needPerm) toast(needPerm + ' linked file(s) need access — tap 🔐 Grant', 'warn');
 });
 </script>
+<script src="../nt-ui.js"></script>
 </body>
 </html>

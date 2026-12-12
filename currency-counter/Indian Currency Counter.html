@@ -799,7 +799,7 @@ body.page-theme-dark .toast.bad, body.page-theme-black .toast.bad { color: #f871
         <div class="settings-row"><label class="settings-label">🎨 Page Theme</label>
           <select id="pageThemeSelect" class="settings-select" onchange="changePageTheme(this.value);notifyCosmeticChanged()">
             <option value="light" selected>Light Neumorphism</option>
-            <option value="black">Dark Neumorphism</option>
+            <option value="black">Black Neumorphism</option>
           </select></div>
         <div class="settings-row"><label class="settings-label">🌐 Page Language</label>
           <select id="pageLangSelect" class="settings-select" onchange="changePageLanguage(this.value);notifyCosmeticChanged()">
@@ -993,7 +993,6 @@ body.page-theme-dark .toast.bad, body.page-theme-black .toast.bad { color: #f871
             <label id="lblSlipTheme" style="display:block;font-size:.72rem;font-weight:700;color:var(--muted-text);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">Theme</label>
             <select id="slipThemeSelect" class="theme-select" onchange="changeSlipTheme(this.value);notifySlipChanged()">
               <option value="light" selected>Light</option>
-              <option value="dark">Dark</option>
               <option value="black">Black</option>
             </select>
           </div>
@@ -3043,5 +3042,6 @@ window.addEventListener('DOMContentLoaded', async () => {
   }
 });
 </script>
+<script src="../nt-ui.js"></script>
 </body>
 </html>

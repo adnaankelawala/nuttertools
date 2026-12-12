@@ -1106,7 +1106,7 @@ table.excel-grid td.folder-path-cell {
         <div class="settings-panel-title"><span>⚙️ Settings</span><button class="settings-panel-close" onclick="closeSettingsPanel()">×</button></div>
         <div class="settings-row"><label class="settings-label">🎨 Page Theme</label>
           <select id="pageThemeSelect" class="settings-select" onchange="changePageTheme(this.value)">
-            <option value="light">Light</option><option value="dark">Dark</option><option value="black">Black</option>
+            <option value="light">Light</option><option value="black">Black</option>
           </select></div>
         <div class="settings-row"><label class="settings-label">🌐 Page Language</label>
           <select id="pageLangSelect" class="settings-select" onchange="changePageLanguage(this.value)">
@@ -1340,7 +1340,6 @@ table.excel-grid td.folder-path-cell {
             <label class="settings-label">Slip Theme</label>
             <select id="slipThemeSelect" class="settings-select" onchange="changeSlipTheme(this.value);notifySlipChanged()">
               <option value="light" selected>Light</option>
-              <option value="dark">Dark</option>
               <option value="black">Black</option>
             </select>
           </div>
@@ -4709,5 +4708,6 @@ window.addEventListener('DOMContentLoaded', async () => {
   setTimeout(scaleSlipToFit, 80);
 });
 </script>
+<script src="../nt-ui.js"></script>
 </body>
 </html>

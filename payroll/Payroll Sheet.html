@@ -540,7 +540,7 @@ td.folder-path-cell{color:var(--muted-text);font-size:.73rem;font-family:-apple-
       <div class="settings-panel-title"><span>⚙️ Settings</span><button class="settings-panel-close" onclick="closeSettingsPanel()">×</button></div>
       <div class="settings-row"><label class="settings-label">🎨 Page Theme</label>
         <select id="pageThemeSelect" class="settings-select" onchange="changePageTheme(this.value)">
-          <option value="light">Light</option><option value="dark">Dark</option><option value="black">Black</option>
+          <option value="light">Light</option><option value="black">Black</option>
         </select></div>
       <div class="settings-section">
         <div class="settings-section-title">🧾 Display</div>
@@ -788,7 +788,7 @@ td.folder-path-cell{color:var(--muted-text);font-size:.73rem;font-family:-apple-
           <div>
             <label class="settings-label">Slip Theme</label>
             <select id="slipThemeSelect" class="settings-select" onchange="changeSlipTheme(this.value);notifySlipChanged()">
-              <option value="light" selected>Light</option><option value="dark">Dark</option><option value="black">Black</option>
+              <option value="light" selected>Light</option><option value="black">Black</option>
             </select>
           </div>
           <div>
@@ -1597,7 +1597,7 @@ function getCurrentSlipPresetKey(){const k=slipPrefs.preset||'default';if(k==='c
 function getCurrentSlipPreset(){
   const k=getCurrentSlipPresetKey();
   if(k==='custom')return{width:slipPrefs.width||CFG.DEFAULT_SLIP_WIDTH,paper:'Custom',limits:CFG.SLIP_PRESETS.default.limits};
-  if(CFG.SLIP_PRESETS[k])returnCFG.SLIP_PRESETS[k];
+  if(CFG.SLIP_PRESETS[k])return CFG.SLIP_PRESETS[k];
   if(Array.isArray(slipPrefs.customPresets)){const cp=slipPrefs.customPresets.find(p=>p.id===k);if(cp)return{width:cp.width,height:cp.height,paper:cp.name,limits:CFG.SLIP_PRESETS.default.limits}}
   return CFG.SLIP_PRESETS.default;
 }
@@ -2643,5 +2643,6 @@ window.addEventListener('DOMContentLoaded',async()=>{
   applySlipModeUI();setTimeout(scaleSlipToFit,80);
 });
 </script>
+<script src="../nt-ui.js"></script>
 </body>
 </html>

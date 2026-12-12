@@ -614,7 +614,7 @@ body.no-warmup-highlight .set-cell-warmup{color:var(--primary-color)!important}
         <div class="settings-panel-title"><span>⚙️ Settings</span><button class="settings-panel-close" onclick="closeSettingsPanel()">×</button></div>
         <div class="settings-row"><label class="settings-label">🎨 Page Theme</label>
           <select id="pageThemeSelect" class="settings-select" onchange="changePageTheme(this.value)">
-            <option value="light">Light</option><option value="dark">Dark</option><option value="black">Black</option>
+            <option value="light">Light</option><option value="black">Black</option>
           </select></div>
         <div class="settings-row"><label class="settings-label">⚖️ Weight Units</label>
           <select id="unitsSelect" class="settings-select" onchange="changeUnits(this.value)">
@@ -2494,6 +2494,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   }
 });
 </script>
+<script src="../nt-ui.js"></script>
 </body>
 </html>
 

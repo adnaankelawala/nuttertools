@@ -443,7 +443,7 @@
           <label for="genThemeSelect">🎨 Page Theme</label>
           <select id="genThemeSelect" onchange="changeGenTheme(this.value)">
             <option value="light" selected>Light Neumorphic</option>
-            <option value="black">Dark Neumorphic</option>
+            <option value="black">Black Neumorphic</option>
           </select>
         </div>
         <div class="fld">
@@ -1234,7 +1234,7 @@ var APP_BODY_HTML = `
         <div class="settings-row"><label class="settings-label">🎨 Page Theme</label>
           <select id="pageThemeSelect" class="settings-select" onchange="changePageTheme(this.value);notifyCosmeticChanged()">
             <option value="light" selected>Light Neumorphism</option>
-            <option value="black">Dark Neumorphism</option>
+            <option value="black">Black Neumorphism</option>
           </select></div>
         <div class="settings-row"><label class="settings-label">📐 Screen Size</label>
           <select id="screenSizeSelect" class="settings-select" onchange="changeScreenSize(this.value);notifyCosmeticChanged()">
@@ -1423,7 +1423,6 @@ var APP_BODY_HTML = `
           <label class="section-label">Slip Theme</label>
           <select id="slipThemeSelect" class="theme-select" onchange="changeSlipTheme(this.value);notifySlipChanged()">
             <option value="light" selected>Light</option>
-            <option value="dark">Dark</option>
             <option value="black">Black</option>
           </select>
         </div>
@@ -3499,5 +3498,6 @@ document.addEventListener('wheel', function(e) {
   }
 }, { passive: true });
 </script>
+<script src="../nt-ui.js"></script>
 </body>
 </html>
