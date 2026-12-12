@@ -1,3 +1,4 @@
 .assetsignore
 wrangler.jsonc
 .wrangler
+.git

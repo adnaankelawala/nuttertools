@@ -46,6 +46,12 @@
     '.settings-row:has(> :is(#pageThemeSelect,#appThemeSelect,#screenSizeSelect)){display:none!important}' +
     '}' +
     '@media screen and (min-width:900px){html body ' + W + '{width:100%!important;max-width:1280px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important;padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important}}' +
+    /* phones: nested cards give up side space so the details keep their width */
+    '@media screen and (max-width:600px){' +
+    'html body:not(.nopad){padding:8px!important}' +
+    'html body ' + W + '{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;background:transparent!important;box-shadow:none!important;border:0!important;box-sizing:border-box!important}' +
+    'body :is(.card,.neu-card,.panel,.panel-card,.panel-body,.section,.action-card,.official-accordion-body,.item-card,.denom-card,.deduct-card,.price-box-wrapper,.editor-column-box,.item-row-flex,.rem-common-box,.rem-toolbar,.grid-toolbar,.filter-bar,.ledger-filter-bar,.flow-item,.custom-field-card,.adjustment-card,.header-box):not(.slip *){padding-left:8px!important;padding-right:8px!important;margin-left:0!important;margin-right:0!important}' +
+    '}' +
     '@media print{#nt-bar{display:none!important}}';
 
   var style = document.createElement('style');
