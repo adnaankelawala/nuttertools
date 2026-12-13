@@ -1,0 +1,19 @@
+{
+  "id": "./Image%20Resizer,%20Cropper%20and%20Compressor.html",
+  "name": "Photo Resizer, Cropper & Compressor — Studio | By Adnaan Kelawala",
+  "short_name": "Photo Resize",
+  "start_url": "Image%20Resizer,%20Cropper%20and%20Compressor.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#8b5cf6",
+  "theme_color": "#8b5cf6",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

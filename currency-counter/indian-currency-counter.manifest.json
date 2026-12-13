@@ -1,0 +1,19 @@
+{
+  "id": "./Indian%20Currency%20Counter.html",
+  "name": "Cash Denomination Counter",
+  "short_name": "Cash Denomin",
+  "start_url": "Indian%20Currency%20Counter.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#15803d",
+  "theme_color": "#15803d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

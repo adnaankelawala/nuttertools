@@ -1,0 +1,19 @@
+{
+  "id": "./Payroll%20Ledger.html",
+  "name": "Payroll Ledger & Payslip",
+  "short_name": "Payroll Ledg",
+  "start_url": "Payroll%20Ledger.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#d97706",
+  "theme_color": "#d97706",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

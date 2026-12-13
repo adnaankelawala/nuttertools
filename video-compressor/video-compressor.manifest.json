@@ -1,0 +1,19 @@
+{
+  "id": "./Video%20Compressor.html",
+  "name": "Video Resizer & Compressor for MM Kelawala",
+  "short_name": "Video Resize",
+  "start_url": "Video%20Compressor.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#6366f1",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

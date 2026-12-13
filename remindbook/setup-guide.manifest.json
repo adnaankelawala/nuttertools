@@ -1,0 +1,18 @@
+{
+  "id": "./Setup%20Guide.html",
+  "name": "RemindBook Setup Guide",
+  "short_name": "Setup",
+  "start_url": "Setup%20Guide.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#4f46e5",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "./QR%20Code%20Generator.html",
+  "name": "QR Code Generator — Studio",
+  "short_name": "QR Code Gene",
+  "start_url": "QR%20Code%20Generator.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

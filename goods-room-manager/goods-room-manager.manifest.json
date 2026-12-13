@@ -1,0 +1,19 @@
+{
+  "id": "./Goods%20Room%20Manager.html",
+  "name": "Goods Room Manager",
+  "short_name": "Goods Room M",
+  "start_url": "Goods%20Room%20Manager.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#92400e",
+  "theme_color": "#92400e",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

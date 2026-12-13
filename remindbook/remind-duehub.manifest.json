@@ -1,0 +1,19 @@
+{
+  "id": "./Remind%20Duehub.html",
+  "name": "Remind DueHub — Google Apps Script Reminder Manager",
+  "short_name": "Remind DueHu",
+  "start_url": "Remind%20Duehub.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ea580c",
+  "theme_color": "#ea580c",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

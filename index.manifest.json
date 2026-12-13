@@ -1,0 +1,19 @@
+{
+  "id": "./index.html",
+  "name": "NutterTools — Free Private Browser Tools by Adnaan Kelawala",
+  "short_name": "NutterTools",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#38bdf8",
+  "theme_color": "#38bdf8",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

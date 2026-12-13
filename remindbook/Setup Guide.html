@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RemindBook Setup Guide</title>
+<meta name="description" content="Step-by-step Google Apps Script setup for RemindBook.">
+<link rel="manifest" href="setup-guide.manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}</script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #e6ecf5; color: #1e293b; line-height: 1.5; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 20px 16px 40px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 1.5rem; }
+h1 em { font-style: normal; color: #4f46e5; }
+.back { text-decoration: none; color: #4f46e5; font-weight: 700; padding: 8px 14px; border-radius: 10px; background: #e6ecf5; box-shadow: 4px 4px 9px #c3ccd9, -4px -4px 9px #ffffff; }
+.card { background: #ffffff; border-radius: 16px; padding: 20px; margin-top: 18px; box-shadow: 0 1px 3px rgba(15,23,42,.08); }
+.card h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.step { border-left: 4px solid #4f46e5; background: #f8fafc; border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+.step b { display: block; margin-bottom: 2px; }
+.card h3 { margin: 16px 0 4px; font-size: 1rem; }
+.card ol, .card ul { margin: 6px 0; padding-left: 22px; }
+.card li { margin: 5px 0; }
+.card a { color: #4f46e5; }
+.toc { columns: 2 240px; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border: 1px solid #e2e8f0; }
+th { background: #f8fafc; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .88rem; background: #eef2f7; padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+.codeblock { border: 1px solid #30363d; border-radius: 10px; overflow: hidden; background: #0d1117; }
+.codebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 8px 6px 14px; background: #161b22; border-bottom: 1px solid #30363d; color: #8b949e; font: .8rem ui-monospace, Consolas, monospace; }
+.copy { border: 1px solid #30363d; border-radius: 6px; padding: 5px 12px; font: inherit; color: #e6edf3; background: #21262d; cursor: pointer; }
+.copy:hover { background: #30363d; }
+.copy.done { background: #238636; }
+.status { font-size: .9rem; color: #64748b; margin: 0 0 10px; }
+pre { margin: 0; max-height: 70vh; overflow: auto; padding: 14px 16px; color: #e6edf3; font-size: .8rem; line-height: 1.5; tab-size: 2; color-scheme: dark; }
+pre code { display: block; padding: 0; background: none; border-radius: 0; color: inherit; font-size: inherit; overflow-wrap: normal; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>RemindBook <em>Setup Guide</em></h1>
+    <a class="back" href="RemindBook.html">← Back to RemindBook</a>
+  </div>
+
+  <div class="card">
+    <h2>What this setup does</h2>
+    <p>RemindBook works without any setup. Connect Google Apps Script only if you want:</p>
+    <ul>
+      <li>one daily email listing the reminders that need attention, sent from your own Gmail</li>
+      <li>events in a separate <b>RemindBook</b> Google Calendar</li>
+      <li>the <a href="Remind%20Duehub.html">Remind DueHub</a> dashboard</li>
+    </ul>
+    <p>You need a Google account and about 10 minutes. A computer is easiest.</p>
+    <ol class="toc">
+      <li><a href="#s1">Create the project</a></li>
+      <li><a href="#s2">Add the code</a></li>
+      <li><a href="#s3">Set your secret key</a></li>
+      <li><a href="#s4">Set the time zone</a></li>
+      <li><a href="#s5">Create the daily trigger and allow access</a></li>
+      <li><a href="#s6">Deploy as a web app</a></li>
+      <li><a href="#s7">Connect the app</a></li>
+      <li><a href="#s8">Track your first reminder</a></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="step" id="s1"><b>1. Create the project</b>
+      <ol>
+        <li>Open <a href="https://script.google.com" target="_blank" rel="noopener">script.google.com</a> and sign in with the Google account that should send the emails.</li>
+        <li>Press <b>New project</b>.</li>
+        <li>Click <b>Untitled project</b> and rename it to <code>RemindBook</code>.</li>
+      </ol>
+    </div>
+    <div class="step" id="s2"><b>2. Add the code</b>
+      <ol>
+        <li>Press <b>Copy</b> on the <a href="#code">code block below</a>.</li>
+        <li>In the editor, open <code>Code.gs</code>, select everything (<code>Ctrl+A</code>) and delete it.</li>
+        <li>Paste (<code>Ctrl+V</code>).</li>
+      </ol>
+    </div>
+    <div class="step" id="s3"><b>3. Set your secret key</b>
+      <ol>
+        <li>Find <code>const SECRET_KEY = '000000';</code> near the top.</li>
+        <li>Replace <code>000000</code> with your own long password or PIN. Keep the quotes.</li>
+        <li>Press <code>Ctrl+S</code> to save.</li>
+      </ol>
+      Do not keep <code>000000</code>. The web app address is reachable by anyone who has it, and this key is what protects your data.
+    </div>
+    <div class="step" id="s4"><b>4. Set the time zone</b>
+      Open <b>Project Settings</b> (gear icon), choose your time zone, then return to the <b>Editor</b>. Due dates and calendar times use this zone.
+    </div>
+    <div class="step" id="s5"><b>5. Create the daily trigger and allow access</b>
+      <ol>
+        <li>In the editor toolbar, choose the function <code>setCustomDailyTrigger</code> and press <b>Run</b>. It schedules the daily check for about 9:00.</li>
+        <li>When Google asks for permission, press <b>Review permissions</b> and choose your account.</li>
+        <li>If you see "Google hasn't verified this app", press <b>Advanced</b>, then <b>Go to RemindBook (unsafe)</b>. This is your own script.</li>
+        <li>Press <b>Allow</b>. The script needs to send email and manage your calendar.</li>
+        <li>Open <b>Triggers</b> (clock icon) and check that <code>dailyDueReminderCheck</code> is listed.</li>
+      </ol>
+      For a different time, edit that trigger on the Triggers page and choose another hour under <b>Day timer</b>.
+    </div>
+    <div class="step" id="s6"><b>6. Deploy as a web app</b>
+      <ol>
+        <li>Press <b>Deploy &rarr; New deployment</b>.</li>
+        <li>Press the gear next to <b>Select type</b> and choose <b>Web app</b>.</li>
+        <li>Set <b>Execute as</b> to <b>Me</b>.</li>
+        <li>Set <b>Who has access</b> to <b>Anyone</b>.</li>
+        <li>Press <b>Deploy</b> and copy the <b>Web app URL</b>. It ends in <code>/exec</code>.</li>
+      </ol>
+    </div>
+    <div class="step" id="s7"><b>7. Connect the app</b>
+      <ol>
+        <li>Open <a href="RemindBook.html">RemindBook</a>, open a card and press the settings button in <b>Reminders &amp; Tracking</b>.</li>
+        <li>Enter <b>Your Email Address</b> (where reminders should arrive), the <b>Secret Key / PIN</b> from step 3 and the <b>Google Web App URL</b> from step 6.</li>
+        <li>Press <b>Test Connection</b>. A test email arrives and the <b>RemindBook</b> calendar is created.</li>
+        <li>Press <b>Done</b>.</li>
+      </ol>
+      The connection is saved in this browser and shared with Remind DueHub. To use another browser or device, press <b>Export Connection</b> here and <b>Import Connection</b> there. The exported file contains your secret key, so keep it private.
+    </div>
+    <div class="step" id="s8"><b>8. Track your first reminder</b>
+      <ol>
+<li>Create a card, then add reminder rows, each with a header and a <b>Reminding Date</b>.</li>
+<li>Press <b>&#9654; Start Tracking</b> and choose <b>Email</b>, <b>Calendar</b> or <b>Both</b>. The choice applies to all rows of that card.</li>
+<li>Press <b>&#9881; Rules</b> to pick the days <b>before</b> and <b>after</b> the date, whether to email on the date itself, and whether to stop after it. Set <b>Calendar Time</b> for the events.</li>
+<li>Press the <b>sync</b> button, or <code>Ctrl+S</code>. Press the <b>Live Match</b> (shield) button to confirm the app and Google agree.</li>
+</ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Using Remind DueHub</h2>
+    <ol>
+      <li>Open <a href="Remind%20Duehub.html">Remind DueHub</a> and press <b>Fetch Scheduled Dues</b>.</li>
+      <li>Press <b>Import Folder</b> or <b>Import Files</b> to match the records with your saved <code>.json</code> files.</li>
+      <li>Edit or delete records there, or press <b>Push All Mismatched</b> to send your local changes to Google.</li>
+      <li>After creating a new script or deployment URL, use <b>Change Connection (Local Files)</b> to move your records over.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Updating the script later</h2>
+    <p>Saving alone does not update the web app. After any change to the code, including the secret key:</p>
+    <ol>
+      <li>Paste the new code, keep your own secret key, and press <code>Ctrl+S</code>.</li>
+      <li>Press <b>Deploy &rarr; Manage deployments</b>, then <b>Edit</b> (pencil).</li>
+      <li>Set <b>Version</b> to <b>New version</b> and press <b>Deploy</b>. The URL stays the same.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>If something does not work</h2>
+    <table>
+      <tr><th>Problem</th><th>What to do</th></tr>
+      <tr><td>Unauthorized: Invalid Secret Key</td><td>The key in the app differs from <code>SECRET_KEY</code>. Make them match, then deploy a new version.</td></tr>
+      <tr><td>Connection test fails</td><td>Use the URL ending in <code>/exec</code>, not <code>/dev</code>. Check that access is set to <b>Anyone</b> and that you are online.</td></tr>
+      <tr><td>No daily email</td><td>Check the trigger exists, look at <b>Executions</b> for errors, and check spam. An email goes out only when today matches one of your rules, at most once a day per reminder.</td></tr>
+      
+      <tr><td>Want to check what is stored</td><td>Run <code>debugCheckRecords</code> and read the execution log.</td></tr>
+      <tr><td>Want to resend today's email</td><td>Run <code>forceSendPreview</code>. It sends only what matches today.</td></tr>
+    </table>
+  </div>
+
+  <div class="card" id="code">
+    <h2>Apps Script code</h2>
+    <p class="status" id="copyStatus">Copies the whole script, including the comments at the top.</p>
+    <div class="codeblock">
+      <div class="codebar"><span>javascript</span><button type="button" class="copy" id="copyBtn">Copy</button></div>
+      <pre><code id="codeText">/**
+ * RemindBook — Consolidated Digest Email (All Files Combined), Calendar Sync &amp; DueHub API (Google Apps Script)
+ * -------------------------------------------------------------------------------------------------------------
+ * 1. Change SECRET_KEY below to your own private PIN/password.
+ * 2. After pasting, save (Ctrl+S) and redeploy:
+ *    Deploy -&gt; Manage deployments -&gt; Edit (pencil) -&gt; Version: New version -&gt; Deploy.
+ * 3. Set your Time-driven Trigger for `dailyDueReminderCheck` to ANY time
+ *    (same-day guard prevents duplicate emails on the same day).
+ */
+
+const SECRET_KEY = &#x27;000000&#x27;; // &lt;-- Change this to your secret PIN (must match HTML settings)
+const ITEM_PREFIX = &#x27;RB_ITEM_&#x27;;
+const CALENDAR_NAME = &#x27;RemindBook&#x27;;
+const CALENDAR_ID_PROP = &#x27;RB_CALENDAR_ID&#x27;;
+
+const CARD_THEMES = [
+  { accent: &#x27;#4f46e5&#x27;, soft: &#x27;#eef2ff&#x27;, border: &#x27;#c7d2fe&#x27;, text: &#x27;#3730a3&#x27; }, // Indigo
+  { accent: &#x27;#0d9488&#x27;, soft: &#x27;#f0fdfa&#x27;, border: &#x27;#99f6e4&#x27;, text: &#x27;#115e59&#x27; }, // Teal
+  { accent: &#x27;#d97706&#x27;, soft: &#x27;#fffbeb&#x27;, border: &#x27;#fde68a&#x27;, text: &#x27;#92400e&#x27; }, // Amber
+  { accent: &#x27;#e11d48&#x27;, soft: &#x27;#fff1f2&#x27;, border: &#x27;#fecdd3&#x27;, text: &#x27;#9f1239&#x27; }, // Rose
+  { accent: &#x27;#7c3aed&#x27;, soft: &#x27;#f5f3ff&#x27;, border: &#x27;#ddd6fe&#x27;, text: &#x27;#5b21b6&#x27; }, // Violet
+  { accent: &#x27;#0284c7&#x27;, soft: &#x27;#f0f9ff&#x27;, border: &#x27;#bae6fd&#x27;, text: &#x27;#075985&#x27; }  // Sky
+];
+
+function doGet(e) {
+  return jsonOut({ ok: true, status: &#x27;RemindBook Reminder &amp; DueHub Script is live.&#x27; });
+}
+
+function doPost(e) {
+  try {
+    const raw = (e &amp;&amp; e.postData &amp;&amp; e.postData.contents) ? e.postData.contents : &#x27;{}&#x27;;
+    const data = JSON.parse(raw);
+
+    if (!data || data.secret !== SECRET_KEY) {
+      return jsonOut({ ok: false, error: &#x27;Unauthorized: Invalid Secret Key&#x27; });
+    }
+
+    const action = data.action || &#x27;&#x27;;
+    if (action === &#x27;test&#x27;) return handleTest(data);
+    if (action === &#x27;syncEmail&#x27;) return handleSyncEmail(data);
+    if (action === &#x27;syncCalendar&#x27;) return handleSyncCalendar(data);
+    if (action === &#x27;listRecords&#x27;) return handleListRecords();
+    if (action === &#x27;saveReminderRecords&#x27;) return handleSaveReminderRecords(data);
+    if (action === &#x27;deleteReminderRecords&#x27;) return handleDeleteReminderRecords(data);
+
+    return jsonOut({ ok: false, error: &#x27;Unknown action: &#x27; + action });
+  } catch (err) {
+    return jsonOut({ ok: false, error: err &amp;&amp; err.message ? err.message : String(err) });
+  }
+}
+
+/* ================= CALENDAR LOOKUP / CREATION / EVENT HELPERS ================= */
+function getOrCreateRemindBookCalendar() {
+  const props = PropertiesService.getUserProperties();
+  const savedId = props.getProperty(CALENDAR_ID_PROP);
+  if (savedId) {
+    try {
+      const byId = CalendarApp.getCalendarById(savedId);
+      if (byId) return byId;
+    } catch (e) {}
+  }
+
+  const owned = CalendarApp.getOwnedCalendarsByName(CALENDAR_NAME);
+  if (owned &amp;&amp; owned.length &gt; 0) {
+    props.setProperty(CALENDAR_ID_PROP, owned[0].getId());
+    return owned[0];
+  }
+
+  const newCal = CalendarApp.createCalendar(CALENDAR_NAME, {
+    timeZone: getTz(),
+    selected: true
+  });
+  newCal.setDescription(&#x27;Reminders synced from RemindBook&#x27;);
+  props.setProperty(CALENDAR_ID_PROP, newCal.getId());
+  return newCal;
+}
+
+function findEventOnDefaultCalendar(eventId, remindCal) {
+  if (!eventId) return null;
+  try {
+    const defCal = CalendarApp.getDefaultCalendar();
+    if (defCal &amp;&amp; (!remindCal || defCal.getId() !== remindCal.getId())) {
+      return defCal.getEventById(eventId);
+    }
+  } catch (e) {}
+  return null;
+}
+
+function deleteCalendarEventById(eventId, remindCal) {
+  if (!eventId) return false;
+  let removed = false;
+  const cal = remindCal || getOrCreateRemindBookCalendar();
+  try {
+    const ev = cal.getEventById(eventId);
+    if (ev) {
+      ev.deleteEvent();
+      removed = true;
+    }
+  } catch (e) {}
+  const defEv = findEventOnDefaultCalendar(eventId, cal);
+  if (defEv) {
+    try {
+      defEv.deleteEvent();
+      removed = true;
+    } catch (e) {}
+  }
+  return removed;
+}
+
+function upsertRemindCalendarEvent(cal, existingEventId, opts) {
+  const calTime = /^\d{2}:\d{2}$/.test(String(opts.calendarTime || &#x27;&#x27;)) ? String(opts.calendarTime) : &#x27;09:00&#x27;;
+  const startTime = parseLocalDateTime(opts.dueDate, calTime);
+  if (!startTime || isNaN(startTime.getTime())) {
+    throw new Error(&#x27;Invalid reminding date or time&#x27;);
+  }
+  const endTime = new Date(startTime.getTime() + 30 * 60000);
+
+  const cardName = String(opts.cardName || &#x27;Untitled Card&#x27;).trim();
+  const cardNote = String(opts.cardNote || &#x27;&#x27;).trim();
+  const cardDetails = cleanDetailsArray(opts.cardDetails);
+  const titleText = String(opts.title || &#x27;Untitled Reminder&#x27;).trim();
+  const descText = String(opts.description || &#x27;&#x27;).trim();
+
+  const evTitle = &#x27;[Reminder] &#x27; + titleText + &#x27; — &#x27; + cardName;
+  const descLines = [
+    &#x27;Card: &#x27; + cardName,
+    cardNote ? (&#x27;Card Note: &#x27; + cardNote) : &#x27;&#x27;
+  ];
+  cardDetails.forEach(function (d) {
+    if (d.label &amp;&amp; d.value) descLines.push(d.label + &#x27;: &#x27; + d.value);
+    else if (d.label || d.value) descLines.push(d.label || d.value);
+  });
+  descLines.push(&#x27;Reminder: &#x27; + titleText);
+  if (descText) descLines.push(&#x27;Description: &#x27; + descText);
+  descLines.push(&#x27;Reminding Date: &#x27; + formatPrettyDate(opts.dueDate) + &#x27; at &#x27; + calTime);
+  descLines.push(&#x27;&#x27;);
+  descLines.push(&quot;Powered by Adnaan&#x27;s RemindBook&quot;);
+
+  const description = descLines.filter(function (line, idx) {
+    return line !== &#x27;&#x27; || idx === descLines.length - 2;
+  }).join(&#x27;\n&#x27;);
+
+  let ev = null;
+  let isInRemindCal = false;
+  if (existingEventId) {
+    try {
+      ev = cal.getEventById(existingEventId);
+      if (ev) isInRemindCal = true;
+    } catch (e) { ev = null; }
+  }
+
+  if (!ev &amp;&amp; existingEventId) {
+    const oldDefaultEv = findEventOnDefaultCalendar(existingEventId, cal);
+    if (oldDefaultEv) {
+      try { oldDefaultEv.deleteEvent(); } catch (e) {}
+    }
+  }
+
+  if (ev &amp;&amp; isInRemindCal &amp;&amp; !ev.isAllDayEvent()) {
+    ev.setTitle(evTitle);
+    ev.setDescription(description);
+    ev.setTime(startTime, endTime);
+  } else {
+    if (ev) {
+      try { ev.deleteEvent(); } catch (e) {}
+    }
+    ev = cal.createEvent(evTitle, startTime, endTime, { description: description });
+  }
+
+  try {
+    ev.removeAllReminders();
+    try { ev.addPopupReminder(0); } catch (e) { ev.addPopupReminder(5); }
+    cleanDaysArray(opts.beforeDays).forEach(function (d) {
+      if (d &gt; 0 &amp;&amp; d &lt;= 28) ev.addPopupReminder(d * 1440);
+    });
+  } catch (e) {}
+
+  return { eventId: ev.getId(), calendarTime: calTime };
+}
+
+/* ================= TEST CONNECTION ================= */
+function handleTest(data) {
+  const to = (data.email || &#x27;&#x27;).trim() || Session.getActiveUser().getEmail();
+  if (!to) return jsonOut({ ok: false, error: &#x27;No email address provided.&#x27; });
+
+  const cal = getOrCreateRemindBookCalendar();
+  const calName = cal ? cal.getName() : CALENDAR_NAME;
+  const tz = getTz();
+
+  const plainBody =
+    &#x27;Success! Your RemindBook Google Apps Script is connected.\n\n&#x27; +
+    &#x27;Email permission: OK (&#x27; + to + &#x27;)\n&#x27; +
+    &#x27;Calendar permission: OK (&#x27; + calName + &#x27;)\n&#x27; +
+    &#x27;Digest Mode: One consolidated email across all files (multi-file, multi-card &amp; multi-row)\n&#x27; +
+    &#x27;Timezone: &#x27; + tz;
+
+  const htmlBody = buildTestEmailHtml(to, calName, tz);
+
+  MailApp.sendEmail({
+    to: to,
+    subject: &#x27;RemindBook — Connection &amp; Digest Mode Verified&#x27;,
+    body: plainBody,
+    htmlBody: htmlBody
+  });
+
+  return jsonOut({
+    ok: true,
+    message: &#x27;Verified! Test email sent to &#x27; + to + &#x27; and Calendar &quot;&#x27; + calName + &#x27;&quot; is accessible.&#x27;
+  });
+}
+
+/* ================= LIST ALL RECORDS (FOR REMIND DUEHUB) ================= */
+function handleListRecords() {
+  const props = PropertiesService.getUserProperties();
+  const all = props.getProperties();
+  const tz = getTz();
+  const todayStr = Utilities.formatDate(new Date(), tz, &#x27;yyyy-MM-dd&#x27;);
+  const cal = getOrCreateRemindBookCalendar();
+
+  const records = [];
+  Object.keys(all).forEach(function (propKey) {
+    if (propKey.indexOf(ITEM_PREFIX) !== 0) return;
+    try {
+      const parsed = JSON.parse(all[propKey]);
+      if (!parsed || typeof parsed !== &#x27;object&#x27;) return;
+      const key = String(parsed.reminderKey || propKey.slice(ITEM_PREFIX.length)).trim();
+      records.push(normalizeRecordOut(parsed, key));
+    } catch (e) {}
+  });
+
+  records.sort(function (a, b) {
+    const fa = String(a.fileName || &#x27;&#x27;);
+    const fb = String(b.fileName || &#x27;&#x27;);
+    if (fa !== fb) return fa.localeCompare(fb);
+    const ca = String(a.cardName || &#x27;&#x27;);
+    const cb = String(b.cardName || &#x27;&#x27;);
+    if (ca !== cb) return ca.localeCompare(cb);
+    const da = a.dueDate || &#x27;9999-99-99&#x27;;
+    const db = b.dueDate || &#x27;9999-99-99&#x27;;
+    if (da !== db) return da.localeCompare(db);
+    return String(a.title || &#x27;&#x27;).localeCompare(String(b.title || &#x27;&#x27;));
+  });
+
+  return jsonOut({
+    ok: true,
+    action: &#x27;listRecords&#x27;,
+    timezone: tz,
+    today: todayStr,
+    calendarName: cal ? cal.getName() : CALENDAR_NAME,
+    calendarId: cal ? cal.getId() : &#x27;&#x27;,
+    records: records
+  });
+}
+
+function normalizeRecordOut(rec, fallbackKey) {
+  const rKey = String(rec.reminderKey || fallbackKey || &#x27;&#x27;).trim();
+  const parts = rKey.split(&#x27;__&#x27;);
+  const cardId = parts.length &gt; 1 ? parts[0] : String(rec.cardId || rKey || &#x27;&#x27;);
+  const remId = parts.length &gt; 1 ? parts.slice(1).join(&#x27;__&#x27;) : String(rec.remId || rKey || &#x27;&#x27;);
+
+  return {
+    reminderKey: rKey,
+    cardId: cardId,
+    remId: remId,
+    fileKey: String(rec.fileKey || rec.fileName || &#x27;RemindBook&#x27;),
+    fileName: String(rec.fileName || &#x27;RemindBook&#x27;),
+    emailEnabled: !!rec.emailEnabled,
+    calendarEnabled: !!rec.calendarEnabled,
+    calendarEventId: String(rec.calendarEventId || &#x27;&#x27;),
+    email: String(rec.email || &#x27;&#x27;),
+    cardName: String(rec.cardName || &#x27;Untitled Card&#x27;),
+    cardNote: String(rec.cardNote || &#x27;&#x27;),
+    cardDetails: cleanDetailsArray(rec.cardDetails),
+    title: String(rec.title || &#x27;Untitled Reminder&#x27;),
+    description: String(rec.description || &#x27;&#x27;),
+    dueDate: String(rec.dueDate || &#x27;&#x27;),
+    calendarTime: /^\d{2}:\d{2}$/.test(String(rec.calendarTime || &#x27;&#x27;)) ? String(rec.calendarTime) : &#x27;09:00&#x27;,
+    beforeDays: cleanDaysArray(rec.beforeDays),
+    onDueDate: rec.onDueDate !== false,
+    afterDays: cleanDaysArray(rec.afterDays),
+    autoStopAfterDue: !!rec.autoStopAfterDue,
+    lastSentDate: String(rec.lastSentDate || &#x27;&#x27;),
+    updatedAt: String(rec.updatedAt || &#x27;&#x27;)
+  };
+}
+
+/* ================= BATCH / CARD-WISE SAVE REMINDER RECORDS ================= */
+function handleSaveReminderRecords(data) {
+  let items = [];
+  if (Array.isArray(data.items)) {
+    items = data.items;
+  } else if (data.reminderKey) {
+    items = [data];
+  }
+  if (!items.length) return jsonOut({ ok: false, error: &#x27;Missing reminder item(s)&#x27; });
+
+  const props = PropertiesService.getUserProperties();
+  const cal = getOrCreateRemindBookCalendar();
+  const results = [];
+
+  items.forEach(function (item) {
+    const key = String(item.reminderKey || &#x27;&#x27;).trim();
+    if (!key) return;
+
+    const propKey = ITEM_PREFIX + key;
+    const existing = loadRecord(props, propKey);
+
+    const dueDate = String(item.dueDate !== undefined ? item.dueDate : (existing.dueDate || &#x27;&#x27;)).trim();
+    const hasDueDate = !!dueDate;
+    const emailEnabled = hasDueDate &amp;&amp; (item.emailEnabled !== undefined ? !!item.emailEnabled : !!existing.emailEnabled);
+    const calendarEnabled = hasDueDate &amp;&amp; (item.calendarEnabled !== undefined ? !!item.calendarEnabled : !!existing.calendarEnabled);
+
+    const dueDateChanged = (existing.dueDate || &#x27;&#x27;) !== dueDate;
+    const resetLastSent = !!item.resetLastSent;
+
+    const fileName = String(item.fileName !== undefined ? item.fileName : (existing.fileName || &#x27;RemindBook&#x27;)).trim() || &#x27;RemindBook&#x27;;
+    const fileKey = String(item.fileKey !== undefined ? item.fileKey : (existing.fileKey || fileName)).trim() || &#x27;RemindBook&#x27;;
+    const cardName = (item.cardName !== undefined) ? String(item.cardName || &#x27;Untitled Card&#x27;) : String(existing.cardName || &#x27;Untitled Card&#x27;);
+    const cardNote = (item.cardNote !== undefined) ? String(item.cardNote || &#x27;&#x27;) : String(existing.cardNote || &#x27;&#x27;);
+    const cardDetails = (item.cardDetails !== undefined) ? cleanDetailsArray(item.cardDetails) : cleanDetailsArray(existing.cardDetails);
+    const title = (item.title !== undefined) ? String(item.title || &#x27;Untitled Reminder&#x27;) : String(existing.title || &#x27;Untitled Reminder&#x27;);
+    const description = (item.description !== undefined) ? String(item.description || &#x27;&#x27;) : String(existing.description || &#x27;&#x27;);
+    const beforeDays = (item.beforeDays !== undefined) ? cleanDaysArray(item.beforeDays) : cleanDaysArray(existing.beforeDays);
+    const calTime = /^\d{2}:\d{2}$/.test(String(item.calendarTime || existing.calendarTime || &#x27;&#x27;))
+      ? String(item.calendarTime || existing.calendarTime)
+      : &#x27;09:00&#x27;;
+
+    let calendarEventId = existing.calendarEventId || &#x27;&#x27;;
+    if (calendarEnabled) {
+      const up = upsertRemindCalendarEvent(cal, calendarEventId, {
+        dueDate: dueDate,
+        calendarTime: calTime,
+        cardName: cardName,
+        cardNote: cardNote,
+        cardDetails: cardDetails,
+        title: title,
+        description: description,
+        beforeDays: beforeDays
+      });
+      calendarEventId = up.eventId;
+    } else if (calendarEventId) {
+      deleteCalendarEventById(calendarEventId, cal);
+      calendarEventId = &#x27;&#x27;;
+    }
+
+    const rec = Object.assign({}, existing, {
+      reminderKey: key,
+      fileKey: fileKey,
+      fileName: fileName,
+      emailEnabled: emailEnabled,
+      calendarEnabled: calendarEnabled,
+      calendarEventId: calendarEventId,
+      email: (item.email || &#x27;&#x27;).trim() || existing.email || Session.getActiveUser().getEmail() || &#x27;&#x27;,
+      cardName: cardName,
+      cardNote: cardNote,
+      cardDetails: cardDetails,
+      title: title,
+      description: description,
+      dueDate: dueDate,
+      calendarTime: calTime,
+      beforeDays: beforeDays,
+      onDueDate: (item.onDueDate !== undefined) ? (item.onDueDate !== false) : (existing.onDueDate !== false),
+      afterDays: (item.afterDays !== undefined) ? cleanDaysArray(item.afterDays) : cleanDaysArray(existing.afterDays),
+      autoStopAfterDue: (item.autoStopAfterDue !== undefined) ? !!item.autoStopAfterDue : !!existing.autoStopAfterDue,
+      lastSentDate: (dueDateChanged || resetLastSent) ? &#x27;&#x27; : (existing.lastSentDate || &#x27;&#x27;),
+      updatedAt: new Date().toISOString()
+    });
+
+    saveOrDeleteRecord(props, propKey, rec);
+    const deleted = (!rec.emailEnabled &amp;&amp; !rec.calendarEnabled);
+
+    results.push({
+      reminderKey: key,
+      deleted: deleted,
+      record: deleted ? null : normalizeRecordOut(rec, key)
+    });
+  });
+
+  return jsonOut({
+    ok: true,
+    action: &#x27;saveReminderRecords&#x27;,
+    count: results.length,
+    calendarName: cal ? cal.getName() : CALENDAR_NAME,
+    results: results
+  });
+}
+
+/* ================= DELETE SINGLE / CARD / BULK REMINDER RECORDS ================= */
+function handleDeleteReminderRecords(data) {
+  const scopeRaw = String(data.scope || &#x27;both&#x27;).toLowerCase();
+  const scope = (scopeRaw === &#x27;email&#x27; || scopeRaw === &#x27;calendar&#x27;) ? scopeRaw : &#x27;both&#x27;;
+
+  let keys = [];
+  if (Array.isArray(data.reminderKeys)) {
+    keys = data.reminderKeys;
+  } else if (data.reminderKey) {
+    keys = [data.reminderKey];
+  }
+  keys = keys.map(function (k) { return String(k || &#x27;&#x27;).trim(); }).filter(Boolean);
+  if (!keys.length) return jsonOut({ ok: false, error: &#x27;Missing reminderKey(s)&#x27; });
+
+  const props = PropertiesService.getUserProperties();
+  const cal = (scope === &#x27;calendar&#x27; || scope === &#x27;both&#x27;) ? getOrCreateRemindBookCalendar() : null;
+  const results = [];
+
+  keys.forEach(function (key) {
+    const propKey = ITEM_PREFIX + key;
+    const raw = props.getProperty(propKey);
+    if (!raw) {
+      results.push({ reminderKey: key, found: false, deleted: true, record: null });
+      return;
+    }
+
+    let rec;
+    try { rec = JSON.parse(raw); } catch (e) { rec = {}; }
+
+    let calRemoved = false;
+    if ((scope === &#x27;calendar&#x27; || scope === &#x27;both&#x27;) &amp;&amp; rec.calendarEventId) {
+      calRemoved = deleteCalendarEventById(rec.calendarEventId, cal);
+      rec.calendarEventId = &#x27;&#x27;;
+    }
+
+    if (scope === &#x27;email&#x27;) {
+      rec.emailEnabled = false;
+    } else if (scope === &#x27;calendar&#x27;) {
+      rec.calendarEnabled = false;
+    } else {
+      rec.emailEnabled = false;
+      rec.calendarEnabled = false;
+    }
+
+    rec.reminderKey = key;
+    rec.updatedAt = new Date().toISOString();
+
+    saveOrDeleteRecord(props, propKey, rec);
+    const fullyDeleted = (!rec.emailEnabled &amp;&amp; !rec.calendarEnabled);
+
+    results.push({
+      reminderKey: key,
+      found: true,
+      deleted: fullyDeleted,
+      calendarRemoved: calRemoved,
+      record: fullyDeleted ? null : normalizeRecordOut(rec, key)
+    });
+  });
+
+  return jsonOut({
+    ok: true,
+    action: &#x27;deleteReminderRecords&#x27;,
+    scope: scope,
+    count: results.length,
+    results: results
+  });
+}
+
+/* ================= SYNC EMAIL (PER REMINDER ROW — REMINDBOOK COMPAT) ================= */
+function handleSyncEmail(data) {
+  const key = String(data.reminderKey || &#x27;&#x27;).trim();
+  if (!key) return jsonOut({ ok: false, error: &#x27;Missing reminderKey&#x27; });
+
+  const props = PropertiesService.getUserProperties();
+  const propKey = ITEM_PREFIX + key;
+  const existing = loadRecord(props, propKey);
+
+  const enabled = !!data.enabled &amp;&amp; !!data.dueDate;
+  const dueDateChanged = existing.dueDate !== (data.dueDate || &#x27;&#x27;);
+
+  const rawFileName = String(data.fileName || existing.fileName || &#x27;RemindBook&#x27;).trim() || &#x27;RemindBook&#x27;;
+  const fileName = rawFileName.split(&#x27;/&#x27;).pop().trim() || &#x27;RemindBook&#x27;;
+  const rawFileKey = String(data.fileKey || data.fileName || existing.fileKey || fileName).trim() || &#x27;RemindBook&#x27;;
+  const fileKey = rawFileKey.split(&#x27;/&#x27;).pop().trim() || fileName;
+
+  const rec = Object.assign({}, existing, {
+    reminderKey: key,
+    fileKey: fileKey,
+    fileName: fileName,
+    emailEnabled: enabled,
+    email: (data.email || &#x27;&#x27;).trim() || existing.email || Session.getActiveUser().getEmail() || &#x27;&#x27;,
+    cardName: String(data.cardName || &#x27;Untitled Card&#x27;),
+    cardNote: String(data.cardNote || &#x27;&#x27;),
+    cardDetails: cleanDetailsArray(data.cardDetails),
+    title: String(data.title || &#x27;Untitled Reminder&#x27;),
+    description: String(data.description || &#x27;&#x27;),
+    dueDate: String(data.dueDate || &#x27;&#x27;),
+    beforeDays: cleanDaysArray(data.beforeDays),
+    onDueDate: data.onDueDate !== false,
+    afterDays: cleanDaysArray(data.afterDays),
+    autoStopAfterDue: !!data.autoStopAfterDue,
+    lastSentDate: dueDateChanged ? &#x27;&#x27; : (existing.lastSentDate || &#x27;&#x27;),
+    updatedAt: new Date().toISOString()
+  });
+
+  saveOrDeleteRecord(props, propKey, rec);
+
+  return jsonOut({
+    ok: true,
+    action: &#x27;syncEmail&#x27;,
+    reminderKey: key,
+    emailEnabled: rec.emailEnabled
+  });
+}
+
+/* ================= SYNC CALENDAR (PER REMINDER ROW — REMINDBOOK COMPAT) ================= */
+function handleSyncCalendar(data) {
+  const key = String(data.reminderKey || &#x27;&#x27;).trim();
+  if (!key) return jsonOut({ ok: false, error: &#x27;Missing reminderKey&#x27; });
+
+  const props = PropertiesService.getUserProperties();
+  const propKey = ITEM_PREFIX + key;
+  const existing = loadRecord(props, propKey);
+  const cal = getOrCreateRemindBookCalendar();
+
+  const enabled = !!data.enabled &amp;&amp; !!data.dueDate;
+
+  if (!enabled) {
+    if (existing.calendarEventId) {
+      deleteCalendarEventById(existing.calendarEventId, cal);
+    }
+
+    const rec = Object.assign({}, existing, {
+      reminderKey: key,
+      calendarEnabled: false,
+      calendarEventId: &#x27;&#x27;,
+      updatedAt: new Date().toISOString()
+    });
+
+    saveOrDeleteRecord(props, propKey, rec);
+
+    return jsonOut({
+      ok: true,
+      action: &#x27;syncCalendar&#x27;,
+      reminderKey: key,
+      calendarEnabled: false,
+      removed: true
+    });
+  }
+
+  const cardName = String(data.cardName || &#x27;Untitled Card&#x27;).trim();
+  const cardNote = String(data.cardNote || &#x27;&#x27;).trim();
+  const cardDetails = cleanDetailsArray(data.cardDetails);
+  const titleText = String(data.title || &#x27;Untitled Reminder&#x27;).trim();
+  const descText = String(data.description || &#x27;&#x27;).trim();
+
+  const up = upsertRemindCalendarEvent(cal, existing.calendarEventId, {
+    dueDate: String(data.dueDate),
+    calendarTime: data.calendarTime,
+    cardName: cardName,
+    cardNote: cardNote,
+    cardDetails: cardDetails,
+    title: titleText,
+    description: descText,
+    beforeDays: data.beforeDays
+  });
+
+  const rawFileName = String(data.fileName || existing.fileName || &#x27;RemindBook&#x27;).trim() || &#x27;RemindBook&#x27;;
+  const fileName = rawFileName.split(&#x27;/&#x27;).pop().trim() || &#x27;RemindBook&#x27;;
+  const rawFileKey = String(data.fileKey || data.fileName || existing.fileKey || fileName).trim() || &#x27;RemindBook&#x27;;
+  const fileKey = rawFileKey.split(&#x27;/&#x27;).pop().trim() || fileName;
+
+  const rec = Object.assign({}, existing, {
+    reminderKey: key,
+    fileKey: fileKey,
+    fileName: fileName,
+    calendarEnabled: true,
+    calendarEventId: up.eventId,
+    cardName: cardName,
+    cardNote: cardNote,
+    cardDetails: cardDetails,
+    title: titleText,
+    description: descText,
+    dueDate: String(data.dueDate),
+    calendarTime: up.calendarTime,
+    updatedAt: new Date().toISOString()
+  });
+
+  props.setProperty(propKey, JSON.stringify(rec));
+
+  return jsonOut({
+    ok: true,
+    action: &#x27;syncCalendar&#x27;,
+    reminderKey: key,
+    calendarEnabled: true,
+    eventId: rec.calendarEventId,
+    calendarName: cal.getName()
+  });
+}
+
+/* ================= DAILY CONSOLIDATED DIGEST CHECK (ALL FILES IN ONE EMAIL) ================= */
+function dailyDueReminderCheck() {
+  const props = PropertiesService.getUserProperties();
+  const all = props.getProperties();
+  const tz = getTz();
+  const todayStr = Utilities.formatDate(new Date(), tz, &#x27;yyyy-MM-dd&#x27;);
+  const todayMs = toUtcMidnightMs(todayStr);
+
+  // Group ALL triggered reminders across ALL files by recipient email only
+  const emailBuckets = {};
+
+  Object.keys(all).forEach(function (propKey) {
+    if (propKey.indexOf(ITEM_PREFIX) !== 0) return;
+
+    let rec;
+    try { rec = JSON.parse(all[propKey]); } catch (e) { return; }
+    if (!rec || !rec.emailEnabled || !rec.dueDate) return;
+
+    const dueMs = toUtcMidnightMs(rec.dueDate);
+    if (isNaN(dueMs)) return;
+
+    const diffDays = Math.round((dueMs - todayMs) / 86400000);
+
+    if (rec.autoStopAfterDue &amp;&amp; diffDays &lt; 0) {
+      rec.emailEnabled = false;
+      saveOrDeleteRecord(props, propKey, rec);
+      return;
+    }
+
+    let matchLabel = &#x27;&#x27;;
+    let statusType = &#x27;upcoming&#x27;;
+    let urgencyRank = 3;
+    const beforeDays = cleanDaysArray(rec.beforeDays);
+    const afterDays = cleanDaysArray(rec.afterDays);
+
+    if (diffDays &gt; 0 &amp;&amp; beforeDays.indexOf(diffDays) !== -1) {
+      matchLabel = &#x27;Due in &#x27; + diffDays + (diffDays === 1 ? &#x27; day&#x27; : &#x27; days&#x27;);
+      statusType = &#x27;upcoming&#x27;;
+      urgencyRank = 3;
+    } else if (diffDays === 0 &amp;&amp; rec.onDueDate !== false) {
+      matchLabel = &#x27;Due Today&#x27;;
+      statusType = &#x27;today&#x27;;
+      urgencyRank = 2;
+    } else if (diffDays &lt; 0 &amp;&amp; !rec.autoStopAfterDue) {
+      const overdue = Math.abs(diffDays);
+      if (afterDays.indexOf(overdue) !== -1) {
+        matchLabel = &#x27;Overdue by &#x27; + overdue + (overdue === 1 ? &#x27; day&#x27; : &#x27; days&#x27;);
+        statusType = &#x27;overdue&#x27;;
+        urgencyRank = 1;
+      }
+    }
+
+    if (!matchLabel) return;
+    if (rec.lastSentDate === todayStr) return;
+
+    const to = (rec.email || &#x27;&#x27;).trim() || Session.getActiveUser().getEmail();
+    if (!to) return;
+
+    const emailKey = to.toLowerCase();
+    if (!emailBuckets[emailKey]) {
+      emailBuckets[emailKey] = {
+        to: to,
+        filesMap: {},
+        recordsToUpdate: []
+      };
+    }
+
+    const bucket = emailBuckets[emailKey];
+    const rawFile = String(rec.fileName || rec.fileKey || &#x27;RemindBook&#x27;).trim() || &#x27;RemindBook&#x27;;
+    const fileName = rawFile.split(&#x27;/&#x27;).pop().trim() || &#x27;RemindBook&#x27;;
+    const fileKey = (String(rec.fileKey || fileName).trim() || fileName).split(&#x27;/&#x27;).pop().trim() || fileName;
+    const fMapKey = fileKey.toLowerCase();
+
+    if (!bucket.filesMap[fMapKey]) {
+      bucket.filesMap[fMapKey] = {
+        fileKey: fileKey,
+        fileName: fileName,
+        minUrgency: urgencyRank,
+        cardsMap: {}
+      };
+    } else if (urgencyRank &lt; bucket.filesMap[fMapKey].minUrgency) {
+      bucket.filesMap[fMapKey].minUrgency = urgencyRank;
+    }
+
+    const fileGroup = bucket.filesMap[fMapKey];
+    const keyParts = String(rec.reminderKey || &#x27;&#x27;).split(&#x27;__&#x27;);
+    const cardId = keyParts.length &gt; 1 ? keyParts[0] : String(rec.cardName || &#x27;card&#x27;);
+
+    if (!fileGroup.cardsMap[cardId]) {
+      fileGroup.cardsMap[cardId] = {
+        cardId: cardId,
+        cardName: String(rec.cardName || &#x27;Untitled Card&#x27;).trim(),
+        cardNote: String(rec.cardNote || &#x27;&#x27;).trim(),
+        cardDetails: cleanDetailsArray(rec.cardDetails),
+        updatedAt: rec.updatedAt || &#x27;&#x27;,
+        minUrgency: urgencyRank,
+        rows: []
+      };
+    } else if ((rec.updatedAt || &#x27;&#x27;) &gt;= fileGroup.cardsMap[cardId].updatedAt) {
+      fileGroup.cardsMap[cardId].cardName = String(rec.cardName || &#x27;Untitled Card&#x27;).trim();
+      fileGroup.cardsMap[cardId].cardNote = String(rec.cardNote || &#x27;&#x27;).trim();
+      fileGroup.cardsMap[cardId].cardDetails = cleanDetailsArray(rec.cardDetails);
+      fileGroup.cardsMap[cardId].updatedAt = rec.updatedAt || &#x27;&#x27;;
+    }
+
+    if (urgencyRank &lt; fileGroup.cardsMap[cardId].minUrgency) {
+      fileGroup.cardsMap[cardId].minUrgency = urgencyRank;
+    }
+
+    fileGroup.cardsMap[cardId].rows.push({
+      title: String(rec.title || &#x27;Untitled Reminder&#x27;).trim(),
+      description: String(rec.description || &#x27;&#x27;).trim(),
+      dueDate: String(rec.dueDate || &#x27;&#x27;),
+      diffDays: diffDays,
+      matchLabel: matchLabel,
+      statusType: statusType,
+      urgencyRank: urgencyRank
+    });
+
+    bucket.recordsToUpdate.push({
+      propKey: propKey,
+      rec: rec,
+      diffDays: diffDays
+    });
+  });
+
+  // Send ONE combined email per recipient across ALL files
+  Object.keys(emailBuckets).forEach(function (emailKey) {
+    const bucket = emailBuckets[emailKey];
+
+    const files = Object.keys(bucket.filesMap).map(function (fKey) {
+      const f = bucket.filesMap[fKey];
+      const cards = Object.keys(f.cardsMap).map(function (cId) {
+        const c = f.cardsMap[cId];
+        c.rows.sort(function (a, b) {
+          if (a.urgencyRank !== b.urgencyRank) return a.urgencyRank - b.urgencyRank;
+          return a.diffDays - b.diffDays;
+        });
+        return c;
+      });
+
+      cards.sort(function (a, b) {
+        if (a.minUrgency !== b.minUrgency) return a.minUrgency - b.minUrgency;
+        return a.cardName.localeCompare(b.cardName);
+      });
+
+      return {
+        fileKey: f.fileKey,
+        fileName: f.fileName,
+        minUrgency: f.minUrgency,
+        cards: cards
+      };
+    }).filter(function (f) { return f.cards.length &gt; 0; });
+
+    if (!files.length) return;
+
+    files.sort(function (a, b) {
+      if (a.minUrgency !== b.minUrgency) return a.minUrgency - b.minUrgency;
+      return a.fileName.localeCompare(b.fileName);
+    });
+
+    let totalCards = 0;
+    let totalRows = 0;
+    let overdueCount = 0;
+    let todayCount = 0;
+    let upcomingCount = 0;
+
+    files.forEach(function (f) {
+      totalCards += f.cards.length;
+      f.cards.forEach(function (c) {
+        c.rows.forEach(function (r) {
+          totalRows++;
+          if (r.statusType === &#x27;overdue&#x27;) overdueCount++;
+          else if (r.statusType === &#x27;today&#x27;) todayCount++;
+          else upcomingCount++;
+        });
+      });
+    });
+
+    const summaryParts = [];
+    if (overdueCount &gt; 0) summaryParts.push(overdueCount + &#x27; Overdue&#x27;);
+    if (todayCount &gt; 0) summaryParts.push(todayCount + &#x27; Due Today&#x27;);
+    if (upcomingCount &gt; 0) summaryParts.push(upcomingCount + &#x27; Upcoming&#x27;);
+
+    let prefixLabel = &#x27;RemindBook&#x27;;
+    if (files.length === 1 &amp;&amp; files[0].fileName &amp;&amp; files[0].fileName !== &#x27;RemindBook&#x27;) {
+      prefixLabel = &#x27;RemindBook [&#x27; + files[0].fileName + &#x27;]&#x27;;
+    }
+
+    const fileSuffix = files.length &gt; 1 ? (&#x27; in &#x27; + files.length + &#x27; Files&#x27;) : &#x27;&#x27;;
+    const subject =
+      prefixLabel + &#x27;: &#x27; +
+      totalRows + (totalRows === 1 ? &#x27; Reminder&#x27; : &#x27; Reminders&#x27;) +
+      &#x27; across &#x27; + totalCards + (totalCards === 1 ? &#x27; Card&#x27; : &#x27; Cards&#x27;) +
+      fileSuffix +
+      (summaryParts.length ? (&#x27; (&#x27; + summaryParts.join(&#x27;, &#x27;) + &#x27;)&#x27;) : &#x27;&#x27;);
+
+    const stats = {
+      totalFiles: files.length,
+      totalCards: totalCards,
+      totalRows: totalRows,
+      overdueCount: overdueCount,
+      todayCount: todayCount,
+      upcomingCount: upcomingCount
+    };
+
+    const plainBody = buildDigestPlainText(files, todayStr, stats);
+    const htmlBody = buildDigestEmailHtml(files, todayStr, stats);
+
+    MailApp.sendEmail({
+      to: bucket.to,
+      subject: subject,
+      body: plainBody,
+      htmlBody: htmlBody
+    });
+
+    bucket.recordsToUpdate.forEach(function (item) {
+      item.rec.lastSentDate = todayStr;
+      if (item.rec.autoStopAfterDue &amp;&amp; item.diffDays &lt;= 0) {
+        item.rec.emailEnabled = false;
+      }
+      saveOrDeleteRecord(props, item.propKey, item.rec);
+    });
+  });
+}
+
+/* ================= OPTIONAL EXACT-TIME TRIGGER HELPER ================= */
+function setCustomDailyTrigger(hour24, minute) {
+  const h = (typeof hour24 === &#x27;number&#x27; &amp;&amp; hour24 &gt;= 0 &amp;&amp; hour24 &lt;= 23) ? hour24 : 9;
+  const m = (typeof minute === &#x27;number&#x27; &amp;&amp; minute &gt;= 0 &amp;&amp; minute &lt;= 59) ? minute : 0;
+
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === &#x27;dailyDueReminderCheck&#x27;) {
+      ScriptApp.deleteTrigger(t);
+    }
+  });
+
+  ScriptApp.newTrigger(&#x27;dailyDueReminderCheck&#x27;)
+    .timeBased()
+    .everyDays(1)
+    .atHour(h)
+    .nearMinute(m)
+    .create();
+
+  Logger.log(&#x27;Daily trigger set for ~&#x27; + h + &#x27;:&#x27; + (&#x27;0&#x27; + m).slice(-2) + &#x27; (&#x27; + getTz() + &#x27;)&#x27;);
+}
+
+/* ================= FORCE PREVIEW &amp; DIAGNOSTICS ================= */
+function forceSendPreview() {
+  const props = PropertiesService.getUserProperties();
+  const all = props.getProperties();
+  Object.keys(all).forEach(function (k) {
+    if (k.indexOf(ITEM_PREFIX) === 0) {
+      const rec = JSON.parse(all[k]);
+      rec.lastSentDate = &#x27;&#x27;;
+      props.setProperty(k, JSON.stringify(rec));
+    }
+  });
+  dailyDueReminderCheck();
+}
+
+function debugCheckRecords() {
+  const props = PropertiesService.getUserProperties();
+  const all = props.getProperties();
+  const tz = getTz();
+  const todayStr = Utilities.formatDate(new Date(), tz, &#x27;yyyy-MM-dd&#x27;);
+  const todayMs = toUtcMidnightMs(todayStr);
+
+  Logger.log(&#x27;Timezone: &#x27; + tz + &#x27; | Script Today: &#x27; + todayStr);
+  const keys = Object.keys(all).filter(function (k) { return k.indexOf(ITEM_PREFIX) === 0; });
+  Logger.log(&#x27;Total synced reminders found: &#x27; + keys.length);
+
+  keys.forEach(function (k) {
+    const rec = JSON.parse(all[k]);
+    const diffDays = rec.dueDate ? Math.round((toUtcMidnightMs(rec.dueDate) - todayMs) / 86400000) : null;
+    Logger.log(
+      &#x27;File: &#x27; + (rec.fileName || &#x27;RemindBook&#x27;) +
+      &#x27; | Card: &#x27; + rec.cardName +
+      &#x27; | Reminder: &#x27; + rec.title +
+      &#x27; | emailEnabled=&#x27; + rec.emailEnabled +
+      &#x27; | calendarEnabled=&#x27; + rec.calendarEnabled +
+      &#x27; | dueDate=&#x27; + rec.dueDate +
+      &#x27; | diffDays=&#x27; + diffDays +
+      &#x27; | beforeDays=&#x27; + JSON.stringify(rec.beforeDays) +
+      &#x27; | afterDays=&#x27; + JSON.stringify(rec.afterDays) +
+      &#x27; | lastSentDate=&#x27; + rec.lastSentDate
+    );
+  });
+}
+
+/* ================= CONSOLIDATED DIGEST EMAIL TEMPLATES ================= */
+function buildDigestPlainText(files, todayStr, stats) {
+  const lines = [
+    &#x27;REMINDBOOK DAILY DIGEST — &#x27; + formatPrettyDate(todayStr),
+    &#x27;Summary: &#x27; + stats.totalRows + &#x27; reminder(s) across &#x27; + stats.totalCards + &#x27; card(s) in &#x27; + stats.totalFiles + &#x27; file(s)&#x27; +
+      &#x27; [Overdue: &#x27; + stats.overdueCount + &#x27;, Due Today: &#x27; + stats.todayCount + &#x27;, Upcoming: &#x27; + stats.upcomingCount + &#x27;]&#x27;,
+    &#x27;====================================================&#x27;,
+    &#x27;&#x27;
+  ];
+
+  files.forEach(function (file, fIdx) {
+    if (files.length &gt; 1 || (file.fileName &amp;&amp; file.fileName !== &#x27;RemindBook&#x27;)) {
+      lines.push(&#x27;&gt;&gt;&gt; FILE &#x27; + (fIdx + 1) + &#x27;: &#x27; + (file.fileName || &#x27;RemindBook&#x27;));
+      lines.push(&#x27;----------------------------------------------------&#x27;);
+    }
+
+    file.cards.forEach(function (card, cIdx) {
+      lines.push((cIdx + 1) + &#x27;. CARD: &#x27; + card.cardName);
+      if (card.cardNote) lines.push(&#x27;   Note: &#x27; + card.cardNote);
+      if (card.cardDetails &amp;&amp; card.cardDetails.length) {
+        const detStr = card.cardDetails.map(function (d) {
+          return (d.label &amp;&amp; d.value) ? (d.label + &#x27;: &#x27; + d.value) : (d.label || d.value);
+        }).join(&#x27; | &#x27;);
+        lines.push(&#x27;   Details: &#x27; + detStr);
+      }
+      card.rows.forEach(function (row, rIdx) {
+        lines.push(&#x27;   - [&#x27; + row.matchLabel.toUpperCase() + &#x27;] &#x27; + (rIdx + 1) + &#x27;) &#x27; + row.title + &#x27; — &#x27; + formatPrettyDate(row.dueDate));
+        if (row.description) lines.push(&#x27;     Description: &#x27; + row.description);
+      });
+      lines.push(&#x27;&#x27;);
+    });
+  });
+
+  lines.push(&quot;Powered by Adnaan&#x27;s RemindBook&quot;);
+  return lines.join(&#x27;\n&#x27;);
+}
+
+function buildDigestEmailHtml(files, todayStr, stats) {
+  const prettyToday = formatPrettyDate(todayStr);
+  const singleCustomFile = (files.length === 1 &amp;&amp; files[0].fileName &amp;&amp; files[0].fileName !== &#x27;RemindBook&#x27;);
+
+  const summaryBadges = [];
+  if (files.length &gt; 1) {
+    summaryBadges.push(renderHeaderStatChip(files.length + &#x27; Files&#x27;, &#x27;#1e293b&#x27;, &#x27;#e2e8f0&#x27;, &#x27;#334155&#x27;));
+  }
+  summaryBadges.push(renderHeaderStatChip(stats.totalCards + (stats.totalCards === 1 ? &#x27; Card&#x27; : &#x27; Cards&#x27;), &#x27;#1e293b&#x27;, &#x27;#e2e8f0&#x27;, &#x27;#334155&#x27;));
+  summaryBadges.push(renderHeaderStatChip(stats.totalRows + (stats.totalRows === 1 ? &#x27; Reminder&#x27; : &#x27; Reminders&#x27;), &#x27;#1e293b&#x27;, &#x27;#e2e8f0&#x27;, &#x27;#334155&#x27;));
+  if (stats.overdueCount &gt; 0) {
+    summaryBadges.push(renderHeaderStatChip(stats.overdueCount + &#x27; Overdue&#x27;, &#x27;#7f1d1d&#x27;, &#x27;#fecaca&#x27;, &#x27;#b91c1c&#x27;));
+  }
+  if (stats.todayCount &gt; 0) {
+    summaryBadges.push(renderHeaderStatChip(stats.todayCount + &#x27; Due Today&#x27;, &#x27;#78350f&#x27;, &#x27;#fde68a&#x27;, &#x27;#b45309&#x27;));
+  }
+  if (stats.upcomingCount &gt; 0) {
+    summaryBadges.push(renderHeaderStatChip(stats.upcomingCount + &#x27; Upcoming&#x27;, &#x27;#312e81&#x27;, &#x27;#c7d2fe&#x27;, &#x27;#4338ca&#x27;));
+  }
+
+  let globalCardIdx = 0;
+
+  const fileSectionsHtml = files.map(function (file, fIdx) {
+    let fileRowCount = 0;
+    file.cards.forEach(function (c) { fileRowCount += c.rows.length; });
+
+    const showFileBanner = (files.length &gt; 1);
+    const fileBannerHtml = showFileBanner
+      ? (
+        &#x27;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;margin:&#x27; + (fIdx &gt; 0 ? &#x27;20px&#x27; : &#x27;0&#x27;) + &#x27; 0 10px 0;background-color:#e2e8f0;border:1px solid #cbd5e1;border-radius:10px;&quot;&gt;&#x27; +
+          &#x27;&lt;tr&gt;&#x27; +
+            &#x27;&lt;td style=&quot;padding:9px 14px;font-size:13px;font-weight:800;color:#0f172a;&quot;&gt;&#x27; +
+              &#x27;📁 &#x27; + escHtml(file.fileName || &#x27;RemindBook&#x27;) +
+            &#x27;&lt;/td&gt;&#x27; +
+            &#x27;&lt;td align=&quot;right&quot; style=&quot;padding:9px 14px;font-size:11px;font-weight:700;color:#475569;white-space:nowrap;&quot;&gt;&#x27; +
+              file.cards.length + (file.cards.length === 1 ? &#x27; Card&#x27; : &#x27; Cards&#x27;) + &#x27; · &#x27; +
+              fileRowCount + (fileRowCount === 1 ? &#x27; Alert&#x27; : &#x27; Alerts&#x27;) +
+            &#x27;&lt;/td&gt;&#x27; +
+          &#x27;&lt;/tr&gt;&#x27; +
+        &#x27;&lt;/table&gt;&#x27;
+      )
+      : &#x27;&#x27;;
+
+    const cardsHtml = file.cards.map(function (card) {
+      const cardNumber = ++globalCardIdx;
+      const theme = CARD_THEMES[(cardNumber - 1) % CARD_THEMES.length];
+      const rowCountLabel = card.rows.length + (card.rows.length === 1 ? &#x27; Alert&#x27; : &#x27; Alerts&#x27;);
+
+      let detailsBlock = &#x27;&#x27;;
+      if (card.cardDetails &amp;&amp; card.cardDetails.length) {
+        const detailItemsHtml = card.cardDetails.map(function (d) {
+          return &#x27;&#x27; +
+            &#x27;&lt;tr&gt;&#x27; +
+              &#x27;&lt;td style=&quot;padding:5px 0;font-size:12px;color:#64748b;font-weight:700;vertical-align:top;&quot;&gt;&#x27; + escHtml(d.label || &#x27;Detail&#x27;) + &#x27;&lt;/td&gt;&#x27; +
+              &#x27;&lt;td align=&quot;right&quot; style=&quot;padding:5px 0 5px 12px;font-size:12px;color:#0f172a;font-weight:700;vertical-align:top;&quot;&gt;&#x27; + escHtml(d.value || &#x27;—&#x27;) + &#x27;&lt;/td&gt;&#x27; +
+            &#x27;&lt;/tr&gt;&#x27;;
+        }).join(&#x27;&#x27;);
+
+        detailsBlock =
+          &#x27;&lt;tr&gt;&#x27; +
+            &#x27;&lt;td style=&quot;padding:10px 20px;background-color:#f8fafc;border-bottom:1px solid #e2e8f0;&quot;&gt;&#x27; +
+              &#x27;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot;&gt;&#x27; +
+                detailItemsHtml +
+              &#x27;&lt;/table&gt;&#x27; +
+            &#x27;&lt;/td&gt;&#x27; +
+          &#x27;&lt;/tr&gt;&#x27;;
+      }
+
+      const rowsHtml = card.rows.map(function (row, rIdx) {
+        let badgeBg = &#x27;#eef2ff&#x27;, badgeColor = &#x27;#4338ca&#x27;, badgeBorder = &#x27;#c7d2fe&#x27;, stripColor = &#x27;#6366f1&#x27;;
+        if (row.statusType === &#x27;overdue&#x27;) {
+          badgeBg = &#x27;#fef2f2&#x27;; badgeColor = &#x27;#dc2626&#x27;; badgeBorder = &#x27;#fecaca&#x27;; stripColor = &#x27;#ef4444&#x27;;
+        } else if (row.statusType === &#x27;today&#x27;) {
+          badgeBg = &#x27;#fffbeb&#x27;; badgeColor = &#x27;#b45309&#x27;; badgeBorder = &#x27;#fde68a&#x27;; stripColor = &#x27;#f59e0b&#x27;;
+        }
+
+        const borderTopStyle = rIdx &gt; 0 ? &#x27;border-top:1px dashed #e2e8f0;&#x27; : &#x27;&#x27;;
+
+        return &#x27;&#x27; +
+          &#x27;&lt;tr&gt;&#x27; +
+            &#x27;&lt;td style=&quot;padding:14px 18px;&#x27; + borderTopStyle + &#x27;&quot;&gt;&#x27; +
+              &#x27;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;border-left:4px solid &#x27; + stripColor + &#x27;;&quot;&gt;&#x27; +
+                &#x27;&lt;tr&gt;&#x27; +
+                  &#x27;&lt;td style=&quot;padding-left:12px;&quot;&gt;&#x27; +
+                    &#x27;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot;&gt;&#x27; +
+                      &#x27;&lt;tr&gt;&#x27; +
+                        &#x27;&lt;td valign=&quot;middle&quot;&gt;&#x27; +
+                          &#x27;&lt;span style=&quot;display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:0.3px;text-transform:uppercase;background-color:&#x27; + badgeBg + &#x27;;color:&#x27; + badgeColor + &#x27;;border:1px solid &#x27; + badgeBorder + &#x27;;&quot;&gt;&#x27; +
+                            escHtml(row.matchLabel) +
+                          &#x27;&lt;/span&gt;&#x27; +
+                        &#x27;&lt;/td&gt;&#x27; +
+                        &#x27;&lt;td align=&quot;right&quot; valign=&quot;middle&quot; style=&quot;font-size:12px;font-weight:700;color:#475569;white-space:nowrap;&quot;&gt;&#x27; +
+                          &#x27;📅 &#x27; + escHtml(formatPrettyDate(row.dueDate)) +
+                        &#x27;&lt;/td&gt;&#x27; +
+                      &#x27;&lt;/tr&gt;&#x27; +
+                    &#x27;&lt;/table&gt;&#x27; +
+                    &#x27;&lt;div style=&quot;font-size:16px;font-weight:800;color:#0f172a;margin-top:8px;line-height:1.3;&quot;&gt;&#x27; +
+                      escHtml(row.title) +
+                    &#x27;&lt;/div&gt;&#x27; +
+                    (row.description
+                      ? &#x27;&lt;div style=&quot;font-size:13px;color:#475569;margin-top:4px;line-height:1.45;&quot;&gt;&#x27; + escHtml(row.description) + &#x27;&lt;/div&gt;&#x27;
+                      : &#x27;&#x27;) +
+                  &#x27;&lt;/td&gt;&#x27; +
+                &#x27;&lt;/tr&gt;&#x27; +
+              &#x27;&lt;/table&gt;&#x27; +
+            &#x27;&lt;/td&gt;&#x27; +
+          &#x27;&lt;/tr&gt;&#x27;;
+      }).join(&#x27;&#x27;);
+
+      return &#x27;&#x27; +
+        &#x27;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;margin-bottom:14px;background-color:#ffffff;border:1px solid #cbd5e1;border-top:4px solid &#x27; + theme.accent + &#x27;;border-radius:14px;overflow:hidden;&quot;&gt;&#x27; +
+          &#x27;&lt;tr&gt;&#x27; +
+            &#x27;&lt;td style=&quot;padding:14px 20px;background-color:&#x27; + theme.soft + &#x27;;border-bottom:1px solid &#x27; + theme.border + &#x27;;&quot;&gt;&#x27; +
+              &#x27;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot;&gt;&#x27; +
+                &#x27;&lt;tr&gt;&#x27; +
+                  &#x27;&lt;td valign=&quot;middle&quot;&gt;&#x27; +
+                    &#x27;&lt;div style=&quot;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.9px;color:&#x27; + theme.text + &#x27;;&quot;&gt;&#x27; +
+                      &#x27;CARD #&#x27; + cardNumber +
+                      (showFileBanner ? (&#x27; &amp;middot; &#x27; + escHtml(file.fileName)) : &#x27;&#x27;) +
+                    &#x27;&lt;/div&gt;&#x27; +
+                    &#x27;&lt;div style=&quot;font-size:18px;font-weight:800;color:#0f172a;margin-top:2px;&quot;&gt;&#x27; + escHtml(card.cardName) + &#x27;&lt;/div&gt;&#x27; +
+                    (card.cardNote
+                      ? &#x27;&lt;div style=&quot;font-size:12px;font-weight:600;color:#475569;margin-top:3px;&quot;&gt;&#x27; + escHtml(card.cardNote) + &#x27;&lt;/div&gt;&#x27;
+                      : &#x27;&#x27;) +
+                  &#x27;&lt;/td&gt;&#x27; +
+                  &#x27;&lt;td align=&quot;right&quot; valign=&quot;top&quot;&gt;&#x27; +
+                    &#x27;&lt;span style=&quot;display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;background-color:#ffffff;color:&#x27; + theme.text + &#x27;;border:1px solid &#x27; + theme.border + &#x27;;white-space:nowrap;&quot;&gt;&#x27; +
+                      escHtml(rowCountLabel) +
+                    &#x27;&lt;/span&gt;&#x27; +
+                  &#x27;&lt;/td&gt;&#x27; +
+                &#x27;&lt;/tr&gt;&#x27; +
+              &#x27;&lt;/table&gt;&#x27; +
+            &#x27;&lt;/td&gt;&#x27; +
+          &#x27;&lt;/tr&gt;&#x27; +
+          detailsBlock +
+          rowsHtml +
+        &#x27;&lt;/table&gt;&#x27;;
+    }).join(&#x27;&#x27;);
+
+    return fileBannerHtml + cardsHtml;
+  }).join(&#x27;&#x27;);
+
+  return &#x27;&#x27; +
+  &#x27;&lt;div style=&quot;margin:0;padding:24px 12px;background-color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,\&#x27;Segoe UI\&#x27;,Roboto,Arial,sans-serif;color:#0f172a;&quot;&gt;&#x27; +
+    &#x27;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;max-width:600px;margin:0 auto;&quot;&gt;&#x27; +
+      &#x27;&lt;tr&gt;&#x27; +
+        &#x27;&lt;td style=&quot;padding:22px 24px;background-color:#0f172a;border-radius:16px 16px 14px 14px;color:#ffffff;&quot;&gt;&#x27; +
+          &#x27;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot;&gt;&#x27; +
+            &#x27;&lt;tr&gt;&#x27; +
+              &#x27;&lt;td valign=&quot;middle&quot;&gt;&#x27; +
+                &#x27;&lt;div style=&quot;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#94a3b8;&quot;&gt;Daily Reminder Digest&lt;/div&gt;&#x27; +
+                &#x27;&lt;div style=&quot;font-size:24px;font-weight:800;letter-spacing:-0.4px;color:#ffffff;margin-top:2px;&quot;&gt;Remind&lt;span style=&quot;color:#818cf8;&quot;&gt;Book&lt;/span&gt;&lt;/div&gt;&#x27; +
+              &#x27;&lt;/td&gt;&#x27; +
+              &#x27;&lt;td align=&quot;right&quot; valign=&quot;middle&quot;&gt;&#x27; +
+                &#x27;&lt;div style=&quot;font-size:12px;font-weight:700;color:#cbd5e1;&quot;&gt;&#x27; + escHtml(prettyToday) + &#x27;&lt;/div&gt;&#x27; +
+                (singleCustomFile
+                  ? &#x27;&lt;div style=&quot;margin-top:4px;&quot;&gt;&lt;span style=&quot;display:inline-block;padding:3px 9px;border-radius:6px;background-color:#1e293b;border:1px solid #334155;font-size:11px;font-weight:700;color:#a5b4fc;&quot;&gt;📁 &#x27; + escHtml(files[0].fileName) + &#x27;&lt;/span&gt;&lt;/div&gt;&#x27;
+                  : (files.length &gt; 1
+                      ? &#x27;&lt;div style=&quot;margin-top:4px;&quot;&gt;&lt;span style=&quot;display:inline-block;padding:3px 9px;border-radius:6px;background-color:#1e293b;border:1px solid #334155;font-size:11px;font-weight:700;color:#a5b4fc;&quot;&gt;📁 &#x27; + files.length + &#x27; Files Combined&lt;/span&gt;&lt;/div&gt;&#x27;
+                      : &#x27;&#x27;)) +
+              &#x27;&lt;/td&gt;&#x27; +
+            &#x27;&lt;/tr&gt;&#x27; +
+          &#x27;&lt;/table&gt;&#x27; +
+          &#x27;&lt;div style=&quot;margin-top:14px;padding-top:14px;border-top:1px solid #1e293b;&quot;&gt;&#x27; +
+            summaryBadges.join(&#x27; &#x27;) +
+          &#x27;&lt;/div&gt;&#x27; +
+        &#x27;&lt;/td&gt;&#x27; +
+      &#x27;&lt;/tr&gt;&#x27; +
+      &#x27;&lt;tr&gt;&lt;td style=&quot;height:16px;font-size:0;line-height:0;&quot;&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;&#x27; +
+      &#x27;&lt;tr&gt;&lt;td&gt;&#x27; + fileSectionsHtml + &#x27;&lt;/td&gt;&lt;/tr&gt;&#x27; +
+      &#x27;&lt;tr&gt;&#x27; +
+        &#x27;&lt;td align=&quot;center&quot; style=&quot;padding:8px 12px 16px;font-size:11px;color:#64748b;line-height:1.5;&quot;&gt;&#x27; +
+          &#x27;Consolidated digest · All triggered files, cards &amp;amp; rows in one email&lt;br&gt;&#x27; +
+          &#x27;Powered by &lt;b&gt;Adnaan\&#x27;s RemindBook&lt;/b&gt;&#x27; +
+        &#x27;&lt;/td&gt;&#x27; +
+      &#x27;&lt;/tr&gt;&#x27; +
+    &#x27;&lt;/table&gt;&#x27; +
+  &#x27;&lt;/div&gt;&#x27;;
+}
+
+function renderHeaderStatChip(label, bg, textColor, borderColor) {
+  return &#x27;&lt;span style=&quot;display:inline-block;margin:2px 4px 2px 0;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;background-color:&#x27; + bg + &#x27;;color:&#x27; + textColor + &#x27;;border:1px solid &#x27; + borderColor + &#x27;;&quot;&gt;&#x27; +
+    escHtml(label) +
+  &#x27;&lt;/span&gt;&#x27;;
+}
+
+function buildTestEmailHtml(to, calName, tz) {
+  return &#x27;&#x27; +
+  &#x27;&lt;div style=&quot;margin:0;padding:24px 12px;background-color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,\&#x27;Segoe UI\&#x27;,Roboto,Arial,sans-serif;color:#0f172a;&quot;&gt;&#x27; +
+    &#x27;&lt;table role=&quot;presentation&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;100%&quot; style=&quot;max-width:520px;margin:0 auto;background-color:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #cbd5e1;&quot;&gt;&#x27; +
+      &#x27;&lt;tr&gt;&#x27; +
+        &#x27;&lt;td style=&quot;padding:22px 24px;background-color:#0f172a;color:#ffffff;&quot;&gt;&#x27; +
+          &#x27;&lt;div style=&quot;font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#4ade80;&quot;&gt;Connection Verified&lt;/div&gt;&#x27; +
+          &#x27;&lt;div style=&quot;font-size:21px;font-weight:800;margin-top:3px;&quot;&gt;Remind&lt;span style=&quot;color:#818cf8;&quot;&gt;Book&lt;/span&gt; Digest Ready&lt;/div&gt;&#x27; +
+        &#x27;&lt;/td&gt;&#x27; +
+      &#x27;&lt;/tr&gt;&#x27; +
+      &#x27;&lt;tr&gt;&#x27; +
+        &#x27;&lt;td style=&quot;padding:20px 24px;&quot;&gt;&#x27; +
+          &#x27;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;&quot;&gt;&#x27; +
+            &#x27;&lt;tr&gt;&lt;td style=&quot;padding:11px 14px;border-bottom:1px dashed #e2e8f0;font-size:12px;color:#64748b;font-weight:700;&quot;&gt;Email&lt;/td&gt;&lt;td align=&quot;right&quot; style=&quot;padding:11px 14px;border-bottom:1px dashed #e2e8f0;font-size:13px;font-weight:800;color:#15803d;&quot;&gt;OK · &#x27; + escHtml(to) + &#x27;&lt;/td&gt;&lt;/tr&gt;&#x27; +
+            &#x27;&lt;tr&gt;&lt;td style=&quot;padding:11px 14px;border-bottom:1px dashed #e2e8f0;font-size:12px;color:#64748b;font-weight:700;&quot;&gt;Calendar&lt;/td&gt;&lt;td align=&quot;right&quot; style=&quot;padding:11px 14px;border-bottom:1px dashed #e2e8f0;font-size:13px;font-weight:800;color:#15803d;&quot;&gt;OK · &#x27; + escHtml(calName) + &#x27;&lt;/td&gt;&lt;/tr&gt;&#x27; +
+            &#x27;&lt;tr&gt;&lt;td style=&quot;padding:11px 14px;border-bottom:1px dashed #e2e8f0;font-size:12px;color:#64748b;font-weight:700;&quot;&gt;Email Format&lt;/td&gt;&lt;td align=&quot;right&quot; style=&quot;padding:11px 14px;border-bottom:1px dashed #e2e8f0;font-size:12px;font-weight:800;color:#0f172a;&quot;&gt;1 Consolidated Email (All Files)&lt;/td&gt;&lt;/tr&gt;&#x27; +
+            &#x27;&lt;tr&gt;&lt;td style=&quot;padding:11px 14px;font-size:12px;color:#64748b;font-weight:700;&quot;&gt;Timezone&lt;/td&gt;&lt;td align=&quot;right&quot; style=&quot;padding:11px 14px;font-size:12px;font-weight:700;&quot;&gt;&#x27; + escHtml(tz) + &#x27;&lt;/td&gt;&lt;/tr&gt;&#x27; +
+          &#x27;&lt;/table&gt;&#x27; +
+        &#x27;&lt;/td&gt;&#x27; +
+      &#x27;&lt;/tr&gt;&#x27; +
+    &#x27;&lt;/table&gt;&#x27; +
+  &#x27;&lt;/div&gt;&#x27;;
+}
+
+/* ================= HELPERS ================= */
+function saveOrDeleteRecord(props, propKey, rec) {
+  if (!rec.emailEnabled &amp;&amp; !rec.calendarEnabled) {
+    props.deleteProperty(propKey);
+  } else {
+    props.setProperty(propKey, JSON.stringify(rec));
+  }
+}
+
+function loadRecord(props, propKey) {
+  try {
+    const raw = props.getProperty(propKey);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function cleanDaysArray(arr) {
+  if (!Array.isArray(arr)) return [];
+  const seen = {};
+  const out = [];
+  arr.forEach(function (v) {
+    const n = parseInt(v, 10);
+    if (!isNaN(n) &amp;&amp; n &gt; 0 &amp;&amp; !seen[n]) {
+      seen[n] = true;
+      out.push(n);
+    }
+  });
+  return out;
+}
+
+function cleanDetailsArray(arr) {
+  if (!Array.isArray(arr)) return [];
+  return arr
+    .filter(function (d) { return d &amp;&amp; (String(d.label || &#x27;&#x27;).trim() || String(d.value || &#x27;&#x27;).trim()); })
+    .map(function (d) {
+      return { label: String(d.label || &#x27;&#x27;).trim(), value: String(d.value || &#x27;&#x27;).trim() };
+    });
+}
+
+function parseLocalDate(iso) {
+  const p = String(iso || &#x27;&#x27;).split(&#x27;-&#x27;);
+  if (p.length !== 3) return null;
+  return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+}
+
+function parseLocalDateTime(isoDate, hhmm) {
+  const p = String(isoDate || &#x27;&#x27;).split(&#x27;-&#x27;);
+  if (p.length !== 3) return null;
+  const tp = String(hhmm || &#x27;09:00&#x27;).split(&#x27;:&#x27;);
+  const h = parseInt(tp[0], 10);
+  const m = parseInt(tp[1], 10);
+  const hour = (!isNaN(h) &amp;&amp; h &gt;= 0 &amp;&amp; h &lt;= 23) ? h : 9;
+  const min = (!isNaN(m) &amp;&amp; m &gt;= 0 &amp;&amp; m &lt;= 59) ? m : 0;
+  return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]), hour, min, 0, 0);
+}
+
+function toUtcMidnightMs(iso) {
+  const p = String(iso || &#x27;&#x27;).split(&#x27;-&#x27;);
+  if (p.length !== 3) return NaN;
+  return Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+}
+
+function formatPrettyDate(iso) {
+  const d = parseLocalDate(iso);
+  if (!d || isNaN(d.getTime())) return String(iso || &#x27;—&#x27;);
+  return Utilities.formatDate(d, getTz(), &#x27;dd MMM yyyy&#x27;);
+}
+
+function escHtml(s) {
+  return String(s === null || s === undefined ? &#x27;&#x27; : s)
+    .replace(/&amp;/g, &#x27;&amp;amp;&#x27;)
+    .replace(/&lt;/g, &#x27;&amp;lt;&#x27;)
+    .replace(/&gt;/g, &#x27;&amp;gt;&#x27;)
+    .replace(/&quot;/g, &#x27;&amp;quot;&#x27;)
+    .replace(/&#x27;/g, &#x27;&amp;#39;&#x27;);
+}
+
+function getTz() {
+  return Session.getScriptTimeZone() || &#x27;Asia/Kolkata&#x27;;
+}
+
+function jsonOut(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}</code></pre>
+    </div>
+  </div>
+</div>
+<script>
+document.getElementById('copyBtn').addEventListener('click', function () {
+  var text = document.getElementById('codeText').textContent;
+  var btn = this;
+  function done(ok) {
+    btn.textContent = ok ? 'Copied!' : 'Copy failed';
+    btn.classList.toggle('done', ok);
+    document.getElementById('copyStatus').textContent = ok ? 'Code copied. Paste it into Apps Script.' : 'Select the code box and copy it manually.';
+    setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 2500);
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+  } else {
+    fallback();
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    done(ok);
+  }
+});
+</script>
+</body>
+</html>

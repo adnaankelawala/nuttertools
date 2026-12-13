@@ -418,6 +418,11 @@
     line-height: 1.5;
   }
 </style>
+<link rel="manifest" href="currency-counter-generator.manifest.json">
+<meta name="theme-color" content="#15803d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}</script>
 </head>
 <body class="gen-theme-light">
 
@@ -987,8 +992,8 @@ var APP_CSS = `
   .slip-footer-block { page-break-inside: avoid !important; break-inside: avoid !important; }
 
   .summary-wrap { display: flex; justify-content: flex-end; margin-top: 10px; min-width: 0; }
-  .summary-table { min-width: 0; width: 100%; max-width: 320px; border-collapse: collapse; font-size: max(3px, calc(1.3rem + var(--slip-fz, 0px))); }
-  .summary-table td { padding: 6px 10px; overflow-wrap: anywhere; }
+  .summary-table { min-width: min(320px, 100%); width: auto; max-width: 100%; border-collapse: collapse; font-size: max(3px, calc(1.3rem + var(--slip-fz, 0px))); }
+  .summary-table td { padding: 6px 10px; white-space: nowrap; }
   .summary-table td.num { text-align: right; font-weight: 700; }
   .summary-table tr.slip-deduct-row td { font-size: max(3px, calc(1.15rem + var(--slip-fz, 0px))); font-weight: 700; padding-top: 2px; }
   .summary-table tr.total-row td { font-size: max(3px, calc(1.55rem + var(--slip-fz, 0px))); font-weight: 800; padding-top: 10px; }
@@ -2829,9 +2834,20 @@ function renderStickyBar(gross, net, deduct) {
     '</div>';
 }
 
+// Keep every total row on one line: shrink the text only if it is wider than the slip.
+function fitSummaryLines(){
+  const table = document.querySelector('#cashSlip .summary-table');
+  if(!table || !table.parentElement.clientWidth) return;
+  const cells = table.querySelectorAll('td');
+  cells.forEach(td => td.style.fontSize = '');
+  for(let i = 0; i < 20 && table.offsetWidth > table.parentElement.clientWidth; i++){
+    cells.forEach(td => td.style.fontSize = (parseFloat(getComputedStyle(td).fontSize) * .93) + 'px');
+  }
+}
 function scaleSlipToFit() {
   var slip = document.getElementById('cashSlip');
   var box = document.getElementById('slipScaleBox');
+  fitSummaryLines();
   if (!slip || !box) return;
   var avail = box.clientWidth - 12;
   var base = slip.offsetWidth || 580;

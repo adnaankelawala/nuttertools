@@ -1,0 +1,19 @@
+{
+  "id": "./Currency%20Counter%20Generator.html",
+  "name": "Currency Counter Generator",
+  "short_name": "Currency Cou",
+  "start_url": "Currency%20Counter%20Generator.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#15803d",
+  "theme_color": "#15803d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

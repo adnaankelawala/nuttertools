@@ -42,6 +42,11 @@ h2{font-size:1.15rem;margin:40px 0 18px}
 footer{text-align:center;color:var(--muted);font-size:.88rem;margin-top:56px}
 footer a{color:var(--accent)}
 </style>
+<link rel="manifest" href="index.manifest.json">
+<meta name="theme-color" content="#38bdf8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}</script>
 </head>
 <body>
 <div class="wrap">
@@ -64,7 +69,7 @@ footer a{color:var(--accent)}
 </div></section>
 <section><h2>Business &amp; Money</h2><div class="grid">
 <article class="card" id="financedesk"><img src="financedesk/favicon.svg" alt="" width="52" height="52"><h3>FinanceDesk</h3><p>Invoices, purchase bills, payments, exports and insights.</p><div class="btns"><a class="btn" href="financedesk/Billbook%20Main.html">Billbook</a><a class="btn" href="financedesk/Billbook%20Presets.html">Presets</a><a class="btn" href="financedesk/Sheet.html">Sheet</a><a class="btn" href="financedesk/Insights.html">Insights</a><a class="btn" href="financedesk/Export%20Machine.html">Export</a><a class="btn" href="financedesk/Payment%20Configuration%20Engine.html">Payments</a></div></article>
-<article class="card" id="ledgerbook"><img src="ledgerbook/favicon.svg" alt="" width="52" height="52"><h3>LedgerBook</h3><p>Credit / debit accounts, printable statements and due tracking.</p><div class="btns"><a class="btn" href="ledgerbook/LedgerBook%20.html">LedgerBook</a><a class="btn" href="ledgerbook/LedgerSheet.html">Sheet</a><a class="btn" href="ledgerbook/Ledger%20DueHub.html">DueHub</a></div></article>
+<article class="card" id="ledgerbook"><img src="ledgerbook/favicon.svg" alt="" width="52" height="52"><h3>LedgerBook</h3><p>Credit / debit accounts, printable statements and due tracking.</p><div class="btns"><a class="btn" href="ledgerbook/LedgerBook%20.html">LedgerBook</a><a class="btn" href="ledgerbook/LedgerSheet.html">Sheet</a><a class="btn" href="ledgerbook/Ledger%20DueHub.html">DueHub</a><a class="btn" href="ledgerbook/Setup%20Guide.html">Setup Guide</a></div></article>
 <article class="card" id="payroll"><img src="payroll/favicon.svg" alt="" width="52" height="52"><h3>Payroll</h3><p>Salary ledger, loan balances and multilingual payslips.</p><div class="btns"><a class="btn" href="payroll/Payroll%20Ledger.html">Ledger</a><a class="btn" href="payroll/Payroll%20Sheet.html">Sheet</a></div></article>
 <article class="card" id="currency-counter"><img src="currency-counter/favicon.svg" alt="" width="52" height="52"><h3>Currency Counter</h3><p>Cash denomination counting with shareable deal slips.</p><div class="btns"><a class="btn" href="currency-counter/Indian%20Currency%20Counter.html">Rupee Counter</a><a class="btn" href="currency-counter/Currency%20Counter%20Generator.html">Generator</a></div></article>
 <article class="card" id="oweflow"><img src="oweflow/favicon.svg" alt="" width="52" height="52"><h3>Owe Flow</h3><p>Split group expenses and see who owes whom.</p><div class="btns"><a class="btn" href="oweflow/Owe%20Flow.html">Open</a></div></article>
@@ -72,7 +77,7 @@ footer a{color:var(--accent)}
 </div></section>
 <section><h2>Operations &amp; Life</h2><div class="grid">
 <article class="card" id="goods-room-manager"><img src="goods-room-manager/favicon.svg" alt="" width="52" height="52"><h3>Goods Room Manager</h3><p>Visual cold-storage and warehouse grid with stock logs.</p><div class="btns"><a class="btn" href="goods-room-manager/Goods%20Room%20Manager.html">Open</a></div></article>
-<article class="card" id="remindbook"><img src="remindbook/favicon.svg" alt="" width="52" height="52"><h3>RemindBook</h3><p>Smart reminder cards with email digests and calendar sync.</p><div class="btns"><a class="btn" href="remindbook/RemindBook.html">RemindBook</a><a class="btn" href="remindbook/Remind%20Duehub.html">DueHub</a></div></article>
+<article class="card" id="remindbook"><img src="remindbook/favicon.svg" alt="" width="52" height="52"><h3>RemindBook</h3><p>Smart reminder cards with email digests and calendar sync.</p><div class="btns"><a class="btn" href="remindbook/RemindBook.html">RemindBook</a><a class="btn" href="remindbook/Remind%20Duehub.html">DueHub</a><a class="btn" href="remindbook/Setup%20Guide.html">Setup Guide</a></div></article>
 <article class="card" id="fitfeed"><img src="fitfeed/favicon.svg" alt="" width="52" height="52"><h3>FitFeed</h3><p>Log workouts, analyze progress and export for AI coaching.</p><div class="btns"><a class="btn" href="fitfeed/FitFeed.html">Log</a><a class="btn" href="fitfeed/FitFeed%20Sheet.html">Sheet</a><a class="btn" href="fitfeed/FitFeed%20with%20AI.html">With AI</a></div></article>
 </div></section>
 <p id="none" hidden>No tool matches that search.</p>

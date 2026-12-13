@@ -1716,6 +1716,11 @@ table.slip-table .col-bal.neg{color:var(--s-ded)}
   .panel-head.due-head-warn .hint,.panel-head.due-head-error .hint{display:inline;font-size:.58rem}
 }
 </style>
+<link rel="manifest" href="ledgerbook.manifest.json">
+<meta name="theme-color" content="#0284c7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}</script>
 </head>
 
 <body class="theme-light">
@@ -1730,6 +1735,7 @@ table.slip-table .col-bal.neg{color:var(--s-ded)}
       <div class="by">Debit · Credit · single-person accounts · <em>by Adnaan</em></div>
     </div>
     <div class="head-right">
+      <a class="icon-btn" href="Setup%20Guide.html" title="Setup guide" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.05rem">🛠</a>
       <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
     </div>
   </div>

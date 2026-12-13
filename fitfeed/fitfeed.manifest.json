@@ -1,0 +1,19 @@
+{
+  "id": "./FitFeed.html",
+  "name": "FitFeed — Workout Log",
+  "short_name": "FitFeed",
+  "start_url": "FitFeed.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d9488",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

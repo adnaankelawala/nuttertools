@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LedgerBook Setup Guide</title>
+<meta name="description" content="Step-by-step Google Apps Script setup for LedgerBook.">
+<link rel="manifest" href="setup-guide.manifest.json">
+<meta name="theme-color" content="#0d9488">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}</script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #e6ecf5; color: #1e293b; line-height: 1.5; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 20px 16px 40px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 1.5rem; }
+h1 em { font-style: normal; color: #0d9488; }
+.back { text-decoration: none; color: #0d9488; font-weight: 700; padding: 8px 14px; border-radius: 10px; background: #e6ecf5; box-shadow: 4px 4px 9px #c3ccd9, -4px -4px 9px #ffffff; }
+.card { background: #ffffff; border-radius: 16px; padding: 20px; margin-top: 18px; box-shadow: 0 1px 3px rgba(15,23,42,.08); }
+.card h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.step { border-left: 4px solid #0d9488; background: #f8fafc; border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+.step b { display: block; margin-bottom: 2px; }
+.card h3 { margin: 16px 0 4px; font-size: 1rem; }
+.card ol, .card ul { margin: 6px 0; padding-left: 22px; }
+.card li { margin: 5px 0; }
+.card a { color: #0d9488; }
+.toc { columns: 2 240px; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border: 1px solid #e2e8f0; }
+th { background: #f8fafc; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .88rem; background: #eef2f7; padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+.codeblock { border: 1px solid #30363d; border-radius: 10px; overflow: hidden; background: #0d1117; }
+.codebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 8px 6px 14px; background: #161b22; border-bottom: 1px solid #30363d; color: #8b949e; font: .8rem ui-monospace, Consolas, monospace; }
+.copy { border: 1px solid #30363d; border-radius: 6px; padding: 5px 12px; font: inherit; color: #e6edf3; background: #21262d; cursor: pointer; }
+.copy:hover { background: #30363d; }
+.copy.done { background: #238636; }
+.status { font-size: .9rem; color: #64748b; margin: 0 0 10px; }
+pre { margin: 0; max-height: 70vh; overflow: auto; padding: 14px 16px; color: #e6edf3; font-size: .8rem; line-height: 1.5; tab-size: 2; color-scheme: dark; }
+pre code { display: block; padding: 0; background: none; border-radius: 0; color: inherit; font-size: inherit; overflow-wrap: normal; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>LedgerBook <em>Setup Guide</em></h1>
+    <a class="back" href="LedgerBook%20.html">← Back to LedgerBook</a>
+  </div>
+
+  <div class="card">
+    <h2>What this setup does</h2>
+    <p>LedgerBook works without any setup. Connect Google Apps Script only if you want:</p>
+    <ul>
+      <li>one daily email listing the due dates that need attention, sent from your own Gmail</li>
+      <li>events in a separate <b>LedgerBook</b> Google Calendar</li>
+      <li>the <a href="Ledger%20DueHub.html">Ledger DueHub</a> dashboard</li>
+    </ul>
+    <p>You need a Google account and about 10 minutes. A computer is easiest.</p>
+    <ol class="toc">
+      <li><a href="#s1">Create the project</a></li>
+      <li><a href="#s2">Add the code</a></li>
+      <li><a href="#s3">Set your secret key</a></li>
+      <li><a href="#s4">Set the time zone</a></li>
+      <li><a href="#s5">Create the daily trigger and allow access</a></li>
+      <li><a href="#s6">Deploy as a web app</a></li>
+      <li><a href="#s7">Connect the app</a></li>
+      <li><a href="#s8">Track your first due date</a></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="step" id="s1"><b>1. Create the project</b>
+      <ol>
+        <li>Open <a href="https://script.google.com" target="_blank" rel="noopener">script.google.com</a> and sign in with the Google account that should send the emails.</li>
+        <li>Press <b>New project</b>.</li>
+        <li>Click <b>Untitled project</b> and rename it to <code>LedgerBook</code>.</li>
+      </ol>
+    </div>
+    <div class="step" id="s2"><b>2. Add the code</b>
+      <ol>
+        <li>Press <b>Copy</b> on the <a href="#code">code block below</a>.</li>
+        <li>In the editor, open <code>Code.gs</code>, select everything (<code>Ctrl+A</code>) and delete it.</li>
+        <li>Paste (<code>Ctrl+V</code>).</li>
+      </ol>
+    </div>
+    <div class="step" id="s3"><b>3. Set your secret key</b>
+      <ol>
+        <li>Find <code>const SECRET_KEY = '000000';</code> near the top.</li>
+        <li>Replace <code>000000</code> with your own long password or PIN. Keep the quotes.</li>
+        <li>Press <code>Ctrl+S</code> to save.</li>
+      </ol>
+      Do not keep <code>000000</code>. The web app address is reachable by anyone who has it, and this key is what protects your data.
+    </div>
+    <div class="step" id="s4"><b>4. Set the time zone</b>
+      Open <b>Project Settings</b> (gear icon), choose your time zone, then return to the <b>Editor</b>. Due dates and calendar times use this zone.
+    </div>
+    <div class="step" id="s5"><b>5. Create the daily trigger and allow access</b>
+      <ol>
+        <li>In the editor toolbar, choose the function <code>setCustomDailyTrigger</code> and press <b>Run</b>. It schedules the daily check for about 9:00.</li>
+        <li>When Google asks for permission, press <b>Review permissions</b> and choose your account.</li>
+        <li>If you see "Google hasn't verified this app", press <b>Advanced</b>, then <b>Go to LedgerBook (unsafe)</b>. This is your own script.</li>
+        <li>Press <b>Allow</b>. The script needs to send email and manage your calendar.</li>
+        <li>Open <b>Triggers</b> (clock icon) and check that <code>dailyDueReminderCheck</code> is listed.</li>
+      </ol>
+      For a different time, edit that trigger on the Triggers page and choose another hour under <b>Day timer</b>.
+    </div>
+    <div class="step" id="s6"><b>6. Deploy as a web app</b>
+      <ol>
+        <li>Press <b>Deploy &rarr; New deployment</b>.</li>
+        <li>Press the gear next to <b>Select type</b> and choose <b>Web app</b>.</li>
+        <li>Set <b>Execute as</b> to <b>Me</b>.</li>
+        <li>Set <b>Who has access</b> to <b>Anyone</b>.</li>
+        <li>Press <b>Deploy</b> and copy the <b>Web app URL</b>. It ends in <code>/exec</code>.</li>
+      </ol>
+    </div>
+    <div class="step" id="s7"><b>7. Connect the app</b>
+      <ol>
+        <li>Open <a href="LedgerBook%20.html">LedgerBook</a>, open <b>Due Date &amp; Reminders</b> and press the settings button.</li>
+        <li>Enter <b>Your Email Address</b> (where reminders should arrive), the <b>Secret Key / PIN</b> from step 3 and the <b>Google Web App URL</b> from step 6.</li>
+        <li>Press <b>Test Connection</b>. A test email arrives and the <b>LedgerBook</b> calendar is created.</li>
+        <li>Press <b>Done</b>.</li>
+      </ol>
+      The connection is saved in this browser and shared with Ledger DueHub. To use another browser or device, press <b>Export Connection</b> here and <b>Import Connection</b> there. The exported file contains your secret key, so keep it private.
+    </div>
+    <div class="step" id="s8"><b>8. Track your first due date</b>
+      <ol>
+<li>Select a ledger and set its <b>Due Date</b> and <b>Calendar Time</b>.</li>
+<li>Press <b>&#9654; Start Tracking</b> and choose <b>Email</b>, <b>Calendar</b> or <b>Both</b>.</li>
+<li>Set the rules: <b>Balance Type</b>, <b>Trigger Threshold</b>, days <b>before</b> and <b>after</b> the date, <b>Email on Due Date</b> and <b>Auto-stop</b>.</li>
+<li>Press the <b>sync</b> button, or <code>Ctrl+S</code>. Press the <b>Live Match</b> (shield) button to confirm the app and Google agree.</li>
+</ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Using Ledger DueHub</h2>
+    <ol>
+      <li>Open <a href="Ledger%20DueHub.html">Ledger DueHub</a> and press <b>Fetch Scheduled Dues</b>.</li>
+      <li>Press <b>Import Folder</b> or <b>Import Files</b> to match the records with your saved <code>.json</code> files.</li>
+      <li>Edit or delete records there, or press <b>Push All Mismatched</b> to send your local changes to Google.</li>
+      <li>After creating a new script or deployment URL, use <b>Change Connection (Local Files)</b> to move your records over.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Updating the script later</h2>
+    <p>Saving alone does not update the web app. After any change to the code, including the secret key:</p>
+    <ol>
+      <li>Paste the new code, keep your own secret key, and press <code>Ctrl+S</code>.</li>
+      <li>Press <b>Deploy &rarr; Manage deployments</b>, then <b>Edit</b> (pencil).</li>
+      <li>Set <b>Version</b> to <b>New version</b> and press <b>Deploy</b>. The URL stays the same.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>If something does not work</h2>
+    <table>
+      <tr><th>Problem</th><th>What to do</th></tr>
+      <tr><td>Unauthorized: Invalid Secret Key</td><td>The key in the app differs from <code>SECRET_KEY</code>. Make them match, then deploy a new version.</td></tr>
+      <tr><td>Connection test fails</td><td>Use the URL ending in <code>/exec</code>, not <code>/dev</code>. Check that access is set to <b>Anyone</b> and that you are online.</td></tr>
+      <tr><td>No daily email</td><td>Check the trigger exists, look at <b>Executions</b> for errors, and check spam. An email goes out only when today matches one of your rules, at most once a day per due date.</td></tr>
+      <tr><td>No email for one ledger</td><td>A ledger with a balance of 0 never sends. Also check its Balance Type and Trigger Threshold.</td></tr>
+      <tr><td>Want to check what is stored</td><td>Run <code>debugCheckRecords</code> and read the execution log.</td></tr>
+      <tr><td>Want to resend today's email</td><td>Run <code>forceSendPreview</code>. It sends only what matches today.</td></tr>
+    </table>
+  </div>
+
+  <div class="card" id="code">
+    <h2>Apps Script code</h2>
+    <p class="status" id="copyStatus">Copies the whole script, including the comments at the top.</p>
+    <div class="codeblock">
+      <div class="codebar"><span>javascript</span><button type="button" class="copy" id="copyBtn">Copy</button></div>
+      <pre><code id="codeText">/**
+ * LedgerBook — Auto Email (Consolidated), Auto Calendar Sync &amp; Due Manager API (Google Apps Script)
+ * -----------------------------------------------------------------------------------
+ * 1. Set SECRET_KEY below to your own private PIN/password.
+ * 2. After pasting, save (Ctrl+S) and redeploy:
+ *    Deploy -&gt; Manage deployments -&gt; Edit (pencil) -&gt; Version: New version -&gt; Deploy.
+ * 3. Set your Time-driven Trigger for `dailyDueReminderCheck` to ANY time
+ *    (any Day timer hour, or even an Hour timer — same-day guard prevents duplicates).
+ */
+
+const SECRET_KEY = &#x27;000000&#x27;; // &lt;-- Change this to your secret PIN (must match HTML settings)
+const ITEM_PREFIX = &#x27;LB_ITEM_&#x27;;
+const CALENDAR_NAME = &#x27;LedgerBook&#x27;;
+const CALENDAR_ID_PROP = &#x27;LB_CALENDAR_ID&#x27;;
+
+function doGet(e) {
+  return jsonOut({ ok: true, status: &#x27;LedgerBook Reminder &amp; Due Manager Script is live.&#x27; });
+}
+
+function doPost(e) {
+  try {
+    const raw = (e &amp;&amp; e.postData &amp;&amp; e.postData.contents) ? e.postData.contents : &#x27;{}&#x27;;
+    const data = JSON.parse(raw);
+
+    if (!data || data.secret !== SECRET_KEY) {
+      return jsonOut({ ok: false, error: &#x27;Unauthorized: Invalid Secret Key&#x27; });
+    }
+
+    const action = data.action || &#x27;&#x27;;
+    if (action === &#x27;test&#x27;) return handleTest(data);
+    if (action === &#x27;syncEmail&#x27;) return handleSyncEmail(data);
+    if (action === &#x27;syncCalendar&#x27;) return handleSyncCalendar(data);
+    if (action === &#x27;listRecords&#x27;) return handleListRecords();
+    if (action === &#x27;saveDueRecord&#x27;) return handleSaveDueRecord(data);
+    if (action === &#x27;deleteDueRecords&#x27;) return handleDeleteDueRecords(data);
+
+    return jsonOut({ ok: false, error: &#x27;Unknown action: &#x27; + action });
+  } catch (err) {
+    return jsonOut({ ok: false, error: err &amp;&amp; err.message ? err.message : String(err) });
+  }
+}
+
+/* ================= CALENDAR LOOKUP / CREATION / EVENT HELPERS ================= */
+function getOrCreateLedgerBookCalendar() {
+  const props = PropertiesService.getUserProperties();
+  const savedId = props.getProperty(CALENDAR_ID_PROP);
+  if (savedId) {
+    try {
+      const byId = CalendarApp.getCalendarById(savedId);
+      if (byId) return byId;
+    } catch (e) {}
+  }
+
+  const owned = CalendarApp.getOwnedCalendarsByName(CALENDAR_NAME);
+  if (owned &amp;&amp; owned.length &gt; 0) {
+    props.setProperty(CALENDAR_ID_PROP, owned[0].getId());
+    return owned[0];
+  }
+
+  const newCal = CalendarApp.createCalendar(CALENDAR_NAME, {
+    timeZone: getTz(),
+    selected: true
+  });
+  newCal.setDescription(&#x27;Due date reminders synced from LedgerBook&#x27;);
+  props.setProperty(CALENDAR_ID_PROP, newCal.getId());
+  return newCal;
+}
+
+function findEventOnDefaultCalendar(eventId, ledgerCal) {
+  if (!eventId) return null;
+  try {
+    const defCal = CalendarApp.getDefaultCalendar();
+    if (defCal &amp;&amp; (!ledgerCal || defCal.getId() !== ledgerCal.getId())) {
+      return defCal.getEventById(eventId);
+    }
+  } catch (e) {}
+  return null;
+}
+
+function deleteCalendarEventById(eventId, ledgerCal) {
+  if (!eventId) return false;
+  let removed = false;
+  const cal = ledgerCal || getOrCreateLedgerBookCalendar();
+  try {
+    const ev = cal.getEventById(eventId);
+    if (ev) {
+      ev.deleteEvent();
+      removed = true;
+    }
+  } catch (e) {}
+  const defEv = findEventOnDefaultCalendar(eventId, cal);
+  if (defEv) {
+    try {
+      defEv.deleteEvent();
+      removed = true;
+    } catch (e) {}
+  }
+  return removed;
+}
+
+function upsertLedgerCalendarEvent(cal, existingEventId, opts) {
+  const calTime = /^\d{2}:\d{2}$/.test(String(opts.calendarTime || &#x27;&#x27;)) ? String(opts.calendarTime) : &#x27;09:00&#x27;;
+  const startTime = parseLocalDateTime(opts.dueDate, calTime);
+  if (!startTime || isNaN(startTime.getTime())) {
+    throw new Error(&#x27;Invalid due date or time&#x27;);
+  }
+  const endTime = new Date(startTime.getTime() + 30 * 60000); // 30-min timed event
+
+  const name = String(opts.name || &#x27;Untitled Ledger&#x27;);
+  const bal = Number(opts.balance) || 0;
+  const balText = formatBal(bal);
+  const co = String(opts.companyName || &#x27;&#x27;).trim();
+  const note = String(opts.note || &#x27;&#x27;).trim();
+
+  const title = &#x27;[Due] &#x27; + name + &#x27; — &#x27; + balText;
+  const descLines = [
+    co ? (&#x27;Company: &#x27; + co) : &#x27;&#x27;,
+    &#x27;Ledger / Person: &#x27; + name,
+    &#x27;Balance: &#x27; + balText,
+    &#x27;Due Date: &#x27; + formatPrettyDate(opts.dueDate) + &#x27; at &#x27; + calTime,
+    note ? (&#x27;Note: &#x27; + note) : &#x27;&#x27;,
+    &#x27;&#x27;,
+    &quot;Powered by Adnaan&#x27;s LedgerBook&quot;
+  ].filter(Boolean);
+  const description = descLines.join(&#x27;\n&#x27;);
+
+  let ev = null;
+  let isInLedgerCal = false;
+  if (existingEventId) {
+    try {
+      ev = cal.getEventById(existingEventId);
+      if (ev) isInLedgerCal = true;
+    } catch (e) { ev = null; }
+  }
+
+  // Clean up any legacy event left on the primary/default calendar
+  if (!ev &amp;&amp; existingEventId) {
+    const oldDefaultEv = findEventOnDefaultCalendar(existingEventId, cal);
+    if (oldDefaultEv) {
+      try { oldDefaultEv.deleteEvent(); } catch (e) {}
+    }
+  }
+
+  if (ev &amp;&amp; isInLedgerCal &amp;&amp; !ev.isAllDayEvent()) {
+    ev.setTitle(title);
+    ev.setDescription(description);
+    ev.setTime(startTime, endTime);
+  } else {
+    if (ev) {
+      try { ev.deleteEvent(); } catch (e) {}
+    }
+    ev = cal.createEvent(title, startTime, endTime, { description: description });
+  }
+
+  try {
+    ev.removeAllReminders();
+    try { ev.addPopupReminder(0); } catch (e) { ev.addPopupReminder(5); }
+    cleanDaysArray(opts.beforeDays).forEach(function (d) {
+      if (d &gt; 0 &amp;&amp; d &lt;= 28) ev.addPopupReminder(d * 1440);
+    });
+  } catch (e) {}
+
+  return { eventId: ev.getId(), calendarTime: calTime };
+}
+
+/* ================= TEST CONNECTION ================= */
+function handleTest(data) {
+  const to = (data.email || &#x27;&#x27;).trim() || Session.getActiveUser().getEmail();
+  if (!to) return jsonOut({ ok: false, error: &#x27;No email address provided.&#x27; });
+
+  const cal = getOrCreateLedgerBookCalendar();
+  const calName = cal ? cal.getName() : CALENDAR_NAME;
+  const tz = getTz();
+
+  const plainBody =
+    &#x27;Success! Your LedgerBook Google Apps Script is connected.\n\n&#x27; +
+    &#x27;Email permission: OK (&#x27; + to + &#x27;)\n&#x27; +
+    &#x27;Calendar permission: OK (&#x27; + calName + &#x27;)\n&#x27; +
+    &#x27;Timezone: &#x27; + tz + &#x27;\n&#x27; +
+    &#x27;Trigger schedule: Works at any time you configure in Apps Script Triggers.&#x27;;
+
+  const htmlBody = buildTestEmailHtml(to, calName, tz);
+
+  MailApp.sendEmail({
+    to: to,
+    subject: &#x27;LedgerBook — Connection &amp; Permissions Verified&#x27;,
+    body: plainBody,
+    htmlBody: htmlBody
+  });
+
+  return jsonOut({
+    ok: true,
+    message: &#x27;Verified! Test email sent to &#x27; + to + &#x27; and Calendar &quot;&#x27; + calName + &#x27;&quot; is accessible.&#x27;
+  });
+}
+
+/* ================= LIST ALL RECORDS (FOR DUE MANAGER HTML) ================= */
+function handleListRecords() {
+  const props = PropertiesService.getUserProperties();
+  const all = props.getProperties();
+  const tz = getTz();
+  const todayStr = Utilities.formatDate(new Date(), tz, &#x27;yyyy-MM-dd&#x27;);
+  const cal = getOrCreateLedgerBookCalendar();
+
+  const records = [];
+  Object.keys(all).forEach(function (propKey) {
+    if (propKey.indexOf(ITEM_PREFIX) !== 0) return;
+    try {
+      const parsed = JSON.parse(all[propKey]);
+      if (!parsed || typeof parsed !== &#x27;object&#x27;) return;
+      const key = String(parsed.ledgerKey || propKey.slice(ITEM_PREFIX.length)).trim();
+      records.push(normalizeRecordOut(parsed, key));
+    } catch (e) {}
+  });
+
+  records.sort(function (a, b) {
+    const da = a.dueDate || &#x27;9999-99-99&#x27;;
+    const db = b.dueDate || &#x27;9999-99-99&#x27;;
+    if (da !== db) return da.localeCompare(db);
+    return String(a.name || &#x27;&#x27;).localeCompare(String(b.name || &#x27;&#x27;));
+  });
+
+  return jsonOut({
+    ok: true,
+    action: &#x27;listRecords&#x27;,
+    timezone: tz,
+    today: todayStr,
+    calendarName: cal ? cal.getName() : CALENDAR_NAME,
+    calendarId: cal ? cal.getId() : &#x27;&#x27;,
+    records: records
+  });
+}
+
+function normalizeRecordOut(rec, fallbackKey) {
+  return {
+    ledgerKey: String(rec.ledgerKey || fallbackKey || &#x27;&#x27;),
+    emailEnabled: !!rec.emailEnabled,
+    calendarEnabled: !!rec.calendarEnabled,
+    calendarEventId: String(rec.calendarEventId || &#x27;&#x27;),
+    email: String(rec.email || &#x27;&#x27;),
+    name: String(rec.name || &#x27;Untitled Ledger&#x27;),
+    companyName: String(rec.companyName || &#x27;&#x27;),
+    balance: Number(rec.balance) || 0,
+    dueDate: String(rec.dueDate || &#x27;&#x27;),
+    calendarTime: /^\d{2}:\d{2}$/.test(String(rec.calendarTime || &#x27;&#x27;)) ? String(rec.calendarTime) : &#x27;09:00&#x27;,
+    note: String(rec.note || &#x27;&#x27;),
+    direction: String(rec.direction || &#x27;both&#x27;),
+    threshold: (rec.threshold === &#x27;&#x27; || rec.threshold === null || rec.threshold === undefined) ? null : Number(rec.threshold),
+    beforeDays: cleanDaysArray(rec.beforeDays),
+    onDueDate: rec.onDueDate !== false,
+    afterDays: cleanDaysArray(rec.afterDays),
+    autoStopAfterDue: !!rec.autoStopAfterDue,
+    lastSentDate: String(rec.lastSentDate || &#x27;&#x27;),
+    updatedAt: String(rec.updatedAt || &#x27;&#x27;)
+  };
+}
+
+/* ================= UNIFIED SAVE / UPDATE DUE RECORD ================= */
+function handleSaveDueRecord(data) {
+  const key = String(data.ledgerKey || &#x27;&#x27;).trim();
+  if (!key) return jsonOut({ ok: false, error: &#x27;Missing ledgerKey&#x27; });
+
+  const props = PropertiesService.getUserProperties();
+  const propKey = ITEM_PREFIX + key;
+  const existing = loadRecord(props, propKey);
+  const cal = getOrCreateLedgerBookCalendar();
+
+  const dueDate = String(data.dueDate !== undefined ? data.dueDate : (existing.dueDate || &#x27;&#x27;)).trim();
+  const hasDueDate = !!dueDate;
+  const emailEnabled = hasDueDate &amp;&amp; (data.emailEnabled !== undefined ? !!data.emailEnabled : !!existing.emailEnabled);
+  const calendarEnabled = hasDueDate &amp;&amp; (data.calendarEnabled !== undefined ? !!data.calendarEnabled : !!existing.calendarEnabled);
+
+  const dueDateChanged = (existing.dueDate || &#x27;&#x27;) !== dueDate;
+  const resetLastSent = !!data.resetLastSent;
+
+  const name = (data.name !== undefined) ? String(data.name || &#x27;Untitled Ledger&#x27;) : String(existing.name || &#x27;Untitled Ledger&#x27;);
+  const companyName = (data.companyName !== undefined) ? String(data.companyName || &#x27;&#x27;) : String(existing.companyName || &#x27;&#x27;);
+  const balance = (data.balance !== undefined) ? (Number(data.balance) || 0) : (Number(existing.balance) || 0);
+  const note = (data.note !== undefined) ? String(data.note || &#x27;&#x27;) : String(existing.note || &#x27;&#x27;);
+  const beforeDays = (data.beforeDays !== undefined) ? cleanDaysArray(data.beforeDays) : cleanDaysArray(existing.beforeDays);
+  const calTime = /^\d{2}:\d{2}$/.test(String(data.calendarTime || existing.calendarTime || &#x27;&#x27;))
+    ? String(data.calendarTime || existing.calendarTime)
+    : &#x27;09:00&#x27;;
+
+  let calendarEventId = existing.calendarEventId || &#x27;&#x27;;
+  if (calendarEnabled) {
+    const up = upsertLedgerCalendarEvent(cal, calendarEventId, {
+      dueDate: dueDate,
+      calendarTime: calTime,
+      name: name,
+      companyName: companyName,
+      balance: balance,
+      note: note,
+      beforeDays: beforeDays
+    });
+    calendarEventId = up.eventId;
+  } else if (calendarEventId) {
+    deleteCalendarEventById(calendarEventId, cal);
+    calendarEventId = &#x27;&#x27;;
+  }
+
+  const thrInput = (data.threshold !== undefined) ? data.threshold : existing.threshold;
+  const thresholdVal = (thrInput === &#x27;&#x27; || thrInput === null || thrInput === undefined) ? null : Number(thrInput);
+
+  const rec = Object.assign({}, existing, {
+    ledgerKey: key,
+    emailEnabled: emailEnabled,
+    calendarEnabled: calendarEnabled,
+    calendarEventId: calendarEventId,
+    email: (data.email || &#x27;&#x27;).trim() || existing.email || Session.getActiveUser().getEmail() || &#x27;&#x27;,
+    name: name,
+    companyName: companyName,
+    balance: balance,
+    dueDate: dueDate,
+    calendarTime: calTime,
+    note: note,
+    direction: String(data.direction !== undefined ? data.direction : (existing.direction || &#x27;both&#x27;)),
+    threshold: (thresholdVal !== null &amp;&amp; isNaN(thresholdVal)) ? null : thresholdVal,
+    beforeDays: beforeDays,
+    onDueDate: (data.onDueDate !== undefined) ? (data.onDueDate !== false) : (existing.onDueDate !== false),
+    afterDays: (data.afterDays !== undefined) ? cleanDaysArray(data.afterDays) : cleanDaysArray(existing.afterDays),
+    autoStopAfterDue: (data.autoStopAfterDue !== undefined) ? !!data.autoStopAfterDue : !!existing.autoStopAfterDue,
+    lastSentDate: (dueDateChanged || resetLastSent) ? &#x27;&#x27; : (existing.lastSentDate || &#x27;&#x27;),
+    updatedAt: new Date().toISOString()
+  });
+
+  saveOrDeleteRecord(props, propKey, rec);
+  const deleted = (!rec.emailEnabled &amp;&amp; !rec.calendarEnabled);
+
+  return jsonOut({
+    ok: true,
+    action: &#x27;saveDueRecord&#x27;,
+    ledgerKey: key,
+    deleted: deleted,
+    calendarName: cal ? cal.getName() : CALENDAR_NAME,
+    record: deleted ? null : normalizeRecordOut(rec, key)
+  });
+}
+
+/* ================= DELETE SINGLE OR BULK DUE RECORDS ================= */
+function handleDeleteDueRecords(data) {
+  const scopeRaw = String(data.scope || &#x27;both&#x27;).toLowerCase();
+  const scope = (scopeRaw === &#x27;email&#x27; || scopeRaw === &#x27;calendar&#x27;) ? scopeRaw : &#x27;both&#x27;;
+
+  let keys = [];
+  if (Array.isArray(data.ledgerKeys)) {
+    keys = data.ledgerKeys;
+  } else if (data.ledgerKey) {
+    keys = [data.ledgerKey];
+  }
+  keys = keys.map(function (k) { return String(k || &#x27;&#x27;).trim(); }).filter(Boolean);
+  if (!keys.length) return jsonOut({ ok: false, error: &#x27;Missing ledgerKey(s)&#x27; });
+
+  const props = PropertiesService.getUserProperties();
+  const cal = (scope === &#x27;calendar&#x27; || scope === &#x27;both&#x27;) ? getOrCreateLedgerBookCalendar() : null;
+  const results = [];
+
+  keys.forEach(function (key) {
+    const propKey = ITEM_PREFIX + key;
+    const raw = props.getProperty(propKey);
+    if (!raw) {
+      results.push({ ledgerKey: key, found: false, deleted: true, record: null });
+      return;
+    }
+
+    let rec;
+    try { rec = JSON.parse(raw); } catch (e) { rec = {}; }
+
+    let calRemoved = false;
+    if ((scope === &#x27;calendar&#x27; || scope === &#x27;both&#x27;) &amp;&amp; rec.calendarEventId) {
+      calRemoved = deleteCalendarEventById(rec.calendarEventId, cal);
+      rec.calendarEventId = &#x27;&#x27;;
+    }
+
+    if (scope === &#x27;email&#x27;) {
+      rec.emailEnabled = false;
+    } else if (scope === &#x27;calendar&#x27;) {
+      rec.calendarEnabled = false;
+    } else {
+      rec.emailEnabled = false;
+      rec.calendarEnabled = false;
+    }
+
+    rec.ledgerKey = key;
+    rec.updatedAt = new Date().toISOString();
+
+    saveOrDeleteRecord(props, propKey, rec);
+    const fullyDeleted = (!rec.emailEnabled &amp;&amp; !rec.calendarEnabled);
+
+    results.push({
+      ledgerKey: key,
+      found: true,
+      deleted: fullyDeleted,
+      calendarRemoved: calRemoved,
+      record: fullyDeleted ? null : normalizeRecordOut(rec, key)
+    });
+  });
+
+  return jsonOut({
+    ok: true,
+    action: &#x27;deleteDueRecords&#x27;,
+    scope: scope,
+    count: results.length,
+    results: results
+  });
+}
+
+/* ================= SYNC EMAIL (PER LEDGER — LEDGERBOOK COMPAT) ================= */
+function handleSyncEmail(data) {
+  const key = String(data.ledgerKey || &#x27;&#x27;).trim();
+  if (!key) return jsonOut({ ok: false, error: &#x27;Missing ledgerKey&#x27; });
+
+  const props = PropertiesService.getUserProperties();
+  const propKey = ITEM_PREFIX + key;
+  const existing = loadRecord(props, propKey);
+
+  const enabled = !!data.enabled &amp;&amp; !!data.dueDate;
+  const dueDateChanged = existing.dueDate !== (data.dueDate || &#x27;&#x27;);
+
+  const rec = Object.assign({}, existing, {
+    ledgerKey: key,
+    emailEnabled: enabled,
+    email: (data.email || &#x27;&#x27;).trim() || existing.email || Session.getActiveUser().getEmail() || &#x27;&#x27;,
+    name: String(data.name || &#x27;Untitled Ledger&#x27;),
+    companyName: String(data.companyName || &#x27;&#x27;),
+    balance: Number(data.balance) || 0,
+    dueDate: String(data.dueDate || &#x27;&#x27;),
+    note: String(data.note || &#x27;&#x27;),
+    direction: String(data.direction || &#x27;both&#x27;),
+    threshold: (data.threshold === &#x27;&#x27; || data.threshold === null || data.threshold === undefined)
+      ? null
+      : Number(data.threshold),
+    beforeDays: cleanDaysArray(data.beforeDays),
+    onDueDate: data.onDueDate !== false,
+    afterDays: cleanDaysArray(data.afterDays),
+    autoStopAfterDue: !!data.autoStopAfterDue,
+    lastSentDate: dueDateChanged ? &#x27;&#x27; : (existing.lastSentDate || &#x27;&#x27;),
+    updatedAt: new Date().toISOString()
+  });
+
+  saveOrDeleteRecord(props, propKey, rec);
+
+  return jsonOut({
+    ok: true,
+    action: &#x27;syncEmail&#x27;,
+    ledgerKey: key,
+    emailEnabled: rec.emailEnabled
+  });
+}
+
+/* ================= SYNC CALENDAR (PER LEDGER — LEDGERBOOK COMPAT) ================= */
+function handleSyncCalendar(data) {
+  const key = String(data.ledgerKey || &#x27;&#x27;).trim();
+  if (!key) return jsonOut({ ok: false, error: &#x27;Missing ledgerKey&#x27; });
+
+  const props = PropertiesService.getUserProperties();
+  const propKey = ITEM_PREFIX + key;
+  const existing = loadRecord(props, propKey);
+  const cal = getOrCreateLedgerBookCalendar();
+
+  const enabled = !!data.enabled &amp;&amp; !!data.dueDate;
+
+  if (!enabled) {
+    if (existing.calendarEventId) {
+      deleteCalendarEventById(existing.calendarEventId, cal);
+    }
+
+    const rec = Object.assign({}, existing, {
+      ledgerKey: key,
+      calendarEnabled: false,
+      calendarEventId: &#x27;&#x27;,
+      updatedAt: new Date().toISOString()
+    });
+
+    saveOrDeleteRecord(props, propKey, rec);
+
+    return jsonOut({
+      ok: true,
+      action: &#x27;syncCalendar&#x27;,
+      ledgerKey: key,
+      calendarEnabled: false,
+      removed: true
+    });
+  }
+
+  const name = String(data.name || &#x27;Untitled Ledger&#x27;);
+  const bal = Number(data.balance) || 0;
+  const co = String(data.companyName || &#x27;&#x27;).trim();
+  const note = String(data.note || &#x27;&#x27;).trim();
+
+  const up = upsertLedgerCalendarEvent(cal, existing.calendarEventId, {
+    dueDate: String(data.dueDate),
+    calendarTime: data.calendarTime,
+    name: name,
+    companyName: co,
+    balance: bal,
+    note: note,
+    beforeDays: data.beforeDays
+  });
+
+  const rec = Object.assign({}, existing, {
+    ledgerKey: key,
+    calendarEnabled: true,
+    calendarEventId: up.eventId,
+    name: name,
+    companyName: co,
+    balance: bal,
+    dueDate: String(data.dueDate),
+    calendarTime: up.calendarTime,
+    note: note,
+    updatedAt: new Date().toISOString()
+  });
+
+  props.setProperty(propKey, JSON.stringify(rec));
+
+  return jsonOut({
+    ok: true,
+    action: &#x27;syncCalendar&#x27;,
+    ledgerKey: key,
+    calendarEnabled: true,
+    eventId: rec.calendarEventId,
+    calendarName: cal.getName()
+  });
+}
+
+/* ================= DAILY / ANYTIME TRIGGER FUNCTION (CONSOLIDATED EMAIL) ================= */
+function dailyDueReminderCheck() {
+  const props = PropertiesService.getUserProperties();
+  const all = props.getProperties();
+  const tz = getTz();
+  const todayStr = Utilities.formatDate(new Date(), tz, &#x27;yyyy-MM-dd&#x27;);
+  const todayMs = toUtcMidnightMs(todayStr);
+
+  // Group all due reminders by recipient email address
+  const groupsByEmail = {};
+
+  Object.keys(all).forEach(function (propKey) {
+    if (propKey.indexOf(ITEM_PREFIX) !== 0) return;
+
+    let rec;
+    try { rec = JSON.parse(all[propKey]); } catch (e) { return; }
+    if (!rec || !rec.emailEnabled || !rec.dueDate) return;
+
+    const dueMs = toUtcMidnightMs(rec.dueDate);
+    if (isNaN(dueMs)) return;
+
+    const diffDays = Math.round((dueMs - todayMs) / 86400000);
+
+    if (rec.autoStopAfterDue &amp;&amp; diffDays &lt; 0) {
+      rec.emailEnabled = false;
+      saveOrDeleteRecord(props, propKey, rec);
+      return;
+    }
+
+    if (!shouldTriggerForBalance(rec.balance, rec.direction, rec.threshold)) {
+      return;
+    }
+
+    let matchLabel = &#x27;&#x27;;
+    let statusType = &#x27;upcoming&#x27;;
+    const beforeDays = cleanDaysArray(rec.beforeDays);
+    const afterDays = cleanDaysArray(rec.afterDays);
+
+    if (diffDays &gt; 0 &amp;&amp; beforeDays.indexOf(diffDays) !== -1) {
+      matchLabel = &#x27;Due in &#x27; + diffDays + (diffDays === 1 ? &#x27; day&#x27; : &#x27; days&#x27;);
+      statusType = &#x27;upcoming&#x27;;
+    } else if (diffDays === 0 &amp;&amp; rec.onDueDate !== false) {
+      matchLabel = &#x27;Due Today&#x27;;
+      statusType = &#x27;today&#x27;;
+    } else if (diffDays &lt; 0 &amp;&amp; !rec.autoStopAfterDue) {
+      const overdue = Math.abs(diffDays);
+      if (afterDays.indexOf(overdue) !== -1) {
+        matchLabel = &#x27;Overdue by &#x27; + overdue + (overdue === 1 ? &#x27; day&#x27; : &#x27; days&#x27;);
+        statusType = &#x27;overdue&#x27;;
+      }
+    }
+
+    if (!matchLabel) return;
+    if (rec.lastSentDate === todayStr) return;
+
+    const to = (rec.email || &#x27;&#x27;).trim() || Session.getActiveUser().getEmail();
+    if (!to) return;
+
+    const emailKey = to.toLowerCase();
+    if (!groupsByEmail[emailKey]) {
+      groupsByEmail[emailKey] = { to: to, items: [] };
+    }
+
+    groupsByEmail[emailKey].items.push({
+      propKey: propKey,
+      rec: rec,
+      diffDays: diffDays,
+      matchLabel: matchLabel,
+      statusType: statusType
+    });
+  });
+
+  // Send ONE consolidated email per recipient address
+  Object.keys(groupsByEmail).forEach(function (emailKey) {
+    const group = groupsByEmail[emailKey];
+    const items = group.items;
+    if (!items || !items.length) return;
+
+    // Sort: earliest due date first (overdue -&gt; today -&gt; upcoming), then name
+    items.sort(function (a, b) {
+      const da = String(a.rec.dueDate || &#x27;9999-99-99&#x27;);
+      const db = String(b.rec.dueDate || &#x27;9999-99-99&#x27;);
+      if (da !== db) return da.localeCompare(db);
+      return String(a.rec.name || &#x27;&#x27;).localeCompare(String(b.rec.name || &#x27;&#x27;));
+    });
+
+    const subject = buildConsolidatedSubject(items, todayStr);
+    const plainBody = buildConsolidatedPlainBody(items, todayStr);
+    const htmlBody = buildConsolidatedReminderEmailHtml(items, todayStr);
+
+    MailApp.sendEmail({
+      to: group.to,
+      subject: subject,
+      body: plainBody,
+      htmlBody: htmlBody
+    });
+
+    // Mark all included records as sent for today
+    items.forEach(function (item) {
+      item.rec.lastSentDate = todayStr;
+      if (item.rec.autoStopAfterDue &amp;&amp; item.diffDays &lt;= 0) {
+        item.rec.emailEnabled = false;
+      }
+      saveOrDeleteRecord(props, item.propKey, item.rec);
+    });
+  });
+}
+
+function buildConsolidatedSubject(items, todayStr) {
+  if (items.length === 1) {
+    const it = items[0];
+    const co = (it.rec.companyName || &#x27;&#x27;).trim();
+    return &#x27;LedgerBook Account: &#x27; + it.rec.name +
+      &#x27; — &#x27; + it.matchLabel +
+      (co ? (&#x27; for &#x27; + co) : &#x27;&#x27;) +
+      &#x27; (&#x27; + formatMoneyEmail(it.rec.balance) + &#x27;)&#x27;;
+  }
+
+  let overdueCount = 0;
+  let todayCount = 0;
+  let upcomingCount = 0;
+  items.forEach(function (it) {
+    if (it.statusType === &#x27;overdue&#x27;) overdueCount++;
+    else if (it.statusType === &#x27;today&#x27;) todayCount++;
+    else upcomingCount++;
+  });
+
+  const parts = [];
+  if (overdueCount) parts.push(overdueCount + &#x27; Overdue&#x27;);
+  if (todayCount) parts.push(todayCount + &#x27; Due Today&#x27;);
+  if (upcomingCount) parts.push(upcomingCount + &#x27; Upcoming&#x27;);
+
+  return &#x27;LedgerBook: &#x27; + items.length + &#x27; Due Reminders&#x27; +
+    (parts.length ? (&#x27; (&#x27; + parts.join(&#x27;, &#x27;) + &#x27;)&#x27;) : &#x27;&#x27;) +
+    &#x27; · &#x27; + formatPrettyDate(todayStr);
+}
+
+function buildConsolidatedPlainBody(items, todayStr) {
+  const lines = [
+    &#x27;LedgerBook Due Reminders (&#x27; + formatPrettyDate(todayStr) + &#x27;)&#x27;,
+    &#x27;Total Due Accounts: &#x27; + items.length,
+    &#x27;==========================================&#x27;,
+    &#x27;&#x27;
+  ];
+
+  items.forEach(function (it, idx) {
+    const rec = it.rec;
+    const co = (rec.companyName || &#x27;&#x27;).trim();
+    lines.push((idx + 1) + &#x27;. &#x27; + rec.name + &#x27; [&#x27; + it.matchLabel + &#x27;]&#x27;);
+    if (co) lines.push(&#x27;   Company: &#x27; + co);
+    lines.push(&#x27;   Due Date: &#x27; + formatPrettyDate(rec.dueDate));
+    lines.push(&#x27;   Current Balance: &#x27; + formatBal(rec.balance));
+    if (rec.note) lines.push(&#x27;   Note: &#x27; + rec.note);
+    lines.push(&#x27;&#x27;);
+  });
+
+  lines.push(&quot;Powered by Adnaan&#x27;s LedgerBook&quot;);
+  return lines.join(&#x27;\n&#x27;);
+}
+
+/* ================= OPTIONAL EXACT-TIME TRIGGER HELPER ================= */
+function setCustomDailyTrigger(hour24, minute) {
+  const h = (typeof hour24 === &#x27;number&#x27; &amp;&amp; hour24 &gt;= 0 &amp;&amp; hour24 &lt;= 23) ? hour24 : 9;
+  const m = (typeof minute === &#x27;number&#x27; &amp;&amp; minute &gt;= 0 &amp;&amp; minute &lt;= 59) ? minute : 0;
+
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === &#x27;dailyDueReminderCheck&#x27;) {
+      ScriptApp.deleteTrigger(t);
+    }
+  });
+
+  ScriptApp.newTrigger(&#x27;dailyDueReminderCheck&#x27;)
+    .timeBased()
+    .everyDays(1)
+    .atHour(h)
+    .nearMinute(m)
+    .create();
+
+  Logger.log(&#x27;Daily trigger set for ~&#x27; + h + &#x27;:&#x27; + (&#x27;0&#x27; + m).slice(-2) + &#x27; (&#x27; + getTz() + &#x27;)&#x27;);
+}
+
+/* ================= FORCE PREVIEW &amp; DIAGNOSTICS ================= */
+function forceSendPreview() {
+  const props = PropertiesService.getUserProperties();
+  const all = props.getProperties();
+  Object.keys(all).forEach(function (k) {
+    if (k.indexOf(ITEM_PREFIX) === 0) {
+      const rec = JSON.parse(all[k]);
+      rec.lastSentDate = &#x27;&#x27;;
+      props.setProperty(k, JSON.stringify(rec));
+    }
+  });
+  dailyDueReminderCheck();
+}
+
+function debugCheckRecords() {
+  const props = PropertiesService.getUserProperties();
+  const all = props.getProperties();
+  const tz = getTz();
+  const todayStr = Utilities.formatDate(new Date(), tz, &#x27;yyyy-MM-dd&#x27;);
+  const todayMs = toUtcMidnightMs(todayStr);
+
+  Logger.log(&#x27;Timezone: &#x27; + tz + &#x27; | Script Today: &#x27; + todayStr);
+  const keys = Object.keys(all).filter(function (k) { return k.indexOf(ITEM_PREFIX) === 0; });
+  Logger.log(&#x27;Total synced ledgers found: &#x27; + keys.length);
+
+  keys.forEach(function (k) {
+    const rec = JSON.parse(all[k]);
+    const diffDays = rec.dueDate ? Math.round((toUtcMidnightMs(rec.dueDate) - todayMs) / 86400000) : null;
+    const balOk = shouldTriggerForBalance(rec.balance, rec.direction, rec.threshold);
+    Logger.log(
+      &#x27;Ledger: &#x27; + rec.name +
+      &#x27; | emailEnabled=&#x27; + rec.emailEnabled +
+      &#x27; | calendarEnabled=&#x27; + rec.calendarEnabled +
+      &#x27; | dueDate=&#x27; + rec.dueDate +
+      &#x27; | calendarTime=&#x27; + (rec.calendarTime || &#x27;09:00&#x27;) +
+      &#x27; | diffDays=&#x27; + diffDays +
+      &#x27; | beforeDays=&#x27; + JSON.stringify(rec.beforeDays) +
+      &#x27; | afterDays=&#x27; + JSON.stringify(rec.afterDays) +
+      &#x27; | balance=&#x27; + rec.balance +
+      &#x27; | balRulePass=&#x27; + balOk +
+      &#x27; | lastSentDate=&#x27; + rec.lastSentDate
+    );
+  });
+}
+
+/* ================= CONSOLIDATED HTML EMAIL TEMPLATES ================= */
+function getStatusStyleColors(statusType) {
+  if (statusType === &#x27;today&#x27;) {
+    return { pillBg: &#x27;#fffbeb&#x27;, pillColor: &#x27;#b45309&#x27;, pillBorder: &#x27;#fde68a&#x27; };
+  }
+  if (statusType === &#x27;overdue&#x27;) {
+    return { pillBg: &#x27;#fef2f2&#x27;, pillColor: &#x27;#dc2626&#x27;, pillBorder: &#x27;#fecaca&#x27; };
+  }
+  return { pillBg: &#x27;#eef2ff&#x27;, pillColor: &#x27;#4338ca&#x27;, pillBorder: &#x27;#c7d2fe&#x27; };
+}
+
+function buildCardInnerHtml(rec, matchLabel, statusType, todayStr) {
+  const co = (rec.companyName || &#x27;&#x27;).trim();
+  const bal = Number(rec.balance) || 0;
+  const isDebit = bal &gt; 0;
+  const balDisplay = formatMoneyEmail(bal);
+  const balBg = isDebit ? &#x27;#f0fdf4&#x27; : &#x27;#fef2f2&#x27;;
+  const balBorder = isDebit ? &#x27;#bbf7d0&#x27; : &#x27;#fecaca&#x27;;
+  const balColor = isDebit ? &#x27;#15803d&#x27; : &#x27;#dc2626&#x27;;
+
+  const pill = getStatusStyleColors(statusType);
+  const prettyDue = formatPrettyDate(rec.dueDate);
+  const prettyToday = formatPrettyDate(todayStr);
+
+  return &#x27;&#x27; +
+  &#x27;&lt;table role=&quot;presentation&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;100%&quot; style=&quot;width:100%;margin:0 auto;background-color:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;&quot;&gt;&#x27; +
+    &#x27;&lt;tr&gt;&#x27; +
+      &#x27;&lt;td style=&quot;padding:18px 22px;background-color:#4f46e5;background:linear-gradient(120deg,#4f46e5,#7c3aed);color:#ffffff;&quot;&gt;&#x27; +
+        &#x27;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot;&gt;&#x27; +
+          &#x27;&lt;tr&gt;&#x27; +
+            &#x27;&lt;td style=&quot;font-size:18px;font-weight:800;letter-spacing:-0.3px;color:#ffffff;&quot;&gt;&#x27; + escHtml(co || &#x27;LedgerBook&#x27;) + &#x27;&lt;/td&gt;&#x27; +
+            &#x27;&lt;td align=&quot;right&quot; style=&quot;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#e0e7ff;&quot;&gt;Due Reminder&lt;/td&gt;&#x27; +
+          &#x27;&lt;/tr&gt;&#x27; +
+        &#x27;&lt;/table&gt;&#x27; +
+        &#x27;&lt;div style=&quot;font-size:11px;color:#e0e7ff;margin-top:3px;&quot;&gt;Powered by Adnaan\&#x27;s LedgerBook&lt;/div&gt;&#x27; +
+      &#x27;&lt;/td&gt;&#x27; +
+    &#x27;&lt;/tr&gt;&#x27; +
+
+    &#x27;&lt;tr&gt;&#x27; +
+      &#x27;&lt;td style=&quot;padding:20px 22px;background-color:#ffffff;&quot;&gt;&#x27; +
+        &#x27;&lt;div style=&quot;margin-bottom:12px;&quot;&gt;&#x27; +
+          &#x27;&lt;span style=&quot;display:inline-block;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;background-color:&#x27; + pill.pillBg + &#x27;;color:&#x27; + pill.pillColor + &#x27;;border:1px solid &#x27; + pill.pillBorder + &#x27;;&quot;&gt;&#x27; +
+            escHtml(matchLabel) +
+          &#x27;&lt;/span&gt;&#x27; +
+        &#x27;&lt;/div&gt;&#x27; +
+
+        &#x27;&lt;div style=&quot;font-size:12px;text-transform:uppercase;letter-spacing:0.8px;color:#64748b;font-weight:700;&quot;&gt;Ledger / Account&lt;/div&gt;&#x27; +
+        &#x27;&lt;div style=&quot;font-size:22px;font-weight:800;color:#0f172a;margin-top:2px;margin-bottom:14px;&quot;&gt;&#x27; + escHtml(rec.name) + &#x27;&lt;/div&gt;&#x27; +
+
+        &#x27;&lt;div style=&quot;background-color:&#x27; + balBg + &#x27;;border:1px solid &#x27; + balBorder + &#x27;;border-radius:12px;padding:14px 16px;margin-bottom:16px;&quot;&gt;&#x27; +
+          &#x27;&lt;div style=&quot;font-size:11px;text-transform:uppercase;letter-spacing:0.8px;color:&#x27; + balColor + &#x27;;font-weight:800;&quot;&gt;CURRENT BALANCE&lt;/div&gt;&#x27; +
+          &#x27;&lt;div style=&quot;font-size:28px;font-weight:800;color:&#x27; + balColor + &#x27;;margin-top:4px;letter-spacing:-0.5px;&quot;&gt;&#x27; + escHtml(balDisplay) + &#x27;&lt;/div&gt;&#x27; +
+        &#x27;&lt;/div&gt;&#x27; +
+
+        &#x27;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;&quot;&gt;&#x27; +
+          &#x27;&lt;tr&gt;&#x27; +
+            &#x27;&lt;td style=&quot;padding:11px 14px;border-bottom:1px dashed #e2e8f0;font-size:12px;color:#64748b;font-weight:700;&quot;&gt;Due Date&lt;/td&gt;&#x27; +
+            &#x27;&lt;td align=&quot;right&quot; style=&quot;padding:11px 14px;border-bottom:1px dashed #e2e8f0;font-size:13px;color:#0f172a;font-weight:800;&quot;&gt;&#x27; + escHtml(prettyDue) + &#x27;&lt;/td&gt;&#x27; +
+          &#x27;&lt;/tr&gt;&#x27; +
+          &#x27;&lt;tr&gt;&#x27; +
+            &#x27;&lt;td style=&quot;padding:11px 14px;&#x27; + (rec.note ? &#x27;border-bottom:1px dashed #e2e8f0;&#x27; : &#x27;&#x27;) + &#x27;font-size:12px;color:#64748b;font-weight:700;&quot;&gt;Reminder Date&lt;/td&gt;&#x27; +
+            &#x27;&lt;td align=&quot;right&quot; style=&quot;padding:11px 14px;&#x27; + (rec.note ? &#x27;border-bottom:1px dashed #e2e8f0;&#x27; : &#x27;&#x27;) + &#x27;font-size:13px;color:#0f172a;font-weight:700;&quot;&gt;&#x27; + escHtml(prettyToday) + &#x27;&lt;/td&gt;&#x27; +
+          &#x27;&lt;/tr&gt;&#x27; +
+          (rec.note
+            ? &#x27;&lt;tr&gt;&#x27; +
+                &#x27;&lt;td style=&quot;padding:11px 14px;font-size:12px;color:#64748b;font-weight:700;vertical-align:top;&quot;&gt;Note&lt;/td&gt;&#x27; +
+                &#x27;&lt;td align=&quot;right&quot; style=&quot;padding:11px 14px;font-size:13px;color:#0f172a;font-weight:600;&quot;&gt;&#x27; + escHtml(rec.note) + &#x27;&lt;/td&gt;&#x27; +
+              &#x27;&lt;/tr&gt;&#x27;
+            : &#x27;&#x27;) +
+        &#x27;&lt;/table&gt;&#x27; +
+      &#x27;&lt;/td&gt;&#x27; +
+    &#x27;&lt;/tr&gt;&#x27; +
+  &#x27;&lt;/table&gt;&#x27;;
+}
+
+function buildConsolidatedReminderEmailHtml(items, todayStr) {
+  let overdueCount = 0;
+  let todayCount = 0;
+  let upcomingCount = 0;
+  items.forEach(function (it) {
+    if (it.statusType === &#x27;overdue&#x27;) overdueCount++;
+    else if (it.statusType === &#x27;today&#x27;) todayCount++;
+    else upcomingCount++;
+  });
+
+  const badgesHtml = [
+    overdueCount ? &#x27;&lt;span style=&quot;display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;background-color:#fef2f2;color:#dc2626;border:1px solid #fecaca;margin-right:6px;&quot;&gt;&#x27; + overdueCount + &#x27; Overdue&lt;/span&gt;&#x27; : &#x27;&#x27;,
+    todayCount ? &#x27;&lt;span style=&quot;display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;background-color:#fffbeb;color:#b45309;border:1px solid #fde68a;margin-right:6px;&quot;&gt;&#x27; + todayCount + &#x27; Due Today&lt;/span&gt;&#x27; : &#x27;&#x27;,
+    upcomingCount ? &#x27;&lt;span style=&quot;display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;background-color:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;&quot;&gt;&#x27; + upcomingCount + &#x27; Upcoming&lt;/span&gt;&#x27; : &#x27;&#x27;
+  ].filter(Boolean).join(&#x27;&#x27;);
+
+  const cardsHtml = items.map(function (item) {
+    return &#x27;&lt;div style=&quot;margin-bottom:14px;&quot;&gt;&#x27; +
+      buildCardInnerHtml(item.rec, item.matchLabel, item.statusType, todayStr) +
+    &#x27;&lt;/div&gt;&#x27;;
+  }).join(&#x27;&#x27;);
+
+  return &#x27;&lt;!DOCTYPE html&gt;&#x27; +
+  &#x27;&lt;html&gt;&#x27; +
+  &#x27;&lt;head&gt;&#x27; +
+    &#x27;&lt;meta charset=&quot;utf-8&quot;&gt;&#x27; +
+    &#x27;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&#x27; +
+  &#x27;&lt;/head&gt;&#x27; +
+  &#x27;&lt;body style=&quot;margin:0;padding:0;background-color:#eef2f8;&quot;&gt;&#x27; +
+    &#x27;&lt;div style=&quot;margin:0;padding:24px 12px;background-color:#eef2f8;font-family:-apple-system,BlinkMacSystemFont,\&#x27;Segoe UI\&#x27;,Roboto,Arial,sans-serif;color:#0f172a;&quot;&gt;&#x27; +
+      &#x27;&lt;div style=&quot;max-width:480px;margin:0 auto;&quot;&gt;&#x27; +
+
+        /* Top Consolidated Summary Header */
+        &#x27;&lt;table role=&quot;presentation&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;100%&quot; style=&quot;width:100%;margin-bottom:14px;background-color:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;&quot;&gt;&#x27; +
+          &#x27;&lt;tr&gt;&#x27; +
+            &#x27;&lt;td style=&quot;padding:18px 22px;background-color:#0f172a;color:#ffffff;&quot;&gt;&#x27; +
+              &#x27;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot;&gt;&#x27; +
+                &#x27;&lt;tr&gt;&#x27; +
+                  &#x27;&lt;td style=&quot;font-size:19px;font-weight:800;letter-spacing:-0.3px;color:#ffffff;&quot;&gt;LedgerBook Due Summary&lt;/td&gt;&#x27; +
+                  &#x27;&lt;td align=&quot;right&quot; style=&quot;font-size:12px;font-weight:700;color:#cbd5e1;&quot;&gt;&#x27; + escHtml(formatPrettyDate(todayStr)) + &#x27;&lt;/td&gt;&#x27; +
+                &#x27;&lt;/tr&gt;&#x27; +
+              &#x27;&lt;/table&gt;&#x27; +
+              &#x27;&lt;div style=&quot;font-size:12px;color:#cbd5e1;margin-top:4px;&quot;&gt;&#x27; +
+                items.length + (items.length === 1 ? &#x27; account requires attention&#x27; : &#x27; accounts require attention&#x27;) +
+              &#x27;&lt;/div&gt;&#x27; +
+            &#x27;&lt;/td&gt;&#x27; +
+          &#x27;&lt;/tr&gt;&#x27; +
+          (badgesHtml
+            ? &#x27;&lt;tr&gt;&lt;td style=&quot;padding:12px 20px;background-color:#ffffff;&quot;&gt;&#x27; + badgesHtml + &#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;
+            : &#x27;&#x27;) +
+        &#x27;&lt;/table&gt;&#x27; +
+
+        /* All Due Ledger Cards */
+        cardsHtml +
+
+        /* Footer */
+        &#x27;&lt;table role=&quot;presentation&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;100%&quot; style=&quot;width:100%;margin-top:8px;&quot;&gt;&#x27; +
+          &#x27;&lt;tr&gt;&#x27; +
+            &#x27;&lt;td align=&quot;center&quot; style=&quot;font-size:11px;color:#64748b;padding:4px 12px;&quot;&gt;&#x27; +
+              &quot;Powered by &lt;b&gt;Adnaan&#x27;s LedgerBook&lt;/b&gt;&quot; +
+            &#x27;&lt;/td&gt;&#x27; +
+          &#x27;&lt;/tr&gt;&#x27; +
+        &#x27;&lt;/table&gt;&#x27; +
+
+      &#x27;&lt;/div&gt;&#x27; +
+    &#x27;&lt;/div&gt;&#x27; +
+  &#x27;&lt;/body&gt;&#x27; +
+  &#x27;&lt;/html&gt;&#x27;;
+}
+
+function buildTestEmailHtml(to, calName, tz) {
+  return &#x27;&#x27; +
+  &#x27;&lt;div style=&quot;margin:0;padding:24px 12px;background:#eef2f8;font-family:-apple-system,BlinkMacSystemFont,\&#x27;Segoe UI\&#x27;,Roboto,Arial,sans-serif;color:#0f172a;&quot;&gt;&#x27; +
+    &#x27;&lt;table role=&quot;presentation&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;100%&quot; style=&quot;max-width:460px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;&quot;&gt;&#x27; +
+      &#x27;&lt;tr&gt;&#x27; +
+        &#x27;&lt;td style=&quot;padding:20px 24px;background-color:#16a34a;background:linear-gradient(120deg,#16a34a,#059669);color:#ffffff;&quot;&gt;&#x27; +
+          &#x27;&lt;div style=&quot;font-size:19px;font-weight:800;&quot;&gt;LedgerBook Connected&lt;/div&gt;&#x27; +
+          &#x27;&lt;div style=&quot;font-size:11px;opacity:0.9;margin-top:3px;&quot;&gt;Powered by Adnaan\&#x27;s LedgerBook&lt;/div&gt;&#x27; +
+        &#x27;&lt;/td&gt;&#x27; +
+      &#x27;&lt;/tr&gt;&#x27; +
+      &#x27;&lt;tr&gt;&#x27; +
+        &#x27;&lt;td style=&quot;padding:20px 24px;&quot;&gt;&#x27; +
+          &#x27;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;&quot;&gt;&#x27; +
+            &#x27;&lt;tr&gt;&lt;td style=&quot;padding:10px 14px;border-bottom:1px dashed #e2e8f0;font-size:12px;color:#64748b;font-weight:700;&quot;&gt;Email&lt;/td&gt;&lt;td align=&quot;right&quot; style=&quot;padding:10px 14px;border-bottom:1px dashed #e2e8f0;font-size:13px;font-weight:800;color:#15803d;&quot;&gt;OK · &#x27; + escHtml(to) + &#x27;&lt;/td&gt;&lt;/tr&gt;&#x27; +
+            &#x27;&lt;tr&gt;&lt;td style=&quot;padding:10px 14px;border-bottom:1px dashed #e2e8f0;font-size:12px;color:#64748b;font-weight:700;&quot;&gt;Calendar&lt;/td&gt;&lt;td align=&quot;right&quot; style=&quot;padding:10px 14px;border-bottom:1px dashed #e2e8f0;font-size:13px;font-weight:800;color:#15803d;&quot;&gt;OK · &#x27; + escHtml(calName) + &#x27;&lt;/td&gt;&lt;/tr&gt;&#x27; +
+            &#x27;&lt;tr&gt;&lt;td style=&quot;padding:10px 14px;border-bottom:1px dashed #e2e8f0;font-size:12px;color:#64748b;font-weight:700;&quot;&gt;Timezone&lt;/td&gt;&lt;td align=&quot;right&quot; style=&quot;padding:10px 14px;border-bottom:1px dashed #e2e8f0;font-size:13px;font-weight:700;&quot;&gt;&#x27; + escHtml(tz) + &#x27;&lt;/td&gt;&lt;/tr&gt;&#x27; +
+            &#x27;&lt;tr&gt;&lt;td style=&quot;padding:10px 14px;font-size:12px;color:#64748b;font-weight:700;&quot;&gt;Trigger&lt;/td&gt;&lt;td align=&quot;right&quot; style=&quot;padding:10px 14px;font-size:12px;font-weight:700;&quot;&gt;Runs at any schedule you set&lt;/td&gt;&lt;/tr&gt;&#x27; +
+          &#x27;&lt;/table&gt;&#x27; +
+        &#x27;&lt;/td&gt;&#x27; +
+      &#x27;&lt;/tr&gt;&#x27; +
+    &#x27;&lt;/table&gt;&#x27; +
+  &#x27;&lt;/div&gt;&#x27;;
+}
+
+/* ================= HELPERS ================= */
+function shouldTriggerForBalance(balance, direction, threshold) {
+  const bal = Number(balance) || 0;
+  if (bal === 0) return false;
+
+  const dir = direction || &#x27;both&#x27;;
+  if (dir === &#x27;debit&#x27; &amp;&amp; bal &lt;= 0) return false;
+  if (dir === &#x27;credit&#x27; &amp;&amp; bal &gt;= 0) return false;
+
+  if (threshold === null || threshold === undefined || threshold === &#x27;&#x27; || Number(threshold) === 0) {
+    return true;
+  }
+
+  const thr = Number(threshold);
+  if (isNaN(thr)) return true;
+  if (thr &lt; 0) return bal &lt;= thr;
+  if (dir === &#x27;debit&#x27;) return bal &gt;= thr;
+  if (dir === &#x27;credit&#x27;) return bal &lt;= -thr;
+  return Math.abs(bal) &gt;= thr;
+}
+
+function saveOrDeleteRecord(props, propKey, rec) {
+  if (!rec.emailEnabled &amp;&amp; !rec.calendarEnabled) {
+    props.deleteProperty(propKey);
+  } else {
+    props.setProperty(propKey, JSON.stringify(rec));
+  }
+}
+
+function loadRecord(props, propKey) {
+  try {
+    const raw = props.getProperty(propKey);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function cleanDaysArray(arr) {
+  if (!Array.isArray(arr)) return [];
+  const seen = {};
+  const out = [];
+  arr.forEach(function (v) {
+    const n = parseInt(v, 10);
+    if (!isNaN(n) &amp;&amp; n &gt; 0 &amp;&amp; !seen[n]) {
+      seen[n] = true;
+      out.push(n);
+    }
+  });
+  return out;
+}
+
+function parseLocalDate(iso) {
+  const p = String(iso || &#x27;&#x27;).split(&#x27;-&#x27;);
+  if (p.length !== 3) return null;
+  return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+}
+
+function parseLocalDateTime(isoDate, hhmm) {
+  const p = String(isoDate || &#x27;&#x27;).split(&#x27;-&#x27;);
+  if (p.length !== 3) return null;
+  const tp = String(hhmm || &#x27;09:00&#x27;).split(&#x27;:&#x27;);
+  const h = parseInt(tp[0], 10);
+  const m = parseInt(tp[1], 10);
+  const hour = (!isNaN(h) &amp;&amp; h &gt;= 0 &amp;&amp; h &lt;= 23) ? h : 9;
+  const min = (!isNaN(m) &amp;&amp; m &gt;= 0 &amp;&amp; m &lt;= 59) ? m : 0;
+  return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]), hour, min, 0, 0);
+}
+
+function toUtcMidnightMs(iso) {
+  const p = String(iso || &#x27;&#x27;).split(&#x27;-&#x27;);
+  if (p.length !== 3) return NaN;
+  return Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+}
+
+function formatPrettyDate(iso) {
+  const d = parseLocalDate(iso);
+  if (!d || isNaN(d.getTime())) return String(iso || &#x27;—&#x27;);
+  return Utilities.formatDate(d, getTz(), &#x27;dd MMM yyyy&#x27;);
+}
+
+function formatMoneyEmail(n) {
+  const num = Number(n) || 0;
+  const abs = Math.abs(num);
+  const str = abs.toLocaleString(&#x27;en-IN&#x27;, { maximumFractionDigits: 2 });
+  return (num &lt; 0 ? &#x27;−&#x27; : &#x27;&#x27;) + &#x27;₹&#x27; + str;
+}
+
+function formatBal(n) {
+  const num = Number(n) || 0;
+  if (num === 0) return &#x27;Settled (₹0)&#x27;;
+  const str = formatMoneyEmail(num);
+  if (num &gt; 0) return str + &quot; (Debit · You&#x27;ll Get)&quot;;
+  return str + &quot; (Credit · You&#x27;ll Give)&quot;;
+}
+
+function escHtml(s) {
+  return String(s === null || s === undefined ? &#x27;&#x27; : s)
+    .replace(/&amp;/g, &#x27;&amp;amp;&#x27;)
+    .replace(/&lt;/g, &#x27;&amp;lt;&#x27;)
+    .replace(/&gt;/g, &#x27;&amp;gt;&#x27;)
+    .replace(/&quot;/g, &#x27;&amp;quot;&#x27;)
+    .replace(/&#x27;/g, &#x27;&amp;#39;&#x27;);
+}
+
+function getTz() {
+  return Session.getScriptTimeZone() || &#x27;Asia/Kolkata&#x27;;
+}
+
+function jsonOut(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}</code></pre>
+    </div>
+  </div>
+</div>
+<script>
+document.getElementById('copyBtn').addEventListener('click', function () {
+  var text = document.getElementById('codeText').textContent;
+  var btn = this;
+  function done(ok) {
+    btn.textContent = ok ? 'Copied!' : 'Copy failed';
+    btn.classList.toggle('done', ok);
+    document.getElementById('copyStatus').textContent = ok ? 'Code copied. Paste it into Apps Script.' : 'Select the code box and copy it manually.';
+    setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 2500);
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+  } else {
+    fallback();
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    done(ok);
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "id": "./Media%20Cutter%20&%20Audio%20Extractor.html",
+  "name": "Media Cutter & Audio Extractor",
+  "short_name": "Media Cutter",
+  "start_url": "Media%20Cutter%20&%20Audio%20Extractor.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#db2777",
+  "theme_color": "#db2777",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

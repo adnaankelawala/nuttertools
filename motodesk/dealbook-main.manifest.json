@@ -1,0 +1,19 @@
+{
+  "id": "./Dealbook%20Main.html",
+  "name": "MotoDesk Dealbook",
+  "short_name": "MotoDesk Dea",
+  "start_url": "Dealbook%20Main.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#b91c1c",
+  "theme_color": "#b91c1c",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

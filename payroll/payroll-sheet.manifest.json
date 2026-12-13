@@ -1,0 +1,19 @@
+{
+  "id": "./Payroll%20Sheet.html",
+  "name": "Payroll Sheet",
+  "short_name": "Payroll Shee",
+  "start_url": "Payroll%20Sheet.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#d97706",
+  "theme_color": "#d97706",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

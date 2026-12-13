@@ -1,0 +1,19 @@
+{
+  "id": "./pdftoolkit.html",
+  "name": "PDF TOOLKIT",
+  "short_name": "PDF TOOLKIT",
+  "start_url": "pdftoolkit.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ef4444",
+  "theme_color": "#ef4444",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

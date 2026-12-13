@@ -596,6 +596,11 @@ body.no-warmup-highlight .set-cell-warmup{color:var(--primary-color)!important}
 .busy-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .18s ease-out;border-radius:999px}
 .busy-pct{font-size:.7rem;color:var(--muted-text);font-weight:800;margin-top:9px;font-variant-numeric:tabular-nums;letter-spacing:.4px}
 </style>
+<link rel="manifest" href="fitfeed-sheet.manifest.json">
+<meta name="theme-color" content="#0d9488">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}</script>
 </head>
 <body class="page-theme-light">
 

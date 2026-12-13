@@ -700,6 +700,11 @@ input.shake{box-shadow:var(--neu-in-sm),0 0 0 2px var(--give)!important;animatio
   .panel-head.due-head-warn .hint,.panel-head.due-head-error .hint,.panel-head.due-head-syncing .hint{display:inline;font-size:.58rem}
 }
 </style>
+<link rel="manifest" href="remindbook.manifest.json">
+<meta name="theme-color" content="#ea580c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}</script>
 </head>
 
 <body>
@@ -714,6 +719,7 @@ input.shake{box-shadow:var(--neu-in-sm),0 0 0 2px var(--give)!important;animatio
       <div class="by">Cards · smart reminders · email &amp; calendar sync · <em>by Adnaan</em></div>
     </div>
     <div class="head-right">
+      <a class="icon-btn" href="Setup%20Guide.html" title="Setup guide" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.05rem">🛠</a>
       <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
     </div>
   </div>

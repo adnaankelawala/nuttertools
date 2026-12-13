@@ -1,0 +1,19 @@
+{
+  "id": "./Export%20Machine.html",
+  "name": "FinanceDesk Export Machine",
+  "short_name": "FinanceDesk ",
+  "start_url": "Export%20Machine.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#059669",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "./Owe%20Flow.html",
+  "name": "Owe Flow",
+  "short_name": "Owe Flow",
+  "start_url": "Owe%20Flow.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#7c3aed",
+  "theme_color": "#7c3aed",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

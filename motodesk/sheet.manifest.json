@@ -1,0 +1,19 @@
+{
+  "id": "./Sheet.html",
+  "name": "MotoDesk Sheet",
+  "short_name": "MotoDesk She",
+  "start_url": "Sheet.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#b91c1c",
+  "theme_color": "#b91c1c",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

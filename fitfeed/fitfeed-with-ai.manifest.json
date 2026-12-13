@@ -1,0 +1,19 @@
+{
+  "id": "./FitFeed%20with%20AI.html",
+  "name": "FitFeed with AI",
+  "short_name": "FitFeed with",
+  "start_url": "FitFeed%20with%20AI.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d9488",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -525,8 +525,8 @@ body.page-theme-black .cash-type-btn-side.active.paid { color: #f87171; }
 .slip-footer-block { page-break-inside: avoid !important; break-inside: avoid !important; }
 
 .summary-wrap { display: flex; justify-content: flex-end; margin-top: 10px; min-width: 0; }
-.summary-table { min-width: 0; width: 100%; max-width: 320px; border-collapse: collapse; font-size: max(3px, calc(1.3rem + var(--slip-fz, 0px))); }
-.summary-table td { padding: 6px 10px; overflow-wrap: anywhere; }
+.summary-table { min-width: min(320px, 100%); width: auto; max-width: 100%; border-collapse: collapse; font-size: max(3px, calc(1.3rem + var(--slip-fz, 0px))); }
+.summary-table td { padding: 6px 10px; white-space: nowrap; }
 .summary-table td.num { text-align: right; font-weight: 700; }
 .summary-table tr.slip-deduct-row td { font-size: max(3px, calc(1.15rem + var(--slip-fz, 0px))); font-weight: 700; padding-top: 2px; }
 .summary-table tr.total-row td { font-size: max(3px, calc(1.55rem + var(--slip-fz, 0px))); font-weight: 800; padding-top: 10px; }
@@ -776,6 +776,11 @@ body.page-theme-dark .toast.bad, body.page-theme-black .toast.bad { color: #f871
   body.printing-mode .print-page:last-child { break-after: avoid !important; margin-bottom: 0 !important; }
 }
 </style>
+<link rel="manifest" href="indian-currency-counter.manifest.json">
+<meta name="theme-color" content="#15803d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}</script>
 </head>
 <body class="page-theme-light">
 
@@ -1211,7 +1216,7 @@ const T = {
     typeReceivedBadge:'RECEIVED', typePaidBadge:'PAID OUT', typeNeutralBadge:'GENERAL MEMO',
     thDenom:'Denomination', thCount:'Count', thTotal:'Total',
     saveBusiness:'💾 Save Business Details', saveSlipPrefs:'💾 Save Slip Preferences', saveUi:'💾 Save UI',
-    pageCounter:'PAGE', dateLabel:'Date', timeLabel:'Time',
+    pageCounter:'PAGE', perBundle:'per bundle', dateLabel:'Date', timeLabel:'Time',
     pdfPagePref:'PDF Page Preference', slipSizePref:'Slip Size & Zoom', slipWidthLbl:'Slip Width (px)',
     slipHeightLbl:'Slip Height (px)',
     slipZoomLbl:'Zoom (font size +/−)', showSlipBorder:'Show Slip Border (in export only)',
@@ -1229,7 +1234,7 @@ const T = {
     typeReceivedBadge:'नकद जमा (आवक)', typePaidBadge:'नकद भुगतान (जावक)', typeNeutralBadge:'रोकड़ पर्ची',
     thDenom:'नोट / मूल्य', thCount:'संख्या', thTotal:'रकम',
     saveBusiness:'💾 व्यवसाय विवरण सहेजें', saveSlipPrefs:'💾 स्लिप प्राथमिकताएं सहेजें', saveUi:'💾 UI सहेजें',
-    pageCounter:'पृष्ठ', dateLabel:'तारीख', timeLabel:'समय',
+    pageCounter:'पृष्ठ', perBundle:'प्रति बंडल', dateLabel:'तारीख', timeLabel:'समय',
     pdfPagePref:'PDF पेज प्राथमिकता', slipSizePref:'स्लिप आकार और ज़ूम', slipWidthLbl:'चौड़ाई (px)',
     slipHeightLbl:'ऊंचाई (px)',
     slipZoomLbl:'ज़ूम (फ़ॉन्ट +/−)', showSlipBorder:'स्लिप बॉर्डर दिखाएं (केवल एक्सपोर्ट में)',
@@ -1247,7 +1252,7 @@ const T = {
     typeReceivedBadge:'રોકડ આવક (જમા)', typePaidBadge:'રોકડ જાવક (ચૂકવણી)', typeNeutralBadge:'રોકડ સ્લિપ',
     thDenom:'ચલણી નોટ', thCount:'સંખ્યા', thTotal:'રકમ',
     saveBusiness:'💾 વ્યવસાય વિગત સેવ કરો', saveSlipPrefs:'💾 સ્લિપ પ્રેફરન્સ સેવ કરો', saveUi:'💾 UI સેવ કરો',
-    pageCounter:'પાનું', dateLabel:'તारीખ', timeLabel:'સમય',
+    pageCounter:'પાનું', perBundle:'પ્રતિ બંડલ', dateLabel:'તારીખ', timeLabel:'સમય',
     pdfPagePref:'PDF પેજ પ્રેફરન્સ', slipSizePref:'સ્લિપ સાઇઝ અને ઝૂમ', slipWidthLbl:'પહોળાઈ (px)',
     slipHeightLbl:'ઊંચાઈ (px)',
     slipZoomLbl:'ઝૂમ (ફોન્ટ +/−)', showSlipBorder:'સ્લિપ બોર્ડર બતાવો (ફક્ત એક્સપોર્ટમાં)',
@@ -2470,7 +2475,7 @@ function updateLiveSlip(){
   const tbody = document.getElementById('slipItemsBody');
   tbody.innerHTML = '';
   let gross = 0, hasItems = false;
-  const bundleTag = isBundle ? '<span class="slip-bundle-sub">(×100) per bundle</span>' : '';
+  const bundleTag = isBundle ? '<span class="slip-bundle-sub">(×100) ' + i18n.perBundle + '</span>' : '';
   denoms.forEach(item => {
     const el = document.getElementById('n-'+item.id);
     const count = el ? (parseInt(el.value) || 0) : 0;
@@ -2516,9 +2521,9 @@ function renderStickyBar(gross, net, deduct){
 
   let typeHTML = '';
   if(AppState.cashType === 'received'){
-    typeHTML = `<span class="st-item st-type received">↓ <b>RECEIVED</b></span>`;
+    typeHTML = `<span class="st-item st-type received">↓ <b>${getT().typeReceivedBadge}</b></span>`;
   } else if(AppState.cashType === 'paid'){
-    typeHTML = `<span class="st-item st-type paid">↑ <b>PAID OUT</b></span>`;
+    typeHTML = `<span class="st-item st-type paid">↑ <b>${getT().typePaidBadge}</b></span>`;
   }
 
   bar.innerHTML = `
@@ -2532,9 +2537,20 @@ function renderStickyBar(gross, net, deduct){
     </div>`;
 }
 
+// Keep every total row on one line: shrink the text only if it is wider than the slip.
+function fitSummaryLines(){
+  const table = document.querySelector('#cashSlip .summary-table');
+  if(!table || !table.parentElement.clientWidth) return;
+  const cells = table.querySelectorAll('td');
+  cells.forEach(td => td.style.fontSize = '');
+  for(let i = 0; i < 20 && table.offsetWidth > table.parentElement.clientWidth; i++){
+    cells.forEach(td => td.style.fontSize = (parseFloat(getComputedStyle(td).fontSize) * .93) + 'px');
+  }
+}
 function scaleSlipToFit(){
   const slip = document.getElementById('cashSlip');
   const box = document.getElementById('slipScaleBox');
+  fitSummaryLines();
   if(!slip || !box) return;
   const avail = box.clientWidth - 12;
   const base = slip.offsetWidth || 580;

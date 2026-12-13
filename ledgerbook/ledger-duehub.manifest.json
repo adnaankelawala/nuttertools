@@ -1,0 +1,19 @@
+{
+  "id": "./Ledger%20DueHub.html",
+  "name": "Ledger DueHub — Google Apps Script Due Manager",
+  "short_name": "Ledger DueHu",
+  "start_url": "Ledger%20DueHub.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0284c7",
+  "theme_color": "#0284c7",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

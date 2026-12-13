@@ -1,0 +1,19 @@
+{
+  "id": "./LedgerBook%20.html",
+  "name": "LedgerBook — Credit / Debit Account",
+  "short_name": "LedgerBook",
+  "start_url": "LedgerBook%20.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0284c7",
+  "theme_color": "#0284c7",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
