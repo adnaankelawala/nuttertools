@@ -1794,7 +1794,7 @@ function updateEditSplitPreview(){
   const note = $('editSplitPreview');
   if(!note) return;
   const amt = parseFloat($('editTxAmount')?.value) || 0;
-  const totalShares = editCreditors.length * editDebtors.length;
+  const totalShares = editDebtors.length;
   let pairCount = 0;
   editCreditors.forEach(c=>{
     editDebtors.forEach(d=>{
@@ -1976,16 +1976,23 @@ function saveEditTx(){
   toast('Transaction group updated');
 }
 
-/* ============ Computation ============ */
+/* ============ Computation (Fixed Net Position + Simplified Debt) ============ */
 function computeAll(){
-  const pairs = {};
+  const personMap = {}; // { name: { name, paid, share } }
   const groupTotals = {};
   let running = 0;
   const rows = [];
 
+  const ensurePerson = (name) => {
+    const n = (name || '').trim();
+    if(!n) return null;
+    if(!personMap[n]) personMap[n] = { name: n, paid: 0, share: 0 };
+    return personMap[n];
+  };
+
   AppState.transactions.forEach((t, idx)=>{
-    const amt = parseFloat(t.amount)||0;
-    const ev = (t.event||'').trim();
+    const amt = parseFloat(t.amount) || 0;
+    const ev = (t.event || '').trim();
     const gKey = ev || '__uncategorized__';
     if(!groupTotals[gKey]){
       groupTotals[gKey] = { name: ev, isUncategorized: !ev, total: 0, count: 0 };
@@ -1994,24 +2001,20 @@ function computeAll(){
     groupTotals[gKey].count += 1;
 
     running += amt;
-    const { creds, debs, pairs: txPairs, totalShares } = getTxPairs(t);
-    // Divide by totalShares (including self) so everyone pays their true fraction
-    const splitAmt = totalShares > 0 ? amt / totalShares : 0;
+    const { creds, debs, pairs: txPairs } = getTxPairs(t);
 
-    let pairBalance = 0;
-    let pairKey = '';
-    txPairs.forEach(({ cred, deb })=>{
-      const p = getPairKey(cred, deb);
-      if(!p) return;
-      if(!pairs[p.key]) pairs[p.key] = { a:p.a, b:p.b, net:0, count:0, lastDate:'' };
-      if(cred.trim() === p.a) pairs[p.key].net += splitAmt;
-      else pairs[p.key].net -= splitAmt;
-      pairs[p.key].count++;
-      if(!pairs[p.key].lastDate || t.date > pairs[p.key].lastDate) pairs[p.key].lastDate = t.date;
-      if(txPairs.length === 1){
-        pairBalance = pairs[p.key].net;
-        pairKey = p.key;
-      }
+    // 1. Add each creditor's paid amount
+    const paidEach = creds.length > 0 ? amt / creds.length : 0;
+    creds.forEach(c => {
+      const p = ensurePerson(c);
+      if(p) p.paid += paidEach;
+    });
+
+    // 2. Add each debtor's share amount
+    const shareEach = debs.length > 0 ? amt / debs.length : 0;
+    debs.forEach(d => {
+      const p = ensurePerson(d);
+      if(p) p.share += shareEach;
     });
 
     rows.push({
@@ -2021,12 +2024,12 @@ function computeAll(){
       creditor: creds.join(', '),
       debtor: debs.join(', '),
       pairCount: txPairs.length,
-      totalShares,
-      splitAmt,
-      rowNum: idx+1,
-      pairBalance,
+      totalShares: debs.length,
+      splitAmt: shareEach,
+      rowNum: idx + 1,
+      pairBalance: 0,
       runningTotal: running,
-      pairKey,
+      pairKey: '',
       event: ev
     });
   });
@@ -2036,28 +2039,12 @@ function computeAll(){
     return b.total - a.total;
   });
 
-  const summaries = Object.values(pairs).map(p=>{
-    const net = Math.round(p.net*100)/100;
-    let debtor='', creditor='', owed=Math.abs(net), isSettled=false;
-    if(net > 0){ debtor=p.b; creditor=p.a; }
-    else if(net < 0){ debtor=p.a; creditor=p.b; }
-    else { isSettled=true; }
-    return { a:p.a, b:p.b, net, debtor, creditor, owed, isSettled, count:p.count, lastDate:p.lastDate };
-  });
-  summaries.sort((x,y)=>{
-    if(x.isSettled !== y.isSettled) return x.isSettled ? 1 : -1;
-    return y.owed - x.owed;
-  });
-  const allNames = new Set();
-  summaries.forEach(s=>{ allNames.add(s.a); allNames.add(s.b); });
-  const people = Array.from(allNames).map(name=>{
-    let net = 0;
-    summaries.forEach(s=>{
-      if(s.a === name) net += s.net;
-      if(s.b === name) net -= s.net;
-    });
-    return { name, net: Math.round(net*100)/100 };
-  });
+  // 3. Exact Net Position = Paid - Share
+  const people = Object.values(personMap).map(p => ({
+    name: p.name,
+    net: Math.round((p.paid - p.share) * 100) / 100
+  }));
+
   people.sort((x,y)=>{
     if(x.net > 0 && y.net > 0) return y.net - x.net;
     if(x.net > 0) return -1;
@@ -2067,18 +2054,54 @@ function computeAll(){
     if(y.net < 0) return 1;
     return 0;
   });
-  const openSettlements = summaries.filter(s=>!s.isSettled);
-  const settledCount = summaries.filter(s=>s.isSettled).length;
-  const outstanding = openSettlements.reduce((sum,s)=>sum+s.owed, 0);
+
+  // 4. Simplified "Who Owes Whom" (minimum transactions via greedy matching)
+  const debtors = people
+    .filter(p => p.net < -0.005)
+    .map(p => ({ name: p.name, amt: Math.abs(p.net) }))
+    .sort((a,b) => b.amt - a.amt);
+
+  const creditors = people
+    .filter(p => p.net > 0.005)
+    .map(p => ({ name: p.name, amt: p.net }))
+    .sort((a,b) => b.amt - a.amt);
+
+  const summaries = [];
+  let i = 0, j = 0;
+  while(i < debtors.length && j < creditors.length){
+    const pay = Math.round(Math.min(debtors[i].amt, creditors[j].amt) * 100) / 100;
+    if(pay > 0){
+      summaries.push({
+        a: creditors[j].name,
+        b: debtors[i].name,
+        net: pay,
+        debtor: debtors[i].name,
+        creditor: creditors[j].name,
+        owed: pay,
+        isSettled: false,
+        count: 1,
+        lastDate: ''
+      });
+    }
+    debtors[i].amt = Math.round((debtors[i].amt - pay) * 100) / 100;
+    creditors[j].amt = Math.round((creditors[j].amt - pay) * 100) / 100;
+    if(debtors[i].amt <= 0.005) i++;
+    if(creditors[j].amt <= 0.005) j++;
+  }
+
+  const openSettlements = summaries.filter(s => !s.isSettled);
+  const settledCount = summaries.filter(s => s.isSettled).length;
+  const outstanding = openSettlements.reduce((sum, s) => sum + s.owed, 0);
+
   return {
     rows, groups, summaries, people,
     stats: {
-      outstanding: Math.round(outstanding*100)/100,
+      outstanding: Math.round(outstanding * 100) / 100,
       openCount: openSettlements.length,
       settledCount,
       peopleCount: people.length
     },
-    totalVolume: Math.round(running*100)/100
+    totalVolume: Math.round(running * 100) / 100
   };
 }
 
@@ -2201,8 +2224,8 @@ function renderPairs(summaries){
           <span class="who-name creditor">${escapeHtml(s.creditor)}</span>
         </div>
         <div class="flow-foot">
-          <span>${s.count} ${s.count===1?'transaction':'transactions'}</span>
-          <span>${lastDate ? 'last on ' + lastDate : ''}</span>
+          <span>Simplified settlement</span>
+          <span>${lastDate ? 'last on ' + lastDate : 'net balance'}</span>
         </div>
       </div>
     `;
@@ -2226,16 +2249,7 @@ function renderLedger(allRows){
     if(r.totalShares > 1){
       chip = `<div class="pair-cell"><span class="pc-row">Split ×${r.totalShares}</span><span class="pc-amt">${fmtNum(r.splitAmt)} each</span></div>`;
     } else {
-      const p = getPairKey(r.creditor, r.debtor);
-      if(!p){
-        chip = '<div class="pair-cell done">—</div>';
-      } else if(r.pairBalance > 0){
-        chip = `<div class="pair-cell"><span class="pc-row">${escapeHtml(p.b)} → ${escapeHtml(p.a)}</span><span class="pc-amt">${fmtNum(r.pairBalance)} owed</span></div>`;
-      } else if(r.pairBalance < 0){
-        chip = `<div class="pair-cell"><span class="pc-row">${escapeHtml(p.a)} → ${escapeHtml(p.b)}</span><span class="pc-amt">${fmtNum(Math.abs(r.pairBalance))} owed</span></div>`;
-      } else {
-        chip = `<div class="pair-cell done"><span class="pc-row">${escapeHtml(p.a)} ⟷ ${escapeHtml(p.b)}</span><span class="pc-amt">balanced ✓</span></div>`;
-      }
+      chip = `<div class="pair-cell"><span class="pc-row">${escapeHtml(debtor)} → ${escapeHtml(creditor)}</span><span class="pc-amt">${fmtNum(r.amount)}</span></div>`;
     }
     const dateShort = r.date ? new Date(r.date).toLocaleDateString('en-GB',{day:'2-digit',month:'short'}) : '-';
     const eventChip = r.event ? `<div class="event-chip" title="${escapeHtml(r.event)}">${escapeHtml(r.event)}</div>` : '';
@@ -2274,11 +2288,7 @@ function renderLedgerMobile(allRows){
     if(r.totalShares > 1){
       pairText = `Split ×${r.totalShares} · ${fmtNum(r.splitAmt)} each`;
     } else {
-      const p = getPairKey(r.creditor, r.debtor);
-      if(!p){ pairText = '-'; }
-      else if(r.pairBalance > 0){ pairText = `${p.b} → ${p.a} · ${fmtNum(r.pairBalance)} owed`; }
-      else if(r.pairBalance < 0){ pairText = `${p.a} → ${p.b} · ${fmtNum(Math.abs(r.pairBalance))} owed`; }
-      else { pairText = `${p.a} ⟷ ${p.b} · balanced ✓`; }
+      pairText = `${r.debtor} → ${r.creditor} · ${fmtNum(r.amount)}`;
     }
     const eventRow = r.event
       ? `<div class="tx-card-row"><span>Event</span><b><span class="event-chip" style="margin-bottom:0">${escapeHtml(r.event)}</span></b></div>`
@@ -2299,7 +2309,7 @@ function renderLedgerMobile(allRows){
         <div class="tx-card-row"><span>Amount</span><b>${fmtNum(r.amount)}</b></div>
         <div class="tx-card-row"><span>Description</span><b>${escapeHtml(r.desc || '-')}</b></div>
         ${eventRow}
-        <div class="tx-card-row"><span>Pair Balance</span><b class="pair-text">${escapeHtml(pairText)}</b></div>
+        <div class="tx-card-row"><span>Split / Pair</span><b class="pair-text">${escapeHtml(pairText)}</b></div>
         <div class="tx-card-row"><span>Running Total</span><b>${fmtNum(r.runningTotal)}</b></div>
       </div>
     `;
