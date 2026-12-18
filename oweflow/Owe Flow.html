@@ -485,9 +485,9 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:var(--neu-in-sm),
 .btn-clear-inline{background:none;border:none;color:var(--danger);font-size:.64rem;font-weight:800;cursor:pointer;padding:0;font-family:inherit}
 .menu-option{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:9px;cursor:pointer;font-size:.82rem;font-weight:600;color:var(--text-page);transition:background-color .15s}
 .menu-option:hover{background:var(--hover-tint)}
-.menu-option input[type="checkbox"]{width:16px;height:16px;height:16px;box-shadow:none;accent-color:var(--accent);margin:0;cursor:pointer}
+.menu-option input[type="checkbox"]{width:16px;height:16px;box-shadow:none;accent-color:var(--accent);margin:0;cursor:pointer}
 
-/* ============ PEOPLE OVERVIEW ============ */
+/* ============ PEOPLE & GROUP OVERVIEW ============ */
 .person-list{display:flex;flex-direction:column;gap:4px}
 .person-row{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;transition:background .15s}
 .person-row:hover{background:var(--hover-tint)}
@@ -502,6 +502,9 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:var(--neu-in-sm),
 .avatar.neutral{color:var(--accent)}
 .avatar.light{color:var(--text-sub);box-shadow:var(--neu-in-sm)}
 .person-name{font-size:.86rem;font-weight:800;flex:0 0 auto;min-width:74px;color:var(--text-page);overflow:hidden;text-overflow:ellipsis}
+.group-name-wrap{flex:0 0 165px;min-width:110px;max-width:210px}
+.group-name-wrap .person-name{min-width:0;display:block;white-space:nowrap}
+.group-sub{font-size:.64rem;font-weight:700;color:var(--text-sub)}
 .person-track{
   flex:1;height:8px;
   background:var(--canvas-stage);
@@ -509,6 +512,7 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:var(--neu-in-sm),
   box-shadow:var(--neu-in-sm);
 }
 .person-bar{height:100%;border-radius:100px;background:linear-gradient(90deg, var(--accent), var(--accent-2));transition:width .4s ease}
+.person-bar.group{background:linear-gradient(90deg, var(--accent-2), var(--success))}
 .person-bar.zero{background:var(--border-strong)}
 .person-amt{font-size:.88rem;font-weight:900;font-variant-numeric:tabular-nums;min-width:64px;text-align:right;letter-spacing:-.01em;color:var(--text-page)}
 .person-amt.zero{color:var(--text-sub);font-weight:700;font-size:.72rem}
@@ -621,9 +625,9 @@ table.ledger tr:last-child td{border-bottom:none;padding-bottom:16px}
 table.ledger tr:hover td{background:var(--hover-tint)}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 .idx{text-align:center;font-weight:900;color:var(--text-sub);font-size:.7rem;width:34px}
-.cell-strong{font-weight:800;color:var(--text-page);white-space:nowrap}
+.cell-strong{font-weight:800;color:var(--text-page);max-width:180px;overflow-wrap:break-word;word-break:break-word}
 .cell-muted{color:var(--text-muted);font-weight:700;white-space:nowrap}
-.desc-cell{color:var(--text-muted);font-weight:600;max-width:200px}
+.desc-cell{color:var(--text-muted);font-weight:600;max-width:220px}
 .arrow-cell{color:var(--text-sub);font-weight:900;padding:0 4px;text-align:center;width:22px}
 .pair-cell{
   display:inline-flex;flex-direction:column;gap:2px;padding:5px 10px;border-radius:9px;
@@ -725,6 +729,7 @@ body.edit-mode .btn-edit-row, body.edit-mode .btn-del-row{display:inline-flex}
 .slip-person-name{font-weight:900;color:var(--ink);flex:0 0 120px;width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .slip-person-track{flex:1;height:5px;background:#f1f5f9;border-radius:100px;overflow:hidden;min-width:40px}
 .slip-person-bar{height:100%;border-radius:100px;background:var(--accent)}
+.slip-person-bar.group{background:#4f46e5}
 .slip-person-bar.zero{background:var(--line-strong)}
 .slip-person-amt{font-weight:900;font-variant-numeric:tabular-nums;flex:0 0 76px;width:76px;text-align:right;white-space:nowrap;font-size:.82rem;color:var(--ink)}
 .slip-person-amt.zero{color:var(--faint);font-weight:700;font-size:.72rem}
@@ -843,7 +848,7 @@ body.edit-mode .btn-edit-row, body.edit-mode .btn-del-row{display:inline-flex}
   background:var(--card-bg);
   border:1px solid var(--border-strong);
   border-radius:24px;
-  max-width:520px;width:100%;max-height:85vh;overflow-y:auto;
+  max-width:540px;width:100%;max-height:88vh;overflow-y:auto;
   padding:22px;
   box-shadow:var(--neu-out);
 }
@@ -857,6 +862,12 @@ body.edit-mode .btn-edit-row, body.edit-mode .btn-del-row{display:inline-flex}
 }
 .modal-close:hover{color:var(--danger)}
 .modal-close:active{box-shadow:var(--neu-in-sm);transform:scale(0.95)}
+.edit-split-note{
+  margin-top:10px;padding:8px 12px;border-radius:10px;
+  background:var(--canvas-stage);border:1px solid var(--border-color);
+  box-shadow:var(--neu-in-sm);
+  font-size:.72rem;font-weight:700;color:var(--accent);
+}
 .draft-item{
   display:flex;justify-content:space-between;align-items:center;
   padding:11px 13px;background:var(--inner-card);
@@ -901,6 +912,7 @@ body.edit-mode .btn-edit-row, body.edit-mode .btn-del-row{display:inline-flex}
   .stat{padding:10px 11px;border-radius:13px}
   .stat .v{font-size:1.06rem}
   .person-name{min-width:54px;font-size:.8rem}
+  .group-name-wrap{flex:0 0 118px;min-width:90px}
   .person-amt{min-width:50px;font-size:.8rem}
   .who-name{font-size:.84rem}
   .flow-amt{font-size:1.1rem}
@@ -1041,6 +1053,20 @@ body.edit-mode .btn-edit-row, body.edit-mode .btn-del-row{display:inline-flex}
   </div>
 
   <div class="panel">
+    <div class="panel-head" onclick="togglePanel('groups')">
+      <span><span class="dot" style="background:var(--accent-2)"></span>Group Expenditure</span>
+      <span><span class="hint" id="groupsHint">0 groups</span><span class="chev" id="chev-groups">▲</span></span>
+    </div>
+    <div class="panel-body" id="body-groups">
+      <div class="person-list" id="groupsList"></div>
+      <div class="overview-foot">
+        <span>Total logged expenditure</span>
+        <b id="groupsTotal">0</b>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
     <div class="panel-head" onclick="togglePanel('people')">
       <span><span class="dot" style="background:var(--text-muted)"></span>People Overview</span>
       <span><span class="hint">Net position · largest first</span><span class="chev" id="chev-people">▲</span></span>
@@ -1145,6 +1171,11 @@ body.edit-mode .btn-edit-row, body.edit-mode .btn-del-row{display:inline-flex}
             </div>
           </div>
 
+          <div class="slip-label">Total Expenditure by Group</div>
+          <div id="slipGroupsList" class="slip-people"></div>
+
+          <div class="slip-divider"></div>
+
           <div class="slip-label">Net Position by Person</div>
           <div id="slipPeopleList" class="slip-people"></div>
 
@@ -1217,7 +1248,7 @@ body.edit-mode .btn-edit-row, body.edit-mode .btn-del-row{display:inline-flex}
 <div class="modal-backdrop" id="editModal">
   <div class="modal">
     <div class="modal-title">
-      <span>✏️ Edit Transaction</span>
+      <span>✏️ Edit Transaction Group</span>
       <button onclick="closeEditModal()" class="modal-close">&times;</button>
     </div>
     <input type="hidden" id="editTxId">
@@ -1227,20 +1258,43 @@ body.edit-mode .btn-edit-row, body.edit-mode .btn-del-row{display:inline-flex}
         <input type="date" id="editTxDate">
       </div>
       <div>
-        <label>Amount</label>
-        <input type="number" id="editTxAmount" step="any" min="0">
+        <label>Total Amount</label>
+        <input type="number" id="editTxAmount" step="any" min="0" oninput="updateEditSplitPreview()">
       </div>
     </div>
     <div class="grid-2" style="margin-top:12px">
       <div>
-        <label>Creditor — receives</label>
-        <input type="text" id="editTxCreditor" list="editPartiesList" placeholder="Name">
+        <label>Creditors — paid / is owed</label>
+        <div class="dropdown-anchor">
+          <div class="dropdown-trigger" id="triggerEditCreditor" onclick="toggleEditDropdown('Creditor', event)">
+            <span class="trigger-placeholder">Select Creditors...</span>
+          </div>
+          <div class="dropdown-menu" id="menuEditCreditor">
+            <div class="dropdown-menu-header">
+              <span>Select Creditors</span>
+              <button type="button" class="btn-clear-inline" onclick="clearEditSelection('Creditor')">Clear All</button>
+            </div>
+            <div id="optionsEditCreditor"></div>
+          </div>
+        </div>
       </div>
       <div>
-        <label>Debtor — pays</label>
-        <input type="text" id="editTxDebtor" list="editPartiesList" placeholder="Name">
+        <label>Debtors — owes / received</label>
+        <div class="dropdown-anchor">
+          <div class="dropdown-trigger" id="triggerEditDebtor" onclick="toggleEditDropdown('Debtor', event)">
+            <span class="trigger-placeholder">Select Debtors...</span>
+          </div>
+          <div class="dropdown-menu" id="menuEditDebtor">
+            <div class="dropdown-menu-header">
+              <span>Select Debtors</span>
+              <button type="button" class="btn-clear-inline" onclick="clearEditSelection('Debtor')">Clear All</button>
+            </div>
+            <div id="optionsEditDebtor"></div>
+          </div>
+        </div>
       </div>
     </div>
+    <div class="edit-split-note" id="editSplitPreview">Single entry · 1 pair</div>
     <div style="margin-top:12px">
       <label>Description</label>
       <input type="text" id="editTxDesc" placeholder="e.g. Dinner, Rent, Fuel">
@@ -1250,7 +1304,6 @@ body.edit-mode .btn-edit-row, body.edit-mode .btn-del-row{display:inline-flex}
       <input type="text" id="editTxEvent" list="editEventsList" placeholder="e.g. Goa Trip 2026" maxlength="60">
       <datalist id="editEventsList"></datalist>
     </div>
-    <datalist id="editPartiesList"></datalist>
     <div style="display:flex;gap:10px;margin-top:18px">
       <button class="btn-secondary" style="flex:1" onclick="closeEditModal()">Cancel</button>
       <button class="btn-primary" style="flex:1" onclick="saveEditTx()">Save Changes</button>
@@ -1274,6 +1327,8 @@ const AppState = { parties:[], transactions:[] };
 const FileLink = { handle:null, fileName:'', imported:false, hasWritePermission:false };
 let selectedCreditors = [];
 let selectedDebtors = [];
+let editCreditors = [];
+let editDebtors = [];
 let currentFileState = 'unchanged';
 let restoredDirty = false;
 let currentEvent = '';
@@ -1375,6 +1430,42 @@ function getPairKey(p1, p2){
   return a.localeCompare(b) <= 0 ? { key: a+'♦'+b, a, b } : { key: b+'♦'+a, a:b, b:a };
 }
 
+function getTxPairs(t){
+  const creds = Array.isArray(t.creditors) && t.creditors.length
+    ? t.creditors.map(s=>String(s||'').trim()).filter(Boolean)
+    : String(t.creditor||'').split(',').map(s=>s.trim()).filter(Boolean);
+  const debs = Array.isArray(t.debtors) && t.debtors.length
+    ? t.debtors.map(s=>String(s||'').trim()).filter(Boolean)
+    : String(t.debtor||'').split(',').map(s=>s.trim()).filter(Boolean);
+  const pairs = [];
+  creds.forEach(c=>{
+    debs.forEach(d=>{
+      if(c.toLowerCase() !== d.toLowerCase()) pairs.push({ cred: c, deb: d });
+    });
+  });
+  return { creds, debs, pairs };
+}
+
+function normalizeTransaction(t){
+  const creds = Array.isArray(t.creditors) && t.creditors.length
+    ? t.creditors.map(s=>String(s||'').trim()).filter(Boolean)
+    : String(t.creditor||'').split(',').map(s=>s.trim()).filter(Boolean);
+  const debs = Array.isArray(t.debtors) && t.debtors.length
+    ? t.debtors.map(s=>String(s||'').trim()).filter(Boolean)
+    : String(t.debtor||'').split(',').map(s=>s.trim()).filter(Boolean);
+  return {
+    id: t.id || uid(),
+    date: t.date || '',
+    creditors: creds,
+    debtors: debs,
+    creditor: creds.join(', '),
+    debtor: debs.join(', '),
+    amount: parseFloat(t.amount) || 0,
+    desc: t.desc || '',
+    event: (t.event || '').trim()
+  };
+}
+
 /* ============ EVENT NAME (top-level) ============ */
 function startEditEvent(){
   const display = $('eventDisplay');
@@ -1463,9 +1554,6 @@ function getAllTaggedEvents(){
   });
   return Array.from(set).sort((a,b)=>a.localeCompare(b));
 }
-function hasAnyTaggedEvents(){
-  return AppState.transactions.some(t => (t.event || '').trim());
-}
 function applyEventQuickPick(value){
   const input = $('txEvent');
   if(!input) return;
@@ -1552,8 +1640,11 @@ function removePartyFromModal(p){
   AppState.parties = AppState.parties.filter(x=>x!==p);
   selectedCreditors = selectedCreditors.filter(x=>x!==p);
   selectedDebtors = selectedDebtors.filter(x=>x!==p);
+  editCreditors = editCreditors.filter(x=>x!==p);
+  editDebtors = editDebtors.filter(x=>x!==p);
   saveParties(); updatePartiesBadge(); renderPartiesManageList();
   renderDropdownOptions(); renderDropdownTriggers();
+  renderEditDropdownOptions(); renderEditDropdownTriggers();
   setFileState('unsaved'); persistSession();
   toast(`Removed: ${p}`);
 }
@@ -1573,7 +1664,7 @@ function updatePartiesBadge(){ const b=$('partiesBadgeText'); if(b) b.textConten
 function saveParties(){ try{ localStorage.setItem(CFG.PARTIES_KEY, JSON.stringify(AppState.parties)); }catch(e){} }
 function loadParties(){ try{ const d=JSON.parse(localStorage.getItem(CFG.PARTIES_KEY)||'[]'); if(Array.isArray(d)) AppState.parties=d; }catch(e){} }
 
-/* ============ Dropdowns ============ */
+/* ============ Dropdowns (Entry Form) ============ */
 function toggleDropdown(type, e){
   if(e) e.stopPropagation();
   const menu=$('menu'+type), trigger=$('trigger'+type);
@@ -1631,6 +1722,85 @@ function renderDropdownTriggers(){
       `).join('');
     }
   });
+}
+
+/* ============ Dropdowns (Edit Modal — Single-Row Group Editor) ============ */
+function getEditPartyPool(){
+  const set = new Set(AppState.parties);
+  editCreditors.forEach(p=>set.add(p));
+  editDebtors.forEach(p=>set.add(p));
+  return Array.from(set).sort((a,b)=>a.localeCompare(b));
+}
+function toggleEditDropdown(type, e){
+  if(e) e.stopPropagation();
+  const menu=$('menuEdit'+type), trigger=$('triggerEdit'+type);
+  const isOpen = menu.classList.contains('show');
+  closeAllDropdowns();
+  if(!isOpen){ menu.classList.add('show'); trigger.classList.add('open'); }
+}
+function renderEditDropdownOptions(){
+  const pool = getEditPartyPool();
+  ['Creditor','Debtor'].forEach(type=>{
+    const box=$('optionsEdit'+type);
+    const selected = type==='Creditor' ? editCreditors : editDebtors;
+    if(!pool.length){
+      box.innerHTML='<div class="empty-note" style="padding:10px">No parties available.</div>';
+      return;
+    }
+    box.innerHTML = pool.map(p=>`
+      <div class="menu-option" onclick="toggleEditPartySelect('${type}','${escapeHtml(p)}',event)">
+        <input type="checkbox" ${selected.includes(p)?'checked':''} onclick="event.stopPropagation();toggleEditPartySelect('${type}','${escapeHtml(p)}',event)">
+        <span>${escapeHtml(p)}</span>
+      </div>
+    `).join('');
+  });
+}
+function toggleEditPartySelect(type, party, e){
+  if(e) e.stopPropagation();
+  let list = type==='Creditor' ? editCreditors : editDebtors;
+  if(list.includes(party)) list=list.filter(x=>x!==party); else list.push(party);
+  if(type==='Creditor') editCreditors=list; else editDebtors=list;
+  renderEditDropdownOptions(); renderEditDropdownTriggers(); updateEditSplitPreview();
+}
+function removeEditTagChip(type, party, e){
+  if(e) e.stopPropagation();
+  if(type==='Creditor') editCreditors=editCreditors.filter(x=>x!==party);
+  else editDebtors=editDebtors.filter(x=>x!==party);
+  renderEditDropdownOptions(); renderEditDropdownTriggers(); updateEditSplitPreview();
+}
+function clearEditSelection(type){
+  if(type==='Creditor') editCreditors=[]; else editDebtors=[];
+  renderEditDropdownOptions(); renderEditDropdownTriggers(); updateEditSplitPreview();
+}
+function renderEditDropdownTriggers(){
+  ['Creditor','Debtor'].forEach(type=>{
+    const trigger=$('triggerEdit'+type);
+    const selected = type==='Creditor' ? editCreditors : editDebtors;
+    if(!selected.length){
+      trigger.innerHTML = `<span class="trigger-placeholder">Select ${type}s...</span>`;
+    } else {
+      trigger.innerHTML = selected.map(p=>`
+        <span class="tag-chip">${escapeHtml(p)}<span class="tag-chip-remove" onclick="removeEditTagChip('${type}','${escapeHtml(p)}',event)">&times;</span></span>
+      `).join('');
+    }
+  });
+}
+function updateEditSplitPreview(){
+  const note = $('editSplitPreview');
+  if(!note) return;
+  const amt = parseFloat($('editTxAmount')?.value) || 0;
+  let pairCount = 0;
+  editCreditors.forEach(c=>{
+    editDebtors.forEach(d=>{
+      if(c.toLowerCase() !== d.toLowerCase()) pairCount++;
+    });
+  });
+  if(pairCount <= 1){
+    note.textContent = `Single entry · ${pairCount} pair`;
+  } else {
+    const each = amt > 0 ? fmtNum(amt / pairCount) : '0';
+    note.textContent = `Single entry · ${pairCount} pairs (${each} each)`;
+  }
 }
 
 /* ============ Filters ============ */
@@ -1726,75 +1896,137 @@ function clearLedgerFilters(){
   toast('Filters & sort cleared');
 }
 
-/* ============ Edit modal ============ */
+/* ============ Edit modal (Single-Row Group Edit) ============ */
 function openEditModal(id){
   const tx = AppState.transactions.find(t => t.id === id);
   if(!tx){ toast('Transaction not found'); return; }
+  const { creds, debs } = getTxPairs(tx);
+  editCreditors = [...creds];
+  editDebtors = [...debs];
+
   $('editTxId').value = tx.id;
   $('editTxDate').value = tx.date || '';
   $('editTxAmount').value = tx.amount || '';
-  $('editTxCreditor').value = tx.creditor || '';
-  $('editTxDebtor').value = tx.debtor || '';
   $('editTxDesc').value = tx.desc || '';
   $('editTxEvent').value = tx.event || '';
-  const names = new Set(AppState.parties);
-  if(tx.creditor) names.add(tx.creditor);
-  if(tx.debtor) names.add(tx.debtor);
-  $('editPartiesList').innerHTML = Array.from(names).sort().map(n =>
-    `<option value="${escapeHtml(n)}">`
-  ).join('');
+
   rebuildEventDatalist();
+  renderEditDropdownOptions();
+  renderEditDropdownTriggers();
+  updateEditSplitPreview();
+
   $('editModal').classList.add('show');
   setTimeout(() => $('editTxAmount').focus(), 60);
 }
-function closeEditModal(){ $('editModal').classList.remove('show'); }
+function closeEditModal(){
+  closeAllDropdowns();
+  $('editModal').classList.remove('show');
+}
 function saveEditTx(){
   const id = $('editTxId').value;
   const idx = AppState.transactions.findIndex(t => t.id === id);
   if(idx === -1){ toast('Transaction not found'); return; }
   const date = $('editTxDate').value;
   const amount = parseFloat($('editTxAmount').value);
-  const creditor = $('editTxCreditor').value.trim();
-  const debtor = $('editTxDebtor').value.trim();
   const desc = $('editTxDesc').value.trim();
   const event = $('editTxEvent').value.trim();
+
   if(!date){ toast('Date is required'); return; }
-  if(!creditor){ toast('Creditor is required'); return; }
-  if(!debtor){ toast('Debtor is required'); return; }
-  if(creditor.toLowerCase() === debtor.toLowerCase()){ toast('Creditor and Debtor must be different'); return; }
+  if(!editCreditors.length){ toast('Select at least one Creditor'); return; }
+  if(!editDebtors.length){ toast('Select at least one Debtor'); return; }
   if(isNaN(amount) || amount <= 0){ toast('Enter a valid amount'); return; }
-  [creditor, debtor].forEach(name => {
+
+  const pairs = [];
+  editCreditors.forEach(c=>{
+    editDebtors.forEach(d=>{
+      if(c.toLowerCase() !== d.toLowerCase()) pairs.push({ cred: c, deb: d });
+    });
+  });
+  if(!pairs.length){ toast('Creditor and Debtor must be different'); return; }
+
+  [...editCreditors, ...editDebtors].forEach(name => {
     if(!AppState.parties.includes(name)) AppState.parties.push(name);
   });
   saveParties(); updatePartiesBadge(); renderPartiesManageList();
   renderDropdownOptions(); renderDropdownTriggers();
-  AppState.transactions[idx] = { ...AppState.transactions[idx], date, amount, creditor, debtor, desc, event };
+
+  const creds = [...editCreditors];
+  const debs = [...editDebtors];
+  AppState.transactions[idx] = {
+    ...AppState.transactions[idx],
+    date,
+    amount,
+    creditors: creds,
+    debtors: debs,
+    creditor: creds.join(', '),
+    debtor: debs.join(', '),
+    desc,
+    event
+  };
   closeEditModal();
   markDirty();
   renderAll();
-  toast('Transaction updated');
+  toast('Transaction group updated');
 }
 
 /* ============ Computation ============ */
 function computeAll(){
   const pairs = {};
+  const groupTotals = {};
   let running = 0;
   const rows = [];
+
   AppState.transactions.forEach((t, idx)=>{
     const amt = parseFloat(t.amount)||0;
+    const ev = (t.event||'').trim();
+    const gKey = ev || '__uncategorized__';
+    if(!groupTotals[gKey]){
+      groupTotals[gKey] = { name: ev, isUncategorized: !ev, total: 0, count: 0 };
+    }
+    groupTotals[gKey].total = Math.round((groupTotals[gKey].total + amt) * 100) / 100;
+    groupTotals[gKey].count += 1;
+
     running += amt;
-    const p = getPairKey(t.creditor, t.debtor);
+    const { creds, debs, pairs: txPairs } = getTxPairs(t);
+    const splitAmt = txPairs.length > 0 ? amt / txPairs.length : 0;
+
     let pairBalance = 0;
-    if(p){
+    let pairKey = '';
+    txPairs.forEach(({ cred, deb })=>{
+      const p = getPairKey(cred, deb);
+      if(!p) return;
       if(!pairs[p.key]) pairs[p.key] = { a:p.a, b:p.b, net:0, count:0, lastDate:'' };
-      if(t.creditor.trim() === p.a) pairs[p.key].net += amt;
-      else pairs[p.key].net -= amt;
+      if(cred.trim() === p.a) pairs[p.key].net += splitAmt;
+      else pairs[p.key].net -= splitAmt;
       pairs[p.key].count++;
       if(!pairs[p.key].lastDate || t.date > pairs[p.key].lastDate) pairs[p.key].lastDate = t.date;
-      pairBalance = pairs[p.key].net;
-    }
-    rows.push({ ...t, rowNum: idx+1, pairBalance, runningTotal: running, pairKey: p?p.key:'', event: (t.event||'').trim() });
+      if(txPairs.length === 1){
+        pairBalance = pairs[p.key].net;
+        pairKey = p.key;
+      }
+    });
+
+    rows.push({
+      ...t,
+      creditors: creds,
+      debtors: debs,
+      creditor: creds.join(', '),
+      debtor: debs.join(', '),
+      pairCount: txPairs.length,
+      splitAmt,
+      rowNum: idx+1,
+      pairBalance,
+      runningTotal: running,
+      pairKey,
+      event: ev
+    });
   });
+
+  const groups = Object.values(groupTotals).sort((a,b)=>{
+    if(a.isUncategorized !== b.isUncategorized) return a.isUncategorized ? 1 : -1;
+    return b.total - a.total;
+  });
+
   const summaries = Object.values(pairs).map(p=>{
     const net = Math.round(p.net*100)/100;
     let debtor='', creditor='', owed=Math.abs(net), isSettled=false;
@@ -1830,7 +2062,7 @@ function computeAll(){
   const settledCount = summaries.filter(s=>s.isSettled).length;
   const outstanding = openSettlements.reduce((sum,s)=>sum+s.owed, 0);
   return {
-    rows, summaries, people,
+    rows, groups, summaries, people,
     stats: {
       outstanding: Math.round(outstanding*100)/100,
       openCount: openSettlements.length,
@@ -1850,6 +2082,7 @@ function renderAll(){
   $('statOutstanding').textContent = fmtNum(data.stats.outstanding);
   $('statOpen').textContent = data.stats.openCount;
   $('statPeople').textContent = data.stats.peopleCount;
+  renderGroups(data.groups, data.totalVolume);
   renderPeople(data.people);
   $('overviewTotal').textContent = fmtNum(data.stats.outstanding);
   renderPairs(data.summaries);
@@ -1863,6 +2096,37 @@ function renderAll(){
   renderSlip(data);
   updateFileStatusUI();
   setTimeout(scaleSlipToFit, 30);
+}
+
+function renderGroups(groups, totalVolume){
+  const list = $('groupsList');
+  const hint = $('groupsHint');
+  const totalEl = $('groupsTotal');
+  if(totalEl) totalEl.textContent = fmtNum(totalVolume);
+  if(hint) hint.textContent = `${groups.length} ${groups.length === 1 ? 'group' : 'groups'}`;
+  if(!list) return;
+  if(!groups.length){
+    list.innerHTML = '<div class="empty-note">No transactions yet — add entries to see expenditure per group.</div>';
+    return;
+  }
+  const maxTotal = Math.max(...groups.map(g=>g.total), 1);
+  list.innerHTML = groups.map(g=>{
+    const label = g.isUncategorized ? 'Uncategorized' : g.name;
+    const initial = g.isUncategorized ? '•' : label.trim().charAt(0).toUpperCase();
+    const width = Math.min(100, (g.total / maxTotal) * 100);
+    const share = totalVolume > 0 ? Math.round((g.total / totalVolume) * 1000) / 10 : 0;
+    return `
+      <div class="person-row">
+        <div class="avatar ${g.isUncategorized ? 'light' : 'neutral'}">${escapeHtml(initial)}</div>
+        <div class="group-name-wrap">
+          <span class="person-name" title="${escapeHtml(label)}">${escapeHtml(label)}</span>
+          <div class="group-sub">${g.count} ${g.count===1?'entry':'entries'} · ${share}%</div>
+        </div>
+        <div class="person-track"><div class="person-bar group" style="width:${width}%"></div></div>
+        <div class="person-amt">${fmtNum(g.total)}</div>
+      </div>
+    `;
+  }).join('');
 }
 
 function renderPeople(people){
@@ -1950,15 +2214,19 @@ function renderLedger(allRows){
   tbody.innerHTML = rows.map(r=>{
     const debtor = r.debtor, creditor = r.creditor;
     let chip = '';
-    const p = getPairKey(r.creditor, r.debtor);
-    if(!p){
-      chip = '<div class="pair-cell done">—</div>';
-    } else if(r.pairBalance > 0){
-      chip = `<div class="pair-cell"><span class="pc-row">${escapeHtml(p.b)} → ${escapeHtml(p.a)}</span><span class="pc-amt">${fmtNum(r.pairBalance)} owed</span></div>`;
-    } else if(r.pairBalance < 0){
-      chip = `<div class="pair-cell"><span class="pc-row">${escapeHtml(p.a)} → ${escapeHtml(p.b)}</span><span class="pc-amt">${fmtNum(Math.abs(r.pairBalance))} owed</span></div>`;
+    if(r.pairCount > 1){
+      chip = `<div class="pair-cell"><span class="pc-row">Split ×${r.pairCount}</span><span class="pc-amt">${fmtNum(r.splitAmt)} each</span></div>`;
     } else {
-      chip = `<div class="pair-cell done"><span class="pc-row">${escapeHtml(p.a)} ⟷ ${escapeHtml(p.b)}</span><span class="pc-amt">balanced ✓</span></div>`;
+      const p = getPairKey(r.creditor, r.debtor);
+      if(!p){
+        chip = '<div class="pair-cell done">—</div>';
+      } else if(r.pairBalance > 0){
+        chip = `<div class="pair-cell"><span class="pc-row">${escapeHtml(p.b)} → ${escapeHtml(p.a)}</span><span class="pc-amt">${fmtNum(r.pairBalance)} owed</span></div>`;
+      } else if(r.pairBalance < 0){
+        chip = `<div class="pair-cell"><span class="pc-row">${escapeHtml(p.a)} → ${escapeHtml(p.b)}</span><span class="pc-amt">${fmtNum(Math.abs(r.pairBalance))} owed</span></div>`;
+      } else {
+        chip = `<div class="pair-cell done"><span class="pc-row">${escapeHtml(p.a)} ⟷ ${escapeHtml(p.b)}</span><span class="pc-amt">balanced ✓</span></div>`;
+      }
     }
     const dateShort = r.date ? new Date(r.date).toLocaleDateString('en-GB',{day:'2-digit',month:'short'}) : '-';
     const eventChip = r.event ? `<div class="event-chip" title="${escapeHtml(r.event)}">${escapeHtml(r.event)}</div>` : '';
@@ -1974,7 +2242,7 @@ function renderLedger(allRows){
         <td>${chip}</td>
         <td class="num" style="color:var(--text-muted);font-weight:700">${fmtNum(r.runningTotal)}</td>
         <td class="act-col">
-          <button class="btn-edit-row" onclick="openEditModal('${r.id}')" title="Edit">${EDIT_ICON_SVG}</button>
+          <button class="btn-edit-row" onclick="openEditModal('${r.id}')" title="Edit group">${EDIT_ICON_SVG}</button>
           <button class="btn-del-row" onclick="deleteTx('${r.id}')" title="Delete">🗑</button>
         </td>
       </tr>
@@ -1994,11 +2262,15 @@ function renderLedgerMobile(allRows){
   el.innerHTML = rows.map(r=>{
     const dateShort = r.date ? new Date(r.date).toLocaleDateString('en-GB',{day:'2-digit',month:'short'}) : '-';
     let pairText = '';
-    const p = getPairKey(r.creditor, r.debtor);
-    if(!p){ pairText = '-'; }
-    else if(r.pairBalance > 0){ pairText = `${p.b} → ${p.a} · ${fmtNum(r.pairBalance)} owed`; }
-    else if(r.pairBalance < 0){ pairText = `${p.a} → ${p.b} · ${fmtNum(Math.abs(r.pairBalance))} owed`; }
-    else { pairText = `${p.a} ⟷ ${p.b} · balanced ✓`; }
+    if(r.pairCount > 1){
+      pairText = `Split ×${r.pairCount} · ${fmtNum(r.splitAmt)} each`;
+    } else {
+      const p = getPairKey(r.creditor, r.debtor);
+      if(!p){ pairText = '-'; }
+      else if(r.pairBalance > 0){ pairText = `${p.b} → ${p.a} · ${fmtNum(r.pairBalance)} owed`; }
+      else if(r.pairBalance < 0){ pairText = `${p.a} → ${p.b} · ${fmtNum(Math.abs(r.pairBalance))} owed`; }
+      else { pairText = `${p.a} ⟷ ${p.b} · balanced ✓`; }
+    }
     const eventRow = r.event
       ? `<div class="tx-card-row"><span>Event</span><b><span class="event-chip" style="margin-bottom:0">${escapeHtml(r.event)}</span></b></div>`
       : '';
@@ -2007,7 +2279,7 @@ function renderLedgerMobile(allRows){
         <div class="tx-card-head">
           <span class="tx-card-idx">#${r.rowNum}</span>
           <span class="tx-card-date">${dateShort}</span>
-          <button class="btn-edit-row" onclick="openEditModal('${r.id}')" title="Edit">${EDIT_ICON_SVG}</button>
+          <button class="btn-edit-row" onclick="openEditModal('${r.id}')" title="Edit group">${EDIT_ICON_SVG}</button>
           <button class="btn-del-row" onclick="deleteTx('${r.id}')" title="Delete">🗑</button>
         </div>
         <div class="tx-card-flow">
@@ -2030,6 +2302,25 @@ function renderSlip(data){
   $('slipDateText').textContent = now.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
   $('slipTimeText').textContent = get24HourTime();
   $('slipTotalVolume').textContent = fmtNum(data.totalVolume);
+
+  const groupsEl = $('slipGroupsList');
+  if(groupsEl){
+    if(!data.groups.length){
+      groupsEl.innerHTML = '<div class="empty-note" style="padding:6px">No group expenditure yet.</div>';
+    } else {
+      const maxGrp = Math.max(...data.groups.map(g=>g.total), 1);
+      groupsEl.innerHTML = data.groups.map(g=>{
+        const label = g.isUncategorized ? 'Uncategorized' : g.name;
+        const width = Math.min(100, (g.total / maxGrp) * 100);
+        return `
+          <div class="slip-person-row">
+            <span class="slip-person-name" title="${escapeHtml(label)}">${escapeHtml(label)}</span>
+            <span class="slip-person-track"><div class="slip-person-bar group" style="width:${width}%"></div></span>
+            <span class="slip-person-amt">${fmtNum(g.total)}</span>
+          </div>`;
+      }).join('');
+    }
+  }
 
   const peopleEl = $('slipPeopleList');
   if(!data.people.length){
@@ -2136,7 +2427,7 @@ function renderSlipHistory(data){
 
   container.innerHTML = orderedKeys.map((k, idx) => {
     const g = groups[k];
-    const groupRows = sortMode === 'group' ? sortLedgerRows(g.rows, 'date_asc') : g.rows;
+    const groupRows = sortLedgerRows(g.rows, 'date_asc');
     const nameHtml = g.name
       ? `<span class="slip-event-name">🏷 ${escapeHtml(g.name)}</span>`
       : `<span class="slip-event-name empty">Uncategorized</span>`;
@@ -2232,7 +2523,7 @@ function restoreSession(){
     if(raw){
       const data = JSON.parse(raw);
       if(Array.isArray(data.transactions)){
-        AppState.transactions = data.transactions.map(t => ({ ...t, event: (t.event || '') }));
+        AppState.transactions = data.transactions.map(normalizeTransaction);
         FileLink.fileName = data.fileName || '';
         if(data.fileImported) FileLink.imported = true;
         currentEvent = data.eventName || '';
@@ -2259,22 +2550,32 @@ function addTransaction(){
   if(!selectedCreditors.length){ toast('Select at least one Creditor'); return; }
   if(!selectedDebtors.length){ toast('Select at least one Debtor'); return; }
   if(isNaN(totalAmt) || totalAmt <= 0){ toast('Enter a valid amount'); return; }
-  const splitAmount = totalAmt / (selectedCreditors.length * selectedDebtors.length);
+
+  const pairs = [];
   selectedCreditors.forEach(cred=>{
     selectedDebtors.forEach(deb=>{
       if(cred.toLowerCase() !== deb.toLowerCase()){
-        AppState.transactions.push({
-          id: uid(),
-          date,
-          creditor: cred,
-          debtor: deb,
-          amount: splitAmount,
-          desc: desc + (selectedCreditors.length>1 || selectedDebtors.length>1 ? ` (Split ${fmtNum(totalAmt)})` : ''),
-          event: event
-        });
+        pairs.push({ cred, deb });
       }
     });
   });
+  if(!pairs.length){ toast('Creditor and Debtor must be different'); return; }
+
+  const creds = [...selectedCreditors];
+  const debs = [...selectedDebtors];
+
+  AppState.transactions.push({
+    id: uid(),
+    date,
+    creditors: creds,
+    debtors: debs,
+    creditor: creds.join(', '),
+    debtor: debs.join(', '),
+    amount: totalAmt,
+    desc,
+    event
+  });
+
   $('txAmount').value = '';
   $('txDesc').value = '';
   markDirty();
@@ -2299,6 +2600,8 @@ function startNewForm(){
   AppState.parties = [];
   selectedCreditors = [];
   selectedDebtors = [];
+  editCreditors = [];
+  editDebtors = [];
   currentEvent = '';
   setTxEventInputValue('');
   FileLink.handle = null;
@@ -2335,14 +2638,14 @@ const Undo = {
   undo(){
     if(this.ptr <= 0){ toast('Nothing to undo'); return; }
     this.ptr--;
-    AppState.transactions = JSON.parse(this.stack[this.ptr]);
+    AppState.transactions = JSON.parse(this.stack[this.ptr]).map(normalizeTransaction);
     setFileState('unsaved'); persistSession();
     renderAll(); toast('Undone');
   },
   redo(){
     if(this.ptr >= this.stack.length - 1){ toast('Nothing to redo'); return; }
     this.ptr++;
-    AppState.transactions = JSON.parse(this.stack[this.ptr]);
+    AppState.transactions = JSON.parse(this.stack[this.ptr]).map(normalizeTransaction);
     setFileState('unsaved'); persistSession();
     renderAll(); toast('Redone');
   }
@@ -2392,7 +2695,7 @@ function saveCurrentDraft(){
 function loadDraft(id){
   const d = getDrafts().find(x=>x.id===id);
   if(d){
-    AppState.transactions = clone(d.transactions).map(t => ({ ...t, event: (t.event || '') }));
+    AppState.transactions = clone(d.transactions).map(normalizeTransaction);
     if(d.eventName !== undefined){
       currentEvent = d.eventName || '';
       applyEventName();
@@ -2484,7 +2787,7 @@ function processImport(text, opts){
     const d = JSON.parse(text);
     let importedLastEvent = '';
     if(Array.isArray(d)){
-      AppState.transactions = d.map(t => ({ ...t, event: (t.event || '') }));
+      AppState.transactions = d.map(normalizeTransaction);
       for(let i = AppState.transactions.length - 1; i >= 0; i--){
         if(AppState.transactions[i].event){
           importedLastEvent = AppState.transactions[i].event;
@@ -2493,7 +2796,7 @@ function processImport(text, opts){
       }
     } else if(d && typeof d === 'object'){
       if(Array.isArray(d.transactions)){
-        AppState.transactions = d.transactions.map(t => ({ ...t, event: (t.event || '') }));
+        AppState.transactions = d.transactions.map(normalizeTransaction);
         for(let i = AppState.transactions.length - 1; i >= 0; i--){
           if(AppState.transactions[i].event){
             importedLastEvent = AppState.transactions[i].event;
@@ -2676,5 +2979,3 @@ window.addEventListener('DOMContentLoaded', async ()=>{
 <script src="../nt-ui.js"></script>
 </body>
 </html>
-
-
