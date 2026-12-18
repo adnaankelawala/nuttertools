@@ -1437,13 +1437,18 @@ function getTxPairs(t){
   const debs = Array.isArray(t.debtors) && t.debtors.length
     ? t.debtors.map(s=>String(s||'').trim()).filter(Boolean)
     : String(t.debtor||'').split(',').map(s=>s.trim()).filter(Boolean);
+
+  // Total shares includes self (e.g., 1 creditor x 4 debtors = 4 shares)
+  const totalShares = creds.length * debs.length;
+
+  // Only non-self pairs create actual debts between people
   const pairs = [];
   creds.forEach(c=>{
     debs.forEach(d=>{
       if(c.toLowerCase() !== d.toLowerCase()) pairs.push({ cred: c, deb: d });
     });
   });
-  return { creds, debs, pairs };
+  return { creds, debs, pairs, totalShares };
 }
 
 function normalizeTransaction(t){
@@ -1789,17 +1794,19 @@ function updateEditSplitPreview(){
   const note = $('editSplitPreview');
   if(!note) return;
   const amt = parseFloat($('editTxAmount')?.value) || 0;
+  const totalShares = editCreditors.length * editDebtors.length;
   let pairCount = 0;
   editCreditors.forEach(c=>{
     editDebtors.forEach(d=>{
       if(c.toLowerCase() !== d.toLowerCase()) pairCount++;
     });
   });
-  if(pairCount <= 1){
+  if(totalShares <= 1){
     note.textContent = `Single entry · ${pairCount} pair`;
   } else {
-    const each = amt > 0 ? fmtNum(amt / pairCount) : '0';
-    note.textContent = `Single entry · ${pairCount} pairs (${each} each)`;
+    const each = amt > 0 ? fmtNum(amt / totalShares) : '0';
+    const selfNote = totalShares > pairCount ? ' (incl. self)' : '';
+    note.textContent = `Split ${totalShares} ways${selfNote} · ${each} each · ${pairCount} open ${pairCount===1?'debt':'debts'}`;
   }
 }
 
@@ -1987,8 +1994,9 @@ function computeAll(){
     groupTotals[gKey].count += 1;
 
     running += amt;
-    const { creds, debs, pairs: txPairs } = getTxPairs(t);
-    const splitAmt = txPairs.length > 0 ? amt / txPairs.length : 0;
+    const { creds, debs, pairs: txPairs, totalShares } = getTxPairs(t);
+    // Divide by totalShares (including self) so everyone pays their true fraction
+    const splitAmt = totalShares > 0 ? amt / totalShares : 0;
 
     let pairBalance = 0;
     let pairKey = '';
@@ -2013,6 +2021,7 @@ function computeAll(){
       creditor: creds.join(', '),
       debtor: debs.join(', '),
       pairCount: txPairs.length,
+      totalShares,
       splitAmt,
       rowNum: idx+1,
       pairBalance,
@@ -2214,8 +2223,8 @@ function renderLedger(allRows){
   tbody.innerHTML = rows.map(r=>{
     const debtor = r.debtor, creditor = r.creditor;
     let chip = '';
-    if(r.pairCount > 1){
-      chip = `<div class="pair-cell"><span class="pc-row">Split ×${r.pairCount}</span><span class="pc-amt">${fmtNum(r.splitAmt)} each</span></div>`;
+    if(r.totalShares > 1){
+      chip = `<div class="pair-cell"><span class="pc-row">Split ×${r.totalShares}</span><span class="pc-amt">${fmtNum(r.splitAmt)} each</span></div>`;
     } else {
       const p = getPairKey(r.creditor, r.debtor);
       if(!p){
@@ -2262,8 +2271,8 @@ function renderLedgerMobile(allRows){
   el.innerHTML = rows.map(r=>{
     const dateShort = r.date ? new Date(r.date).toLocaleDateString('en-GB',{day:'2-digit',month:'short'}) : '-';
     let pairText = '';
-    if(r.pairCount > 1){
-      pairText = `Split ×${r.pairCount} · ${fmtNum(r.splitAmt)} each`;
+    if(r.totalShares > 1){
+      pairText = `Split ×${r.totalShares} · ${fmtNum(r.splitAmt)} each`;
     } else {
       const p = getPairKey(r.creditor, r.debtor);
       if(!p){ pairText = '-'; }
