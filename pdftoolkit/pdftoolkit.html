@@ -865,7 +865,7 @@
     </div>
 
     <div class="header-right">
-      <div class="privacy-pill" title="All PDFs are processed directly inside your browser">
+      <div class="privacy-pill" title="All PDFs and images are processed directly inside your browser">
         <span class="privacy-dot"></span>
         <span>100% Local</span>
       </div>
@@ -892,13 +892,13 @@
   </div>
 
   <!-- Hidden file inputs -->
-  <input type="file" id="mergeFileInput" accept=".pdf,application/pdf" multiple style="display: none;" onchange="loadMergePdfFiles(event)">
+  <input type="file" id="mergeFileInput" accept=".pdf,application/pdf,image/*,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg" multiple style="display: none;" onchange="loadMergePdfFiles(event)">
 
   <div class="workspace-grid">
     <!-- Left Column: Upload, Viewer Toolbar, 4-Way Stage, Inspector & Helpers -->
     <div class="workspace-main">
       <div class="upload-box" id="uploadDropZone" onclick="triggerFileInput()">
-        <input type="file" id="fileInput" accept=".pdf,application/pdf" multiple onchange="loadPdfFiles(event)">
+        <input type="file" id="fileInput" accept=".pdf,application/pdf,image/*,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg" multiple onchange="loadPdfFiles(event)">
         <div class="upload-icon-circle" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -907,10 +907,14 @@
           </svg>
         </div>
         <div class="upload-label" id="fileLabel">
-          Click to upload or drag &amp; drop <strong>PDF Document(s)</strong>
-          <span class="upload-sub">Choose All Pages or Select Pages, crop, &amp; merge PDFs</span>
+          Click to upload or drag &amp; drop <strong>PDF(s) or Image(s)</strong>
+          <span class="upload-sub">Import PDFs or multiple PNG/JPG/WebP images, crop, merge &amp; export as PDF</span>
         </div>
         <div class="hero-features">
+          <span class="hero-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Images to PDF
+          </span>
           <span class="hero-chip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
             Select &amp; Merge Pages
@@ -932,7 +936,7 @@
             <span class="dir-title">Select From Folder</span>
             <span class="dir-path" id="sourceDirDisplay">Browser Default</span>
           </div>
-          <button type="button" class="btn-dir" onclick="openPdfFromDirectory(false)">Select PDF(s)</button>
+          <button type="button" class="btn-dir" onclick="openPdfFromDirectory(false)">Select File(s)</button>
         </div>
         <div class="dir-opt-row">
           <label class="dir-toggle-label">
@@ -995,8 +999,8 @@
           <button type="button" class="btn-strip-action" onclick="openManagePagesModal()" title="Add, Remove, or Reorder Pages">
             &plusmn; Pages
           </button>
-          <button type="button" class="btn-strip-action merge" onclick="triggerMergeInput()" title="Upload and merge another PDF into this workspace">
-            + Merge PDF
+          <button type="button" class="btn-strip-action merge" onclick="triggerMergeInput()" title="Upload and merge another PDF or Image(s) into this workspace">
+            + Add / Merge
           </button>
         </div>
       </div>
@@ -1181,7 +1185,7 @@
 
       <div class="status-card">
         <div class="info-bar" id="infoBar">
-          Upload a document, then click or drag on the page to crop.
+          Upload PDF(s) or Image(s), then click or drag on the page to crop.
         </div>
         <div class="progress-track" id="progressTrack">
           <div class="progress-fill" id="progressFill"></div>
@@ -1194,7 +1198,7 @@
         </button>
         <div class="btn-row-2">
           <button type="button" class="btn-secondary-action" onclick="openCropPreviewModal()">Preview Crop</button>
-          <button type="button" class="btn-clear-pdf" id="btnClearPdf" onclick="clearUploadedPdf()">Clear PDF</button>
+          <button type="button" class="btn-clear-pdf" id="btnClearPdf" onclick="clearUploadedPdf()">Clear All</button>
         </div>
         <div class="shortcut-hint">Keys: &larr;/&rarr; Page &bull; Space Pan &bull; F Full &bull; D Auto-Data &bull; Ctrl+Z/Y Undo/Redo &bull; +/- Zoom</div>
       </div>
@@ -1207,7 +1211,7 @@
   <div class="modal-card wide">
     <div class="modal-head">
       <div>
-        <h3 id="importModalTitle">Import PDF Pages</h3>
+        <h3 id="importModalTitle">Import Pages</h3>
         <div class="modal-sub" id="importModalSub">Choose whether to import all pages or select specific pages</div>
       </div>
       <button type="button" class="btn-dir" onclick="closeImportPagesModal()">Cancel</button>
@@ -1219,14 +1223,14 @@
             <span>All Pages</span>
             <span class="version-badge" id="importAllCountBadge">0 pages</span>
           </div>
-          <div class="import-mode-desc">Import every page from the uploaded PDF(s) right away.</div>
+          <div class="import-mode-desc">Import every page/image from the uploaded file(s) right away.</div>
         </button>
         <button type="button" class="import-mode-card" id="modeCardSelect" onclick="setImportMode('select')">
           <div class="import-mode-title">
             <span>Select Pages</span>
             <span class="version-badge">Visual Picker</span>
           </div>
-          <div class="import-mode-desc">Pick specific pages with thumbnails, Shift+Click range, or page range (e.g. 1-3, 5).</div>
+          <div class="import-mode-desc">Pick specific pages/images with thumbnails, Shift+Click range, or page range (e.g. 1-3, 5).</div>
         </button>
       </div>
 
@@ -1263,10 +1267,10 @@
     <div class="modal-head">
       <div>
         <h3>Manage Workspace Pages</h3>
-        <div class="modal-sub">Add, remove, reorder pages, or merge another PDF into this workspace</div>
+        <div class="modal-sub">Add, remove, reorder pages, or merge PDFs / images into this workspace</div>
       </div>
       <div style="display: flex; gap: 8px; align-items: center;">
-        <button type="button" class="btn-dir accent-btn" onclick="triggerMergeInput()">+ Merge Another PDF</button>
+        <button type="button" class="btn-dir accent-btn" onclick="triggerMergeInput()">+ Add PDF / Images</button>
         <button type="button" class="btn-dir" onclick="closeManagePagesModal()">Done</button>
       </div>
     </div>
@@ -1277,7 +1281,7 @@
       <div class="thumb-grid" id="manageActiveGrid"></div>
 
       <div class="manage-section-title" style="margin-top: 10px;">
-        <span>Add Pages From Loaded PDF(s)</span>
+        <span>Add Pages From Loaded Files</span>
       </div>
       <div class="thumb-grid" id="manageSourceGrid"></div>
     </div>
@@ -1408,6 +1412,141 @@
   const dpiInvalidTag = document.getElementById('dpiInvalidTag');
   const qualityBox = document.getElementById('qualityBox');
   const qualityInvalidTag = document.getElementById('qualityInvalidTag');
+
+  function isPdfFile(file) {
+    return file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+  }
+
+  function isImageFile(file) {
+    return (file.type && file.type.startsWith('image/')) ||
+      /\.(png|jpe?g|webp|gif|bmp|svg|avif)$/i.test(file.name);
+  }
+
+  function isSupportedFile(file) {
+    return isPdfFile(file) || isImageFile(file);
+  }
+
+  function getJpegExifOrientation(arrayBuffer) {
+    try {
+      const view = new DataView(arrayBuffer);
+      if (view.byteLength < 4 || view.getUint16(0, false) !== 0xFFD8) return 1;
+      let offset = 2;
+      while (offset + 2 <= view.byteLength) {
+        const marker = view.getUint16(offset, false);
+        offset += 2;
+        if (marker === 0xFFDA || marker === 0xFFD9) break;
+        if (marker === 0xFFE1) {
+          if (offset + 8 <= view.byteLength && view.getUint32(offset + 2, false) === 0x45786966) {
+            const tiffStart = offset + 8;
+            if (tiffStart + 8 > view.byteLength) break;
+            const little = view.getUint16(tiffStart, false) === 0x4949;
+            const ifdOffset = view.getUint32(tiffStart + 4, little);
+            const dirStart = tiffStart + ifdOffset;
+            if (dirStart + 2 > view.byteLength) break;
+            const entries = view.getUint16(dirStart, little);
+            for (let i = 0; i < entries; i++) {
+              const entryOffset = dirStart + 2 + i * 12;
+              if (entryOffset + 12 > view.byteLength) break;
+              if (view.getUint16(entryOffset, little) === 0x0112) {
+                return view.getUint16(entryOffset + 8, little);
+              }
+            }
+            break;
+          }
+        }
+        if ((marker & 0xFF00) !== 0xFF00) break;
+        if (offset + 2 > view.byteLength) break;
+        const segLen = view.getUint16(offset, false);
+        if (segLen < 2) break;
+        offset += segLen;
+      }
+    } catch (_) {}
+    return 1;
+  }
+
+  async function rasterizeImageFileToBytes(file, asJpeg = false) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.src = url;
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = () => reject(new Error(`Could not decode image: ${file.name}`));
+      });
+      const w = img.naturalWidth || img.width || 800;
+      const h = img.naturalHeight || img.height || 600;
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const cCtx = c.getContext('2d');
+      if (asJpeg) {
+        cCtx.fillStyle = '#ffffff';
+        cCtx.fillRect(0, 0, w, h);
+      }
+      cCtx.drawImage(img, 0, 0, w, h);
+      const mime = asJpeg ? 'image/jpeg' : 'image/png';
+      const blob = await new Promise((resolve, reject) => {
+        c.toBlob(b => b ? resolve(b) : reject(new Error('Image conversion failed')), mime, asJpeg ? 0.95 : undefined);
+      });
+      return await blob.arrayBuffer();
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  async function convertImageFileToPdfDoc(file) {
+    const { PDFDocument } = PDFLib;
+    const pdfDoc = await PDFDocument.create();
+    const rawBuffer = await file.arrayBuffer();
+    const lower = file.name.toLowerCase();
+    const isPng = file.type === 'image/png' || lower.endsWith('.png');
+    const isJpg = file.type === 'image/jpeg' || file.type === 'image/jpg' || lower.endsWith('.jpg') || lower.endsWith('.jpeg');
+
+    let embeddedImage = null;
+
+    if (isPng) {
+      try {
+        embeddedImage = await pdfDoc.embedPng(rawBuffer);
+      } catch (_) {
+        embeddedImage = null;
+      }
+    } else if (isJpg) {
+      const orientation = getJpegExifOrientation(rawBuffer);
+      if (orientation === 1) {
+        try {
+          embeddedImage = await pdfDoc.embedJpg(rawBuffer);
+        } catch (_) {
+          embeddedImage = null;
+        }
+      } else {
+        try {
+          const normalizedJpg = await rasterizeImageFileToBytes(file, true);
+          embeddedImage = await pdfDoc.embedJpg(normalizedJpg);
+        } catch (_) {
+          embeddedImage = null;
+        }
+      }
+    }
+
+    if (!embeddedImage) {
+      const pngBytes = await rasterizeImageFileToBytes(file, false);
+      embeddedImage = await pdfDoc.embedPng(pngBytes);
+    }
+
+    const origW = embeddedImage.width;
+    const origH = embeddedImage.height;
+    const maxPt = 1200;
+    const maxDim = Math.max(origW, origH);
+    const scale = maxDim > maxPt ? (maxPt / maxDim) : 1;
+    const pageW = Math.max(1, origW * scale);
+    const pageH = Math.max(1, origH * scale);
+
+    const page = pdfDoc.addPage([pageW, pageH]);
+    page.drawImage(embeddedImage, { x: 0, y: 0, width: pageW, height: pageH });
+
+    const pdfBytes = await pdfDoc.save();
+    return pdfBytes.buffer.slice(pdfBytes.byteOffset, pdfBytes.byteOffset + pdfBytes.byteLength);
+  }
 
   function getPageKey(globalIndex) {
     if (!flattenedPages[globalIndex]) return null;
@@ -1584,7 +1723,35 @@
     try {
       const pickerOptions = {
         multiple: true,
-        types: [{ description: 'PDF Documents', accept: { 'application/pdf': ['.pdf'] } }]
+        types: [
+          {
+            description: 'PDF & Image Files',
+            accept: {
+              'application/pdf': ['.pdf'],
+              'image/png': ['.png'],
+              'image/jpeg': ['.jpg', '.jpeg'],
+              'image/webp': ['.webp'],
+              'image/gif': ['.gif'],
+              'image/bmp': ['.bmp'],
+              'image/svg+xml': ['.svg']
+            }
+          },
+          {
+            description: 'PDF Documents',
+            accept: { 'application/pdf': ['.pdf'] }
+          },
+          {
+            description: 'Images',
+            accept: {
+              'image/png': ['.png'],
+              'image/jpeg': ['.jpg', '.jpeg'],
+              'image/webp': ['.webp'],
+              'image/gif': ['.gif'],
+              'image/bmp': ['.bmp'],
+              'image/svg+xml': ['.svg']
+            }
+          }
+        ]
       };
       if (sourceDirHandle) pickerOptions.startIn = sourceDirHandle;
 
@@ -1601,8 +1768,11 @@
       }
 
       const files = [];
-      for (const fh of fileHandles) files.push(await fh.getFile());
-      await prepareUploadedFiles(files, isMerge);
+      for (const fh of fileHandles) {
+        const f = await fh.getFile();
+        if (isSupportedFile(f)) files.push(f);
+      }
+      if (files.length > 0) await prepareUploadedFiles(files, isMerge);
     } catch (err) {
       if (err.name !== 'AbortError') console.error(err);
     }
@@ -1725,50 +1895,50 @@
   uploadDropZone.addEventListener('drop', async (e) => {
     e.preventDefault();
     uploadDropZone.classList.remove('drag-over');
-    const files = Array.from(e.dataTransfer.files).filter(
-      f => f.name.toLowerCase().endsWith('.pdf') || f.type === 'application/pdf'
-    );
+    const files = Array.from(e.dataTransfer.files).filter(isSupportedFile);
     if (files.length > 0) await prepareUploadedFiles(files, false);
   });
 
   async function loadPdfFiles(event) {
-    const files = Array.from(event.target.files).filter(
-      f => f.name.toLowerCase().endsWith('.pdf') || f.type === 'application/pdf'
-    );
+    const files = Array.from(event.target.files).filter(isSupportedFile);
     fileInput.value = '';
     if (files.length === 0) return;
     await prepareUploadedFiles(files, false);
   }
 
   async function loadMergePdfFiles(event) {
-    const files = Array.from(event.target.files).filter(
-      f => f.name.toLowerCase().endsWith('.pdf') || f.type === 'application/pdf'
-    );
+    const files = Array.from(event.target.files).filter(isSupportedFile);
     mergeFileInput.value = '';
     if (files.length === 0) return;
     await prepareUploadedFiles(files, true);
   }
 
-  /* Parse uploaded PDFs and open All Pages / Select Pages Modal */
+  /* Parse uploaded PDFs & Images and open All Pages / Select Pages Modal */
   async function prepareUploadedFiles(files, isMerge = false) {
     try {
-      infoBar.innerText = isMerge ? "Loading PDF(s) to merge..." : "Loading PDF(s)...";
+      infoBar.innerText = isMerge ? "Loading file(s) to merge..." : "Loading file(s)...";
       const newDocs = [];
       const candidates = [];
 
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
-        const rawBytes = await file.arrayBuffer();
+        infoBar.innerText = `${isMerge ? 'Loading' : 'Processing'} (${i + 1}/${files.length}): ${file.name}...`;
+        const isFromImage = isImageFile(file);
+        const rawBytes = isFromImage
+          ? await convertImageFileToPdfDoc(file)
+          : await file.arrayBuffer();
+
         const loadingTask = pdfjsLib.getDocument({ data: rawBytes.slice(0) });
         const pdfDoc = await loadingTask.promise;
         const numPages = pdfDoc.numPages;
 
         newDocs.push({
           fileName: file.name,
-          baseName: file.name.replace(/\.pdf$/i, ''),
+          baseName: file.name.replace(/\.(pdf|png|jpe?g|webp|gif|bmp|svg|avif)$/i, ''),
           rawBytes,
           pdfDoc,
-          numPages
+          numPages,
+          isFromImage
         });
 
         for (let p = 1; p <= numPages; p++) {
@@ -1781,15 +1951,15 @@
       }
 
       if (candidates.length === 0) {
-        infoBar.innerText = "No pages found in the selected PDF.";
+        infoBar.innerText = "No pages found in the selected file(s).";
         return;
       }
 
       openImportPagesModal(newDocs, candidates, isMerge);
     } catch (err) {
       console.error(err);
-      alert("Error loading PDF: " + err.message);
-      infoBar.innerText = "Failed to load document.";
+      alert("Error loading file: " + err.message);
+      infoBar.innerText = "Failed to load file(s).";
     }
   }
 
@@ -1808,10 +1978,14 @@
       thumbsRendered: false
     };
 
-    document.getElementById('importModalTitle').innerText = isMerge ? 'Merge PDF Pages' : 'Import PDF Pages';
+    const allImages = docs.every(d => d.isFromImage);
+    const anyImage = docs.some(d => d.isFromImage);
+    document.getElementById('importModalTitle').innerText = isMerge
+      ? (allImages ? 'Add Images to Workspace' : 'Add / Merge Pages')
+      : (allImages ? 'Import Images' : 'Import Pages');
     document.getElementById('importModalSub').innerText = docs.length === 1
       ? `${docs[0].fileName} • ${candidates.length} page(s)`
-      : `${docs.length} PDFs • ${candidates.length} total page(s)`;
+      : `${docs.length} ${allImages ? 'images' : anyImage ? 'files (PDFs & images)' : 'PDFs'} • ${candidates.length} total page(s)`;
     document.getElementById('importAllCountBadge').innerText = `${candidates.length} page${candidates.length > 1 ? 's' : ''}`;
     document.getElementById('pageRangeInput').value = `1-${candidates.length}`;
 
@@ -1824,7 +1998,7 @@
     pendingImportState = null;
     document.getElementById('importPagesModal').classList.remove('open');
     if (flattenedPages.length === 0) {
-      infoBar.innerText = "Upload a document, then click or drag on the page to crop.";
+      infoBar.innerText = "Upload PDF(s) or Image(s), then click or drag on the page to crop.";
     }
   }
 
@@ -1997,7 +2171,7 @@
     const confirmBtn = document.getElementById('btnConfirmImport');
 
     if (pendingImportState.mode === 'all') {
-      summaryEl.innerText = `All ${total} page(s) will be ${pendingImportState.isMerge ? 'merged' : 'imported'}.`;
+      summaryEl.innerText = `All ${total} page(s) will be ${pendingImportState.isMerge ? 'added' : 'imported'}.`;
       confirmBtn.disabled = false;
       confirmBtn.innerText = pendingImportState.isMerge ? `Merge All (${total})` : `Import All (${total})`;
     } else {
@@ -2049,7 +2223,7 @@
 
     if (isMerge) {
       currentGlobalPageIndex = firstNewPageIndex;
-      showToast(`Merged ${chosenIndices.length} page(s) into workspace`);
+      showToast(`Added ${chosenIndices.length} page(s) into workspace`);
     } else {
       showToast(`Imported ${chosenIndices.length} page(s)`);
     }
@@ -2070,7 +2244,7 @@
 
     document.getElementById('fileLabel').innerHTML = loadedDocs.length === 1
       ? `Loaded: <strong>${loadedDocs[0].fileName}</strong><span class="upload-sub">${flattenedPages.length} active page(s) in workspace</span>`
-      : `Loaded: <strong>${loadedDocs.length} PDFs</strong><span class="upload-sub">${flattenedPages.length} active page(s) in workspace</span>`;
+      : `Loaded: <strong>${loadedDocs.length} files</strong><span class="upload-sub">${flattenedPages.length} active page(s) in workspace</span>`;
 
     appShell.classList.remove('no-doc');
     appShell.classList.add('has-doc');
@@ -2083,7 +2257,7 @@
     dirPanel.style.display = 'flex';
     document.getElementById('controlsBar').style.display = 'flex';
     document.getElementById('actionsBar').style.display = 'flex';
-    infoBar.innerText = "Click or drag on the page to crop. Use ± Pages or + Merge PDF to add/remove pages.";
+    infoBar.innerText = "Click or drag on the page to crop. Use ± Pages or + Add / Merge to add/remove pages.";
 
     buildPageStrip();
   }
@@ -2283,7 +2457,9 @@
     zoomBadge.innerText = zoomMultiplier === 1 ? 'Fit' : `${Math.round(zoomMultiplier * 100)}%`;
 
     if (loadedDocs.length > 1) {
-      fileSourceIndicator.innerText = `${docMeta.fileName} (P.${pageMeta.pageNumInDoc}/${docMeta.numPages})`;
+      fileSourceIndicator.innerText = docMeta.isFromImage
+        ? docMeta.fileName
+        : `${docMeta.fileName} (P.${pageMeta.pageNumInDoc}/${docMeta.numPages})`;
       fileSourceIndicator.style.display = 'block';
     } else {
       fileSourceIndicator.style.display = 'none';
@@ -2931,7 +3107,7 @@
     fileInput.value = '';
     mergeFileInput.value = '';
     document.getElementById('fileLabel').innerHTML =
-      'Click to upload or drag &amp; drop <strong>PDF Document(s)</strong><span class="upload-sub">Choose All Pages or Select Pages, crop, &amp; merge PDFs</span>';
+      'Click to upload or drag &amp; drop <strong>PDF(s) or Image(s)</strong><span class="upload-sub">Import PDFs or multiple PNG/JPG/WebP images, crop, merge &amp; export as PDF</span>';
 
     appShell.classList.remove('has-doc', 'stage-expanded');
     appShell.classList.add('no-doc');
@@ -2954,7 +3130,7 @@
     canvas.width = 0;
     canvas.height = 0;
 
-    infoBar.innerText = 'Upload a document, then click or drag on the page to crop.';
+    infoBar.innerText = 'Upload PDF(s) or Image(s), then click or drag on the page to crop.';
   }
 
   function setButtonsDisabled(state) {
@@ -3042,7 +3218,9 @@
         setProgress(92, true);
         const modifiedPdfBytes = await mergedPdf.save();
         const blob = new Blob([modifiedPdfBytes], { type: 'application/pdf' });
-        const baseLabel = loadedDocs.length > 1 ? 'Merged_Toolkit' : loadedDocs[0].baseName;
+        const baseLabel = loadedDocs.length > 1
+          ? (loadedDocs.every(d => d.isFromImage) ? 'Images_To_PDF' : 'Merged_Toolkit')
+          : loadedDocs[0].baseName;
         const cropTag = hasAnyCrop ? 'Cropped_AllPages' : 'Export_AllPages';
         const finalFileName = `${baseLabel}_${cropTag}_${Date.now()}.pdf`;
 
@@ -3080,7 +3258,8 @@
     try {
       const mimeType = imageType === 'png' ? 'image/png' : 'image/jpeg';
       const quality = (imageType === 'jpg') ? (targetQ / 100) : 1.0;
-      const targetScale = targetDpi / 72;
+      const requestedScale = targetDpi / 72;
+      const maxCanvasDim = 16000;
 
       const pagesToProcess = applyToAllPages ? flattenedPages : [flattenedPages[currentGlobalPageIndex]];
 
@@ -3100,10 +3279,11 @@
         exportCtx.imageSmoothingQuality = 'high';
 
         if (crop) {
-          const pixelW = Math.round(crop.width * targetScale);
-          const pixelH = Math.round(crop.height * targetScale);
-          const offsetX = Math.round(crop.x * targetScale);
-          const offsetY = Math.round(crop.y * targetScale);
+          const safeScale = Math.min(requestedScale, maxCanvasDim / crop.width, maxCanvasDim / crop.height);
+          const pixelW = Math.max(1, Math.round(crop.width * safeScale));
+          const pixelH = Math.max(1, Math.round(crop.height * safeScale));
+          const offsetX = Math.round(crop.x * safeScale);
+          const offsetY = Math.round(crop.y * safeScale);
 
           exportCanvas.width = pixelW;
           exportCanvas.height = pixelH;
@@ -3111,13 +3291,15 @@
           exportCtx.fillRect(0, 0, pixelW, pixelH);
 
           const renderViewport = page.getViewport({
-            scale: targetScale,
+            scale: safeScale,
             offsetX: -offsetX,
             offsetY: -offsetY
           });
           await page.render({ canvasContext: exportCtx, viewport: renderViewport }).promise;
         } else {
-          const fullViewport = page.getViewport({ scale: targetScale });
+          const baseVp = page.getViewport({ scale: 1.0 });
+          const safeScale = Math.min(requestedScale, maxCanvasDim / baseVp.width, maxCanvasDim / baseVp.height);
+          const fullViewport = page.getViewport({ scale: safeScale });
           exportCanvas.width = fullViewport.width;
           exportCanvas.height = fullViewport.height;
           exportCtx.fillStyle = '#ffffff';

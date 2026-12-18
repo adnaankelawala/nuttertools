@@ -601,6 +601,12 @@
       border: 2px solid var(--accent);
       box-shadow: 0 0 0 9999px var(--crop-backdrop);
       pointer-events: none;
+      transition: border-radius 0.2s ease;
+    }
+
+    .crop-window.circle-mode {
+      border-radius: 50%;
+      overflow: hidden;
     }
 
     .crop-window::before,
@@ -887,6 +893,17 @@
       font-weight: 800;
     }
 
+    .circle-alpha-note {
+      display: none;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--inner-card);
+      box-shadow: var(--neu-in-sm);
+      line-height: 1.4;
+    }
+
     /* Actions Stack */
     .actions-row {
       display: grid;
@@ -993,11 +1010,11 @@
       <div class="upload-icon-circle">📁</div>
       <div class="upload-title" id="uploadPrompt">Tap or Drop Your Image Here</div>
       <div class="upload-text">
-        Process photos locally in your browser with instant size estimation, exact aspect-ratio cropping, and lossy/lossless export.
+        Process photos locally in your browser with instant size estimation, exact aspect-ratio & circle cropping, and lossy/lossless export.
       </div>
       <div class="upload-pills">
         <span class="upload-pill">JPG / PNG / WebP</span>
-        <span class="upload-pill">Ratio Cropper</span>
+        <span class="upload-pill">Ratio & Circle Cropper</span>
         <span class="upload-pill">Live Size Estimator</span>
         <span class="upload-pill">Private & Offline</span>
       </div>
@@ -1265,12 +1282,21 @@
           </div>
         </div>
 
-        <!-- TAB 2 CONTROLS: RATIO CROPPER -->
+        <!-- TAB 2 CONTROLS: RATIO & CIRCLE CROPPER -->
         <div id="cropperPanel" style="display: none; flex-direction: column; gap: 14px;">
+          <!-- Crop Shape Toggle -->
+          <div>
+            <span class="section-label">Crop Shape</span>
+            <div class="neu-toggle-track" style="width: 100%; display: grid; grid-template-columns: 1fr 1fr;">
+              <button type="button" class="neu-toggle-btn active" id="shapeRectBtn" onclick="setCropShape('rect')" style="justify-content: center;">⬜ Rectangle</button>
+              <button type="button" class="neu-toggle-btn" id="shapeCircleBtn" onclick="setCropShape('circle')" style="justify-content: center;">⭕ Circle</button>
+            </div>
+          </div>
+
           <div>
             <span class="section-label">Select Crop Ratio</span>
             <div class="ratio-preset-grid">
-              <div class="ratio-chip" onclick="setCropRatio(1, 1, 1080, 1080, this)">
+              <div class="ratio-chip" id="ratioOneToOne" onclick="setCropRatio(1, 1, 1080, 1080, this)">
                 1:1
                 <span>1080×1080</span>
               </div>
@@ -1311,9 +1337,9 @@
           <div id="customRatioBox" class="form-group">
             <label class="field-label">Target Crop Resolution (px)</label>
             <div class="dim-row">
-              <input type="number" id="cropTargetW" value="1620" placeholder="Width (px)" oninput="applyCustomTargetResolution()">
+              <input type="number" id="cropTargetW" value="1620" placeholder="Width (px)" oninput="applyCustomTargetResolution('w')">
               <span style="color: var(--text-sub); font-weight: 800;">×</span>
-              <input type="number" id="cropTargetH" value="2880" placeholder="Height (px)" oninput="applyCustomTargetResolution()">
+              <input type="number" id="cropTargetH" value="2880" placeholder="Height (px)" oninput="applyCustomTargetResolution('h')">
             </div>
             <label class="checkbox-row" for="forceExactResolutionCheck" style="cursor: pointer; margin-top: 6px;">
               <input type="checkbox" id="forceExactResolutionCheck" checked onchange="updateOutputBadge()">
@@ -1325,6 +1351,11 @@
           <div class="output-info-badge">
             <span>Final Export Resolution:</span>
             <b id="liveOutputResolution">1620 × 2880 px</b>
+          </div>
+
+          <!-- Circle Transparency Notice -->
+          <div class="circle-alpha-note" id="circleAlphaNote">
+            ⭕ Circle crop clips to a 1:1 round frame and exports with a <b>transparent background (PNG)</b> so corners stay clear.
           </div>
 
           <div class="neu-divider"></div>
@@ -1388,6 +1419,7 @@
   let activeTab = 'resizer';
 
   let cropState = {
+    shape: 'rect', // 'rect' or 'circle'
     ratioW: 9,
     ratioH: 16,
     targetW: 1620,
@@ -1526,7 +1558,7 @@
       cropPanel.style.display = 'flex';
       previewBox.style.display = 'none';
       cropStageGroup.style.display = 'flex';
-      stageTitle.innerText = '✂️ Ratio Framing Stage';
+      stageTitle.innerText = '✂️ Ratio & Circle Framing Stage';
       requestAnimationFrame(() => initCropper());
     }
   }
@@ -1794,7 +1826,7 @@
   }
 
   /* ============================================================
-     RATIO CROPPING ENGINE (STRICT BOUNDS - NO OUT OF BORDER)
+     RATIO & CIRCLE CROPPING ENGINE (STRICT BOUNDS)
      ============================================================ */
   function initCropper() {
     if (!workingImage.src) return;
@@ -1819,11 +1851,52 @@
     updateOutputBadge();
   }
 
+  function setCropShape(shape) {
+    cropState.shape = shape;
+    const rectBtn = document.getElementById('shapeRectBtn');
+    const circleBtn = document.getElementById('shapeCircleBtn');
+    const cropWin = document.getElementById('cropWindow');
+    const circleNote = document.getElementById('circleAlphaNote');
+
+    if (shape === 'circle') {
+      circleBtn.classList.add('active');
+      rectBtn.classList.remove('active');
+      cropWin.classList.add('circle-mode');
+      circleNote.style.display = 'block';
+
+      // Circle requires 1:1 aspect ratio
+      if (cropState.ratioW !== cropState.ratioH) {
+        const oneToOneChip = document.getElementById('ratioOneToOne');
+        setCropRatio(1, 1, 1080, 1080, oneToOneChip);
+        return;
+      }
+    } else {
+      rectBtn.classList.add('active');
+      circleBtn.classList.remove('active');
+      cropWin.classList.remove('circle-mode');
+      circleNote.style.display = 'none';
+    }
+
+    updateCropWindowLayout();
+    clampPan();
+    drawCropper();
+    updateOutputBadge();
+  }
+
   function setCropRatio(w, h, targetW, targetH, elem) {
     document.querySelectorAll('.ratio-chip').forEach(c => c.classList.remove('active'));
     if (elem) elem.classList.add('active');
 
     if (w !== 'custom') {
+      // Automatically return to rectangle shape if a non-square ratio is picked
+      if (w !== h && cropState.shape === 'circle') {
+        cropState.shape = 'rect';
+        document.getElementById('shapeRectBtn').classList.add('active');
+        document.getElementById('shapeCircleBtn').classList.remove('active');
+        document.getElementById('cropWindow').classList.remove('circle-mode');
+        document.getElementById('circleAlphaNote').style.display = 'none';
+      }
+
       cropState.ratioW = w;
       cropState.ratioH = h;
       cropState.targetW = targetW;
@@ -1831,7 +1904,7 @@
       document.getElementById('cropTargetW').value = targetW;
       document.getElementById('cropTargetH').value = targetH;
     } else {
-      applyCustomTargetResolution();
+      applyCustomTargetResolution('w');
       return;
     }
 
@@ -1841,13 +1914,31 @@
     updateOutputBadge();
   }
 
-  function applyCustomTargetResolution() {
-    const tw = parseInt(document.getElementById('cropTargetW').value) || 1080;
-    const th = parseInt(document.getElementById('cropTargetH').value) || 1080;
-    cropState.targetW = tw;
-    cropState.targetH = th;
-    cropState.ratioW = tw;
-    cropState.ratioH = th;
+  function applyCustomTargetResolution(changedAxis) {
+    const wEl = document.getElementById('cropTargetW');
+    const hEl = document.getElementById('cropTargetH');
+    let tw = parseInt(wEl.value) || 1080;
+    let th = parseInt(hEl.value) || 1080;
+
+    // Keep width === height while in Circle mode
+    if (cropState.shape === 'circle') {
+      if (changedAxis === 'h') {
+        if (parseInt(hEl.value) > 0) {
+          tw = th;
+          wEl.value = tw;
+        }
+      } else {
+        if (parseInt(wEl.value) > 0) {
+          th = tw;
+          hEl.value = th;
+        }
+      }
+    }
+
+    cropState.targetW = Math.max(1, tw);
+    cropState.targetH = Math.max(1, th);
+    cropState.ratioW = cropState.targetW;
+    cropState.ratioH = cropState.targetH;
 
     updateCropWindowLayout();
     clampPan();
@@ -1910,20 +2001,26 @@
     const forceExact = document.getElementById('forceExactResolutionCheck').checked;
     const exactDisplay = `${cropState.targetW} × ${cropState.targetH} px`;
     document.getElementById('exactDimDisplay').innerText = exactDisplay;
+    const isCircle = cropState.shape === 'circle';
 
     if (forceExact) {
-      document.getElementById('liveOutputResolution').innerText = exactDisplay;
+      document.getElementById('liveOutputResolution').innerText = isCircle ? `${exactDisplay} (Circle PNG)` : exactDisplay;
       if (activeTab === 'cropper') {
-        document.getElementById('stageMetaChip').innerText = `Crop Target: ${exactDisplay}`;
+        document.getElementById('stageMetaChip').innerText = isCircle
+          ? `Circle Target: ${exactDisplay}`
+          : `Crop Target: ${exactDisplay}`;
       }
     } else {
       const scaleBase = Math.max(cropState.cropBoxW / workingImage.width, cropState.cropBoxH / workingImage.height);
       const finalScale = scaleBase * cropState.zoom;
       const naturalW = Math.round(cropState.cropBoxW / finalScale);
       const naturalH = Math.round(cropState.cropBoxH / finalScale);
-      document.getElementById('liveOutputResolution').innerText = `${naturalW} × ${naturalH} px (Native Cut)`;
+      const nativeLabel = isCircle ? `${naturalW} × ${naturalH} px (Circle Cut)` : `${naturalW} × ${naturalH} px (Native Cut)`;
+      document.getElementById('liveOutputResolution').innerText = nativeLabel;
       if (activeTab === 'cropper') {
-        document.getElementById('stageMetaChip').innerText = `Native Cut: ${naturalW} × ${naturalH} px`;
+        document.getElementById('stageMetaChip').innerText = isCircle
+          ? `Circle Cut: ${naturalW} × ${naturalH} px`
+          : `Native Cut: ${naturalW} × ${naturalH} px`;
       }
     }
   }
@@ -2056,11 +2153,29 @@
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
 
+    if (cropState.shape === 'circle') {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(
+        offscreenCanvas.width / 2,
+        offscreenCanvas.height / 2,
+        Math.min(offscreenCanvas.width, offscreenCanvas.height) / 2,
+        0,
+        Math.PI * 2
+      );
+      ctx.closePath();
+      ctx.clip();
+    }
+
     ctx.drawImage(
       workingImage,
       sourceCropX, sourceCropY, sourceCropW, sourceCropH,
       0, 0, offscreenCanvas.width, offscreenCanvas.height
     );
+
+    if (cropState.shape === 'circle') {
+      ctx.restore();
+    }
 
     return offscreenCanvas;
   }
@@ -2073,14 +2188,19 @@
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(exportMime)) {
       exportMime = 'image/jpeg';
     }
+    // Preserve transparent corners for Circle Crop (JPEG does not support alpha)
+    if (cropState.shape === 'circle' && exportMime === 'image/jpeg') {
+      exportMime = 'image/png';
+    }
 
     croppedCanvas.toBlob((blob) => {
       if (!blob) return;
       const ext = exportMime === 'image/jpeg' ? 'jpg' : (exportMime === 'image/webp' ? 'webp' : 'png');
       const originalName = originalFile ? originalFile.name.substring(0, originalFile.name.lastIndexOf('.')) : 'cropped';
+      const shapeTag = cropState.shape === 'circle' ? 'circle' : 'cropped';
 
       const link = document.createElement('a');
-      link.download = `${originalName}-cropped-${croppedCanvas.width}x${croppedCanvas.height}.${ext}`;
+      link.download = `${originalName}-${shapeTag}-${croppedCanvas.width}x${croppedCanvas.height}.${ext}`;
       link.href = URL.createObjectURL(blob);
       link.click();
       URL.revokeObjectURL(link.href);
@@ -2090,6 +2210,11 @@
   function applyAndCommitCrop() {
     const croppedCanvas = extractCroppedCanvas();
     if (!croppedCanvas) return;
+
+    // Default resizer format to PNG if a circle crop is committed so transparency is retained
+    if (cropState.shape === 'circle' && document.getElementById('exportFormat').value === 'image/jpeg') {
+      document.getElementById('exportFormat').value = 'image/png';
+    }
 
     const croppedDataUrl = croppedCanvas.toDataURL('image/png');
     const croppedImg = new Image();
@@ -2131,6 +2256,7 @@
     document.getElementById('headerSubtitle').innerText = 'By Adnaan Kelawala • 100% client-side ratio cropping, smart resizing & compression';
     document.getElementById('uploadPrompt').innerText = 'Tap or Drop Your Image Here';
     document.getElementById('exportFormat').value = 'image/jpeg';
+    setCropShape('rect');
     masterOriginalImage = new Image();
     workingImage = new Image();
     originalFile = null;
