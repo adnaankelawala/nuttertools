@@ -351,6 +351,20 @@
       </div>
     </section>
 
+    <!-- Overall Email Days Progress Card -->
+    <section class="card-surface mt-3 rounded-2xl p-3.5" aria-label="Overall email days progress">
+      <div class="flex items-center justify-between gap-2">
+        <p class="theme-muted text-[11px] font-medium">Overall Email Days Progress</p>
+        <div class="flex items-baseline gap-2">
+          <span id="overallProgressCount" class="theme-muted text-[11px]">0 / 0</span>
+          <span id="overallProgressPct" class="theme-text text-sm font-bold" style="color: var(--green);">0%</span>
+        </div>
+      </div>
+      <div class="theme-pill mt-2 h-2 w-full overflow-hidden rounded-full">
+        <div id="overallProgressBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: var(--green);"></div>
+      </div>
+    </section>
+
     <!-- File Status Card (Save & Overwrite Flow from Indian Currency Counter) -->
     <section class="card-surface mt-3 rounded-2xl p-3.5" aria-label="Linked file status">
       <div class="flex items-start justify-between gap-2">
@@ -571,6 +585,20 @@
         <button type="submit" class="btn-primary w-full rounded-xl py-2.5 text-xs font-semibold">Apply Campaign Settings</button>
       </form>
 
+      <!-- Rename Group Section -->
+      <form id="renameGroupForm" class="theme-border mt-4 space-y-3 border-b pb-4">
+        <h3 class="theme-muted text-[11px] font-semibold uppercase tracking-wider">Rename Group</h3>
+        <div>
+          <label class="theme-muted mb-1 block text-xs font-medium">Select Group</label>
+          <select id="renameGroupSelect" class="theme-input w-full rounded-xl border px-3 py-2 text-xs outline-none focus:border-[#525252]"></select>
+        </div>
+        <div>
+          <label class="theme-muted mb-1 block text-xs font-medium">New Group Name</label>
+          <input id="renameGroupInput" type="text" placeholder="Enter new name" class="theme-input w-full rounded-xl border px-3 py-2 text-xs outline-none focus:border-[#525252]" />
+        </div>
+        <button type="submit" id="renameGroupBtn" class="btn-primary w-full rounded-xl py-2.5 text-xs font-semibold">Rename Group</button>
+      </form>
+
       <div class="theme-border mt-4 border-b pb-4">
         <button id="openCommonMsgsFromSettingsBtn" type="button" class="btn-ghost flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold">
           <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -665,20 +693,41 @@
       const STORAGE_KEY = 'tester_tracker_v1';
       const SETTINGS_KEY = 'tester_tracker_settings_v1';
       const THEME_KEY = 'tester_tracker_theme_v1';
-      const MESSAGES_KEY = 'tester_tracker_common_messages_v1';
+      const MESSAGES_KEY = 'tester_tracker_common_messages_v2';
 
       const DEFAULT_MESSAGE_TEMPLATES = [
         {
           id: 'reminder',
           title: 'Reminder',
           color: 'default',
-          body: '{name}\nDate : {date} ({day}), 5 minutes done?\n{emails}\n\nDone:\n{done_emails}\nLeft:\n{left_emails}'
+          body: `{name},
+
+This is a quick reminder for today's Imami app testing.
+Date: {date} ({day})
+
+Please spend 5 minutes opening and using the app on any pending accounts below:
+
+Pending:
+{left_emails}
+
+Completed:
+{done_emails}
+
+JazakAllah for your support.`
         },
         {
           id: 'congrats',
           title: 'Congrats',
           color: 'green',
-          body: 'Congratulations {name}!\nDate : {date} ({day})\n\nDone:\n{done_emails}\nLeft:\n{left_emails}'
+          body: `JazakAllah, {name}.
+
+Today's testing is complete.
+Date: {date} ({day})
+
+Completed accounts:
+{done_emails}
+
+We appreciate your time and consistency.`
         }
       ];
 
@@ -1185,16 +1234,24 @@
         const allLines = group.accounts.map((a, idx) => {
           const dn = dayNums[idx];
           const isDone = !!(a.checks && a.checks[selectedDate]);
-          const dayPart = (!allSame && dn !== null) ? ` (Day ${dn})` : '';
-          return `${a.email}${dayPart} [${isDone ? 'Done' : 'Left'}]`;
+          const pct = getAccountStats(a, selectedDate).completionPct;
+          return `${(!allSame && dn !== null) ? `Day ${dn} - ` : ''}${a.email} (${pct}%) [${isDone ? 'Done' : 'Left'}]`;
         });
 
         const doneEmails = group.accounts
-          .filter(a => !!(a.checks && a.checks[selectedDate]))
-          .map(a => a.email);
+          .map((a, idx) => ({ a, dn: dayNums[idx] }))
+          .filter(({ a }) => !!(a.checks && a.checks[selectedDate]))
+          .map(({ a, dn }) => {
+            const pct = getAccountStats(a, selectedDate).completionPct;
+            return `${(!allSame && dn !== null) ? `Day ${dn} - ` : ''}${a.email} (${pct}%)`;
+          });
         const leftEmails = group.accounts
-          .filter(a => !(a.checks && a.checks[selectedDate]))
-          .map(a => a.email);
+          .map((a, idx) => ({ a, dn: dayNums[idx] }))
+          .filter(({ a }) => !(a.checks && a.checks[selectedDate]))
+          .map(({ a, dn }) => {
+            const pct = getAccountStats(a, selectedDate).completionPct;
+            return `${(!allSame && dn !== null) ? `Day ${dn} - ` : ''}${a.email} (${pct}%)`;
+          });
 
         return {
           dateStr,
@@ -1286,10 +1343,14 @@
         let pendingToday = 0;
         let activeStreak = 0;
         let brokenOrGap = 0;
+        let totalDaysDone = 0;
+        let totalAccounts = 0;
 
         for (const g of state.groups) {
           for (const a of g.accounts) {
+            totalAccounts++;
             const st = getAccountStats(a, selectedDate);
+            totalDaysDone += st.daysDone;
             if (st.checkedToday) doneToday++;
             else pendingToday++;
 
@@ -1302,6 +1363,12 @@
         document.getElementById('kpiPending').textContent = pendingToday;
         document.getElementById('kpiActive').textContent = activeStreak;
         document.getElementById('kpiBroken').textContent = brokenOrGap;
+
+        const totalPossibleDays = totalAccounts * getTargetDays();
+        const overallPct = totalPossibleDays > 0 ? Math.round((totalDaysDone / totalPossibleDays) * 100) : 0;
+        document.getElementById('overallProgressCount').textContent = `${totalDaysDone} / ${totalPossibleDays}`;
+        document.getElementById('overallProgressPct').textContent = `${overallPct}%`;
+        document.getElementById('overallProgressBar').style.width = `${Math.min(100, overallPct)}%`;
       }
 
       function matchesFilters(group, statsList) {
@@ -1348,6 +1415,9 @@
           const groupStatus = getGroupStatus(statsList);
           const allChecked = statsList.length > 0 && statsList.every(s => s.checkedToday);
           const isExpanded = expandedGroups.has(group.id);
+          const groupDaysDone = statsList.reduce((sum, s) => sum + s.daysDone, 0);
+          const groupPossibleDays = group.accounts.length * getTargetDays();
+          const groupProgressPct = groupPossibleDays > 0 ? Math.round((groupDaysDone / groupPossibleDays) * 100) : 0;
 
           const card = document.createElement('article');
           card.className = 'card-surface overflow-hidden rounded-2xl';
@@ -1363,6 +1433,7 @@
               <h3 class="theme-text truncate text-base font-semibold">${escapeHtml(group.name)}</h3>
               <span class="theme-pill rounded-full px-2 py-0.5 text-[11px] font-medium">${group.accounts.length}</span>
               <span class="rounded-full px-2 py-0.5 text-[11px] font-medium" style="${badgeStyle(groupStatus.key)}">${groupStatus.label}</span>
+              <span class="theme-pill rounded-full px-2 py-0.5 text-[11px] font-semibold" style="color: var(--green);">${groupProgressPct}%</span>
             </div>
           `;
 
@@ -1632,6 +1703,43 @@
         document.getElementById('newGroupNameWrap').classList.toggle('hidden', !showNew);
       }
 
+      function populateRenameGroupSelect(selectedId = null) {
+        const sel = document.getElementById('renameGroupSelect');
+        const inp = document.getElementById('renameGroupInput');
+        const btn = document.getElementById('renameGroupBtn');
+        if (!sel || !inp || !btn) return;
+        sel.innerHTML = '';
+
+        if (state.groups.length === 0) {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = 'No groups available';
+          sel.appendChild(opt);
+          sel.disabled = true;
+          inp.value = '';
+          inp.disabled = true;
+          btn.disabled = true;
+          return;
+        }
+
+        sel.disabled = false;
+        inp.disabled = false;
+        btn.disabled = false;
+
+        state.groups.forEach(g => {
+          const opt = document.createElement('option');
+          opt.value = g.id;
+          opt.textContent = g.name;
+          sel.appendChild(opt);
+        });
+
+        if (selectedId && state.groups.some(g => g.id === selectedId)) {
+          sel.value = selectedId;
+        }
+        const currentGroup = state.groups.find(g => g.id === sel.value) || state.groups[0];
+        inp.value = currentGroup ? currentGroup.name : '';
+      }
+
       function openAddModalFlow() {
         populateGroupSelect();
         document.getElementById('addEmailInput').value = '';
@@ -1881,7 +1989,27 @@ ${tpl.body || ''}`
         document.getElementById('settingStartDate').value = getStartCampaign();
         document.getElementById('settingEndDate').value = getEndCampaign();
         document.getElementById('settingTargetDays').value = getTargetDays();
+        populateRenameGroupSelect();
         openModal('settingsModal');
+      });
+
+      document.getElementById('renameGroupSelect').addEventListener('change', (e) => {
+        const g = state.groups.find(x => x.id === e.target.value);
+        document.getElementById('renameGroupInput').value = g ? g.name : '';
+      });
+
+      document.getElementById('renameGroupForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const groupId = document.getElementById('renameGroupSelect').value;
+        const newName = document.getElementById('renameGroupInput').value.trim();
+        if (!groupId || !newName) return;
+        const g = state.groups.find(x => x.id === groupId);
+        if (!g) return;
+        g.name = newName;
+        saveState();
+        renderAll();
+        populateRenameGroupSelect(groupId);
+        showToast('Group renamed');
       });
 
       document.getElementById('campaignSettingsForm').addEventListener('submit', (e) => {
