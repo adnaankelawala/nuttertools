@@ -34,6 +34,7 @@ Free browser tools for files, business records and everyday tasks. There is no s
 | [Goods Room Manager](goods-room-manager/README.md) | Storage room grid maps, stock movements and fumigation countdowns. |
 | [RemindBook](remindbook/README.md) | Reminder cards, a multi-file dashboard, email digests and Google Calendar sync. |
 | [FitFeed](fitfeed/README.md) | Workout logging, log analysis, and a training data export for AI coaching. |
+| [Tester Tracker](tester-tracker/README.md) | Daily app testing streaks, campaign progress, linked JSON backups and WhatsApp reminders. |
 
 Each tool folder has its own README with full features and keyboard shortcuts, except `pdftoolkit`.
 

@@ -1,58 +1,128 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Tester Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2338bdf8%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2322c55e%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22translate%286.4%206.4%29%20scale%28.8%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%2212%22%20y%3D%2210%22%20width%3D%2240%22%20height%3D%2244%22%20rx%3D%228%22/%3E%3Cpath%20d%3D%22M22%2024h20M22%2034l5%205%2011-11M22%2045h12%22/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="manifest" href="tester-tracker.manifest.json">
+  <meta name="theme-color" content="#38bdf8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* AMOLED Dark Theme Base (Default) */
-    :root {
-      --bg: #000000;
-      --surface: #111111;
-      --surface-elevated: #171717;
-      --surface-subtle: #0b0b0b;
-      --surface-drawer: #080808;
-      --input-bg: #000000;
-      --border: #262626;
-      --border-subtle: #1f1f1f;
-      --text: #F5F1E8;
-      --text-muted: #9A958B;
-      --green: #22C55E;
-      --green-bg: rgba(34, 197, 94, 0.14);
-      --amber: #F59E0B;
+    /* =========================================
+       DARK NEUMORPHISM (Default: body.theme-black)
+       ========================================= */
+    :root, body.theme-black, body.nt-black {
+      color-scheme: dark;
+      --bg-page: #1b1f27;
+      --card-bg: #1b1f27;
+      --inner-card: #1b1f27;
+      --elevated-bg: #1b1f27;
+      --input-bg: #1b1f27;
+      --btn-secondary-bg: #1b1f27;
+      --canvas-stage: #15181f;
+
+      /* Opposing Shadows */
+      --neu-out: 9px 9px 18px #111419, -9px -9px 18px #252a35;
+      --neu-out-sm: 4px 4px 9px #111419, -4px -4px 9px #252a35;
+      --neu-in: inset 4px 4px 9px #111419, inset -4px -4px 9px #252a35;
+      --neu-in-sm: inset 2px 2px 5px #111419, inset -2px -2px 5px #252a35;
+
+      /* Subtle Edge Definition */
+      --border-color: rgba(255, 255, 255, 0.04);
+      --border-strong: rgba(255, 255, 255, 0.09);
+      --border-dashed: rgba(255, 255, 255, 0.14);
+
+      /* Typography & Accents */
+      --text-page: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-sub: #64748b;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --accent-text: #030712;
+      --success: #4ade80;
+      --danger: #f87171;
+
+      /* App Semantic Aliases */
+      --bg: var(--bg-page);
+      --surface: var(--card-bg);
+      --surface-elevated: var(--elevated-bg);
+      --surface-subtle: var(--canvas-stage);
+      --surface-drawer: var(--canvas-stage);
+      --border: var(--border-color);
+      --border-subtle: var(--border-strong);
+      --text: var(--text-page);
+      --green: var(--success);
+      --green-bg: rgba(74, 222, 128, 0.14);
+      --amber: #f59e0b;
       --amber-bg: rgba(245, 158, 11, 0.14);
-      --red: #EF4444;
-      --red-bg: rgba(239, 68, 68, 0.14);
-      --gray: #737373;
-      --gray-bg: rgba(115, 115, 115, 0.16);
-      --header-bg: rgba(0, 0, 0, 0.95);
+      --red: var(--danger);
+      --red-bg: rgba(248, 113, 113, 0.14);
+      --gray: var(--text-sub);
+      --gray-bg: rgba(100, 116, 139, 0.16);
+      --header-bg: var(--bg-page);
     }
 
-    /* Light Theme */
-    html.light {
-      --bg: #F4F3EF;
-      --surface: #FFFFFF;
-      --surface-elevated: #F1F0EC;
-      --surface-subtle: #FAF9F6;
-      --surface-drawer: #F5F4F0;
-      --input-bg: #F7F6F2;
-      --border: #E2DFD7;
-      --border-subtle: #EAE7DF;
-      --text: #18181B;
-      --text-muted: #646057;
-      --green: #16A34A;
+    /* =========================================
+       LIGHT NEUMORPHISM (body.theme-light)
+       ========================================= */
+    html.light, body.theme-light, body.nt-light {
+      color-scheme: light;
+      --bg-page: #e6ecf5;
+      --card-bg: #e6ecf5;
+      --inner-card: #e6ecf5;
+      --elevated-bg: #e6ecf5;
+      --input-bg: #e6ecf5;
+      --btn-secondary-bg: #e6ecf5;
+      --canvas-stage: #dce3ee;
+
+      /* Opposing Shadows */
+      --neu-out: 9px 9px 18px #c3ccd9, -9px -9px 18px #ffffff;
+      --neu-out-sm: 4px 4px 9px #c3ccd9, -4px -4px 9px #ffffff;
+      --neu-in: inset 4px 4px 9px #c3ccd9, inset -4px -4px 9px #ffffff;
+      --neu-in-sm: inset 2px 2px 5px #c3ccd9, inset -2px -2px 5px #ffffff;
+
+      /* Subtle Edge Definition */
+      --border-color: rgba(255, 255, 255, 0.45);
+      --border-strong: rgba(15, 23, 42, 0.12);
+      --border-dashed: rgba(15, 23, 42, 0.18);
+
+      /* Typography & Accents */
+      --text-page: #1e293b;
+      --text-muted: #475569;
+      --text-sub: #64748b;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-glow: rgba(2, 132, 199, 0.22);
+      --accent-text: #ffffff;
+      --success: #16a34a;
+      --danger: #dc2626;
+
+      /* App Semantic Aliases */
+      --bg: var(--bg-page);
+      --surface: var(--card-bg);
+      --surface-elevated: var(--elevated-bg);
+      --surface-subtle: var(--canvas-stage);
+      --surface-drawer: var(--canvas-stage);
+      --border: var(--border-color);
+      --border-subtle: var(--border-strong);
+      --text: var(--text-page);
+      --green: var(--success);
       --green-bg: rgba(22, 163, 74, 0.12);
-      --amber: #D97706;
+      --amber: #d97706;
       --amber-bg: rgba(217, 119, 6, 0.12);
-      --red: #DC2626;
+      --red: var(--danger);
       --red-bg: rgba(220, 38, 38, 0.12);
-      --gray: #71717A;
-      --gray-bg: rgba(113, 113, 122, 0.14);
-      --header-bg: rgba(244, 243, 239, 0.95);
+      --gray: var(--text-sub);
+      --gray-bg: rgba(100, 116, 139, 0.14);
+      --header-bg: var(--bg-page);
     }
 
     * {
@@ -63,11 +133,11 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-page);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       overflow-x: hidden;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -78,49 +148,124 @@
       scrollbar-width: none;
     }
 
-    .card-surface {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
+    /* Neumorphic Cards & Containers */
+    .card-surface, .theme-surface {
+      background-color: var(--card-bg) !important;
+      border: 1px solid var(--border-color) !important;
+      box-shadow: var(--neu-out-sm);
     }
 
-    .btn-ghost {
-      background-color: var(--surface-elevated);
-      border: 1px solid var(--border);
-      color: var(--text);
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    /* Modals get large outer soft shadow */
+    #msgActionModal > div,
+    #addModal > div,
+    #editStartModal > div,
+    #settingsModal > div,
+    #customMsgModal > div {
+      box-shadow: var(--neu-out) !important;
+      border-radius: 26px !important;
     }
-    .btn-ghost:active {
+
+    /* Recessed Wells & Inputs */
+    .theme-input,
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      background-color: var(--input-bg) !important;
+      color: var(--text-page) !important;
+      border: 1px solid var(--border-color) !important;
+      box-shadow: var(--neu-in-sm) !important;
+      border-radius: 11px !important;
+      outline: none;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .theme-input:focus,
+    input:not([type="checkbox"]):not([type="radio"]):focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent) !important;
+    }
+
+    .theme-subtle,
+    .theme-drawer {
+      background-color: var(--canvas-stage) !important;
+      border-color: var(--border-strong) !important;
+      box-shadow: var(--neu-in);
+    }
+
+    .theme-pill {
+      background-color: var(--elevated-bg) !important;
+      color: var(--text-muted) !important;
+      box-shadow: var(--neu-in-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Neumorphic Buttons */
+    .btn-ghost {
+      background-color: var(--btn-secondary-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-page);
+      box-shadow: var(--neu-out-sm);
+      transition: all 0.15s ease;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .btn-ghost:active:not(:disabled) {
+      box-shadow: var(--neu-in-sm);
       transform: scale(0.97);
     }
-    .btn-ghost:hover {
-      border-color: var(--text-muted);
+    .btn-ghost:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      box-shadow: none;
     }
 
     .btn-primary {
-      background-color: var(--text);
-      color: var(--bg);
-      border: 1px solid var(--text);
-      transition: opacity 0.15s ease, transform 0.1s ease;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+      color: var(--accent-text) !important;
+      border: 1px solid transparent !important;
+      box-shadow: var(--neu-out-sm) !important;
+      font-weight: 700;
+      transition: all 0.15s ease;
     }
-    .btn-primary:active {
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .btn-primary:active:not(:disabled) {
+      box-shadow: var(--neu-in-sm) !important;
       transform: scale(0.97);
     }
-    .btn-primary:hover {
-      opacity: 0.9;
+    .btn-primary:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      box-shadow: none !important;
     }
 
+    /* Filter Chips */
     .chip {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
+      background-color: var(--btn-secondary-bg);
+      border: 1px solid var(--border-color);
       color: var(--text-muted);
+      box-shadow: var(--neu-out-sm);
       transition: all 0.15s ease;
       white-space: nowrap;
     }
+    .chip:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .chip:active {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.97);
+    }
     .chip.active {
-      background-color: var(--text);
-      border-color: var(--text);
-      color: var(--bg);
-      font-weight: 600;
+      background-color: var(--elevated-bg);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: var(--neu-in-sm);
+      font-weight: 700;
     }
 
     /* Smooth accordion for mini calendar */
@@ -147,60 +292,41 @@
       align-items: center;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--neu-in-sm);
     }
     .file-status-badge.saved {
       color: var(--green);
       background: var(--green-bg);
-      border-color: rgba(34, 197, 94, 0.35);
+      border-color: rgba(74, 222, 128, 0.35);
     }
     .file-status-badge.unsaved {
       color: var(--red);
       background: var(--red-bg);
-      border-color: rgba(239, 68, 68, 0.35);
+      border-color: rgba(248, 113, 113, 0.35);
     }
     .file-status-badge.unchanged {
       color: var(--text-muted);
-      background: var(--surface-elevated);
+      background: var(--elevated-bg);
     }
 
     /* Theme-aware overrides */
     header {
       background-color: var(--header-bg) !important;
-      border-color: var(--border-subtle) !important;
-    }
-    .theme-surface {
-      background-color: var(--surface) !important;
-      border-color: var(--border) !important;
-    }
-    .theme-subtle {
-      background-color: var(--surface-subtle) !important;
-      border-color: var(--border-subtle) !important;
-    }
-    .theme-drawer {
-      background-color: var(--surface-drawer) !important;
-      border-color: var(--border-subtle) !important;
-    }
-    .theme-input {
-      background-color: var(--input-bg) !important;
-      border-color: var(--border) !important;
-      color: var(--text) !important;
+      border-color: var(--border-strong) !important;
+      box-shadow: var(--neu-out-sm);
     }
     .theme-text {
-      color: var(--text) !important;
+      color: var(--text-page) !important;
     }
     .theme-muted {
       color: var(--text-muted) !important;
     }
     .theme-border {
-      border-color: var(--border) !important;
+      border-color: var(--border-strong) !important;
     }
     .theme-border-subtle {
-      border-color: var(--border-subtle) !important;
-    }
-    .theme-pill {
-      background-color: var(--surface-elevated) !important;
-      color: var(--text-muted) !important;
+      border-color: var(--border-strong) !important;
     }
 
     /* Side Screen Save-Status Borders (Left & Right) */
@@ -221,19 +347,20 @@
     body.file-state-unsaved::before,
     body.file-state-unsaved::after {
       background-color: var(--red);
-      box-shadow: 0 0 10px rgba(239, 68, 68, 0.55);
+      box-shadow: 0 0 10px rgba(248, 113, 113, 0.55);
       opacity: 1;
     }
     body.file-state-saved::before,
     body.file-state-saved::after {
       background-color: var(--green);
-      box-shadow: 0 0 10px rgba(34, 197, 94, 0.55);
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.55);
       opacity: 1;
     }
 
     /* Toast animation */
     #toast {
       transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: var(--neu-out);
     }
     #toast.show {
       opacity: 1;
@@ -250,8 +377,8 @@
 <body class="min-h-screen pb-28 antialiased">
 
   <!-- Sticky Header -->
-  <header class="sticky top-0 z-30 border-b backdrop-blur-md">
-    <div class="mx-auto max-w-2xl px-4 py-3">
+  <header class="sticky top-2 z-30 mx-auto w-full max-w-2xl rounded-3xl border">
+    <div class="px-4 py-3">
       <!-- Top Row: Title + Quick Actions -->
       <div class="flex items-center justify-between gap-2">
         <div>
@@ -306,8 +433,8 @@
       </div>
 
       <!-- Date Selector Bar -->
-      <div class="theme-surface mt-3 flex items-center justify-between gap-2 rounded-2xl border p-1.5">
-        <button id="prevDateBtn" type="button" class="theme-text flex h-10 w-10 items-center justify-center rounded-xl transition hover:opacity-75 disabled:opacity-30" aria-label="Previous day">
+      <div class="theme-subtle mt-3 flex items-center justify-between gap-2 rounded-2xl border p-1.5">
+        <button id="prevDateBtn" type="button" class="btn-ghost flex h-10 w-10 items-center justify-center rounded-xl" aria-label="Previous day">
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
@@ -318,7 +445,7 @@
           <span id="selectedDateSub" class="theme-muted text-[11px]">Saturday · Campaign Day 4</span>
         </div>
 
-        <button id="nextDateBtn" type="button" class="theme-text flex h-10 w-10 items-center justify-center rounded-xl transition hover:opacity-75 disabled:opacity-30" aria-label="Next day">
+        <button id="nextDateBtn" type="button" class="btn-ghost flex h-10 w-10 items-center justify-center rounded-xl" aria-label="Next day">
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
@@ -328,7 +455,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="mx-auto max-w-2xl px-4 pt-4">
+  <main class="mx-auto w-full max-w-2xl px-1 pt-4 sm:px-0">
 
     <!-- KPI Grid -->
     <section class="grid grid-cols-2 gap-2.5 sm:grid-cols-4" aria-label="Summary metrics">
@@ -2482,5 +2609,6 @@
       }).catch(function () {});
     });
   </script>
+  <script src="../nt-ui.js"></script>
 </body>
 </html>

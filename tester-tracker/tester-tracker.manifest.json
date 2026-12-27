@@ -1,0 +1,19 @@
+{
+  "id": "./testertracker.html",
+  "name": "Tester Tracker",
+  "short_name": "Tester Tracker",
+  "start_url": "testertracker.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1b1f27",
+  "theme_color": "#38bdf8",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
