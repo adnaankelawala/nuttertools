@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tester Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* AMOLED Dark Theme Base (Default) */
+    :root {
+      --bg: #000000;
+      --surface: #111111;
+      --surface-elevated: #171717;
+      --surface-subtle: #0b0b0b;
+      --surface-drawer: #080808;
+      --input-bg: #000000;
+      --border: #262626;
+      --border-subtle: #1f1f1f;
+      --text: #F5F1E8;
+      --text-muted: #9A958B;
+      --green: #22C55E;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --amber: #F59E0B;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --red: #EF4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --gray: #737373;
+      --gray-bg: rgba(115, 115, 115, 0.16);
+      --header-bg: rgba(0, 0, 0, 0.95);
+    }
+
+    /* Light Theme */
+    html.light {
+      --bg: #F4F3EF;
+      --surface: #FFFFFF;
+      --surface-elevated: #F1F0EC;
+      --surface-subtle: #FAF9F6;
+      --surface-drawer: #F5F4F0;
+      --input-bg: #F7F6F2;
+      --border: #E2DFD7;
+      --border-subtle: #EAE7DF;
+      --text: #18181B;
+      --text-muted: #646057;
+      --green: #16A34A;
+      --green-bg: rgba(22, 163, 74, 0.12);
+      --amber: #D97706;
+      --amber-bg: rgba(217, 119, 6, 0.12);
+      --red: #DC2626;
+      --red-bg: rgba(220, 38, 38, 0.12);
+      --gray: #71717A;
+      --gray-bg: rgba(113, 113, 122, 0.14);
+      --header-bg: rgba(244, 243, 239, 0.95);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .card-surface {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-ghost:active {
+      transform: scale(0.97);
+    }
+    .btn-ghost:hover {
+      border-color: var(--text-muted);
+    }
+
+    .btn-primary {
+      background-color: var(--text);
+      color: var(--bg);
+      border: 1px solid var(--text);
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .chip {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .chip.active {
+      background-color: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    /* Smooth accordion for mini calendar */
+    .calendar-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.22s ease;
+    }
+    .calendar-drawer.open {
+      grid-template-rows: 1fr;
+    }
+    .calendar-drawer > div {
+      overflow: hidden;
+    }
+
+    /* File Status Badge (matches Indian Currency Counter) */
+    .file-status-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+    }
+    .file-status-badge.saved {
+      color: var(--green);
+      background: var(--green-bg);
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+    .file-status-badge.unsaved {
+      color: var(--red);
+      background: var(--red-bg);
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+    .file-status-badge.unchanged {
+      color: var(--text-muted);
+      background: var(--surface-elevated);
+    }
+
+    /* Theme-aware overrides for utility classes */
+    header {
+      background-color: var(--header-bg) !important;
+      border-color: var(--border-subtle) !important;
+    }
+    .theme-surface {
+      background-color: var(--surface) !important;
+      border-color: var(--border) !important;
+    }
+    .theme-subtle {
+      background-color: var(--surface-subtle) !important;
+      border-color: var(--border-subtle) !important;
+    }
+    .theme-drawer {
+      background-color: var(--surface-drawer) !important;
+      border-color: var(--border-subtle) !important;
+    }
+    .theme-input {
+      background-color: var(--input-bg) !important;
+      border-color: var(--border) !important;
+      color: var(--text) !important;
+    }
+    .theme-text {
+      color: var(--text) !important;
+    }
+    .theme-muted {
+      color: var(--text-muted) !important;
+    }
+    .theme-border {
+      border-color: var(--border) !important;
+    }
+    .theme-border-subtle {
+      border-color: var(--border-subtle) !important;
+    }
+    .theme-pill {
+      background-color: var(--surface-elevated) !important;
+      color: var(--text-muted) !important;
+    }
+
+    /* Side Screen Save-Status Borders (Left & Right) */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      transition: background-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+    body::before { left: 0; }
+    body::after { right: 0; }
+    body.file-state-unsaved::before,
+    body.file-state-unsaved::after {
+      background-color: var(--red);
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.55);
+      opacity: 1;
+    }
+    body.file-state-saved::before,
+    body.file-state-saved::after {
+      background-color: var(--green);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.55);
+      opacity: 1;
+    }
+
+    /* Toast animation */
+    #toast {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+    #toast.hide {
+      opacity: 0;
+      transform: translate(-50%, 16px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 antialiased">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 border-b backdrop-blur-md">
+    <div class="mx-auto max-w-2xl px-4 py-3">
+      <!-- Top Row: Title + Quick Actions -->
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h1 class="theme-text text-lg font-bold tracking-tight">Tester Tracker</h1>
+          <p id="headerSubtitle" class="theme-muted text-xs">16-day target · 23 Dec – 15 Jan</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Theme Toggle Button -->
+          <button id="themeToggleBtn" type="button" class="btn-ghost flex items-center justify-center rounded-xl p-2" title="Switch Light / Dark theme" aria-label="Switch Light / Dark theme">
+            <svg id="themeIconSun" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg id="themeIconMoon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Copy All Button -->
+          <button id="copyAllBtn" type="button" class="btn-ghost flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium" title="Copy all messages">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span class="hidden sm:inline">Copy All</span>
+          </button>
+
+          <!-- Add Button -->
+          <button id="openAddBtn" type="button" class="btn-ghost flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium" title="Add person or email">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span class="hidden sm:inline">Add</span>
+          </button>
+
+          <!-- Backup / Settings Button -->
+          <button id="openSettingsBtn" type="button" class="btn-ghost flex items-center justify-center rounded-xl p-2" title="Backup and Settings">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Date Selector Bar -->
+      <div class="theme-surface mt-3 flex items-center justify-between gap-2 rounded-2xl border p-1.5">
+        <button id="prevDateBtn" type="button" class="theme-text flex h-10 w-10 items-center justify-center rounded-xl transition hover:opacity-75 disabled:opacity-30" aria-label="Previous day">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="flex flex-1 flex-col items-center justify-center">
+          <span id="selectedDateLabel" class="theme-text text-sm font-semibold">26-12-2026</span>
+          <span id="selectedDateSub" class="theme-muted text-[11px]">Saturday · Campaign Day 4</span>
+        </div>
+
+        <button id="nextDateBtn" type="button" class="theme-text flex h-10 w-10 items-center justify-center rounded-xl transition hover:opacity-75 disabled:opacity-30" aria-label="Next day">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="mx-auto max-w-2xl px-4 pt-4">
+
+    <!-- KPI Grid -->
+    <section class="grid grid-cols-2 gap-2.5 sm:grid-cols-4" aria-label="Summary metrics">
+      <div class="card-surface rounded-2xl p-3">
+        <p class="theme-muted text-[11px] font-medium">Done Today</p>
+        <p id="kpiDone" class="mt-1 text-xl font-bold" style="color: var(--green);">0</p>
+      </div>
+      <div class="card-surface rounded-2xl p-3">
+        <p class="theme-muted text-[11px] font-medium">Pending Today</p>
+        <p id="kpiPending" class="theme-text mt-1 text-xl font-bold">0</p>
+      </div>
+      <div class="card-surface rounded-2xl p-3">
+        <p class="theme-muted text-[11px] font-medium">Active Streak</p>
+        <p id="kpiActive" class="mt-1 text-xl font-bold" style="color: var(--green);">0</p>
+      </div>
+      <div class="card-surface rounded-2xl p-3">
+        <p class="theme-muted text-[11px] font-medium">Broken / Gap</p>
+        <p id="kpiBroken" class="mt-1 text-xl font-bold" style="color: var(--red);">0</p>
+      </div>
+    </section>
+
+    <!-- File Status Card (Save & Overwrite Flow from Indian Currency Counter) -->
+    <section class="card-surface mt-3 rounded-2xl p-3.5" aria-label="Linked file status">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <span class="theme-muted text-[10px] font-bold uppercase tracking-wider">File</span>
+            <span id="fileNamePreview" class="theme-text truncate font-mono text-xs font-semibold">tester-tracker-backup.json</span>
+          </div>
+        </div>
+        <div id="fileStatusBadge" class="file-status-badge unchanged shrink-0">
+          <span>●</span><span id="fileStatusText">UNCHANGED</span>
+        </div>
+      </div>
+      <div class="mt-2.5 flex flex-wrap items-center gap-2">
+        <button id="saveFileBtn" type="button" class="btn-primary flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          <span>SAVE FILE (Ctrl+S)</span>
+        </button>
+        <button id="topImportBtn" type="button" class="btn-ghost flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>Import JSON</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Search Bar -->
+    <div id="controlsWrap" class="hidden">
+      <div class="relative mt-4">
+        <svg class="theme-muted pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search person or email"
+          class="theme-surface theme-text w-full rounded-2xl border py-3 pl-10 pr-4 text-sm outline-none transition focus:border-[#525252]"
+        />
+      </div>
+
+      <!-- Filter Chips -->
+      <div id="filterRow" class="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1">
+        <button type="button" data-filter="all" class="chip active rounded-full px-3.5 py-2 text-xs font-medium">All</button>
+        <button type="button" data-filter="pending" class="chip rounded-full px-3.5 py-2 text-xs font-medium">Pending Today</button>
+        <button type="button" data-filter="done" class="chip rounded-full px-3.5 py-2 text-xs font-medium">Done Today</button>
+        <button type="button" data-filter="active" class="chip rounded-full px-3.5 py-2 text-xs font-medium">Active</button>
+        <button type="button" data-filter="inconsistent" class="chip rounded-full px-3.5 py-2 text-xs font-medium">Inconsistent</button>
+        <button type="button" data-filter="broken" class="chip rounded-full px-3.5 py-2 text-xs font-medium">Broken</button>
+        <button type="button" data-filter="nostart" class="chip rounded-full px-3.5 py-2 text-xs font-medium">No Start Date</button>
+      </div>
+    </div>
+
+    <!-- Fresh Empty State (No Data Yet) -->
+    <section id="noDataState" class="card-surface mt-6 hidden rounded-3xl p-8 text-center">
+      <div class="theme-pill mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border theme-border">
+        <svg class="theme-text h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+      </div>
+      <h2 class="theme-text mt-4 text-base font-semibold">No testers loaded yet</h2>
+      <p class="theme-muted mx-auto mt-1.5 max-w-xs text-xs leading-relaxed">
+        Import your exported JSON backup file to restore all records and link it for overwrite saving, or add a new person manually.
+      </p>
+      <div class="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+        <button id="emptyImportBtn" type="button" class="btn-primary flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          Import JSON
+        </button>
+        <button id="emptyAddBtn" type="button" class="btn-ghost flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Add Person / Account
+        </button>
+      </div>
+    </section>
+
+    <!-- Cards List -->
+    <section id="groupsContainer" class="mt-4 space-y-3" aria-live="polite">
+      <!-- Rendered dynamically -->
+    </section>
+
+    <!-- Filter Empty State -->
+    <div id="emptyState" class="card-surface mt-6 hidden rounded-2xl p-8 text-center">
+      <p class="theme-text text-sm font-medium">No matching groups</p>
+      <p class="theme-muted mt-1 text-xs">Try changing the search text or filter.</p>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="theme-surface theme-text hide fixed bottom-6 left-1/2 z-50 rounded-full border px-4 py-2 text-xs font-medium shadow-2xl">
+    Copied
+  </div>
+
+  <!-- Add Email Modal -->
+  <div id="addModal" class="fixed inset-0 z-40 hidden items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4">
+    <div class="theme-surface w-full max-w-md rounded-t-3xl border p-5 sm:rounded-3xl">
+      <div class="flex items-center justify-between">
+        <h2 class="theme-text text-base font-semibold">Add Tester Email</h2>
+        <button type="button" data-close-modal="addModal" class="theme-muted flex h-8 w-8 items-center justify-center rounded-full hover:opacity-80">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="addEmailForm" class="mt-4 space-y-3.5">
+        <div>
+          <label class="theme-muted mb-1.5 block text-xs font-medium">Group</label>
+          <select id="addGroupSelect" class="theme-input w-full rounded-xl border px-3 py-2.5 text-sm outline-none focus:border-[#525252]">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <div id="newGroupNameWrap" class="hidden">
+          <label class="theme-muted mb-1.5 block text-xs font-medium">New Group Name</label>
+          <input id="newGroupNameInput" type="text" placeholder="Person name" class="theme-input w-full rounded-xl border px-3 py-2.5 text-sm outline-none focus:border-[#525252]" />
+        </div>
+
+        <div>
+          <label class="theme-muted mb-1.5 block text-xs font-medium">Email Address</label>
+          <input id="addEmailInput" type="email" required placeholder="name@gmail.com" class="theme-input w-full rounded-xl border px-3 py-2.5 text-sm outline-none focus:border-[#525252]" />
+        </div>
+
+        <div>
+          <label class="theme-muted mb-1.5 block text-xs font-medium">Start Date (optional)</label>
+          <input id="addStartDateInput" type="date" class="theme-input w-full rounded-xl border px-3 py-2.5 text-sm outline-none focus:border-[#525252]" />
+        </div>
+
+        <div class="pt-2">
+          <button type="submit" class="btn-primary w-full rounded-xl py-3 text-sm font-semibold">Add Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Start Date / Delete Account Modal -->
+  <div id="editStartModal" class="fixed inset-0 z-40 hidden items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4">
+    <div class="theme-surface w-full max-w-md rounded-t-3xl border p-5 sm:rounded-3xl">
+      <div class="flex items-center justify-between">
+        <h2 class="theme-text text-base font-semibold">Edit Account</h2>
+        <button type="button" data-close-modal="editStartModal" class="theme-muted flex h-8 w-8 items-center justify-center rounded-full hover:opacity-80">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <p id="editStartEmailLabel" class="theme-muted mt-2 truncate text-xs"></p>
+
+      <form id="editStartForm" class="mt-4 space-y-3.5">
+        <div>
+          <label class="theme-muted mb-1.5 block text-xs font-medium">Start Date</label>
+          <input id="editStartDateInput" type="date" class="theme-input w-full rounded-xl border px-3 py-2.5 text-sm outline-none focus:border-[#525252]" />
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" id="clearStartDateBtn" class="btn-ghost flex-1 rounded-xl py-3 text-sm font-medium">Clear Date</button>
+          <button type="submit" class="btn-primary flex-1 rounded-xl py-3 text-sm font-semibold">Save</button>
+        </div>
+      </form>
+
+      <div class="theme-border mt-4 border-t pt-3">
+        <button type="button" id="deleteAccountBtn" class="w-full rounded-xl border border-red-900/50 bg-red-950/20 py-2.5 text-xs font-medium text-[#EF4444] transition hover:bg-red-950/40">
+          Delete This Account
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings / Backup Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-40 hidden items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4">
+    <div class="theme-surface max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-3xl border p-5 sm:rounded-3xl">
+      <div class="flex items-center justify-between">
+        <h2 class="theme-text text-base font-semibold">Settings & Backup</h2>
+        <button type="button" data-close-modal="settingsModal" class="theme-muted flex h-8 w-8 items-center justify-center rounded-full hover:opacity-80">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Campaign Settings Section -->
+      <form id="campaignSettingsForm" class="theme-border mt-4 space-y-3 border-b pb-4">
+        <h3 class="theme-muted text-[11px] font-semibold uppercase tracking-wider">Campaign Settings</h3>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="theme-muted mb-1 block text-xs font-medium">From Date</label>
+            <input id="settingStartDate" type="date" required class="theme-input w-full rounded-xl border px-3 py-2 text-xs outline-none focus:border-[#525252]" />
+          </div>
+          <div>
+            <label class="theme-muted mb-1 block text-xs font-medium">To Date</label>
+            <input id="settingEndDate" type="date" required class="theme-input w-full rounded-xl border px-3 py-2 text-xs outline-none focus:border-[#525252]" />
+          </div>
+        </div>
+        <div>
+          <label class="theme-muted mb-1 block text-xs font-medium">Streak Target Days (100%)</label>
+          <input id="settingTargetDays" type="number" min="1" max="365" required class="theme-input w-full rounded-xl border px-3 py-2 text-xs outline-none focus:border-[#525252]" />
+        </div>
+        <button type="submit" class="btn-primary w-full rounded-xl py-2.5 text-xs font-semibold">Apply Campaign Settings</button>
+      </form>
+
+      <div class="theme-border mt-4 border-b pb-4">
+        <button id="openCommonMsgsFromSettingsBtn" type="button" class="btn-ghost flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          Manage Common Messages
+        </button>
+      </div>
+
+      <p class="theme-muted mt-4 text-xs">
+        All check-ins are saved automatically in this browser. Import a JSON file to link it for direct overwrite saving (Ctrl+S).
+      </p>
+
+      <div class="mt-3 space-y-2.5">
+        <button id="exportJsonBtn" type="button" class="btn-ghost flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-medium">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Save / Overwrite JSON Backup
+        </button>
+
+        <button id="importJsonBtn" type="button" class="btn-ghost flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-medium">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          Import & Link JSON Backup
+        </button>
+
+        <div class="theme-border border-t pt-3">
+          <button id="clearAllBtn" type="button" class="w-full rounded-xl border border-red-900/50 bg-red-950/20 py-3 text-sm font-medium text-[#EF4444] transition hover:bg-red-950/40">
+            Clear All Data
+          </button>
+          <div id="clearConfirmWrap" class="theme-input mt-2 hidden rounded-xl border border-red-900/50 p-3">
+            <p class="theme-text text-xs">Remove all groups, check-ins, and unlink the saved file?</p>
+            <div class="mt-2.5 flex gap-2">
+              <button id="cancelClearBtn" type="button" class="btn-ghost flex-1 rounded-lg py-2 text-xs font-medium">Cancel</button>
+              <button id="confirmClearBtn" type="button" class="flex-1 rounded-lg bg-[#EF4444] py-2 text-xs font-semibold text-white">Clear All</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Common Message Templates Modal (Shared across all groups + addable) -->
+  <div id="customMsgModal" class="fixed inset-0 z-40 hidden items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4">
+    <div class="theme-surface max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-3xl border p-5 sm:rounded-3xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="theme-text text-base font-semibold">Common Messages</h2>
+          <p class="theme-muted text-xs">Shared across all groups · Add your own message templates</p>
+        </div>
+        <button type="button" data-close-modal="customMsgModal" class="theme-muted flex h-8 w-8 items-center justify-center rounded-full hover:opacity-80">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <p class="theme-muted mt-3 text-[11px] leading-relaxed">
+        Placeholders:
+        <button type="button" data-insert-ph="{name}" class="theme-pill theme-text mx-0.5 rounded px-1.5 py-0.5 font-mono text-[10px]">{name}</button>
+        <button type="button" data-insert-ph="{date}" class="theme-pill theme-text mx-0.5 rounded px-1.5 py-0.5 font-mono text-[10px]">{date}</button>
+        <button type="button" data-insert-ph="{day}" class="theme-pill theme-text mx-0.5 rounded px-1.5 py-0.5 font-mono text-[10px]">{day}</button>
+        <button type="button" data-insert-ph="{emails}" class="theme-pill theme-text mx-0.5 rounded px-1.5 py-0.5 font-mono text-[10px]">{emails}</button>
+        <button type="button" data-insert-ph="{done_emails}" class="theme-pill theme-text mx-0.5 rounded px-1.5 py-0.5 font-mono text-[10px]">{done_emails}</button>
+        <button type="button" data-insert-ph="{left_emails}" class="theme-pill theme-text mx-0.5 rounded px-1.5 py-0.5 font-mono text-[10px]">{left_emails}</button>
+      </p>
+
+      <div id="commonTemplatesList" class="mt-4 space-y-3"></div>
+
+      <div class="mt-4 flex gap-2">
+        <button type="button" id="addTemplateBtn" class="btn-ghost flex-1 rounded-xl py-2.5 text-xs font-semibold">+ Add Message Template</button>
+        <button type="button" id="resetCustomMsgBtn" class="btn-ghost rounded-xl px-3 py-2.5 text-xs font-medium">Reset Defaults</button>
+      </div>
+
+      <div class="mt-3">
+        <button type="button" id="saveTemplatesBtn" class="btn-primary w-full rounded-xl py-2.5 text-xs font-semibold">Save All Messages</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'tester_tracker_v1';
+      const SETTINGS_KEY = 'tester_tracker_settings_v1';
+      const THEME_KEY = 'tester_tracker_theme_v1';
+      const MESSAGES_KEY = 'tester_tracker_common_messages_v1';
+
+      const DEFAULT_MESSAGE_TEMPLATES = [
+        {
+          id: 'reminder',
+          title: 'Reminder',
+          color: 'default',
+          body: '{name}\nDate : {date} ({day}), 5 minutes done?\n{emails}\n\nDone:\n{done_emails}\nLeft:\n{left_emails}'
+        },
+        {
+          id: 'congrats',
+          title: 'Congrats',
+          color: 'green',
+          body: 'Congratulations {name}!\nDate : {date} ({day})\n\nDone:\n{done_emails}\nLeft:\n{left_emails}'
+        }
+      ];
+
+      function cloneDefaultTemplates() {
+        return DEFAULT_MESSAGE_TEMPLATES.map(t => ({ ...t }));
+      }
+
+      function loadMessageTemplates() {
+        try {
+          const raw = localStorage.getItem(MESSAGES_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return cloneDefaultTemplates();
+      }
+
+      function saveMessageTemplates() {
+        try {
+          localStorage.setItem(MESSAGES_KEY, JSON.stringify(messageTemplates));
+        } catch (e) {}
+      }
+
+      let messageTemplates = loadMessageTemplates();
+      const FILE_NAME_KEY = 'tester_tracker_filename_v1';
+      const IDB_NAME = 'TesterTrackerHandlesDB';
+
+      const DEFAULT_SETTINGS = {
+        startCampaign: '2026-12-23',
+        endCampaign: '2027-01-15',
+        targetDays: 16
+      };
+
+      // --- Theme Management ---
+      function applyTheme(theme) {
+        const isLight = theme === 'light';
+        document.documentElement.classList.toggle('light', isLight);
+        document.documentElement.classList.toggle('dark', !isLight);
+        const sun = document.getElementById('themeIconSun');
+        const moon = document.getElementById('themeIconMoon');
+        if (sun && moon) {
+          sun.classList.toggle('hidden', !isLight);
+          moon.classList.toggle('hidden', isLight);
+        }
+        try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = 'dark';
+        try { saved = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) {}
+        applyTheme(saved);
+      }
+
+      // --- Campaign Settings Management ---
+      let settings = loadSettings();
+
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(SETTINGS_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && p.startCampaign && p.endCampaign && Number(p.targetDays) > 0) {
+              return {
+                startCampaign: p.startCampaign,
+                endCampaign: p.endCampaign,
+                targetDays: Math.max(1, parseInt(p.targetDays, 10) || 16)
+              };
+            }
+          }
+        } catch (e) {}
+        return { ...DEFAULT_SETTINGS };
+      }
+
+      function saveSettings() {
+        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
+      }
+
+      function getStartCampaign() { return settings.startCampaign; }
+      function getEndCampaign() { return settings.endCampaign; }
+      function getTargetDays() { return settings.targetDays; }
+
+      function formatShortRangeLabel(iso) {
+        const dt = parseISO(iso);
+        return dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+      }
+
+      function updateCampaignUI() {
+        const sub = document.getElementById('headerSubtitle');
+        if (sub) {
+          sub.textContent = `${getTargetDays()}-day target · ${formatShortRangeLabel(getStartCampaign())} – ${formatShortRangeLabel(getEndCampaign())}`;
+        }
+        ['addStartDateInput', 'editStartDateInput'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.min = getStartCampaign();
+            el.max = getEndCampaign();
+          }
+        });
+      }
+
+      // --- File Link & IndexedDB (Same overwrite flow as Indian Currency Counter) ---
+      const FileLink = { handle: null, fileName: '' };
+      let currentFileState = 'unchanged';
+
+      function idbOpen() {
+        return new Promise((res, rej) => {
+          try {
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => req.result.createObjectStore('handles');
+            req.onsuccess = () => res(req.result);
+            req.onerror = () => rej(req.error);
+          } catch (e) {
+            rej(e);
+          }
+        });
+      }
+
+      async function idbSet(k, v) {
+        try {
+          const db = await idbOpen();
+          const tx = db.transaction('handles', 'readwrite');
+          tx.objectStore('handles').put(v, k);
+        } catch (e) {}
+      }
+
+      async function idbGet(k) {
+        try {
+          const db = await idbOpen();
+          return await new Promise((res) => {
+            const req = db.transaction('handles', 'readonly').objectStore('handles').get(k);
+            req.onsuccess = () => res(req.result);
+            req.onerror = () => res(null);
+          });
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function setFileState(s) {
+        currentFileState = s;
+        const b = document.getElementById('fileStatusBadge');
+        const t = document.getElementById('fileStatusText');
+        if (b) b.className = 'file-status-badge ' + s;
+        if (t) t.textContent = s.toUpperCase();
+        document.body.classList.remove('file-state-saved', 'file-state-unsaved', 'file-state-unchanged');
+        if (s === 'saved' || s === 'unsaved' || s === 'unchanged') {
+          document.body.classList.add('file-state-' + s);
+        }
+      }
+
+      function getSuggestedFileName() {
+        if (FileLink.fileName) return FileLink.fileName;
+        return `tester-tracker-backup-${getTodayISTISO()}.json`;
+      }
+
+      function updateFileStatusUI() {
+        const p = document.getElementById('fileNamePreview');
+        if (p) p.textContent = getSuggestedFileName();
+      }
+
+      function markDirty() {
+        setFileState('unsaved');
+        updateFileStatusUI();
+      }
+
+      // --- Date Helpers ---
+      function parseISO(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function toISO(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function getTodayISTISO() {
+        try {
+          const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Kolkata',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+          }).formatToParts(new Date());
+          const y = parts.find(p => p.type === 'year').value;
+          const m = parts.find(p => p.type === 'month').value;
+          const d = parts.find(p => p.type === 'day').value;
+          return `${y}-${m}-${d}`;
+        } catch (e) {
+          return toISO(new Date());
+        }
+      }
+
+      function addDays(iso, days) {
+        const dt = parseISO(iso);
+        dt.setDate(dt.getDate() + days);
+        return toISO(dt);
+      }
+
+      function diffDays(startIso, endIso) {
+        const s = parseISO(startIso);
+        const e = parseISO(endIso);
+        return Math.round((e - s) / (1000 * 60 * 60 * 24));
+      }
+
+      function formatDisplayDate(iso) {
+        const [y, m, d] = iso.split('-');
+        return `${d}-${m}-${y}`;
+      }
+
+      function formatShortDate(iso) {
+        const [, m, d] = iso.split('-');
+        return `${d}/${m}`;
+      }
+
+      function formatWeekday(iso) {
+        return parseISO(iso).toLocaleDateString('en-US', { weekday: 'long' });
+      }
+
+      function buildCampaignDates() {
+        const list = [];
+        let cur = getStartCampaign();
+        const end = getEndCampaign();
+        let guard = 0;
+        while (cur <= end && guard < 400) {
+          list.push(cur);
+          cur = addDays(cur, 1);
+          guard++;
+        }
+        return list;
+      }
+
+      let CAMPAIGN_DATES = buildCampaignDates();
+
+      function getInitialSelectedDate() {
+        const todayIso = getTodayISTISO();
+        if (todayIso >= getStartCampaign() && todayIso <= getEndCampaign()) {
+          return todayIso;
+        }
+        if (todayIso < getStartCampaign()) return getStartCampaign();
+        return getEndCampaign();
+      }
+
+      // --- App State ---
+      let state = loadState();
+      let selectedDate = getInitialSelectedDate();
+      let activeFilter = 'all';
+      let searchQuery = '';
+      let expandedGroups = new Set();
+      let editingAccountRef = null;
+      let editingCustomMsgGroupId = null;
+      let lastFocusedMsgTextarea = null;
+      let toastTimer = null;
+
+      function cloneEmpty() {
+        return { groups: [] };
+      }
+
+      function sortDataAlphabetically(data) {
+        if (!data || !Array.isArray(data.groups)) return data;
+        data.groups.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+        for (const g of data.groups) {
+          if (Array.isArray(g.accounts)) {
+            g.accounts.sort((a, b) => a.email.localeCompare(b.email, undefined, { sensitivity: 'base' }));
+          }
+        }
+        return data;
+      }
+
+      function loadState() {
+        try {
+          FileLink.fileName = localStorage.getItem(FILE_NAME_KEY) || '';
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneEmpty();
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.groups)) return sortDataAlphabetically(parsed);
+        } catch (err) {
+          console.error('Failed to load state:', err);
+        }
+        return cloneEmpty();
+      }
+
+      function saveState(markFileDirty = true) {
+        try {
+          sortDataAlphabetically(state);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (FileLink.fileName) localStorage.setItem(FILE_NAME_KEY, FileLink.fileName);
+          if (markFileDirty) markDirty();
+        } catch (err) {
+          console.error('Failed to save state:', err);
+        }
+      }
+
+      // --- Save / Overwrite & Import (Same flow as Indian Currency Counter) ---
+      async function exportToJsonFile() {
+        sortDataAlphabetically(state);
+        const jsonStr = JSON.stringify(state, null, 2);
+        const name = getSuggestedFileName();
+
+        // 1. Overwrite linked file handle directly
+        if (FileLink.handle) {
+          try {
+            const w = await FileLink.handle.createWritable();
+            await w.write(jsonStr);
+            await w.close();
+            setFileState('saved');
+            showToast('Saved to linked file');
+            return;
+          } catch (e) {
+            console.warn('Direct handle overwrite failed, falling back to picker...', e);
+          }
+        }
+
+        // 2. Save File Picker (links handle for future overwrites)
+        if (window.showSaveFilePicker) {
+          try {
+            const h = await window.showSaveFilePicker({
+              suggestedName: name,
+              types: [{ accept: { 'application/json': ['.json'] } }]
+            });
+            FileLink.handle = h;
+            FileLink.fileName = h.name;
+            localStorage.setItem(FILE_NAME_KEY, h.name);
+            await idbSet('activeHandle', h);
+            const w = await h.createWritable();
+            await w.write(jsonStr);
+            await w.close();
+            setFileState('saved');
+            updateFileStatusUI();
+            showToast('File saved & linked');
+            return;
+          } catch (e) {
+            if (e.name === 'AbortError') return;
+          }
+        }
+
+        // 3. Fallback standard download
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        setFileState('saved');
+        showToast('Backup exported');
+      }
+
+      function triggerFileImport(onSuccess) {
+        if (window.showOpenFilePicker) {
+          window.showOpenFilePicker({
+            types: [{ accept: { 'application/json': ['.json'] } }]
+          }).then(async ([h]) => {
+            const f = await h.getFile();
+            const text = await f.text();
+            FileLink.handle = h;
+            FileLink.fileName = h.name;
+            localStorage.setItem(FILE_NAME_KEY, h.name);
+            await idbSet('activeHandle', h);
+            processImport(text, onSuccess);
+          }).catch(e => {
+            if (e.name !== 'AbortError') triggerInputImport(onSuccess);
+          });
+          return;
+        }
+        triggerInputImport(onSuccess);
+      }
+
+      function triggerInputImport(onSuccess) {
+        const inp = document.createElement('input');
+        inp.type = 'file';
+        inp.accept = 'application/json,.json';
+        inp.onchange = e => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = ev => {
+            FileLink.fileName = f.name;
+            localStorage.setItem(FILE_NAME_KEY, f.name);
+            processImport(ev.target.result, onSuccess);
+          };
+          r.readAsText(f);
+        };
+        inp.click();
+      }
+
+      function processImport(text, onSuccess) {
+        try {
+          const parsed = JSON.parse(text);
+          if (!parsed || !Array.isArray(parsed.groups)) {
+            showToast('Invalid backup file');
+            return;
+          }
+          state = parsed;
+          saveState(false);
+          setFileState('saved');
+          updateFileStatusUI();
+          renderAll();
+          if (typeof onSuccess === 'function') onSuccess();
+          showToast('Data imported & file linked');
+        } catch (err) {
+          showToast('Invalid JSON file');
+        }
+      }
+
+      // --- Exact Streak & Status Logic (Yesterday cutoff, Today grace period) ---
+      function getAccountStats(account, currentIso) {
+        if (!account.startDate) {
+          return {
+            status: 'No Start Date',
+            statusKey: 'nostart',
+            daysDone: 0,
+            completionPct: 0,
+            dayNum: null,
+            streak: 0,
+            checkedToday: false
+          };
+        }
+
+        const start = account.startDate;
+        const yesterday = addDays(currentIso, -1);
+        const checks = account.checks || {};
+
+        let daysDone = 0;
+        for (const d of CAMPAIGN_DATES) {
+          if (d >= start && checks[d]) daysDone++;
+        }
+
+        let streak = 0;
+        let sCur = checks[currentIso] ? currentIso : yesterday;
+        while (sCur >= start && checks[sCur]) {
+          streak++;
+          sCur = addDays(sCur, -1);
+        }
+
+        const completionPct = Math.round((daysDone / getTargetDays()) * 100);
+        const dayNum = diffDays(start, currentIso) + 1;
+        const checkedToday = !!checks[currentIso];
+
+        let status = 'Active';
+        let statusKey = 'active';
+
+        if (yesterday >= start && !checks[yesterday]) {
+          status = 'Streak Broken';
+          statusKey = 'broken';
+        } else if (yesterday >= start) {
+          let hasGap = false;
+          let cur = start;
+          while (cur < yesterday) {
+            if (!checks[cur]) {
+              hasGap = true;
+              break;
+            }
+            cur = addDays(cur, 1);
+          }
+          if (hasGap) {
+            status = 'Inconsistent';
+            statusKey = 'inconsistent';
+          }
+        }
+
+        return {
+          status,
+          statusKey,
+          daysDone,
+          completionPct,
+          dayNum,
+          streak,
+          checkedToday
+        };
+      }
+
+      function getGroupStatus(accountStats) {
+        const keys = accountStats.map(s => s.statusKey);
+        if (keys.includes('broken')) return { label: 'Broken', key: 'broken' };
+        if (keys.includes('inconsistent')) return { label: 'Inconsistent', key: 'inconsistent' };
+        if (keys.includes('active')) return { label: 'Active', key: 'active' };
+        return { label: 'No Start Date', key: 'nostart' };
+      }
+
+      function badgeStyle(statusKey) {
+        if (statusKey === 'active') return 'background: var(--green-bg); color: var(--green); border: 1px solid rgba(34,197,94,0.28);';
+        if (statusKey === 'inconsistent') return 'background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.28);';
+        if (statusKey === 'broken') return 'background: var(--red-bg); color: var(--red); border: 1px solid rgba(239,68,68,0.28);';
+        return 'background: var(--gray-bg); color: var(--gray); border: 1px solid rgba(115,115,115,0.28);';
+      }
+
+      // --- Message Formatters (Reminder & Congratulation, with Custom Templates + Done/Left) ---
+      function getGroupEmailBreakdown(group) {
+        const dateStr = formatDisplayDate(selectedDate);
+        const dayNums = group.accounts.map(acc => {
+          if (!acc.startDate) return null;
+          return diffDays(acc.startDate, selectedDate) + 1;
+        });
+        const validNums = dayNums.filter(n => n !== null);
+        const allSame = validNums.length === group.accounts.length && validNums.every(n => n === validNums[0]);
+        const daySummary = (allSame && validNums.length > 0) ? `Day ${validNums[0]}` : (validNums.length > 0 ? `Day ${Math.min(...validNums)}–${Math.max(...validNums)}` : '');
+
+        const allLines = group.accounts.map((a, idx) => {
+          const dn = dayNums[idx];
+          const isDone = !!(a.checks && a.checks[selectedDate]);
+          const dayPart = (!allSame && dn !== null) ? ` (Day ${dn})` : '';
+          return `${a.email}${dayPart} [${isDone ? 'Done' : 'Left'}]`;
+        });
+
+        const doneEmails = group.accounts
+          .filter(a => !!(a.checks && a.checks[selectedDate]))
+          .map(a => a.email);
+        const leftEmails = group.accounts
+          .filter(a => !(a.checks && a.checks[selectedDate]))
+          .map(a => a.email);
+
+        return {
+          dateStr,
+          allSame,
+          validNums,
+          daySummary,
+          emailsText: allLines.join('\n'),
+          doneText: doneEmails.length > 0 ? doneEmails.join('\n') : 'None',
+          leftText: leftEmails.length > 0 ? leftEmails.join('\n') : 'None',
+          doneEmails,
+          leftEmails
+        };
+      }
+
+      function applyMessagePlaceholders(template, group, info) {
+        return String(template)
+          .replace(/\{name\}/gi, group.name)
+          .replace(/\{date\}/gi, info.dateStr)
+          .replace(/\{day\}/gi, info.daySummary)
+          .replace(/\{emails\}/gi, info.emailsText)
+          .replace(/\{done_emails\}/gi, info.doneText)
+          .replace(/\{left_emails\}/gi, info.leftText);
+      }
+
+      function buildGroupTemplateMessage(group, template) {
+        const info = getGroupEmailBreakdown(group);
+        const customOverride = (template && group.customTemplates && typeof group.customTemplates[template.id] === 'string')
+          ? group.customTemplates[template.id]
+          : '';
+        if (customOverride && customOverride.trim()) {
+          return applyMessagePlaceholders(customOverride, group, info);
+        }
+        if (template && template.body && template.body.trim()) {
+          return applyMessagePlaceholders(template.body, group, info);
+        }
+        const header = (info.allSame && info.validNums.length > 0)
+          ? `${group.name}\nDate : ${info.dateStr} (Day ${info.validNums[0]}), 5 minutes done?`
+          : `${group.name}\nDate : ${info.dateStr}, 5 minutes done?`;
+        return `${header}\n${info.emailsText}\n\nDone (${info.doneEmails.length}): ${info.doneEmails.length ? '\n' + info.doneText : 'None'}\nLeft (${info.leftEmails.length}): ${info.leftEmails.length ? '\n' + info.leftText : 'None'}`;
+      }
+
+      function buildGroupMessage(group) {
+        const first = messageTemplates[0] || DEFAULT_MESSAGE_TEMPLATES[0];
+        return buildGroupTemplateMessage(group, first);
+      }
+
+      // --- Clipboard Helper ---
+      function copyText(text, message = 'Copied') {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          ta.style.top = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(ok ? message : 'Copy failed');
+        } catch (err) {
+          showToast('Copy failed');
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hide');
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove('show');
+          el.classList.add('hide');
+        }, 1800);
+      }
+
+      // --- Render ---
+      function renderHeaderDate() {
+        document.getElementById('selectedDateLabel').textContent = formatDisplayDate(selectedDate);
+        const campDay = diffDays(getStartCampaign(), selectedDate) + 1;
+        document.getElementById('selectedDateSub').textContent = `${formatWeekday(selectedDate)} · Campaign Day ${campDay}`;
+        document.getElementById('prevDateBtn').disabled = selectedDate <= getStartCampaign();
+        document.getElementById('nextDateBtn').disabled = selectedDate >= getEndCampaign();
+      }
+
+      function renderKPIs() {
+        let doneToday = 0;
+        let pendingToday = 0;
+        let activeStreak = 0;
+        let brokenOrGap = 0;
+
+        for (const g of state.groups) {
+          for (const a of g.accounts) {
+            const st = getAccountStats(a, selectedDate);
+            if (st.checkedToday) doneToday++;
+            else pendingToday++;
+
+            if (st.statusKey === 'active') activeStreak++;
+            else if (st.statusKey === 'broken' || st.statusKey === 'inconsistent') brokenOrGap++;
+          }
+        }
+
+        document.getElementById('kpiDone').textContent = doneToday;
+        document.getElementById('kpiPending').textContent = pendingToday;
+        document.getElementById('kpiActive').textContent = activeStreak;
+        document.getElementById('kpiBroken').textContent = brokenOrGap;
+      }
+
+      function matchesFilters(group, statsList) {
+        const q = searchQuery.trim().toLowerCase();
+        if (q) {
+          const nameMatch = group.name.toLowerCase().includes(q);
+          const emailMatch = group.accounts.some(a => a.email.toLowerCase().includes(q));
+          if (!nameMatch && !emailMatch) return false;
+        }
+
+        if (activeFilter === 'all') return true;
+        if (activeFilter === 'pending') return statsList.some(s => !s.checkedToday);
+        if (activeFilter === 'done') return statsList.every(s => s.checkedToday) && statsList.length > 0;
+        if (activeFilter === 'active') return statsList.some(s => s.statusKey === 'active');
+        if (activeFilter === 'inconsistent') return statsList.some(s => s.statusKey === 'inconsistent');
+        if (activeFilter === 'broken') return statsList.some(s => s.statusKey === 'broken');
+        if (activeFilter === 'nostart') return statsList.some(s => s.statusKey === 'nostart');
+        return true;
+      }
+
+      function renderGroups() {
+        const container = document.getElementById('groupsContainer');
+        const emptyState = document.getElementById('emptyState');
+        const noDataState = document.getElementById('noDataState');
+        const controlsWrap = document.getElementById('controlsWrap');
+
+        container.innerHTML = '';
+
+        const hasData = state.groups.length > 0;
+        noDataState.classList.toggle('hidden', hasData);
+        controlsWrap.classList.toggle('hidden', !hasData);
+        if (!hasData) {
+          emptyState.classList.add('hidden');
+          return;
+        }
+
+        let renderedCount = 0;
+
+        for (const group of state.groups) {
+          const statsList = group.accounts.map(a => getAccountStats(a, selectedDate));
+          if (!matchesFilters(group, statsList)) continue;
+          renderedCount++;
+
+          const groupStatus = getGroupStatus(statsList);
+          const allChecked = statsList.length > 0 && statsList.every(s => s.checkedToday);
+          const isExpanded = expandedGroups.has(group.id);
+
+          const card = document.createElement('article');
+          card.className = 'card-surface overflow-hidden rounded-2xl';
+
+          // Header
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-2 p-3.5 sm:p-4';
+
+          const leftInfo = document.createElement('div');
+          leftInfo.className = 'min-w-0 flex-1';
+          leftInfo.innerHTML = `
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="theme-text truncate text-base font-semibold">${escapeHtml(group.name)}</h3>
+              <span class="theme-pill rounded-full px-2 py-0.5 text-[11px] font-medium">${group.accounts.length}</span>
+              <span class="rounded-full px-2 py-0.5 text-[11px] font-medium" style="${badgeStyle(groupStatus.key)}">${groupStatus.label}</span>
+            </div>
+          `;
+
+          const markAllBtn = document.createElement('button');
+          markAllBtn.type = 'button';
+          markAllBtn.className = allChecked
+            ? 'flex shrink-0 items-center gap-1.5 rounded-xl border border-[#22C55E]/40 bg-[#22C55E]/15 px-3 py-2 text-xs font-semibold transition active:scale-95'
+            : 'btn-primary flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition active:scale-95';
+          if (allChecked) markAllBtn.style.color = 'var(--green)';
+          markAllBtn.innerHTML = allChecked
+            ? `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><span>All Done</span>`
+            : `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Mark All Done</span>`;
+          markAllBtn.addEventListener('click', () => {
+            const targetVal = !allChecked;
+            for (const acc of group.accounts) {
+              if (!acc.checks) acc.checks = {};
+              acc.checks[selectedDate] = targetVal;
+            }
+            saveState();
+            renderAll();
+          });
+
+          header.appendChild(leftInfo);
+          header.appendChild(markAllBtn);
+          card.appendChild(header);
+
+          // Accounts list
+          const list = document.createElement('div');
+          list.className = 'theme-border-subtle divide-y border-t';
+
+          group.accounts.forEach((acc, idx) => {
+            const st = statsList[idx];
+            const row = document.createElement('div');
+            row.className = 'theme-border-subtle flex items-center justify-between gap-3 px-3.5 py-3 sm:px-4';
+
+            const info = document.createElement('div');
+            info.className = 'min-w-0 flex-1';
+
+            const dayLabel = st.dayNum !== null ? `Day ${st.dayNum}` : 'No start';
+            const barWidth = Math.min(100, st.completionPct);
+            const barColor = st.statusKey === 'broken' ? 'var(--red)' : st.statusKey === 'inconsistent' ? 'var(--amber)' : 'var(--green)';
+
+            info.innerHTML = `
+              <div class="flex items-center gap-2">
+                <p class="theme-text truncate text-sm font-medium">${escapeHtml(acc.email)}</p>
+              </div>
+              <div class="theme-muted mt-1.5 flex flex-wrap items-center gap-2 text-[11px]">
+                <span class="theme-pill theme-text rounded-md px-1.5 py-0.5 font-medium">${dayLabel}</span>
+                <span>${st.daysDone} / ${getTargetDays()} (${st.completionPct}%)</span>
+                <span>Streak ${st.streak}</span>
+                <button type="button" data-edit-start="${group.id}|${acc.id}" class="underline decoration-current/40 underline-offset-2 hover:opacity-80">
+                  ${acc.startDate ? `Start ${formatShortDate(acc.startDate)}` : 'Set start'}
+                </button>
+                <span class="rounded-full px-1.5 py-0.5 text-[10px] font-medium" style="${badgeStyle(st.statusKey)}">${st.status}</span>
+              </div>
+              <div class="theme-pill mt-2 h-1.5 w-full overflow-hidden rounded-full">
+                <div class="h-full rounded-full transition-all duration-300" style="width:${barWidth}%; background-color:${barColor};"></div>
+              </div>
+            `;
+
+            const toggleBtn = document.createElement('button');
+            toggleBtn.type = 'button';
+            toggleBtn.setAttribute('aria-label', `Toggle ${acc.email}`);
+            toggleBtn.className = st.checkedToday
+              ? 'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#22C55E]/40 bg-[#22C55E]/15 transition active:scale-95'
+              : 'theme-input theme-muted flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition active:scale-95';
+            if (st.checkedToday) toggleBtn.style.color = 'var(--green)';
+            toggleBtn.innerHTML = st.checkedToday
+              ? `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg>`
+              : `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/></svg>`;
+
+            toggleBtn.addEventListener('click', () => {
+              if (!acc.checks) acc.checks = {};
+              acc.checks[selectedDate] = !st.checkedToday;
+              saveState();
+              renderAll();
+            });
+
+            row.appendChild(info);
+            row.appendChild(toggleBtn);
+            list.appendChild(row);
+          });
+
+          card.appendChild(list);
+
+          // Card Footer: Copy Message + Expand Mini Calendar
+          const footer = document.createElement('div');
+          footer.className = 'theme-subtle flex items-center justify-between gap-2 border-t px-3.5 py-2.5 sm:px-4';
+
+          const msgBtnsWrap = document.createElement('div');
+          msgBtnsWrap.className = 'flex flex-wrap items-center gap-1.5';
+
+          messageTemplates.forEach(tpl => {
+            const tplBtn = document.createElement('button');
+            tplBtn.type = 'button';
+            tplBtn.className = 'btn-ghost flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-medium';
+            if (tpl.color === 'green' || tpl.id === 'congrats') {
+              tplBtn.style.color = 'var(--green)';
+            }
+            tplBtn.innerHTML = `
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>${escapeHtml(tpl.title || 'Message')}</span>
+            `;
+            tplBtn.addEventListener('click', () => copyText(buildGroupTemplateMessage(group, tpl), `${tpl.title || 'Message'} copied`));
+            msgBtnsWrap.appendChild(tplBtn);
+          });
+
+          const editMsgBtn = document.createElement('button');
+          editMsgBtn.type = 'button';
+          editMsgBtn.className = 'btn-ghost flex items-center justify-center rounded-xl p-2 text-xs font-medium';
+          editMsgBtn.title = 'Customize message for this card only';
+          editMsgBtn.innerHTML = `
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+          `;
+          editMsgBtn.addEventListener('click', () => openCustomMsgModal(group.id));
+          msgBtnsWrap.appendChild(editMsgBtn);
+
+          const calBtn = document.createElement('button');
+          calBtn.type = 'button';
+          calBtn.className = 'theme-muted flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-medium transition hover:opacity-80';
+          calBtn.innerHTML = `
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>${isExpanded ? 'Hide Days' : 'All Days'}</span>
+            <svg class="h-3.5 w-3.5 transition-transform ${isExpanded ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          `;
+          calBtn.addEventListener('click', () => {
+            if (expandedGroups.has(group.id)) expandedGroups.delete(group.id);
+            else expandedGroups.add(group.id);
+            renderGroups();
+          });
+
+          footer.appendChild(msgBtnsWrap);
+          footer.appendChild(calBtn);
+          card.appendChild(footer);
+
+          // Expandable Mini-Calendar Strip
+          const drawer = document.createElement('div');
+          drawer.className = `calendar-drawer ${isExpanded ? 'open' : ''}`;
+          const inner = document.createElement('div');
+
+          if (isExpanded) {
+            const calWrap = document.createElement('div');
+            calWrap.className = 'theme-drawer space-y-3 border-t p-3.5';
+
+            group.accounts.forEach(acc => {
+              const accBlock = document.createElement('div');
+              const label = document.createElement('p');
+              label.className = 'theme-muted mb-1.5 truncate text-[11px] font-medium';
+              label.textContent = acc.email;
+              accBlock.appendChild(label);
+
+              const grid = document.createElement('div');
+              grid.className = 'grid grid-cols-6 gap-1.5 sm:grid-cols-8';
+
+              CAMPAIGN_DATES.forEach(dIso => {
+                const isChecked = !!(acc.checks && acc.checks[dIso]);
+                const isPreStart = acc.startDate && dIso < acc.startDate;
+                const isCurrent = dIso === selectedDate;
+
+                const dayBtn = document.createElement('button');
+                dayBtn.type = 'button';
+                let cls = 'rounded-lg border py-1.5 text-[10px] font-medium transition active:scale-95 ';
+                if (isChecked) {
+                  cls += 'border-[#22C55E]/50 bg-[#22C55E]/20';
+                  dayBtn.style.color = 'var(--green)';
+                } else if (isPreStart) {
+                  cls += 'theme-border-subtle opacity-35 theme-muted';
+                } else {
+                  cls += 'theme-input theme-muted';
+                }
+                if (isCurrent) {
+                  dayBtn.style.boxShadow = '0 0 0 1px var(--text)';
+                }
+
+                dayBtn.className = cls;
+                dayBtn.textContent = formatShortDate(dIso);
+                dayBtn.title = formatDisplayDate(dIso);
+                dayBtn.addEventListener('click', () => {
+                  if (!acc.checks) acc.checks = {};
+                  acc.checks[dIso] = !isChecked;
+                  saveState();
+                  renderAll();
+                });
+
+                grid.appendChild(dayBtn);
+              });
+
+              accBlock.appendChild(grid);
+              calWrap.appendChild(accBlock);
+            });
+
+            inner.appendChild(calWrap);
+          }
+
+          drawer.appendChild(inner);
+          card.appendChild(drawer);
+          container.appendChild(card);
+        }
+
+        emptyState.classList.toggle('hidden', renderedCount > 0);
+
+        container.querySelectorAll('[data-edit-start]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const [gId, aId] = btn.getAttribute('data-edit-start').split('|');
+            openEditStartModal(gId, aId);
+          });
+        });
+      }
+
+      function renderAll() {
+        sortDataAlphabetically(state);
+        updateCampaignUI();
+        renderHeaderDate();
+        renderKPIs();
+        renderGroups();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // --- Modals ---
+      function openModal(id) {
+        const el = document.getElementById(id);
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      function populateGroupSelect() {
+        const sel = document.getElementById('addGroupSelect');
+        sel.innerHTML = '';
+        state.groups.forEach(g => {
+          const opt = document.createElement('option');
+          opt.value = g.id;
+          opt.textContent = g.name;
+          sel.appendChild(opt);
+        });
+        const newOpt = document.createElement('option');
+        newOpt.value = '__new__';
+        newOpt.textContent = '+ Create new group';
+        sel.appendChild(newOpt);
+        const showNew = state.groups.length === 0;
+        if (showNew) sel.value = '__new__';
+        document.getElementById('newGroupNameWrap').classList.toggle('hidden', !showNew);
+      }
+
+      function openAddModalFlow() {
+        populateGroupSelect();
+        document.getElementById('addEmailInput').value = '';
+        document.getElementById('addStartDateInput').value = selectedDate;
+        document.getElementById('newGroupNameInput').value = '';
+        openModal('addModal');
+      }
+
+      let groupCustomDraft = {};
+
+      function renderCommonTemplatesEditor() {
+        const listEl = document.getElementById('commonTemplatesList');
+        const addBtn = document.getElementById('addTemplateBtn');
+        const resetBtn = document.getElementById('resetCustomMsgBtn');
+        const titleEl = document.querySelector('#customMsgModal h2');
+        const subEl = document.querySelector('#customMsgModal h2 + p');
+        const saveBtn = document.getElementById('saveTemplatesBtn');
+        if (!listEl) return;
+        listEl.innerHTML = '';
+
+        const isGroupMode = !!editingCustomMsgGroupId;
+        const targetGroup = isGroupMode ? state.groups.find(x => x.id === editingCustomMsgGroupId) : null;
+
+        if (titleEl) titleEl.textContent = isGroupMode ? `Custom Messages — ${targetGroup ? targetGroup.name : ''}` : 'Common Messages';
+        if (subEl) subEl.textContent = isGroupMode
+          ? 'Only for this card · Leave blank to use the common message'
+          : 'Shared across all groups · Add your own message templates';
+        if (addBtn) addBtn.classList.toggle('hidden', isGroupMode);
+        if (resetBtn) resetBtn.textContent = isGroupMode ? 'Use Common Default' : 'Reset Defaults';
+        if (saveBtn) saveBtn.textContent = isGroupMode ? 'Save for This Card' : 'Save All Messages';
+
+        messageTemplates.forEach((tpl, idx) => {
+          const box = document.createElement('div');
+          box.className = 'theme-drawer space-y-2 rounded-2xl border p-3';
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-center gap-2';
+
+          if (isGroupMode) {
+            const label = document.createElement('span');
+            label.className = 'theme-text flex-1 text-xs font-semibold';
+            label.textContent = tpl.title || 'Message';
+            topRow.appendChild(label);
+          } else {
+            const titleInput = document.createElement('input');
+            titleInput.type = 'text';
+            titleInput.value = tpl.title || '';
+            titleInput.placeholder = 'Message name (e.g. Follow-up)';
+            titleInput.className = 'theme-input flex-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium outline-none focus:border-[#525252]';
+            titleInput.addEventListener('input', (e) => { messageTemplates[idx].title = e.target.value; });
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn-ghost flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs text-[#EF4444]';
+            delBtn.title = 'Delete template';
+            delBtn.textContent = '×';
+            delBtn.disabled = messageTemplates.length <= 1;
+            if (delBtn.disabled) delBtn.style.opacity = '0.35';
+            delBtn.addEventListener('click', () => {
+              if (messageTemplates.length <= 1) return;
+              messageTemplates.splice(idx, 1);
+              renderCommonTemplatesEditor();
+            });
+
+            topRow.appendChild(titleInput);
+            topRow.appendChild(delBtn);
+          }
+
+          const bodyInput = document.createElement('textarea');
+          bodyInput.rows = 4;
+          bodyInput.value = isGroupMode ? (groupCustomDraft[tpl.id] || '') : (tpl.body || '');
+          bodyInput.placeholder = isGroupMode
+            ? `Common default:
+${tpl.body || ''}`
+            : '{name}\nDate : {date} ({day})\n{emails}\nDone:\n{done_emails}\nLeft:\n{left_emails}';
+          bodyInput.className = 'theme-input w-full rounded-xl border px-3 py-2 text-xs outline-none focus:border-[#525252]';
+          bodyInput.addEventListener('focus', () => { lastFocusedMsgTextarea = bodyInput; });
+          bodyInput.addEventListener('input', (e) => {
+            if (isGroupMode) groupCustomDraft[tpl.id] = e.target.value;
+            else messageTemplates[idx].body = e.target.value;
+          });
+
+          if (idx === 0 && !lastFocusedMsgTextarea) lastFocusedMsgTextarea = bodyInput;
+
+          box.appendChild(topRow);
+          box.appendChild(bodyInput);
+          listEl.appendChild(box);
+        });
+      }
+
+      function openCustomMsgModal(groupId = null) {
+        editingCustomMsgGroupId = groupId || null;
+        groupCustomDraft = {};
+        if (editingCustomMsgGroupId) {
+          const g = state.groups.find(x => x.id === editingCustomMsgGroupId);
+          if (g && g.customTemplates && typeof g.customTemplates === 'object') {
+            groupCustomDraft = { ...g.customTemplates };
+          }
+        }
+        lastFocusedMsgTextarea = null;
+        renderCommonTemplatesEditor();
+        openModal('customMsgModal');
+      }
+
+      function openEditStartModal(groupId, accountId) {
+        const g = state.groups.find(x => x.id === groupId);
+        if (!g) return;
+        const a = g.accounts.find(x => x.id === accountId);
+        if (!a) return;
+        editingAccountRef = { groupId, accountId };
+        document.getElementById('editStartEmailLabel').textContent = `${g.name} · ${a.email}`;
+        document.getElementById('editStartDateInput').value = a.startDate || '';
+        openModal('editStartModal');
+      }
+
+      // --- Event Bindings ---
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const next = document.documentElement.classList.contains('light') ? 'dark' : 'light';
+        applyTheme(next);
+      });
+
+      document.getElementById('prevDateBtn').addEventListener('click', () => {
+        if (selectedDate > getStartCampaign()) {
+          selectedDate = addDays(selectedDate, -1);
+          renderAll();
+        }
+      });
+
+      document.getElementById('nextDateBtn').addEventListener('click', () => {
+        if (selectedDate < getEndCampaign()) {
+          selectedDate = addDays(selectedDate, 1);
+          renderAll();
+        }
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderGroups();
+      });
+
+      document.getElementById('filterRow').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-filter]');
+        if (!btn) return;
+        activeFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('#filterRow .chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        renderGroups();
+      });
+
+      document.getElementById('copyAllBtn').addEventListener('click', () => {
+        if (state.groups.length === 0) {
+          showToast('No records to copy');
+          return;
+        }
+        const allMessages = state.groups.map(g => buildGroupMessage(g)).join('\n\n');
+        copyText(allMessages, 'Copied all messages');
+      });
+
+      document.getElementById('openAddBtn').addEventListener('click', openAddModalFlow);
+      document.getElementById('emptyAddBtn').addEventListener('click', openAddModalFlow);
+
+      document.getElementById('saveFileBtn').addEventListener('click', exportToJsonFile);
+      document.getElementById('topImportBtn').addEventListener('click', () => triggerFileImport());
+      document.getElementById('emptyImportBtn').addEventListener('click', () => triggerFileImport());
+
+      document.getElementById('addGroupSelect').addEventListener('change', (e) => {
+        document.getElementById('newGroupNameWrap').classList.toggle('hidden', e.target.value !== '__new__');
+      });
+
+      document.getElementById('addEmailForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const groupId = document.getElementById('addGroupSelect').value;
+        const email = document.getElementById('addEmailInput').value.trim();
+        const startDate = document.getElementById('addStartDateInput').value;
+        if (!email) return;
+
+        const newAcc = {
+          id: 'a-' + Date.now(),
+          email,
+          startDate: startDate || '',
+          checks: {}
+        };
+
+        if (groupId === '__new__') {
+          const newName = document.getElementById('newGroupNameInput').value.trim();
+          if (!newName) return;
+          state.groups.push({
+            id: 'g-' + Date.now(),
+            name: newName,
+            accounts: [newAcc]
+          });
+        } else {
+          const g = state.groups.find(x => x.id === groupId);
+          if (g) g.accounts.push(newAcc);
+        }
+
+        saveState();
+        closeModal('addModal');
+        renderAll();
+        showToast('Account added');
+      });
+
+      document.getElementById('editStartForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!editingAccountRef) return;
+        const g = state.groups.find(x => x.id === editingAccountRef.groupId);
+        const a = g ? g.accounts.find(x => x.id === editingAccountRef.accountId) : null;
+        if (a) {
+          a.startDate = document.getElementById('editStartDateInput').value || '';
+          saveState();
+          renderAll();
+          showToast('Start date updated');
+        }
+        closeModal('editStartModal');
+      });
+
+      document.getElementById('clearStartDateBtn').addEventListener('click', () => {
+        if (!editingAccountRef) return;
+        const g = state.groups.find(x => x.id === editingAccountRef.groupId);
+        const a = g ? g.accounts.find(x => x.id === editingAccountRef.accountId) : null;
+        if (a) {
+          a.startDate = '';
+          saveState();
+          renderAll();
+          showToast('Start date cleared');
+        }
+        closeModal('editStartModal');
+      });
+
+      document.getElementById('deleteAccountBtn').addEventListener('click', () => {
+        if (!editingAccountRef) return;
+        const gIdx = state.groups.findIndex(x => x.id === editingAccountRef.groupId);
+        if (gIdx === -1) return;
+        const g = state.groups[gIdx];
+        g.accounts = g.accounts.filter(x => x.id !== editingAccountRef.accountId);
+        if (g.accounts.length === 0) {
+          state.groups.splice(gIdx, 1);
+        }
+        saveState();
+        closeModal('editStartModal');
+        renderAll();
+        showToast('Account deleted');
+      });
+
+      document.getElementById('openSettingsBtn').addEventListener('click', () => {
+        document.getElementById('clearConfirmWrap').classList.add('hidden');
+        document.getElementById('settingStartDate').value = getStartCampaign();
+        document.getElementById('settingEndDate').value = getEndCampaign();
+        document.getElementById('settingTargetDays').value = getTargetDays();
+        openModal('settingsModal');
+      });
+
+      document.getElementById('campaignSettingsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const start = document.getElementById('settingStartDate').value;
+        const end = document.getElementById('settingEndDate').value;
+        const target = parseInt(document.getElementById('settingTargetDays').value, 10);
+
+        if (!start || !end || start > end) {
+          showToast('Invalid date range');
+          return;
+        }
+        if (!target || target < 1) {
+          showToast('Target days must be at least 1');
+          return;
+        }
+
+        settings = { startCampaign: start, endCampaign: end, targetDays: target };
+        saveSettings();
+        CAMPAIGN_DATES = buildCampaignDates();
+
+        if (selectedDate < getStartCampaign()) selectedDate = getStartCampaign();
+        if (selectedDate > getEndCampaign()) selectedDate = getEndCampaign();
+
+        renderAll();
+        showToast('Campaign settings updated');
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        exportToJsonFile();
+      });
+
+      document.getElementById('importJsonBtn').addEventListener('click', () => {
+        triggerFileImport(() => closeModal('settingsModal'));
+      });
+
+      document.getElementById('clearAllBtn').addEventListener('click', () => {
+        document.getElementById('clearConfirmWrap').classList.toggle('hidden');
+      });
+
+      document.getElementById('cancelClearBtn').addEventListener('click', () => {
+        document.getElementById('clearConfirmWrap').classList.add('hidden');
+      });
+
+      document.getElementById('confirmClearBtn').addEventListener('click', () => {
+        state = cloneEmpty();
+        FileLink.handle = null;
+        FileLink.fileName = '';
+        localStorage.removeItem(FILE_NAME_KEY);
+        idbSet('activeHandle', null);
+        saveState(false);
+        setFileState('unchanged');
+        updateFileStatusUI();
+        renderAll();
+        closeModal('settingsModal');
+        showToast('All data cleared');
+      });
+
+      // Keyboard shortcut: Ctrl+S / Cmd+S to Save/Overwrite
+      document.addEventListener('keydown', (e) => {
+        const mod = e.ctrlKey || e.metaKey;
+        if (mod && (e.key === 's' || e.key === 'S')) {
+          e.preventDefault();
+          exportToJsonFile();
+        }
+      });
+
+      // Close modals via close buttons or backdrop click
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+      document.getElementById('openCommonMsgsFromSettingsBtn').addEventListener('click', () => {
+        closeModal('settingsModal');
+        openCustomMsgModal();
+      });
+
+      document.querySelectorAll('[data-insert-ph]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ph = btn.getAttribute('data-insert-ph');
+          const ta = lastFocusedMsgTextarea || document.querySelector('#commonTemplatesList textarea');
+          if (!ta) return;
+          const start = ta.selectionStart || 0;
+          const end = ta.selectionEnd || 0;
+          ta.value = ta.value.slice(0, start) + ph + ta.value.slice(end);
+          ta.dispatchEvent(new Event('input'));
+          ta.focus();
+          ta.selectionStart = ta.selectionEnd = start + ph.length;
+        });
+      });
+
+      document.getElementById('addTemplateBtn').addEventListener('click', () => {
+        messageTemplates.push({
+          id: 'tpl-' + Date.now(),
+          title: 'New Message',
+          color: 'default',
+          body: '{name}\nDate : {date} ({day})\n{emails}\n\nDone:\n{done_emails}\nLeft:\n{left_emails}'
+        });
+        renderCommonTemplatesEditor();
+      });
+
+      document.getElementById('saveTemplatesBtn').addEventListener('click', () => {
+        if (editingCustomMsgGroupId) {
+          const g = state.groups.find(x => x.id === editingCustomMsgGroupId);
+          if (g) {
+            const cleaned = {};
+            Object.keys(groupCustomDraft).forEach(k => {
+              if (groupCustomDraft[k] && groupCustomDraft[k].trim()) {
+                cleaned[k] = groupCustomDraft[k];
+              }
+            });
+            g.customTemplates = cleaned;
+            saveState();
+            showToast(`Custom messages saved for ${g.name}`);
+          }
+        } else {
+          saveMessageTemplates();
+          showToast('Common messages saved');
+        }
+        renderGroups();
+        closeModal('customMsgModal');
+      });
+
+      document.getElementById('resetCustomMsgBtn').addEventListener('click', () => {
+        if (editingCustomMsgGroupId) {
+          groupCustomDraft = {};
+        } else {
+          messageTemplates = cloneDefaultTemplates();
+        }
+        renderCommonTemplatesEditor();
+      });
+
+      ['addModal', 'editStartModal', 'settingsModal', 'customMsgModal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          if (e.target.id === id) closeModal(id);
+        });
+      });
+
+      // Initial render (non-blocking)
+      initTheme();
+      updateFileStatusUI();
+      renderAll();
+
+      // Restore linked file handle asynchronously in background
+      idbGet('activeHandle').then(h => {
+        if (h) {
+          FileLink.handle = h;
+          FileLink.fileName = h.name || FileLink.fileName;
+          updateFileStatusUI();
+        }
+      }).catch(() => {});
+    })();
+  </script>
+</body>
+</html>
