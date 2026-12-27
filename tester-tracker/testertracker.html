@@ -286,15 +286,6 @@
             <span class="hidden sm:inline">Queue</span>
           </button>
 
-          <!-- Copy All Button -->
-          <button id="copyAllBtn" type="button" class="btn-ghost flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium" title="Copy all messages">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span class="hidden sm:inline">Copy All</span>
-          </button>
-
           <!-- Add Button -->
           <button id="openAddBtn" type="button" class="btn-ghost flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium" title="Add person or email">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -513,19 +504,17 @@
   </div>
 
   <!-- Sticky WhatsApp Send Queue Bar -->
-  <div id="waQueueBar" class="theme-surface fixed inset-x-0 bottom-0 z-30 hidden border-t p-3.5 shadow-2xl backdrop-blur-md">
-    <div class="mx-auto max-w-2xl space-y-2.5">
+  <div id="waQueueBar" class="theme-surface fixed inset-x-0 bottom-0 z-30 hidden border-t shadow-2xl backdrop-blur-md">
+    <div class="mx-auto flex max-w-2xl flex-col gap-2.5 p-3.5">
       <div class="flex items-center justify-between gap-2">
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-2">
+            <h2 class="theme-text text-sm font-semibold">WhatsApp Queue</h2>
             <span id="waQueueCounter" class="theme-pill rounded-full px-2 py-0.5 text-[11px] font-semibold">0 / 0</span>
-            <span id="waQueueGroupName" class="theme-text truncate text-sm font-semibold">No groups</span>
-            <span id="waQueueMsgType" class="rounded-full px-2 py-0.5 text-[10px] font-semibold">Reminder</span>
           </div>
-          <p id="waQueueSub" class="theme-muted mt-0.5 truncate text-[11px]">Ready to send via WhatsApp</p>
+          <p id="waQueueSub" class="theme-muted mt-0.5 truncate text-[11px]">One group at a time</p>
         </div>
         <div class="flex items-center gap-1.5">
-          <button id="waQueueFilterBtn" type="button" class="btn-ghost rounded-lg px-2.5 py-1.5 text-[11px] font-medium">Pending Only</button>
           <button id="waQueueCloseBtn" type="button" class="theme-muted flex h-8 w-8 items-center justify-center rounded-lg hover:opacity-80" title="Close queue" aria-label="Close queue">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -534,16 +523,7 @@
           </button>
         </div>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="waQueueSendBtn" type="button" class="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#22C55E]/50 bg-[#22C55E]/15 px-3.5 py-2.5 text-xs font-semibold transition active:scale-95 disabled:opacity-40" style="color: var(--green);">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-          </svg>
-          <span>Open WhatsApp</span>
-        </button>
-        <button id="waQueueSkipBtn" type="button" class="btn-ghost rounded-xl px-3.5 py-2.5 text-xs font-medium disabled:opacity-40">Skip / Next</button>
-        <button id="waQueueResetBtn" type="button" class="btn-ghost rounded-xl px-3 py-2.5 text-xs font-medium">Reset Today's Queue</button>
-      </div>
+      <div id="waQueueList" class="space-y-2 pb-1"></div>
     </div>
   </div>
 
@@ -1451,11 +1431,7 @@
       }
 
       function getWaQueueList() {
-        return state.groups.filter(function (g) {
-          if (!normalizeWaNumber(g.whatsapp)) return false;
-          if (waQueuePendingOnly && isGroupWaSentToday(g)) return false;
-          return true;
-        });
+        return state.groups.slice();
       }
 
       function renderWaQueueBar() {
@@ -1466,43 +1442,111 @@
 
         const list = getWaQueueList();
         const counterEl = document.getElementById('waQueueCounter');
-        const nameEl = document.getElementById('waQueueGroupName');
-        const typeEl = document.getElementById('waQueueMsgType');
         const subEl = document.getElementById('waQueueSub');
-        const sendBtn = document.getElementById('waQueueSendBtn');
-        const skipBtn = document.getElementById('waQueueSkipBtn');
-        const filterBtn = document.getElementById('waQueueFilterBtn');
+        const listEl = document.getElementById('waQueueList');
 
-        filterBtn.textContent = waQueuePendingOnly ? 'Pending Only' : 'All With Number';
+        listEl.innerHTML = '';
 
         if (list.length === 0) {
+          waQueueIndex = 0;
           counterEl.textContent = '0 / 0';
-          nameEl.textContent = waQueuePendingOnly ? 'All sent for today' : 'No WhatsApp numbers saved';
-          typeEl.textContent = 'Done';
-          typeEl.setAttribute('style', badgeStyle('active'));
-          subEl.textContent = waQueuePendingOnly
-            ? 'Every group with a WhatsApp number is marked sent for this date.'
-            : 'Add WhatsApp numbers in Settings → Rename Group.';
-          sendBtn.disabled = true;
-          skipBtn.disabled = true;
+          subEl.textContent = 'One group at a time';
+          const empty = document.createElement('div');
+          empty.className = 'theme-drawer theme-muted rounded-2xl border p-4 text-center text-xs';
+          empty.textContent = 'No groups added yet.';
+          listEl.appendChild(empty);
           return;
         }
 
         if (waQueueIndex >= list.length) waQueueIndex = 0;
         if (waQueueIndex < 0) waQueueIndex = 0;
 
-        const current = list[waQueueIndex];
-        const tpl = getAutoTemplateForGroup(current);
-        const sent = isGroupWaSentToday(current);
-        const isCongrats = tpl.id === 'congrats' || tpl.color === 'green';
-
+        const group = list[waQueueIndex];
         counterEl.textContent = (waQueueIndex + 1) + ' / ' + list.length;
-        nameEl.textContent = current.name;
-        typeEl.textContent = tpl.title || (isCongrats ? 'Congrats' : 'Reminder');
-        typeEl.setAttribute('style', isCongrats ? badgeStyle('active') : badgeStyle('inconsistent'));
-        subEl.textContent = '+' + normalizeWaNumber(current.whatsapp) + (sent ? ' · Sent today' : ' · Ready to send');
-        sendBtn.disabled = false;
-        skipBtn.disabled = list.length <= 1;
+        subEl.textContent = group.name;
+
+        const statsList = (group.accounts || []).map(function (a) { return getAccountStats(a, selectedDate); });
+        const doneCount = statsList.filter(function (s) { return s.checkedToday; }).length;
+        const pendingCount = statsList.length - doneCount;
+        const digits = normalizeWaNumber(group.whatsapp);
+
+        const card = document.createElement('div');
+        card.className = 'theme-drawer rounded-2xl border p-3';
+
+        const info = document.createElement('div');
+        info.className = 'min-w-0';
+        info.innerHTML =
+          '<div class="flex flex-wrap items-center gap-1.5">' +
+            '<span class="theme-text truncate text-sm font-semibold">' + escapeHtml(group.name) + '</span>' +
+          '</div>' +
+          '<p class="theme-muted mt-0.5 text-[11px]">' +
+            (digits ? '+' + digits : 'No WhatsApp number') +
+            ' · Done ' + doneCount + ' · Pending ' + pendingCount +
+          '</p>';
+
+        card.appendChild(info);
+
+        // Per-template WhatsApp buttons only
+        const actions = document.createElement('div');
+        actions.className = 'mt-2.5 flex flex-wrap gap-1.5';
+
+        messageTemplates.forEach(function (tpl) {
+          const isCongrats = tpl.id === 'congrats' || tpl.color === 'green';
+          const tplTitle = tpl.title || (isCongrats ? 'Congrats' : 'Reminder');
+
+          const waBtn = document.createElement('button');
+          waBtn.type = 'button';
+          waBtn.className = 'flex items-center gap-1.5 rounded-xl border border-[#22C55E]/40 bg-[#22C55E]/15 px-3 py-2 text-xs font-semibold transition active:scale-95';
+          waBtn.style.color = 'var(--green)';
+          waBtn.textContent = tplTitle;
+          waBtn.addEventListener('click', function () {
+            openWhatsAppWithTemplate(group, tpl, true);
+          });
+
+          actions.appendChild(waBtn);
+        });
+
+        card.appendChild(actions);
+
+        // Bottom row: backward arrow icon (left) and forward arrow icon (right)
+        const bottomRow = document.createElement('div');
+        bottomRow.className = 'mt-3 flex items-center justify-between';
+
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'btn-primary flex h-9 w-9 items-center justify-center rounded-xl transition active:scale-95 disabled:opacity-30';
+        prevBtn.setAttribute('aria-label', 'Previous');
+        prevBtn.title = 'Previous';
+        prevBtn.disabled = waQueueIndex <= 0;
+        prevBtn.innerHTML =
+          '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<polyline points="15 18 9 12 15 6"></polyline>' +
+          '</svg>';
+        prevBtn.addEventListener('click', function () {
+          if (waQueueIndex > 0) {
+            waQueueIndex--;
+            renderWaQueueBar();
+          }
+        });
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'btn-primary flex h-9 w-9 items-center justify-center rounded-xl transition active:scale-95';
+        nextBtn.setAttribute('aria-label', 'Next');
+        nextBtn.title = 'Next';
+        nextBtn.innerHTML =
+          '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<polyline points="9 18 15 12 9 6"></polyline>' +
+          '</svg>';
+        nextBtn.addEventListener('click', function () {
+          waQueueIndex = (waQueueIndex + 1) % list.length;
+          renderWaQueueBar();
+        });
+
+        bottomRow.appendChild(prevBtn);
+        bottomRow.appendChild(nextBtn);
+        card.appendChild(bottomRow);
+        listEl.appendChild(card);
       }
 
       // --- Clipboard & Toast ---
@@ -2124,15 +2168,6 @@
         renderGroups();
       });
 
-      document.getElementById('copyAllBtn').addEventListener('click', function () {
-        if (state.groups.length === 0) {
-          showToast('No records to copy');
-          return;
-        }
-        const allMessages = state.groups.map(function (g) { return buildGroupMessage(g); }).join('\n\n');
-        copyText(allMessages, 'Copied all messages');
-      });
-
       document.getElementById('openAddBtn').addEventListener('click', openAddModalFlow);
       document.getElementById('emptyAddBtn').addEventListener('click', openAddModalFlow);
 
@@ -2329,46 +2364,12 @@
       // WhatsApp Send Queue controls
       document.getElementById('openQueueBtn').addEventListener('click', function () {
         waQueueOpen = !waQueueOpen;
-        waQueueIndex = 0;
         renderWaQueueBar();
       });
 
       document.getElementById('waQueueCloseBtn').addEventListener('click', function () {
         waQueueOpen = false;
         renderWaQueueBar();
-      });
-
-      document.getElementById('waQueueFilterBtn').addEventListener('click', function () {
-        waQueuePendingOnly = !waQueuePendingOnly;
-        waQueueIndex = 0;
-        renderWaQueueBar();
-      });
-
-      document.getElementById('waQueueSendBtn').addEventListener('click', function () {
-        const list = getWaQueueList();
-        if (list.length === 0) return;
-        const target = list[waQueueIndex] || list[0];
-        const tpl = getAutoTemplateForGroup(target);
-        openWhatsAppWithTemplate(target, tpl, true);
-      });
-
-      document.getElementById('waQueueSkipBtn').addEventListener('click', function () {
-        const list = getWaQueueList();
-        if (list.length <= 1) return;
-        waQueueIndex = (waQueueIndex + 1) % list.length;
-        renderWaQueueBar();
-      });
-
-      document.getElementById('waQueueResetBtn').addEventListener('click', function () {
-        state.groups.forEach(function (g) {
-          if (g.waSentDates && g.waSentDates[selectedDate]) {
-            delete g.waSentDates[selectedDate];
-          }
-        });
-        saveState();
-        waQueueIndex = 0;
-        renderAll();
-        showToast("Today's WhatsApp queue reset");
       });
 
       // Keyboard shortcuts: Ctrl+S / Cmd+S to Save, Escape to close chooser modal
