@@ -136,7 +136,7 @@
       overflow: hidden;
     }
 
-    /* File Status Badge (matches Indian Currency Counter) */
+    /* File Status Badge */
     .file-status-badge {
       padding: 4px 10px;
       border-radius: 999px;
@@ -164,7 +164,7 @@
       background: var(--surface-elevated);
     }
 
-    /* Theme-aware overrides for utility classes */
+    /* Theme-aware overrides */
     header {
       background-color: var(--header-bg) !important;
       border-color: var(--border-subtle) !important;
@@ -247,7 +247,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen pb-24 antialiased">
+<body class="min-h-screen pb-28 antialiased">
 
   <!-- Sticky Header -->
   <header class="sticky top-0 z-30 border-b backdrop-blur-md">
@@ -276,6 +276,14 @@
             <svg id="themeIconMoon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
+          </button>
+
+          <!-- Send Queue Button -->
+          <button id="openQueueBtn" type="button" class="btn-ghost flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium" style="color: var(--green);" title="Open WhatsApp Send Queue">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span class="hidden sm:inline">Queue</span>
           </button>
 
           <!-- Copy All Button -->
@@ -357,7 +365,7 @@
         <p class="theme-muted text-[11px] font-medium">Overall Email Days Progress</p>
         <div class="flex items-baseline gap-2">
           <span id="overallProgressCount" class="theme-muted text-[11px]">0 / 0</span>
-          <span id="overallProgressPct" class="theme-text text-sm font-bold" style="color: var(--green);">0%</span>
+          <span id="overallProgressPct" class="text-sm font-bold" style="color: var(--green);">0%</span>
         </div>
       </div>
       <div class="theme-pill mt-2 h-2 w-full overflow-hidden rounded-full">
@@ -365,7 +373,7 @@
       </div>
     </section>
 
-    <!-- File Status Card (Save & Overwrite Flow from Indian Currency Counter) -->
+    <!-- File Status Card (Save & Overwrite Flow) -->
     <section class="card-surface mt-3 rounded-2xl p-3.5" aria-label="Linked file status">
       <div class="flex items-start justify-between gap-2">
         <div class="min-w-0 flex-1">
@@ -398,7 +406,7 @@
       </div>
     </section>
 
-    <!-- Search Bar -->
+    <!-- Search Bar & Filter Chips -->
     <div id="controlsWrap" class="hidden">
       <div class="relative mt-4">
         <svg class="theme-muted pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -413,7 +421,6 @@
         />
       </div>
 
-      <!-- Filter Chips -->
       <div id="filterRow" class="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1">
         <button type="button" data-filter="all" class="chip active rounded-full px-3.5 py-2 text-xs font-medium">All</button>
         <button type="button" data-filter="pending" class="chip rounded-full px-3.5 py-2 text-xs font-medium">Pending Today</button>
@@ -427,7 +434,7 @@
 
     <!-- Fresh Empty State (No Data Yet) -->
     <section id="noDataState" class="card-surface mt-6 hidden rounded-3xl p-8 text-center">
-      <div class="theme-pill mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border theme-border">
+      <div class="theme-pill theme-border mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border">
         <svg class="theme-text h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="17 8 12 3 7 8"></polyline>
@@ -458,9 +465,7 @@
     </section>
 
     <!-- Cards List -->
-    <section id="groupsContainer" class="mt-4 space-y-3" aria-live="polite">
-      <!-- Rendered dynamically -->
-    </section>
+    <section id="groupsContainer" class="mt-4 space-y-3" aria-live="polite"></section>
 
     <!-- Filter Empty State -->
     <div id="emptyState" class="card-surface mt-6 hidden rounded-2xl p-8 text-center">
@@ -474,12 +479,80 @@
     Copied
   </div>
 
+  <!-- Message Action Chooser Modal (Copy Message / Send on WhatsApp) -->
+  <div id="msgActionModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4">
+    <div class="theme-surface w-full max-w-xs rounded-t-3xl border p-5 sm:rounded-3xl">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0 flex-1">
+          <h2 id="msgActionTitle" class="theme-text truncate text-sm font-semibold">Message</h2>
+          <p id="msgActionSubtitle" class="theme-muted truncate text-xs">Choose an action</p>
+        </div>
+        <button type="button" data-close-modal="msgActionModal" class="theme-muted flex h-8 w-8 shrink-0 items-center justify-center rounded-full hover:opacity-80" aria-label="Close">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="mt-4 flex flex-col gap-2.5">
+        <button id="msgActionCopyBtn" type="button" class="btn-ghost flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-semibold">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Copy Message</span>
+        </button>
+        <button id="msgActionWaBtn" type="button" class="flex w-full items-center justify-center gap-2 rounded-xl border border-[#22C55E]/50 bg-[#22C55E]/15 py-3 text-xs font-semibold transition active:scale-95" style="color: var(--green);">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>Send on WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky WhatsApp Send Queue Bar -->
+  <div id="waQueueBar" class="theme-surface fixed inset-x-0 bottom-0 z-30 hidden border-t p-3.5 shadow-2xl backdrop-blur-md">
+    <div class="mx-auto max-w-2xl space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <span id="waQueueCounter" class="theme-pill rounded-full px-2 py-0.5 text-[11px] font-semibold">0 / 0</span>
+            <span id="waQueueGroupName" class="theme-text truncate text-sm font-semibold">No groups</span>
+            <span id="waQueueMsgType" class="rounded-full px-2 py-0.5 text-[10px] font-semibold">Reminder</span>
+          </div>
+          <p id="waQueueSub" class="theme-muted mt-0.5 truncate text-[11px]">Ready to send via WhatsApp</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="waQueueFilterBtn" type="button" class="btn-ghost rounded-lg px-2.5 py-1.5 text-[11px] font-medium">Pending Only</button>
+          <button id="waQueueCloseBtn" type="button" class="theme-muted flex h-8 w-8 items-center justify-center rounded-lg hover:opacity-80" title="Close queue" aria-label="Close queue">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="waQueueSendBtn" type="button" class="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#22C55E]/50 bg-[#22C55E]/15 px-3.5 py-2.5 text-xs font-semibold transition active:scale-95 disabled:opacity-40" style="color: var(--green);">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>Open WhatsApp</span>
+        </button>
+        <button id="waQueueSkipBtn" type="button" class="btn-ghost rounded-xl px-3.5 py-2.5 text-xs font-medium disabled:opacity-40">Skip / Next</button>
+        <button id="waQueueResetBtn" type="button" class="btn-ghost rounded-xl px-3 py-2.5 text-xs font-medium">Reset Today's Queue</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Add Email Modal -->
   <div id="addModal" class="fixed inset-0 z-40 hidden items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4">
     <div class="theme-surface w-full max-w-md rounded-t-3xl border p-5 sm:rounded-3xl">
       <div class="flex items-center justify-between">
         <h2 class="theme-text text-base font-semibold">Add Tester Email</h2>
-        <button type="button" data-close-modal="addModal" class="theme-muted flex h-8 w-8 items-center justify-center rounded-full hover:opacity-80">
+        <button type="button" data-close-modal="addModal" class="theme-muted flex h-8 w-8 items-center justify-center rounded-full hover:opacity-80" aria-label="Close">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -490,14 +563,18 @@
       <form id="addEmailForm" class="mt-4 space-y-3.5">
         <div>
           <label class="theme-muted mb-1.5 block text-xs font-medium">Group</label>
-          <select id="addGroupSelect" class="theme-input w-full rounded-xl border px-3 py-2.5 text-sm outline-none focus:border-[#525252]">
-            <!-- Populated dynamically -->
-          </select>
+          <select id="addGroupSelect" class="theme-input w-full rounded-xl border px-3 py-2.5 text-sm outline-none focus:border-[#525252]"></select>
         </div>
 
-        <div id="newGroupNameWrap" class="hidden">
-          <label class="theme-muted mb-1.5 block text-xs font-medium">New Group Name</label>
-          <input id="newGroupNameInput" type="text" placeholder="Person name" class="theme-input w-full rounded-xl border px-3 py-2.5 text-sm outline-none focus:border-[#525252]" />
+        <div id="newGroupNameWrap" class="hidden space-y-3">
+          <div>
+            <label class="theme-muted mb-1.5 block text-xs font-medium">New Group Name</label>
+            <input id="newGroupNameInput" type="text" placeholder="Person name" class="theme-input w-full rounded-xl border px-3 py-2.5 text-sm outline-none focus:border-[#525252]" />
+          </div>
+          <div>
+            <label class="theme-muted mb-1.5 block text-xs font-medium">WhatsApp Number (optional, with country code)</label>
+            <input id="newGroupWhatsappInput" type="tel" placeholder="9198XXXXXXXX" class="theme-input w-full rounded-xl border px-3 py-2.5 text-sm outline-none focus:border-[#525252]" />
+          </div>
         </div>
 
         <div>
@@ -522,7 +599,7 @@
     <div class="theme-surface w-full max-w-md rounded-t-3xl border p-5 sm:rounded-3xl">
       <div class="flex items-center justify-between">
         <h2 class="theme-text text-base font-semibold">Edit Account</h2>
-        <button type="button" data-close-modal="editStartModal" class="theme-muted flex h-8 w-8 items-center justify-center rounded-full hover:opacity-80">
+        <button type="button" data-close-modal="editStartModal" class="theme-muted flex h-8 w-8 items-center justify-center rounded-full hover:opacity-80" aria-label="Close">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -557,7 +634,7 @@
     <div class="theme-surface max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-3xl border p-5 sm:rounded-3xl">
       <div class="flex items-center justify-between">
         <h2 class="theme-text text-base font-semibold">Settings & Backup</h2>
-        <button type="button" data-close-modal="settingsModal" class="theme-muted flex h-8 w-8 items-center justify-center rounded-full hover:opacity-80">
+        <button type="button" data-close-modal="settingsModal" class="theme-muted flex h-8 w-8 items-center justify-center rounded-full hover:opacity-80" aria-label="Close">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -585,9 +662,9 @@
         <button type="submit" class="btn-primary w-full rounded-xl py-2.5 text-xs font-semibold">Apply Campaign Settings</button>
       </form>
 
-      <!-- Rename Group Section -->
+      <!-- Rename Group & Edit WhatsApp Number Section -->
       <form id="renameGroupForm" class="theme-border mt-4 space-y-3 border-b pb-4">
-        <h3 class="theme-muted text-[11px] font-semibold uppercase tracking-wider">Rename Group</h3>
+        <h3 class="theme-muted text-[11px] font-semibold uppercase tracking-wider">Rename Group / WhatsApp</h3>
         <div>
           <label class="theme-muted mb-1 block text-xs font-medium">Select Group</label>
           <select id="renameGroupSelect" class="theme-input w-full rounded-xl border px-3 py-2 text-xs outline-none focus:border-[#525252]"></select>
@@ -596,7 +673,11 @@
           <label class="theme-muted mb-1 block text-xs font-medium">New Group Name</label>
           <input id="renameGroupInput" type="text" placeholder="Enter new name" class="theme-input w-full rounded-xl border px-3 py-2 text-xs outline-none focus:border-[#525252]" />
         </div>
-        <button type="submit" id="renameGroupBtn" class="btn-primary w-full rounded-xl py-2.5 text-xs font-semibold">Rename Group</button>
+        <div>
+          <label class="theme-muted mb-1 block text-xs font-medium">WhatsApp Number (with country code)</label>
+          <input id="renameGroupWhatsappInput" type="tel" placeholder="9198XXXXXXXX" class="theme-input w-full rounded-xl border px-3 py-2 text-xs outline-none focus:border-[#525252]" />
+        </div>
+        <button type="submit" id="renameGroupBtn" class="btn-primary w-full rounded-xl py-2.5 text-xs font-semibold">Save Group Changes</button>
       </form>
 
       <div class="theme-border mt-4 border-b pb-4">
@@ -647,7 +728,7 @@
     </div>
   </div>
 
-  <!-- Common Message Templates Modal (Shared across all groups + addable) -->
+  <!-- Common Message Templates & Per-Card Custom Messages Modal -->
   <div id="customMsgModal" class="fixed inset-0 z-40 hidden items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4">
     <div class="theme-surface max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-3xl border p-5 sm:rounded-3xl">
       <div class="flex items-center justify-between">
@@ -655,7 +736,7 @@
           <h2 class="theme-text text-base font-semibold">Common Messages</h2>
           <p class="theme-muted text-xs">Shared across all groups · Add your own message templates</p>
         </div>
-        <button type="button" data-close-modal="customMsgModal" class="theme-muted flex h-8 w-8 items-center justify-center rounded-full hover:opacity-80">
+        <button type="button" data-close-modal="customMsgModal" class="theme-muted flex h-8 w-8 items-center justify-center rounded-full hover:opacity-80" aria-label="Close">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -687,52 +768,67 @@
   </div>
 
   <script>
-    (function () {
+    document.addEventListener('DOMContentLoaded', function () {
       'use strict';
 
       const STORAGE_KEY = 'tester_tracker_v1';
       const SETTINGS_KEY = 'tester_tracker_settings_v1';
       const THEME_KEY = 'tester_tracker_theme_v1';
       const MESSAGES_KEY = 'tester_tracker_common_messages_v2';
+      const FILE_NAME_KEY = 'tester_tracker_filename_v1';
+      const IDB_NAME = 'TesterTrackerHandlesDB';
 
       const DEFAULT_MESSAGE_TEMPLATES = [
         {
           id: 'reminder',
           title: 'Reminder',
           color: 'default',
-          body: `{name},
-
-This is a quick reminder for today's Imami app testing.
-Date: {date} ({day})
-
-Please spend 5 minutes opening and using the app on any pending accounts below:
-
-Pending:
-{left_emails}
-
-Completed:
-{done_emails}
-
-JazakAllah for your support.`
+          body: [
+            '{name},',
+            '',
+            "This is a quick reminder for today's Imami app testing.",
+            'Date: {date} ({day})',
+            '',
+            'Please spend 5 minutes opening and using the app on any pending accounts below:',
+            '',
+            'Pending:',
+            '{left_emails}',
+            '',
+            'Completed:',
+            '{done_emails}',
+            '',
+            'JazakAllah for your support.'
+          ].join('\n')
         },
         {
           id: 'congrats',
           title: 'Congrats',
           color: 'green',
-          body: `JazakAllah, {name}.
-
-Today's testing is complete.
-Date: {date} ({day})
-
-Completed accounts:
-{done_emails}
-
-We appreciate your time and consistency.`
+          body: [
+            'JazakAllah, {name}.',
+            '',
+            "Today's testing is complete.",
+            'Date: {date} ({day})',
+            '',
+            'Completed accounts:',
+            '{done_emails}',
+            '',
+            'We appreciate your time and consistency.'
+          ].join('\n')
         }
       ];
 
+      const DEFAULT_SETTINGS = {
+        startCampaign: '2026-12-23',
+        endCampaign: '2027-01-15',
+        targetDays: 16
+      };
+
+      // --- Template Storage ---
       function cloneDefaultTemplates() {
-        return DEFAULT_MESSAGE_TEMPLATES.map(t => ({ ...t }));
+        return DEFAULT_MESSAGE_TEMPLATES.map(function (t) {
+          return { id: t.id, title: t.title, color: t.color, body: t.body };
+        });
       }
 
       function loadMessageTemplates() {
@@ -753,14 +849,6 @@ We appreciate your time and consistency.`
       }
 
       let messageTemplates = loadMessageTemplates();
-      const FILE_NAME_KEY = 'tester_tracker_filename_v1';
-      const IDB_NAME = 'TesterTrackerHandlesDB';
-
-      const DEFAULT_SETTINGS = {
-        startCampaign: '2026-12-23',
-        endCampaign: '2027-01-15',
-        targetDays: 16
-      };
 
       // --- Theme Management ---
       function applyTheme(theme) {
@@ -773,18 +861,20 @@ We appreciate your time and consistency.`
           sun.classList.toggle('hidden', !isLight);
           moon.classList.toggle('hidden', isLight);
         }
-        try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (e) {}
+        try {
+          localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark');
+        } catch (e) {}
       }
 
       function initTheme() {
         let saved = 'dark';
-        try { saved = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) {}
+        try {
+          saved = localStorage.getItem(THEME_KEY) || 'dark';
+        } catch (e) {}
         applyTheme(saved);
       }
 
       // --- Campaign Settings Management ---
-      let settings = loadSettings();
-
       function loadSettings() {
         try {
           const raw = localStorage.getItem(SETTINGS_KEY);
@@ -799,112 +889,36 @@ We appreciate your time and consistency.`
             }
           }
         } catch (e) {}
-        return { ...DEFAULT_SETTINGS };
+        return {
+          startCampaign: DEFAULT_SETTINGS.startCampaign,
+          endCampaign: DEFAULT_SETTINGS.endCampaign,
+          targetDays: DEFAULT_SETTINGS.targetDays
+        };
       }
 
+      let settings = loadSettings();
+
       function saveSettings() {
-        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
+        try {
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        } catch (e) {}
       }
 
       function getStartCampaign() { return settings.startCampaign; }
       function getEndCampaign() { return settings.endCampaign; }
       function getTargetDays() { return settings.targetDays; }
 
-      function formatShortRangeLabel(iso) {
-        const dt = parseISO(iso);
-        return dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-      }
-
-      function updateCampaignUI() {
-        const sub = document.getElementById('headerSubtitle');
-        if (sub) {
-          sub.textContent = `${getTargetDays()}-day target · ${formatShortRangeLabel(getStartCampaign())} – ${formatShortRangeLabel(getEndCampaign())}`;
-        }
-        ['addStartDateInput', 'editStartDateInput'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) {
-            el.min = getStartCampaign();
-            el.max = getEndCampaign();
-          }
-        });
-      }
-
-      // --- File Link & IndexedDB (Same overwrite flow as Indian Currency Counter) ---
-      const FileLink = { handle: null, fileName: '' };
-      let currentFileState = 'unchanged';
-
-      function idbOpen() {
-        return new Promise((res, rej) => {
-          try {
-            const req = indexedDB.open(IDB_NAME, 1);
-            req.onupgradeneeded = () => req.result.createObjectStore('handles');
-            req.onsuccess = () => res(req.result);
-            req.onerror = () => rej(req.error);
-          } catch (e) {
-            rej(e);
-          }
-        });
-      }
-
-      async function idbSet(k, v) {
-        try {
-          const db = await idbOpen();
-          const tx = db.transaction('handles', 'readwrite');
-          tx.objectStore('handles').put(v, k);
-        } catch (e) {}
-      }
-
-      async function idbGet(k) {
-        try {
-          const db = await idbOpen();
-          return await new Promise((res) => {
-            const req = db.transaction('handles', 'readonly').objectStore('handles').get(k);
-            req.onsuccess = () => res(req.result);
-            req.onerror = () => res(null);
-          });
-        } catch (e) {
-          return null;
-        }
-      }
-
-      function setFileState(s) {
-        currentFileState = s;
-        const b = document.getElementById('fileStatusBadge');
-        const t = document.getElementById('fileStatusText');
-        if (b) b.className = 'file-status-badge ' + s;
-        if (t) t.textContent = s.toUpperCase();
-        document.body.classList.remove('file-state-saved', 'file-state-unsaved', 'file-state-unchanged');
-        if (s === 'saved' || s === 'unsaved' || s === 'unchanged') {
-          document.body.classList.add('file-state-' + s);
-        }
-      }
-
-      function getSuggestedFileName() {
-        if (FileLink.fileName) return FileLink.fileName;
-        return `tester-tracker-backup-${getTodayISTISO()}.json`;
-      }
-
-      function updateFileStatusUI() {
-        const p = document.getElementById('fileNamePreview');
-        if (p) p.textContent = getSuggestedFileName();
-      }
-
-      function markDirty() {
-        setFileState('unsaved');
-        updateFileStatusUI();
-      }
-
       // --- Date Helpers ---
       function parseISO(iso) {
-        const [y, m, d] = iso.split('-').map(Number);
-        return new Date(y, m - 1, d);
+        const parts = iso.split('-').map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]);
       }
 
       function toISO(date) {
         const y = date.getFullYear();
         const m = String(date.getMonth() + 1).padStart(2, '0');
         const d = String(date.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
+        return y + '-' + m + '-' + d;
       }
 
       function getTodayISTISO() {
@@ -915,10 +929,10 @@ We appreciate your time and consistency.`
             month: '2-digit',
             day: '2-digit'
           }).formatToParts(new Date());
-          const y = parts.find(p => p.type === 'year').value;
-          const m = parts.find(p => p.type === 'month').value;
-          const d = parts.find(p => p.type === 'day').value;
-          return `${y}-${m}-${d}`;
+          const y = parts.find(function (p) { return p.type === 'year'; }).value;
+          const m = parts.find(function (p) { return p.type === 'month'; }).value;
+          const d = parts.find(function (p) { return p.type === 'day'; }).value;
+          return y + '-' + m + '-' + d;
         } catch (e) {
           return toISO(new Date());
         }
@@ -937,17 +951,35 @@ We appreciate your time and consistency.`
       }
 
       function formatDisplayDate(iso) {
-        const [y, m, d] = iso.split('-');
-        return `${d}-${m}-${y}`;
+        const parts = iso.split('-');
+        return parts[2] + '-' + parts[1] + '-' + parts[0];
       }
 
       function formatShortDate(iso) {
-        const [, m, d] = iso.split('-');
-        return `${d}/${m}`;
+        const parts = iso.split('-');
+        return parts[2] + '/' + parts[1];
       }
 
       function formatWeekday(iso) {
         return parseISO(iso).toLocaleDateString('en-US', { weekday: 'long' });
+      }
+
+      function formatShortRangeLabel(iso) {
+        return parseISO(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+      }
+
+      function updateCampaignUI() {
+        const sub = document.getElementById('headerSubtitle');
+        if (sub) {
+          sub.textContent = getTargetDays() + '-day target · ' + formatShortRangeLabel(getStartCampaign()) + ' – ' + formatShortRangeLabel(getEndCampaign());
+        }
+        ['addStartDateInput', 'editStartDateInput'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.min = getStartCampaign();
+            el.max = getEndCampaign();
+          }
+        });
       }
 
       function buildCampaignDates() {
@@ -974,6 +1006,71 @@ We appreciate your time and consistency.`
         return getEndCampaign();
       }
 
+      // --- File Link & IndexedDB Persistence ---
+      const FileLink = { handle: null, fileName: '' };
+
+      function idbOpen() {
+        return new Promise(function (res, rej) {
+          try {
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = function () {
+              req.result.createObjectStore('handles');
+            };
+            req.onsuccess = function () { res(req.result); };
+            req.onerror = function () { rej(req.error); };
+          } catch (e) {
+            rej(e);
+          }
+        });
+      }
+
+      async function idbSet(k, v) {
+        try {
+          const db = await idbOpen();
+          const tx = db.transaction('handles', 'readwrite');
+          tx.objectStore('handles').put(v, k);
+        } catch (e) {}
+      }
+
+      async function idbGet(k) {
+        try {
+          const db = await idbOpen();
+          return await new Promise(function (res) {
+            const req = db.transaction('handles', 'readonly').objectStore('handles').get(k);
+            req.onsuccess = function () { res(req.result); };
+            req.onerror = function () { res(null); };
+          });
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function setFileState(s) {
+        const b = document.getElementById('fileStatusBadge');
+        const t = document.getElementById('fileStatusText');
+        if (b) b.className = 'file-status-badge ' + s;
+        if (t) t.textContent = s.toUpperCase();
+        document.body.classList.remove('file-state-saved', 'file-state-unsaved', 'file-state-unchanged');
+        if (s === 'saved' || s === 'unsaved' || s === 'unchanged') {
+          document.body.classList.add('file-state-' + s);
+        }
+      }
+
+      function getSuggestedFileName() {
+        if (FileLink.fileName) return FileLink.fileName;
+        return 'tester-tracker-backup-' + getTodayISTISO() + '.json';
+      }
+
+      function updateFileStatusUI() {
+        const p = document.getElementById('fileNamePreview');
+        if (p) p.textContent = getSuggestedFileName();
+      }
+
+      function markDirty() {
+        setFileState('unsaved');
+        updateFileStatusUI();
+      }
+
       // --- App State ---
       let state = loadState();
       let selectedDate = getInitialSelectedDate();
@@ -984,17 +1081,30 @@ We appreciate your time and consistency.`
       let editingCustomMsgGroupId = null;
       let lastFocusedMsgTextarea = null;
       let toastTimer = null;
+      let waQueueOpen = false;
+      let waQueuePendingOnly = true;
+      let waQueueIndex = 0;
+      let activeMsgAction = null;
+      let groupCustomDraft = {};
 
       function cloneEmpty() {
         return { groups: [] };
       }
 
+      function normalizeWaNumber(raw) {
+        return String(raw || '').replace(/\D/g, '');
+      }
+
       function sortDataAlphabetically(data) {
         if (!data || !Array.isArray(data.groups)) return data;
-        data.groups.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+        data.groups.sort(function (a, b) {
+          return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+        });
         for (const g of data.groups) {
           if (Array.isArray(g.accounts)) {
-            g.accounts.sort((a, b) => a.email.localeCompare(b.email, undefined, { sensitivity: 'base' }));
+            g.accounts.sort(function (a, b) {
+              return a.email.localeCompare(b.email, undefined, { sensitivity: 'base' });
+            });
           }
         }
         return data;
@@ -1013,7 +1123,8 @@ We appreciate your time and consistency.`
         return cloneEmpty();
       }
 
-      function saveState(markFileDirty = true) {
+      function saveState(markFileDirty) {
+        if (markFileDirty === undefined) markFileDirty = true;
         try {
           sortDataAlphabetically(state);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1024,13 +1135,12 @@ We appreciate your time and consistency.`
         }
       }
 
-      // --- Save / Overwrite & Import (Same flow as Indian Currency Counter) ---
+      // --- Save / Overwrite & Import JSON ---
       async function exportToJsonFile() {
         sortDataAlphabetically(state);
         const jsonStr = JSON.stringify(state, null, 2);
         const name = getSuggestedFileName();
 
-        // 1. Overwrite linked file handle directly
         if (FileLink.handle) {
           try {
             const w = await FileLink.handle.createWritable();
@@ -1044,7 +1154,6 @@ We appreciate your time and consistency.`
           }
         }
 
-        // 2. Save File Picker (links handle for future overwrites)
         if (window.showSaveFilePicker) {
           try {
             const h = await window.showSaveFilePicker({
@@ -1067,7 +1176,6 @@ We appreciate your time and consistency.`
           }
         }
 
-        // 3. Fallback standard download
         const blob = new Blob([jsonStr], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1085,7 +1193,8 @@ We appreciate your time and consistency.`
         if (window.showOpenFilePicker) {
           window.showOpenFilePicker({
             types: [{ accept: { 'application/json': ['.json'] } }]
-          }).then(async ([h]) => {
+          }).then(async function (handles) {
+            const h = handles[0];
             const f = await h.getFile();
             const text = await f.text();
             FileLink.handle = h;
@@ -1093,7 +1202,7 @@ We appreciate your time and consistency.`
             localStorage.setItem(FILE_NAME_KEY, h.name);
             await idbSet('activeHandle', h);
             processImport(text, onSuccess);
-          }).catch(e => {
+          }).catch(function (e) {
             if (e.name !== 'AbortError') triggerInputImport(onSuccess);
           });
           return;
@@ -1105,11 +1214,11 @@ We appreciate your time and consistency.`
         const inp = document.createElement('input');
         inp.type = 'file';
         inp.accept = 'application/json,.json';
-        inp.onchange = e => {
+        inp.onchange = function (e) {
           const f = e.target.files[0];
           if (!f) return;
           const r = new FileReader();
-          r.onload = ev => {
+          r.onload = function (ev) {
             FileLink.fileName = f.name;
             localStorage.setItem(FILE_NAME_KEY, f.name);
             processImport(ev.target.result, onSuccess);
@@ -1138,7 +1247,7 @@ We appreciate your time and consistency.`
         }
       }
 
-      // --- Exact Streak & Status Logic (Yesterday cutoff, Today grace period) ---
+      // --- Streak & Status Logic ---
       function getAccountStats(account, currentIso) {
         if (!account.startDate) {
           return {
@@ -1195,18 +1304,18 @@ We appreciate your time and consistency.`
         }
 
         return {
-          status,
-          statusKey,
-          daysDone,
-          completionPct,
-          dayNum,
-          streak,
-          checkedToday
+          status: status,
+          statusKey: statusKey,
+          daysDone: daysDone,
+          completionPct: completionPct,
+          dayNum: dayNum,
+          streak: streak,
+          checkedToday: checkedToday
         };
       }
 
       function getGroupStatus(accountStats) {
-        const keys = accountStats.map(s => s.statusKey);
+        const keys = accountStats.map(function (s) { return s.statusKey; });
         if (keys.includes('broken')) return { label: 'Broken', key: 'broken' };
         if (keys.includes('inconsistent')) return { label: 'Inconsistent', key: 'inconsistent' };
         if (keys.includes('active')) return { label: 'Active', key: 'active' };
@@ -1220,49 +1329,55 @@ We appreciate your time and consistency.`
         return 'background: var(--gray-bg); color: var(--gray); border: 1px solid rgba(115,115,115,0.28);';
       }
 
-      // --- Message Formatters (Reminder & Congratulation, with Custom Templates + Done/Left) ---
+      // --- Message Breakdown & Formatting ---
       function getGroupEmailBreakdown(group) {
         const dateStr = formatDisplayDate(selectedDate);
-        const dayNums = group.accounts.map(acc => {
+        const dayNums = group.accounts.map(function (acc) {
           if (!acc.startDate) return null;
           return diffDays(acc.startDate, selectedDate) + 1;
         });
-        const validNums = dayNums.filter(n => n !== null);
-        const allSame = validNums.length === group.accounts.length && validNums.every(n => n === validNums[0]);
-        const daySummary = (allSame && validNums.length > 0) ? `Day ${validNums[0]}` : (validNums.length > 0 ? `Day ${Math.min(...validNums)}–${Math.max(...validNums)}` : '');
+        const validNums = dayNums.filter(function (n) { return n !== null; });
+        const allSame = validNums.length === group.accounts.length && validNums.every(function (n) { return n === validNums[0]; });
+        const daySummary = (allSame && validNums.length > 0)
+          ? 'Day ' + validNums[0]
+          : (validNums.length > 0 ? 'Day ' + Math.min.apply(null, validNums) + '–' + Math.max.apply(null, validNums) : '');
 
-        const allLines = group.accounts.map((a, idx) => {
+        const allLines = group.accounts.map(function (a, idx) {
           const dn = dayNums[idx];
           const isDone = !!(a.checks && a.checks[selectedDate]);
           const pct = getAccountStats(a, selectedDate).completionPct;
-          return `${(!allSame && dn !== null) ? `Day ${dn} - ` : ''}${a.email} (${pct}%) [${isDone ? 'Done' : 'Left'}]`;
+          const dayPrefix = (!allSame && dn !== null) ? 'Day ' + dn + ' - ' : '';
+          return dayPrefix + a.email + ' (' + pct + '%) [' + (isDone ? 'Done' : 'Left') + ']';
         });
 
         const doneEmails = group.accounts
-          .map((a, idx) => ({ a, dn: dayNums[idx] }))
-          .filter(({ a }) => !!(a.checks && a.checks[selectedDate]))
-          .map(({ a, dn }) => {
-            const pct = getAccountStats(a, selectedDate).completionPct;
-            return `${(!allSame && dn !== null) ? `Day ${dn} - ` : ''}${a.email} (${pct}%)`;
+          .map(function (a, idx) { return { a: a, dn: dayNums[idx] }; })
+          .filter(function (item) { return !!(item.a.checks && item.a.checks[selectedDate]); })
+          .map(function (item) {
+            const pct = getAccountStats(item.a, selectedDate).completionPct;
+            const dayPrefix = (!allSame && item.dn !== null) ? 'Day ' + item.dn + ' - ' : '';
+            return dayPrefix + item.a.email + ' (' + pct + '%)';
           });
+
         const leftEmails = group.accounts
-          .map((a, idx) => ({ a, dn: dayNums[idx] }))
-          .filter(({ a }) => !(a.checks && a.checks[selectedDate]))
-          .map(({ a, dn }) => {
-            const pct = getAccountStats(a, selectedDate).completionPct;
-            return `${(!allSame && dn !== null) ? `Day ${dn} - ` : ''}${a.email} (${pct}%)`;
+          .map(function (a, idx) { return { a: a, dn: dayNums[idx] }; })
+          .filter(function (item) { return !(item.a.checks && item.a.checks[selectedDate]); })
+          .map(function (item) {
+            const pct = getAccountStats(item.a, selectedDate).completionPct;
+            const dayPrefix = (!allSame && item.dn !== null) ? 'Day ' + item.dn + ' - ' : '';
+            return dayPrefix + item.a.email + ' (' + pct + '%)';
           });
 
         return {
-          dateStr,
-          allSame,
-          validNums,
-          daySummary,
+          dateStr: dateStr,
+          allSame: allSame,
+          validNums: validNums,
+          daySummary: daySummary,
           emailsText: allLines.join('\n'),
           doneText: doneEmails.length > 0 ? doneEmails.join('\n') : 'None',
           leftText: leftEmails.length > 0 ? leftEmails.join('\n') : 'None',
-          doneEmails,
-          leftEmails
+          doneEmails: doneEmails,
+          leftEmails: leftEmails
         };
       }
 
@@ -1287,10 +1402,7 @@ We appreciate your time and consistency.`
         if (template && template.body && template.body.trim()) {
           return applyMessagePlaceholders(template.body, group, info);
         }
-        const header = (info.allSame && info.validNums.length > 0)
-          ? `${group.name}\nDate : ${info.dateStr} (Day ${info.validNums[0]}), 5 minutes done?`
-          : `${group.name}\nDate : ${info.dateStr}, 5 minutes done?`;
-        return `${header}\n${info.emailsText}\n\nDone (${info.doneEmails.length}): ${info.doneEmails.length ? '\n' + info.doneText : 'None'}\nLeft (${info.leftEmails.length}): ${info.leftEmails.length ? '\n' + info.leftText : 'None'}`;
+        return applyMessagePlaceholders(DEFAULT_MESSAGE_TEMPLATES[0].body, group, info);
       }
 
       function buildGroupMessage(group) {
@@ -1298,8 +1410,104 @@ We appreciate your time and consistency.`
         return buildGroupTemplateMessage(group, first);
       }
 
-      // --- Clipboard Helper ---
-      function copyText(text, message = 'Copied') {
+      // --- WhatsApp Helpers & Queue ---
+      function getAutoTemplateForGroup(group) {
+        const statsList = (group.accounts || []).map(function (a) { return getAccountStats(a, selectedDate); });
+        const allDone = statsList.length > 0 && statsList.every(function (s) { return s.checkedToday; });
+        if (allDone) {
+          return messageTemplates.find(function (t) { return t.id === 'congrats'; }) || messageTemplates[1] || messageTemplates[0] || DEFAULT_MESSAGE_TEMPLATES[1];
+        }
+        return messageTemplates.find(function (t) { return t.id === 'reminder'; }) || messageTemplates[0] || DEFAULT_MESSAGE_TEMPLATES[0];
+      }
+
+      function isGroupWaSentToday(group) {
+        return !!(group && group.waSentDates && group.waSentDates[selectedDate]);
+      }
+
+      function openWhatsAppWithTemplate(group, template, advanceQueue) {
+        const digits = normalizeWaNumber(group.whatsapp);
+        if (!digits) {
+          showToast('Add WhatsApp number in Settings → Rename Group');
+          return false;
+        }
+        const msg = buildGroupTemplateMessage(group, template);
+        const url = 'https://wa.me/' + digits + '?text=' + encodeURIComponent(msg);
+        window.open(url, '_blank', 'noopener,noreferrer');
+
+        if (!group.waSentDates || typeof group.waSentDates !== 'object') {
+          group.waSentDates = {};
+        }
+        group.waSentDates[selectedDate] = true;
+        saveState();
+        renderGroups();
+        if (waQueueOpen) {
+          if (advanceQueue && !waQueuePendingOnly) {
+            waQueueIndex++;
+          }
+          renderWaQueueBar();
+        }
+        showToast('Opened WhatsApp for ' + group.name);
+        return true;
+      }
+
+      function getWaQueueList() {
+        return state.groups.filter(function (g) {
+          if (!normalizeWaNumber(g.whatsapp)) return false;
+          if (waQueuePendingOnly && isGroupWaSentToday(g)) return false;
+          return true;
+        });
+      }
+
+      function renderWaQueueBar() {
+        const bar = document.getElementById('waQueueBar');
+        if (!bar) return;
+        bar.classList.toggle('hidden', !waQueueOpen);
+        if (!waQueueOpen) return;
+
+        const list = getWaQueueList();
+        const counterEl = document.getElementById('waQueueCounter');
+        const nameEl = document.getElementById('waQueueGroupName');
+        const typeEl = document.getElementById('waQueueMsgType');
+        const subEl = document.getElementById('waQueueSub');
+        const sendBtn = document.getElementById('waQueueSendBtn');
+        const skipBtn = document.getElementById('waQueueSkipBtn');
+        const filterBtn = document.getElementById('waQueueFilterBtn');
+
+        filterBtn.textContent = waQueuePendingOnly ? 'Pending Only' : 'All With Number';
+
+        if (list.length === 0) {
+          counterEl.textContent = '0 / 0';
+          nameEl.textContent = waQueuePendingOnly ? 'All sent for today' : 'No WhatsApp numbers saved';
+          typeEl.textContent = 'Done';
+          typeEl.setAttribute('style', badgeStyle('active'));
+          subEl.textContent = waQueuePendingOnly
+            ? 'Every group with a WhatsApp number is marked sent for this date.'
+            : 'Add WhatsApp numbers in Settings → Rename Group.';
+          sendBtn.disabled = true;
+          skipBtn.disabled = true;
+          return;
+        }
+
+        if (waQueueIndex >= list.length) waQueueIndex = 0;
+        if (waQueueIndex < 0) waQueueIndex = 0;
+
+        const current = list[waQueueIndex];
+        const tpl = getAutoTemplateForGroup(current);
+        const sent = isGroupWaSentToday(current);
+        const isCongrats = tpl.id === 'congrats' || tpl.color === 'green';
+
+        counterEl.textContent = (waQueueIndex + 1) + ' / ' + list.length;
+        nameEl.textContent = current.name;
+        typeEl.textContent = tpl.title || (isCongrats ? 'Congrats' : 'Reminder');
+        typeEl.setAttribute('style', isCongrats ? badgeStyle('active') : badgeStyle('inconsistent'));
+        subEl.textContent = '+' + normalizeWaNumber(current.whatsapp) + (sent ? ' · Sent today' : ' · Ready to send');
+        sendBtn.disabled = false;
+        skipBtn.disabled = list.length <= 1;
+      }
+
+      // --- Clipboard & Toast ---
+      function copyText(text, message) {
+        if (!message) message = 'Copied';
         try {
           const ta = document.createElement('textarea');
           ta.value = text;
@@ -1319,21 +1527,30 @@ We appreciate your time and consistency.`
 
       function showToast(msg) {
         const el = document.getElementById('toast');
+        if (!el) return;
         el.textContent = msg;
         el.classList.remove('hide');
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
+        toastTimer = setTimeout(function () {
           el.classList.remove('show');
           el.classList.add('hide');
         }, 1800);
       }
 
-      // --- Render ---
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // --- Render Functions ---
       function renderHeaderDate() {
         document.getElementById('selectedDateLabel').textContent = formatDisplayDate(selectedDate);
         const campDay = diffDays(getStartCampaign(), selectedDate) + 1;
-        document.getElementById('selectedDateSub').textContent = `${formatWeekday(selectedDate)} · Campaign Day ${campDay}`;
+        document.getElementById('selectedDateSub').textContent = formatWeekday(selectedDate) + ' · Campaign Day ' + campDay;
         document.getElementById('prevDateBtn').disabled = selectedDate <= getStartCampaign();
         document.getElementById('nextDateBtn').disabled = selectedDate >= getEndCampaign();
       }
@@ -1359,33 +1576,33 @@ We appreciate your time and consistency.`
           }
         }
 
-        document.getElementById('kpiDone').textContent = doneToday;
-        document.getElementById('kpiPending').textContent = pendingToday;
-        document.getElementById('kpiActive').textContent = activeStreak;
-        document.getElementById('kpiBroken').textContent = brokenOrGap;
+        document.getElementById('kpiDone').textContent = String(doneToday);
+        document.getElementById('kpiPending').textContent = String(pendingToday);
+        document.getElementById('kpiActive').textContent = String(activeStreak);
+        document.getElementById('kpiBroken').textContent = String(brokenOrGap);
 
         const totalPossibleDays = totalAccounts * getTargetDays();
         const overallPct = totalPossibleDays > 0 ? Math.round((totalDaysDone / totalPossibleDays) * 100) : 0;
-        document.getElementById('overallProgressCount').textContent = `${totalDaysDone} / ${totalPossibleDays}`;
-        document.getElementById('overallProgressPct').textContent = `${overallPct}%`;
-        document.getElementById('overallProgressBar').style.width = `${Math.min(100, overallPct)}%`;
+        document.getElementById('overallProgressCount').textContent = totalDaysDone + ' / ' + totalPossibleDays;
+        document.getElementById('overallProgressPct').textContent = overallPct + '%';
+        document.getElementById('overallProgressBar').style.width = Math.min(100, overallPct) + '%';
       }
 
       function matchesFilters(group, statsList) {
         const q = searchQuery.trim().toLowerCase();
         if (q) {
           const nameMatch = group.name.toLowerCase().includes(q);
-          const emailMatch = group.accounts.some(a => a.email.toLowerCase().includes(q));
+          const emailMatch = group.accounts.some(function (a) { return a.email.toLowerCase().includes(q); });
           if (!nameMatch && !emailMatch) return false;
         }
 
         if (activeFilter === 'all') return true;
-        if (activeFilter === 'pending') return statsList.some(s => !s.checkedToday);
-        if (activeFilter === 'done') return statsList.every(s => s.checkedToday) && statsList.length > 0;
-        if (activeFilter === 'active') return statsList.some(s => s.statusKey === 'active');
-        if (activeFilter === 'inconsistent') return statsList.some(s => s.statusKey === 'inconsistent');
-        if (activeFilter === 'broken') return statsList.some(s => s.statusKey === 'broken');
-        if (activeFilter === 'nostart') return statsList.some(s => s.statusKey === 'nostart');
+        if (activeFilter === 'pending') return statsList.some(function (s) { return !s.checkedToday; });
+        if (activeFilter === 'done') return statsList.every(function (s) { return s.checkedToday; }) && statsList.length > 0;
+        if (activeFilter === 'active') return statsList.some(function (s) { return s.statusKey === 'active'; });
+        if (activeFilter === 'inconsistent') return statsList.some(function (s) { return s.statusKey === 'inconsistent'; });
+        if (activeFilter === 'broken') return statsList.some(function (s) { return s.statusKey === 'broken'; });
+        if (activeFilter === 'nostart') return statsList.some(function (s) { return s.statusKey === 'nostart'; });
         return true;
       }
 
@@ -1407,15 +1624,15 @@ We appreciate your time and consistency.`
 
         let renderedCount = 0;
 
-        for (const group of state.groups) {
-          const statsList = group.accounts.map(a => getAccountStats(a, selectedDate));
-          if (!matchesFilters(group, statsList)) continue;
+        state.groups.forEach(function (group) {
+          const statsList = group.accounts.map(function (a) { return getAccountStats(a, selectedDate); });
+          if (!matchesFilters(group, statsList)) return;
           renderedCount++;
 
           const groupStatus = getGroupStatus(statsList);
-          const allChecked = statsList.length > 0 && statsList.every(s => s.checkedToday);
+          const allChecked = statsList.length > 0 && statsList.every(function (s) { return s.checkedToday; });
           const isExpanded = expandedGroups.has(group.id);
-          const groupDaysDone = statsList.reduce((sum, s) => sum + s.daysDone, 0);
+          const groupDaysDone = statsList.reduce(function (sum, s) { return sum + s.daysDone; }, 0);
           const groupPossibleDays = group.accounts.length * getTargetDays();
           const groupProgressPct = groupPossibleDays > 0 ? Math.round((groupDaysDone / groupPossibleDays) * 100) : 0;
 
@@ -1428,14 +1645,13 @@ We appreciate your time and consistency.`
 
           const leftInfo = document.createElement('div');
           leftInfo.className = 'min-w-0 flex-1';
-          leftInfo.innerHTML = `
-            <div class="flex flex-wrap items-center gap-2">
-              <h3 class="theme-text truncate text-base font-semibold">${escapeHtml(group.name)}</h3>
-              <span class="theme-pill rounded-full px-2 py-0.5 text-[11px] font-medium">${group.accounts.length}</span>
-              <span class="rounded-full px-2 py-0.5 text-[11px] font-medium" style="${badgeStyle(groupStatus.key)}">${groupStatus.label}</span>
-              <span class="theme-pill rounded-full px-2 py-0.5 text-[11px] font-semibold" style="color: var(--green);">${groupProgressPct}%</span>
-            </div>
-          `;
+          leftInfo.innerHTML =
+            '<div class="flex flex-wrap items-center gap-2">' +
+              '<h3 class="theme-text truncate text-base font-semibold">' + escapeHtml(group.name) + '</h3>' +
+              '<span class="theme-pill rounded-full px-2 py-0.5 text-[11px] font-medium">' + group.accounts.length + '</span>' +
+              '<span class="rounded-full px-2 py-0.5 text-[11px] font-medium" style="' + badgeStyle(groupStatus.key) + '">' + groupStatus.label + '</span>' +
+              '<span class="theme-pill rounded-full px-2 py-0.5 text-[11px] font-semibold" style="color: var(--green);">' + groupProgressPct + '%</span>' +
+            '</div>';
 
           const markAllBtn = document.createElement('button');
           markAllBtn.type = 'button';
@@ -1444,14 +1660,14 @@ We appreciate your time and consistency.`
             : 'btn-primary flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition active:scale-95';
           if (allChecked) markAllBtn.style.color = 'var(--green)';
           markAllBtn.innerHTML = allChecked
-            ? `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><span>All Done</span>`
-            : `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Mark All Done</span>`;
-          markAllBtn.addEventListener('click', () => {
+            ? '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><span>All Done</span>'
+            : '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Mark All Done</span>';
+          markAllBtn.addEventListener('click', function () {
             const targetVal = !allChecked;
-            for (const acc of group.accounts) {
+            group.accounts.forEach(function (acc) {
               if (!acc.checks) acc.checks = {};
               acc.checks[selectedDate] = targetVal;
-            }
+            });
             saveState();
             renderAll();
           });
@@ -1464,7 +1680,7 @@ We appreciate your time and consistency.`
           const list = document.createElement('div');
           list.className = 'theme-border-subtle divide-y border-t';
 
-          group.accounts.forEach((acc, idx) => {
+          group.accounts.forEach(function (acc, idx) {
             const st = statsList[idx];
             const row = document.createElement('div');
             row.className = 'theme-border-subtle flex items-center justify-between gap-3 px-3.5 py-3 sm:px-4';
@@ -1472,40 +1688,39 @@ We appreciate your time and consistency.`
             const info = document.createElement('div');
             info.className = 'min-w-0 flex-1';
 
-            const dayLabel = st.dayNum !== null ? `Day ${st.dayNum}` : 'No start';
+            const dayLabel = st.dayNum !== null ? 'Day ' + st.dayNum : 'No start';
             const barWidth = Math.min(100, st.completionPct);
             const barColor = st.statusKey === 'broken' ? 'var(--red)' : st.statusKey === 'inconsistent' ? 'var(--amber)' : 'var(--green)';
 
-            info.innerHTML = `
-              <div class="flex items-center gap-2">
-                <p class="theme-text truncate text-sm font-medium">${escapeHtml(acc.email)}</p>
-              </div>
-              <div class="theme-muted mt-1.5 flex flex-wrap items-center gap-2 text-[11px]">
-                <span class="theme-pill theme-text rounded-md px-1.5 py-0.5 font-medium">${dayLabel}</span>
-                <span>${st.daysDone} / ${getTargetDays()} (${st.completionPct}%)</span>
-                <span>Streak ${st.streak}</span>
-                <button type="button" data-edit-start="${group.id}|${acc.id}" class="underline decoration-current/40 underline-offset-2 hover:opacity-80">
-                  ${acc.startDate ? `Start ${formatShortDate(acc.startDate)}` : 'Set start'}
-                </button>
-                <span class="rounded-full px-1.5 py-0.5 text-[10px] font-medium" style="${badgeStyle(st.statusKey)}">${st.status}</span>
-              </div>
-              <div class="theme-pill mt-2 h-1.5 w-full overflow-hidden rounded-full">
-                <div class="h-full rounded-full transition-all duration-300" style="width:${barWidth}%; background-color:${barColor};"></div>
-              </div>
-            `;
+            info.innerHTML =
+              '<div class="flex items-center gap-2">' +
+                '<p class="theme-text truncate text-sm font-medium">' + escapeHtml(acc.email) + '</p>' +
+              '</div>' +
+              '<div class="theme-muted mt-1.5 flex flex-wrap items-center gap-2 text-[11px]">' +
+                '<span class="theme-pill theme-text rounded-md px-1.5 py-0.5 font-medium">' + dayLabel + '</span>' +
+                '<span>' + st.daysDone + ' / ' + getTargetDays() + ' (' + st.completionPct + '%)</span>' +
+                '<span>Streak ' + st.streak + '</span>' +
+                '<button type="button" data-edit-start="' + group.id + '|' + acc.id + '" class="underline decoration-current/40 underline-offset-2 hover:opacity-80">' +
+                  (acc.startDate ? 'Start ' + formatShortDate(acc.startDate) : 'Set start') +
+                '</button>' +
+                '<span class="rounded-full px-1.5 py-0.5 text-[10px] font-medium" style="' + badgeStyle(st.statusKey) + '">' + st.status + '</span>' +
+              '</div>' +
+              '<div class="theme-pill mt-2 h-1.5 w-full overflow-hidden rounded-full">' +
+                '<div class="h-full rounded-full transition-all duration-300" style="width:' + barWidth + '%; background-color:' + barColor + ';"></div>' +
+              '</div>';
 
             const toggleBtn = document.createElement('button');
             toggleBtn.type = 'button';
-            toggleBtn.setAttribute('aria-label', `Toggle ${acc.email}`);
+            toggleBtn.setAttribute('aria-label', 'Toggle ' + acc.email);
             toggleBtn.className = st.checkedToday
               ? 'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#22C55E]/40 bg-[#22C55E]/15 transition active:scale-95'
               : 'theme-input theme-muted flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition active:scale-95';
             if (st.checkedToday) toggleBtn.style.color = 'var(--green)';
             toggleBtn.innerHTML = st.checkedToday
-              ? `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg>`
-              : `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/></svg>`;
+              ? '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg>'
+              : '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/></svg>';
 
-            toggleBtn.addEventListener('click', () => {
+            toggleBtn.addEventListener('click', function () {
               if (!acc.checks) acc.checks = {};
               acc.checks[selectedDate] = !st.checkedToday;
               saveState();
@@ -1519,79 +1734,88 @@ We appreciate your time and consistency.`
 
           card.appendChild(list);
 
-          // Card Footer: Copy Message + Expand Mini Calendar
+          // Card Footer:
+          // Row 1: [Pencil Edit] [Reminder] [Congrats] [...]
+          // Row 2: Right-aligned Calendar icon + chevron icon ONLY (no text label)
           const footer = document.createElement('div');
-          footer.className = 'theme-subtle flex items-center justify-between gap-2 border-t px-3.5 py-2.5 sm:px-4';
+          footer.className = 'theme-subtle flex flex-col gap-2 border-t px-3.5 py-2.5 sm:px-4';
 
           const msgBtnsWrap = document.createElement('div');
           msgBtnsWrap.className = 'flex flex-wrap items-center gap-1.5';
 
-          messageTemplates.forEach(tpl => {
+          const editMsgBtn = document.createElement('button');
+          editMsgBtn.type = 'button';
+          editMsgBtn.className = 'btn-ghost flex items-center justify-center rounded-xl p-2 text-xs font-medium';
+          editMsgBtn.title = 'Customize message for this card only';
+          editMsgBtn.setAttribute('aria-label', 'Customize message for this card only');
+          editMsgBtn.innerHTML =
+            '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' +
+              '<path d="M12 20h9"></path>' +
+              '<path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>' +
+            '</svg>';
+          editMsgBtn.addEventListener('click', function () {
+            openCustomMsgModal(group.id);
+          });
+          msgBtnsWrap.appendChild(editMsgBtn);
+
+          messageTemplates.forEach(function (tpl) {
             const tplBtn = document.createElement('button');
             tplBtn.type = 'button';
             tplBtn.className = 'btn-ghost flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-medium';
             if (tpl.color === 'green' || tpl.id === 'congrats') {
               tplBtn.style.color = 'var(--green)';
             }
-            tplBtn.innerHTML = `
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span>${escapeHtml(tpl.title || 'Message')}</span>
-            `;
-            tplBtn.addEventListener('click', () => copyText(buildGroupTemplateMessage(group, tpl), `${tpl.title || 'Message'} copied`));
+            tplBtn.innerHTML =
+              '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' +
+                '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>' +
+                '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>' +
+              '</svg>' +
+              '<span>' + escapeHtml(tpl.title || 'Message') + '</span>';
+            tplBtn.addEventListener('click', function () {
+              openMsgActionModal(group, tpl);
+            });
             msgBtnsWrap.appendChild(tplBtn);
           });
 
-          const editMsgBtn = document.createElement('button');
-          editMsgBtn.type = 'button';
-          editMsgBtn.className = 'btn-ghost flex items-center justify-center rounded-xl p-2 text-xs font-medium';
-          editMsgBtn.title = 'Customize message for this card only';
-          editMsgBtn.innerHTML = `
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 20h9"></path>
-              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-            </svg>
-          `;
-          editMsgBtn.addEventListener('click', () => openCustomMsgModal(group.id));
-          msgBtnsWrap.appendChild(editMsgBtn);
+          const calRow = document.createElement('div');
+          calRow.className = 'flex items-center justify-end';
 
           const calBtn = document.createElement('button');
           calBtn.type = 'button';
-          calBtn.className = 'theme-muted flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-medium transition hover:opacity-80';
-          calBtn.innerHTML = `
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-            <span>${isExpanded ? 'Hide Days' : 'All Days'}</span>
-            <svg class="h-3.5 w-3.5 transition-transform ${isExpanded ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          `;
-          calBtn.addEventListener('click', () => {
+          calBtn.className = 'theme-muted flex items-center gap-1 rounded-xl px-2 py-1.5 transition hover:opacity-80';
+          calBtn.title = isExpanded ? 'Hide Days' : 'All Days';
+          calBtn.setAttribute('aria-label', isExpanded ? 'Hide Days' : 'All Days');
+          calBtn.innerHTML =
+            '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' +
+              '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>' +
+              '<line x1="16" y1="2" x2="16" y2="6"></line>' +
+              '<line x1="8" y1="2" x2="8" y2="6"></line>' +
+              '<line x1="3" y1="10" x2="21" y2="10"></line>' +
+            '</svg>' +
+            '<svg class="h-3.5 w-3.5 transition-transform ' + (isExpanded ? 'rotate-180' : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' +
+              '<polyline points="6 9 12 15 18 9"></polyline>' +
+            '</svg>';
+          calBtn.addEventListener('click', function () {
             if (expandedGroups.has(group.id)) expandedGroups.delete(group.id);
             else expandedGroups.add(group.id);
             renderGroups();
           });
 
+          calRow.appendChild(calBtn);
           footer.appendChild(msgBtnsWrap);
-          footer.appendChild(calBtn);
+          footer.appendChild(calRow);
           card.appendChild(footer);
 
           // Expandable Mini-Calendar Strip
           const drawer = document.createElement('div');
-          drawer.className = `calendar-drawer ${isExpanded ? 'open' : ''}`;
+          drawer.className = 'calendar-drawer ' + (isExpanded ? 'open' : '');
           const inner = document.createElement('div');
 
           if (isExpanded) {
             const calWrap = document.createElement('div');
             calWrap.className = 'theme-drawer space-y-3 border-t p-3.5';
 
-            group.accounts.forEach(acc => {
+            group.accounts.forEach(function (acc) {
               const accBlock = document.createElement('div');
               const label = document.createElement('p');
               label.className = 'theme-muted mb-1.5 truncate text-[11px] font-medium';
@@ -1601,7 +1825,7 @@ We appreciate your time and consistency.`
               const grid = document.createElement('div');
               grid.className = 'grid grid-cols-6 gap-1.5 sm:grid-cols-8';
 
-              CAMPAIGN_DATES.forEach(dIso => {
+              CAMPAIGN_DATES.forEach(function (dIso) {
                 const isChecked = !!(acc.checks && acc.checks[dIso]);
                 const isPreStart = acc.startDate && dIso < acc.startDate;
                 const isCurrent = dIso === selectedDate;
@@ -1624,7 +1848,7 @@ We appreciate your time and consistency.`
                 dayBtn.className = cls;
                 dayBtn.textContent = formatShortDate(dIso);
                 dayBtn.title = formatDisplayDate(dIso);
-                dayBtn.addEventListener('click', () => {
+                dayBtn.addEventListener('click', function () {
                   if (!acc.checks) acc.checks = {};
                   acc.checks[dIso] = !isChecked;
                   saveState();
@@ -1644,14 +1868,14 @@ We appreciate your time and consistency.`
           drawer.appendChild(inner);
           card.appendChild(drawer);
           container.appendChild(card);
-        }
+        });
 
         emptyState.classList.toggle('hidden', renderedCount > 0);
 
-        container.querySelectorAll('[data-edit-start]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const [gId, aId] = btn.getAttribute('data-edit-start').split('|');
-            openEditStartModal(gId, aId);
+        container.querySelectorAll('[data-edit-start]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const parts = btn.getAttribute('data-edit-start').split('|');
+            openEditStartModal(parts[0], parts[1]);
           });
         });
       }
@@ -1662,33 +1886,38 @@ We appreciate your time and consistency.`
         renderHeaderDate();
         renderKPIs();
         renderGroups();
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+        if (waQueueOpen) renderWaQueueBar();
       }
 
       // --- Modals ---
       function openModal(id) {
         const el = document.getElementById(id);
+        if (!el) return;
         el.classList.remove('hidden');
         el.classList.add('flex');
       }
 
       function closeModal(id) {
         const el = document.getElementById(id);
+        if (!el) return;
         el.classList.add('hidden');
         el.classList.remove('flex');
+      }
+
+      function openMsgActionModal(group, template) {
+        activeMsgAction = { group: group, template: template };
+        document.getElementById('msgActionTitle').textContent = template.title || 'Message';
+        const digits = normalizeWaNumber(group.whatsapp);
+        document.getElementById('msgActionSubtitle').textContent = digits
+          ? group.name + ' · +' + digits
+          : group.name + ' · No WhatsApp number saved';
+        openModal('msgActionModal');
       }
 
       function populateGroupSelect() {
         const sel = document.getElementById('addGroupSelect');
         sel.innerHTML = '';
-        state.groups.forEach(g => {
+        state.groups.forEach(function (g) {
           const opt = document.createElement('option');
           opt.value = g.id;
           opt.textContent = g.name;
@@ -1703,9 +1932,10 @@ We appreciate your time and consistency.`
         document.getElementById('newGroupNameWrap').classList.toggle('hidden', !showNew);
       }
 
-      function populateRenameGroupSelect(selectedId = null) {
+      function populateRenameGroupSelect(selectedId) {
         const sel = document.getElementById('renameGroupSelect');
         const inp = document.getElementById('renameGroupInput');
+        const waInp = document.getElementById('renameGroupWhatsappInput');
         const btn = document.getElementById('renameGroupBtn');
         if (!sel || !inp || !btn) return;
         sel.innerHTML = '';
@@ -1718,26 +1948,29 @@ We appreciate your time and consistency.`
           sel.disabled = true;
           inp.value = '';
           inp.disabled = true;
+          if (waInp) { waInp.value = ''; waInp.disabled = true; }
           btn.disabled = true;
           return;
         }
 
         sel.disabled = false;
         inp.disabled = false;
+        if (waInp) waInp.disabled = false;
         btn.disabled = false;
 
-        state.groups.forEach(g => {
+        state.groups.forEach(function (g) {
           const opt = document.createElement('option');
           opt.value = g.id;
           opt.textContent = g.name;
           sel.appendChild(opt);
         });
 
-        if (selectedId && state.groups.some(g => g.id === selectedId)) {
+        if (selectedId && state.groups.some(function (g) { return g.id === selectedId; })) {
           sel.value = selectedId;
         }
-        const currentGroup = state.groups.find(g => g.id === sel.value) || state.groups[0];
+        const currentGroup = state.groups.find(function (g) { return g.id === sel.value; }) || state.groups[0];
         inp.value = currentGroup ? currentGroup.name : '';
+        if (waInp) waInp.value = currentGroup ? (currentGroup.whatsapp || '') : '';
       }
 
       function openAddModalFlow() {
@@ -1745,10 +1978,9 @@ We appreciate your time and consistency.`
         document.getElementById('addEmailInput').value = '';
         document.getElementById('addStartDateInput').value = selectedDate;
         document.getElementById('newGroupNameInput').value = '';
+        document.getElementById('newGroupWhatsappInput').value = '';
         openModal('addModal');
       }
-
-      let groupCustomDraft = {};
 
       function renderCommonTemplatesEditor() {
         const listEl = document.getElementById('commonTemplatesList');
@@ -1761,9 +1993,9 @@ We appreciate your time and consistency.`
         listEl.innerHTML = '';
 
         const isGroupMode = !!editingCustomMsgGroupId;
-        const targetGroup = isGroupMode ? state.groups.find(x => x.id === editingCustomMsgGroupId) : null;
+        const targetGroup = isGroupMode ? state.groups.find(function (x) { return x.id === editingCustomMsgGroupId; }) : null;
 
-        if (titleEl) titleEl.textContent = isGroupMode ? `Custom Messages — ${targetGroup ? targetGroup.name : ''}` : 'Common Messages';
+        if (titleEl) titleEl.textContent = isGroupMode ? 'Custom Messages — ' + (targetGroup ? targetGroup.name : '') : 'Common Messages';
         if (subEl) subEl.textContent = isGroupMode
           ? 'Only for this card · Leave blank to use the common message'
           : 'Shared across all groups · Add your own message templates';
@@ -1771,7 +2003,7 @@ We appreciate your time and consistency.`
         if (resetBtn) resetBtn.textContent = isGroupMode ? 'Use Common Default' : 'Reset Defaults';
         if (saveBtn) saveBtn.textContent = isGroupMode ? 'Save for This Card' : 'Save All Messages';
 
-        messageTemplates.forEach((tpl, idx) => {
+        messageTemplates.forEach(function (tpl, idx) {
           const box = document.createElement('div');
           box.className = 'theme-drawer space-y-2 rounded-2xl border p-3';
 
@@ -1789,7 +2021,9 @@ We appreciate your time and consistency.`
             titleInput.value = tpl.title || '';
             titleInput.placeholder = 'Message name (e.g. Follow-up)';
             titleInput.className = 'theme-input flex-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium outline-none focus:border-[#525252]';
-            titleInput.addEventListener('input', (e) => { messageTemplates[idx].title = e.target.value; });
+            titleInput.addEventListener('input', function (e) {
+              messageTemplates[idx].title = e.target.value;
+            });
 
             const delBtn = document.createElement('button');
             delBtn.type = 'button';
@@ -1798,7 +2032,7 @@ We appreciate your time and consistency.`
             delBtn.textContent = '×';
             delBtn.disabled = messageTemplates.length <= 1;
             if (delBtn.disabled) delBtn.style.opacity = '0.35';
-            delBtn.addEventListener('click', () => {
+            delBtn.addEventListener('click', function () {
               if (messageTemplates.length <= 1) return;
               messageTemplates.splice(idx, 1);
               renderCommonTemplatesEditor();
@@ -1809,15 +2043,16 @@ We appreciate your time and consistency.`
           }
 
           const bodyInput = document.createElement('textarea');
-          bodyInput.rows = 4;
+          bodyInput.rows = 5;
           bodyInput.value = isGroupMode ? (groupCustomDraft[tpl.id] || '') : (tpl.body || '');
           bodyInput.placeholder = isGroupMode
-            ? `Common default:
-${tpl.body || ''}`
-            : '{name}\nDate : {date} ({day})\n{emails}\nDone:\n{done_emails}\nLeft:\n{left_emails}';
+            ? 'Common default:\n' + (tpl.body || '')
+            : '{name}\nDate: {date} ({day})\n{left_emails}\n{done_emails}';
           bodyInput.className = 'theme-input w-full rounded-xl border px-3 py-2 text-xs outline-none focus:border-[#525252]';
-          bodyInput.addEventListener('focus', () => { lastFocusedMsgTextarea = bodyInput; });
-          bodyInput.addEventListener('input', (e) => {
+          bodyInput.addEventListener('focus', function () {
+            lastFocusedMsgTextarea = bodyInput;
+          });
+          bodyInput.addEventListener('input', function (e) {
             if (isGroupMode) groupCustomDraft[tpl.id] = e.target.value;
             else messageTemplates[idx].body = e.target.value;
           });
@@ -1830,13 +2065,13 @@ ${tpl.body || ''}`
         });
       }
 
-      function openCustomMsgModal(groupId = null) {
+      function openCustomMsgModal(groupId) {
         editingCustomMsgGroupId = groupId || null;
         groupCustomDraft = {};
         if (editingCustomMsgGroupId) {
-          const g = state.groups.find(x => x.id === editingCustomMsgGroupId);
+          const g = state.groups.find(function (x) { return x.id === editingCustomMsgGroupId; });
           if (g && g.customTemplates && typeof g.customTemplates === 'object') {
-            groupCustomDraft = { ...g.customTemplates };
+            groupCustomDraft = Object.assign({}, g.customTemplates);
           }
         }
         lastFocusedMsgTextarea = null;
@@ -1845,56 +2080,56 @@ ${tpl.body || ''}`
       }
 
       function openEditStartModal(groupId, accountId) {
-        const g = state.groups.find(x => x.id === groupId);
+        const g = state.groups.find(function (x) { return x.id === groupId; });
         if (!g) return;
-        const a = g.accounts.find(x => x.id === accountId);
+        const a = g.accounts.find(function (x) { return x.id === accountId; });
         if (!a) return;
-        editingAccountRef = { groupId, accountId };
-        document.getElementById('editStartEmailLabel').textContent = `${g.name} · ${a.email}`;
+        editingAccountRef = { groupId: groupId, accountId: accountId };
+        document.getElementById('editStartEmailLabel').textContent = g.name + ' · ' + a.email;
         document.getElementById('editStartDateInput').value = a.startDate || '';
         openModal('editStartModal');
       }
 
       // --- Event Bindings ---
-      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      document.getElementById('themeToggleBtn').addEventListener('click', function () {
         const next = document.documentElement.classList.contains('light') ? 'dark' : 'light';
         applyTheme(next);
       });
 
-      document.getElementById('prevDateBtn').addEventListener('click', () => {
+      document.getElementById('prevDateBtn').addEventListener('click', function () {
         if (selectedDate > getStartCampaign()) {
           selectedDate = addDays(selectedDate, -1);
           renderAll();
         }
       });
 
-      document.getElementById('nextDateBtn').addEventListener('click', () => {
+      document.getElementById('nextDateBtn').addEventListener('click', function () {
         if (selectedDate < getEndCampaign()) {
           selectedDate = addDays(selectedDate, 1);
           renderAll();
         }
       });
 
-      document.getElementById('searchInput').addEventListener('input', (e) => {
+      document.getElementById('searchInput').addEventListener('input', function (e) {
         searchQuery = e.target.value;
         renderGroups();
       });
 
-      document.getElementById('filterRow').addEventListener('click', (e) => {
+      document.getElementById('filterRow').addEventListener('click', function (e) {
         const btn = e.target.closest('[data-filter]');
         if (!btn) return;
         activeFilter = btn.getAttribute('data-filter');
-        document.querySelectorAll('#filterRow .chip').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('#filterRow .chip').forEach(function (c) { c.classList.remove('active'); });
         btn.classList.add('active');
         renderGroups();
       });
 
-      document.getElementById('copyAllBtn').addEventListener('click', () => {
+      document.getElementById('copyAllBtn').addEventListener('click', function () {
         if (state.groups.length === 0) {
           showToast('No records to copy');
           return;
         }
-        const allMessages = state.groups.map(g => buildGroupMessage(g)).join('\n\n');
+        const allMessages = state.groups.map(function (g) { return buildGroupMessage(g); }).join('\n\n');
         copyText(allMessages, 'Copied all messages');
       });
 
@@ -1902,14 +2137,14 @@ ${tpl.body || ''}`
       document.getElementById('emptyAddBtn').addEventListener('click', openAddModalFlow);
 
       document.getElementById('saveFileBtn').addEventListener('click', exportToJsonFile);
-      document.getElementById('topImportBtn').addEventListener('click', () => triggerFileImport());
-      document.getElementById('emptyImportBtn').addEventListener('click', () => triggerFileImport());
+      document.getElementById('topImportBtn').addEventListener('click', function () { triggerFileImport(); });
+      document.getElementById('emptyImportBtn').addEventListener('click', function () { triggerFileImport(); });
 
-      document.getElementById('addGroupSelect').addEventListener('change', (e) => {
+      document.getElementById('addGroupSelect').addEventListener('change', function (e) {
         document.getElementById('newGroupNameWrap').classList.toggle('hidden', e.target.value !== '__new__');
       });
 
-      document.getElementById('addEmailForm').addEventListener('submit', (e) => {
+      document.getElementById('addEmailForm').addEventListener('submit', function (e) {
         e.preventDefault();
         const groupId = document.getElementById('addGroupSelect').value;
         const email = document.getElementById('addEmailInput').value.trim();
@@ -1918,7 +2153,7 @@ ${tpl.body || ''}`
 
         const newAcc = {
           id: 'a-' + Date.now(),
-          email,
+          email: email,
           startDate: startDate || '',
           checks: {}
         };
@@ -1926,13 +2161,16 @@ ${tpl.body || ''}`
         if (groupId === '__new__') {
           const newName = document.getElementById('newGroupNameInput').value.trim();
           if (!newName) return;
+          const newWa = normalizeWaNumber(document.getElementById('newGroupWhatsappInput').value);
           state.groups.push({
             id: 'g-' + Date.now(),
             name: newName,
+            whatsapp: newWa,
+            waSentDates: {},
             accounts: [newAcc]
           });
         } else {
-          const g = state.groups.find(x => x.id === groupId);
+          const g = state.groups.find(function (x) { return x.id === groupId; });
           if (g) g.accounts.push(newAcc);
         }
 
@@ -1942,11 +2180,11 @@ ${tpl.body || ''}`
         showToast('Account added');
       });
 
-      document.getElementById('editStartForm').addEventListener('submit', (e) => {
+      document.getElementById('editStartForm').addEventListener('submit', function (e) {
         e.preventDefault();
         if (!editingAccountRef) return;
-        const g = state.groups.find(x => x.id === editingAccountRef.groupId);
-        const a = g ? g.accounts.find(x => x.id === editingAccountRef.accountId) : null;
+        const g = state.groups.find(function (x) { return x.id === editingAccountRef.groupId; });
+        const a = g ? g.accounts.find(function (x) { return x.id === editingAccountRef.accountId; }) : null;
         if (a) {
           a.startDate = document.getElementById('editStartDateInput').value || '';
           saveState();
@@ -1956,10 +2194,10 @@ ${tpl.body || ''}`
         closeModal('editStartModal');
       });
 
-      document.getElementById('clearStartDateBtn').addEventListener('click', () => {
+      document.getElementById('clearStartDateBtn').addEventListener('click', function () {
         if (!editingAccountRef) return;
-        const g = state.groups.find(x => x.id === editingAccountRef.groupId);
-        const a = g ? g.accounts.find(x => x.id === editingAccountRef.accountId) : null;
+        const g = state.groups.find(function (x) { return x.id === editingAccountRef.groupId; });
+        const a = g ? g.accounts.find(function (x) { return x.id === editingAccountRef.accountId; }) : null;
         if (a) {
           a.startDate = '';
           saveState();
@@ -1969,12 +2207,12 @@ ${tpl.body || ''}`
         closeModal('editStartModal');
       });
 
-      document.getElementById('deleteAccountBtn').addEventListener('click', () => {
+      document.getElementById('deleteAccountBtn').addEventListener('click', function () {
         if (!editingAccountRef) return;
-        const gIdx = state.groups.findIndex(x => x.id === editingAccountRef.groupId);
+        const gIdx = state.groups.findIndex(function (x) { return x.id === editingAccountRef.groupId; });
         if (gIdx === -1) return;
         const g = state.groups[gIdx];
-        g.accounts = g.accounts.filter(x => x.id !== editingAccountRef.accountId);
+        g.accounts = g.accounts.filter(function (x) { return x.id !== editingAccountRef.accountId; });
         if (g.accounts.length === 0) {
           state.groups.splice(gIdx, 1);
         }
@@ -1984,35 +2222,16 @@ ${tpl.body || ''}`
         showToast('Account deleted');
       });
 
-      document.getElementById('openSettingsBtn').addEventListener('click', () => {
+      document.getElementById('openSettingsBtn').addEventListener('click', function () {
         document.getElementById('clearConfirmWrap').classList.add('hidden');
         document.getElementById('settingStartDate').value = getStartCampaign();
         document.getElementById('settingEndDate').value = getEndCampaign();
-        document.getElementById('settingTargetDays').value = getTargetDays();
+        document.getElementById('settingTargetDays').value = String(getTargetDays());
         populateRenameGroupSelect();
         openModal('settingsModal');
       });
 
-      document.getElementById('renameGroupSelect').addEventListener('change', (e) => {
-        const g = state.groups.find(x => x.id === e.target.value);
-        document.getElementById('renameGroupInput').value = g ? g.name : '';
-      });
-
-      document.getElementById('renameGroupForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const groupId = document.getElementById('renameGroupSelect').value;
-        const newName = document.getElementById('renameGroupInput').value.trim();
-        if (!groupId || !newName) return;
-        const g = state.groups.find(x => x.id === groupId);
-        if (!g) return;
-        g.name = newName;
-        saveState();
-        renderAll();
-        populateRenameGroupSelect(groupId);
-        showToast('Group renamed');
-      });
-
-      document.getElementById('campaignSettingsForm').addEventListener('submit', (e) => {
+      document.getElementById('campaignSettingsForm').addEventListener('submit', function (e) {
         e.preventDefault();
         const start = document.getElementById('settingStartDate').value;
         const end = document.getElementById('settingEndDate').value;
@@ -2038,23 +2257,42 @@ ${tpl.body || ''}`
         showToast('Campaign settings updated');
       });
 
-      document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        exportToJsonFile();
+      document.getElementById('renameGroupSelect').addEventListener('change', function (e) {
+        const g = state.groups.find(function (x) { return x.id === e.target.value; });
+        document.getElementById('renameGroupInput').value = g ? g.name : '';
+        document.getElementById('renameGroupWhatsappInput').value = g ? (g.whatsapp || '') : '';
       });
 
-      document.getElementById('importJsonBtn').addEventListener('click', () => {
-        triggerFileImport(() => closeModal('settingsModal'));
+      document.getElementById('renameGroupForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const groupId = document.getElementById('renameGroupSelect').value;
+        const newName = document.getElementById('renameGroupInput').value.trim();
+        const newWa = normalizeWaNumber(document.getElementById('renameGroupWhatsappInput').value);
+        if (!groupId || !newName) return;
+        const g = state.groups.find(function (x) { return x.id === groupId; });
+        if (!g) return;
+        g.name = newName;
+        g.whatsapp = newWa;
+        saveState();
+        renderAll();
+        populateRenameGroupSelect(groupId);
+        showToast('Group updated');
       });
 
-      document.getElementById('clearAllBtn').addEventListener('click', () => {
+      document.getElementById('exportJsonBtn').addEventListener('click', exportToJsonFile);
+      document.getElementById('importJsonBtn').addEventListener('click', function () {
+        triggerFileImport(function () { closeModal('settingsModal'); });
+      });
+
+      document.getElementById('clearAllBtn').addEventListener('click', function () {
         document.getElementById('clearConfirmWrap').classList.toggle('hidden');
       });
 
-      document.getElementById('cancelClearBtn').addEventListener('click', () => {
+      document.getElementById('cancelClearBtn').addEventListener('click', function () {
         document.getElementById('clearConfirmWrap').classList.add('hidden');
       });
 
-      document.getElementById('confirmClearBtn').addEventListener('click', () => {
+      document.getElementById('confirmClearBtn').addEventListener('click', function () {
         state = cloneEmpty();
         FileLink.handle = null;
         FileLink.fileName = '';
@@ -2068,26 +2306,102 @@ ${tpl.body || ''}`
         showToast('All data cleared');
       });
 
-      // Keyboard shortcut: Ctrl+S / Cmd+S to Save/Overwrite
-      document.addEventListener('keydown', (e) => {
+      // Message Action Chooser Modal buttons
+      document.getElementById('msgActionCopyBtn').addEventListener('click', function () {
+        if (!activeMsgAction) return;
+        copyText(
+          buildGroupTemplateMessage(activeMsgAction.group, activeMsgAction.template),
+          (activeMsgAction.template.title || 'Message') + ' copied'
+        );
+        closeModal('msgActionModal');
+        activeMsgAction = null;
+      });
+
+      document.getElementById('msgActionWaBtn').addEventListener('click', function () {
+        if (!activeMsgAction) return;
+        const g = activeMsgAction.group;
+        const tpl = activeMsgAction.template;
+        closeModal('msgActionModal');
+        activeMsgAction = null;
+        openWhatsAppWithTemplate(g, tpl, false);
+      });
+
+      // WhatsApp Send Queue controls
+      document.getElementById('openQueueBtn').addEventListener('click', function () {
+        waQueueOpen = !waQueueOpen;
+        waQueueIndex = 0;
+        renderWaQueueBar();
+      });
+
+      document.getElementById('waQueueCloseBtn').addEventListener('click', function () {
+        waQueueOpen = false;
+        renderWaQueueBar();
+      });
+
+      document.getElementById('waQueueFilterBtn').addEventListener('click', function () {
+        waQueuePendingOnly = !waQueuePendingOnly;
+        waQueueIndex = 0;
+        renderWaQueueBar();
+      });
+
+      document.getElementById('waQueueSendBtn').addEventListener('click', function () {
+        const list = getWaQueueList();
+        if (list.length === 0) return;
+        const target = list[waQueueIndex] || list[0];
+        const tpl = getAutoTemplateForGroup(target);
+        openWhatsAppWithTemplate(target, tpl, true);
+      });
+
+      document.getElementById('waQueueSkipBtn').addEventListener('click', function () {
+        const list = getWaQueueList();
+        if (list.length <= 1) return;
+        waQueueIndex = (waQueueIndex + 1) % list.length;
+        renderWaQueueBar();
+      });
+
+      document.getElementById('waQueueResetBtn').addEventListener('click', function () {
+        state.groups.forEach(function (g) {
+          if (g.waSentDates && g.waSentDates[selectedDate]) {
+            delete g.waSentDates[selectedDate];
+          }
+        });
+        saveState();
+        waQueueIndex = 0;
+        renderAll();
+        showToast("Today's WhatsApp queue reset");
+      });
+
+      // Keyboard shortcuts: Ctrl+S / Cmd+S to Save, Escape to close chooser modal
+      document.addEventListener('keydown', function (e) {
         const mod = e.ctrlKey || e.metaKey;
         if (mod && (e.key === 's' || e.key === 'S')) {
           e.preventDefault();
           exportToJsonFile();
+        } else if (e.key === 'Escape') {
+          const modal = document.getElementById('msgActionModal');
+          if (modal && !modal.classList.contains('hidden')) {
+            closeModal('msgActionModal');
+            activeMsgAction = null;
+          }
         }
       });
 
       // Close modals via close buttons or backdrop click
-      document.querySelectorAll('[data-close-modal]').forEach(btn => {
-        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
-      });
-      document.getElementById('openCommonMsgsFromSettingsBtn').addEventListener('click', () => {
-        closeModal('settingsModal');
-        openCustomMsgModal();
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = btn.getAttribute('data-close-modal');
+          closeModal(id);
+          if (id === 'msgActionModal') activeMsgAction = null;
+        });
       });
 
-      document.querySelectorAll('[data-insert-ph]').forEach(btn => {
-        btn.addEventListener('click', () => {
+      document.getElementById('openCommonMsgsFromSettingsBtn').addEventListener('click', function () {
+        closeModal('settingsModal');
+        openCustomMsgModal(null);
+      });
+
+      document.querySelectorAll('[data-insert-ph]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
           const ph = btn.getAttribute('data-insert-ph');
           const ta = lastFocusedMsgTextarea || document.querySelector('#commonTemplatesList textarea');
           if (!ta) return;
@@ -2100,29 +2414,29 @@ ${tpl.body || ''}`
         });
       });
 
-      document.getElementById('addTemplateBtn').addEventListener('click', () => {
+      document.getElementById('addTemplateBtn').addEventListener('click', function () {
         messageTemplates.push({
           id: 'tpl-' + Date.now(),
           title: 'New Message',
           color: 'default',
-          body: '{name}\nDate : {date} ({day})\n{emails}\n\nDone:\n{done_emails}\nLeft:\n{left_emails}'
+          body: '{name}\nDate: {date} ({day})\n{emails}\n\nPending:\n{left_emails}\n\nCompleted:\n{done_emails}'
         });
         renderCommonTemplatesEditor();
       });
 
-      document.getElementById('saveTemplatesBtn').addEventListener('click', () => {
+      document.getElementById('saveTemplatesBtn').addEventListener('click', function () {
         if (editingCustomMsgGroupId) {
-          const g = state.groups.find(x => x.id === editingCustomMsgGroupId);
+          const g = state.groups.find(function (x) { return x.id === editingCustomMsgGroupId; });
           if (g) {
             const cleaned = {};
-            Object.keys(groupCustomDraft).forEach(k => {
+            Object.keys(groupCustomDraft).forEach(function (k) {
               if (groupCustomDraft[k] && groupCustomDraft[k].trim()) {
                 cleaned[k] = groupCustomDraft[k];
               }
             });
             g.customTemplates = cleaned;
             saveState();
-            showToast(`Custom messages saved for ${g.name}`);
+            showToast('Custom messages saved for ' + g.name);
           }
         } else {
           saveMessageTemplates();
@@ -2132,7 +2446,7 @@ ${tpl.body || ''}`
         closeModal('customMsgModal');
       });
 
-      document.getElementById('resetCustomMsgBtn').addEventListener('click', () => {
+      document.getElementById('resetCustomMsgBtn').addEventListener('click', function () {
         if (editingCustomMsgGroupId) {
           groupCustomDraft = {};
         } else {
@@ -2141,9 +2455,14 @@ ${tpl.body || ''}`
         renderCommonTemplatesEditor();
       });
 
-      ['addModal', 'editStartModal', 'settingsModal', 'customMsgModal'].forEach(id => {
-        document.getElementById(id).addEventListener('click', (e) => {
-          if (e.target.id === id) closeModal(id);
+      ['addModal', 'editStartModal', 'settingsModal', 'customMsgModal', 'msgActionModal'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', function (e) {
+          if (e.target.id === id) {
+            closeModal(id);
+            if (id === 'msgActionModal') activeMsgAction = null;
+          }
         });
       });
 
@@ -2153,14 +2472,14 @@ ${tpl.body || ''}`
       renderAll();
 
       // Restore linked file handle asynchronously in background
-      idbGet('activeHandle').then(h => {
+      idbGet('activeHandle').then(function (h) {
         if (h) {
           FileLink.handle = h;
           FileLink.fileName = h.name || FileLink.fileName;
           updateFileStatusUI();
         }
-      }).catch(() => {});
-    })();
+      }).catch(function () {});
+    });
   </script>
 </body>
 </html>
