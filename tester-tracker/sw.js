@@ -1,4 +1,4 @@
-const CACHE = "nt-testertracker-v1";
+const CACHE = "nt-testertracker-v2";
 const FILES = [
   "testertracker.html",
   "tester-tracker.manifest.json",

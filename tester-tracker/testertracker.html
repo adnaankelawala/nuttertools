@@ -883,6 +883,7 @@
       const THEME_KEY = 'tester_tracker_theme_v1';
       const MESSAGES_KEY = 'tester_tracker_common_messages_v2';
       const FILE_NAME_KEY = 'tester_tracker_filename_v1';
+      const FILE_STATE_KEY = 'tester_tracker_file_state_v1';
       const IDB_NAME = 'TesterTrackerHandlesDB';
 
       const DEFAULT_MESSAGE_TEMPLATES = [
@@ -1153,14 +1154,16 @@
       }
 
       function setFileState(s) {
+        const valid = (s === 'saved' || s === 'unsaved' || s === 'unchanged') ? s : 'unchanged';
         const b = document.getElementById('fileStatusBadge');
         const t = document.getElementById('fileStatusText');
-        if (b) b.className = 'file-status-badge ' + s;
-        if (t) t.textContent = s.toUpperCase();
+        if (b) b.className = 'file-status-badge ' + valid;
+        if (t) t.textContent = valid.toUpperCase();
         document.body.classList.remove('file-state-saved', 'file-state-unsaved', 'file-state-unchanged');
-        if (s === 'saved' || s === 'unsaved' || s === 'unchanged') {
-          document.body.classList.add('file-state-' + s);
-        }
+        document.body.classList.add('file-state-' + valid);
+        try {
+          localStorage.setItem(FILE_STATE_KEY, valid);
+        } catch (e) {}
       }
 
       function getSuggestedFileName() {
@@ -1541,12 +1544,6 @@
         const url = 'https://wa.me/' + digits + '?text=' + encodeURIComponent(msg);
         window.open(url, '_blank', 'noopener,noreferrer');
 
-        if (!group.waSentDates || typeof group.waSentDates !== 'object') {
-          group.waSentDates = {};
-        }
-        group.waSentDates[selectedDate] = true;
-        saveState();
-        renderGroups();
         if (waQueueOpen) {
           if (advanceQueue && !waQueuePendingOnly) {
             waQueueIndex++;
@@ -2596,6 +2593,11 @@
 
       // Initial render (non-blocking)
       initTheme();
+      let savedFileState = 'unchanged';
+      try {
+        savedFileState = localStorage.getItem(FILE_STATE_KEY) || 'unchanged';
+      } catch (e) {}
+      setFileState(savedFileState);
       updateFileStatusUI();
       renderAll();
 
