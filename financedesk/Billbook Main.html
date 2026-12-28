@@ -939,6 +939,65 @@
   .sign-co-name{font-size:max(3px,calc(.85rem + var(--slip-fz,0px)));font-weight:700;margin-bottom:2px}
   .signatory-label{font-size:max(3px,calc(.72rem + var(--slip-fz,0px)));text-transform:uppercase;font-weight:700}
 
+  /* ── Corporate Navy Output Design (.slip.design-navy) ── */
+  .slip.design-classic .slip-navy-only{display:none!important}
+  .slip.design-classic .slip-bill-to-pill{display:inline}
+  .slip.design-navy{--slip-accent:#0d3b7a;--slip-accent-text:#fff;--slip-soft-bg:#eef4fc;--slip-border:#0d3b7a;--slip-subtext:#475569;border-radius:4px;border:1.5px solid var(--slip-border);font-family:"Segoe UI",Roboto,"Noto Sans Devanagari","Noto Sans Gujarati",Arial,sans-serif;line-height:1.45}
+  .slip.design-navy.theme-light{background:#fff;color:#111827;--slip-accent:#0d3b7a;--slip-accent-text:#fff;--slip-soft-bg:#eef4fc;--slip-border:#0d3b7a;--slip-subtext:#475569}
+  .slip.design-navy.theme-dark{background:#1e293b;color:#f1f5f9;--slip-accent:#0d3b7a;--slip-accent-text:#fff;--slip-soft-bg:#0f172a;--slip-border:#38bdf8;--slip-subtext:#94a3b8}
+  .slip.design-navy.theme-black{background:#000;color:#fff;--slip-accent:#0d3b7a;--slip-accent-text:#fff;--slip-soft-bg:#09090b;--slip-border:#38bdf8;--slip-subtext:#a1a1aa}
+  .slip.design-navy.bw-mode{--slip-accent:#fff;--slip-accent-text:#000;--slip-soft-bg:#fff;--slip-border:#000;--slip-subtext:#000;border:1.5px solid #000!important}
+  .slip.design-navy.bw-mode .slip-doc-type-label,.slip.design-navy.bw-mode .slip-bill-to-pill,.slip.design-navy.bw-mode .slip-date-block,.slip.design-navy.bw-mode .slip-table th,.slip.design-navy.bw-mode .pay-box-title,.slip.design-navy.bw-mode .summary-table tr.total-row td,.slip.design-navy.bw-mode .note-sec-title{background:#fff!important;color:#000!important;border:1px solid #000!important}
+  .slip.design-navy .slip-header-row{border-bottom:2.5px solid var(--slip-border);padding-bottom:10px;margin-bottom:12px;align-items:flex-start}
+  .slip.design-navy .slip-title{text-transform:uppercase;letter-spacing:1.5px;color:inherit}
+  .slip.design-navy .slip-header-right{max-width:50%;text-align:right;align-items:flex-end}
+  .slip.design-navy .slip-address-box{color:var(--slip-subtext);margin-top:0}
+  .slip.design-navy .slip-custom-fields-box{text-align:right;align-items:flex-end}
+  .slip.design-navy .slip-page-counter{background:var(--slip-accent);color:var(--slip-accent-text);padding:2px 8px;border-radius:4px;margin-bottom:4px}
+  .slip.design-navy .slip-meta-grid{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:nowrap;gap:12px;margin-bottom:12px}
+  .slip.design-navy .slip-meta-block{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:52%;min-width:0}
+  .slip.design-navy .slip-navy-tags-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .slip.design-navy .slip-doc-type-label{background:var(--slip-accent);color:var(--slip-accent-text);padding:4px 12px;border-radius:5px;font-weight:700;font-size:max(3px,calc(.75rem + var(--slip-fz,0px)));letter-spacing:.4px;text-transform:uppercase;margin-top:0;line-height:1.3}
+  .slip.design-navy .slip-bill-to-card{width:100%;border:1.5px solid var(--slip-border);border-radius:8px;background:var(--slip-soft-bg);padding:0 12px 10px;word-break:break-word;overflow-wrap:anywhere}
+  .slip.design-navy .slip-bill-to-pill{background:var(--slip-accent);color:var(--slip-accent-text);padding:4px 12px;border-radius:0 0 6px 6px;font-weight:700;font-size:max(3px,calc(.72rem + var(--slip-fz,0px)));display:inline-block;letter-spacing:.4px;text-transform:uppercase;margin-bottom:6px}
+  .slip.design-navy .slip-bill-to-pill .meta-label{color:var(--slip-accent-text);font-size:inherit;letter-spacing:inherit}
+  .slip.design-navy .slip-bill-to-name{font-weight:700;font-size:max(3px,calc(.85rem + var(--slip-fz,0px)));line-height:1.4}
+  .slip.design-navy .slip-date-block{background:var(--slip-accent);color:var(--slip-accent-text);padding:8px 14px;border-radius:6px;text-align:right;font-weight:700;font-size:max(3px,calc(.78rem + var(--slip-fz,0px)));line-height:1.55;flex-shrink:0;max-width:46%;margin-left:auto}
+  .slip.design-navy .slip-date-block .meta-label,.slip.design-navy .slip-date-block .meta-value{color:var(--slip-accent-text);font-weight:700;text-transform:none;letter-spacing:0;font-size:inherit}
+  .slip.design-navy .slip-invno-box{margin-top:0;font-size:inherit}
+  .slip.design-navy .slip-table th{background:var(--slip-accent);color:var(--slip-accent-text);font-weight:700;letter-spacing:.5px;text-transform:uppercase;font-size:max(3px,calc(.72rem + var(--slip-fz,0px)));border:1px solid var(--slip-border)}
+  .slip.design-navy .slip-table td{border:1px solid var(--slip-border);color:inherit}
+  .slip.design-navy .item-calc-breakdown{color:var(--slip-subtext)}
+  .slip.design-navy .item-calc-tag{background:transparent;border:none;padding:0;margin-right:8px;color:var(--slip-subtext)}
+  .slip.design-navy .item-long-desc{color:var(--slip-subtext);font-style:normal;opacity:1}
+  .slip.design-navy .slip-navy-mid-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+  .slip.design-navy #slipPaymentHistoryWrapper{width:48%;margin-top:0!important;border:1.5px solid var(--slip-border);border-radius:8px;overflow:hidden;background:transparent}
+  .slip.design-navy .pay-box-title{background:var(--slip-accent);color:var(--slip-accent-text);padding:5px 10px;font-size:max(3px,calc(.72rem + var(--slip-fz,0px)));font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+  .slip.design-navy .slip-mini-table{margin-top:0}
+  .slip.design-navy .slip-mini-table th{background:var(--slip-soft-bg);color:inherit;border:none;border-bottom:1px solid var(--slip-border);padding:5px 7px}
+  .slip.design-navy .slip-mini-table td{border:none;border-bottom:1px solid var(--slip-border);color:inherit;padding:5px 7px}
+  .slip.design-navy .slip-mini-table tr:last-child td{border-bottom:none}
+  .slip.design-navy .pay-status-bar{padding:8px 10px;border-top:1px solid var(--slip-border);background:var(--slip-soft-bg);display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .slip.design-navy .pay-status-bar.no-top-border{border-top:none}
+  .slip.design-navy .slip-status-badge{border:none!important;background:transparent!important;padding:0;margin:0;font-weight:800;text-transform:uppercase}
+  .slip.design-navy.theme-light .slip-status-badge.status-paid{color:#16a34a}
+  .slip.design-navy.theme-light .slip-status-badge.status-unpaid{color:#dc2626}
+  .slip.design-navy.theme-light .slip-status-badge.status-partially-paid{color:#d97706}
+  .slip.design-navy.theme-light .slip-status-badge.status-overpaid{color:#2563eb}
+  .slip.design-navy .summary-wrap{width:48%;margin-left:auto;display:block}
+  .slip.design-navy .summary-table{max-width:none;width:100%;border:1.5px solid var(--slip-border);font-weight:600}
+  .slip.design-navy .summary-table td{padding:6px 10px;border:1px solid var(--slip-border)}
+  .slip.design-navy .summary-table tr.total-row td{background:var(--slip-accent);color:var(--slip-accent-text);font-weight:700;padding:7px 10px;text-transform:uppercase;border-top:1px solid var(--slip-border)}
+  .slip.design-navy .summary-words-row{justify-content:flex-start;margin-top:0;margin-bottom:10px}
+  .slip.design-navy .slip-notes-box{margin-top:10px;padding-top:10px;border-top:1.5px solid var(--slip-border);color:inherit}
+  .slip.design-navy .note-sec-title{background:var(--slip-accent);color:var(--slip-accent-text);padding:3px 11px;border-radius:5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;display:inline-block;margin-bottom:5px}
+  .slip.design-navy .slip-sign-rule{border-top:1.5px solid var(--slip-border);height:0}
+  .slip.design-navy .sign-co-name{text-transform:uppercase;letter-spacing:.5px;color:inherit}
+  .slip.design-navy .signatory-label{color:var(--slip-subtext);letter-spacing:.5px}
+  .slip.design-navy .signature-font{color:inherit}
+  .slip.design-navy.slip-tiny .slip-meta-grid,.slip.design-navy.slip-tiny .slip-navy-mid-grid{flex-direction:column}
+  .slip.design-navy.slip-tiny .slip-meta-block,.slip.design-navy.slip-tiny .slip-date-block,.slip.design-navy.slip-tiny #slipPaymentHistoryWrapper,.slip.design-navy.slip-tiny .summary-wrap{width:100%;max-width:100%}
+
   /* ── Export & Share Controls Card ── */
   .slip-export-share-section{
     max-width:580px;
@@ -1767,15 +1826,15 @@
 <div class="slip-container">
   <div style="max-width:580px;margin:0 auto 10px auto"><label style="color:var(--accent)" data-i18n="liveSlipPreview">Live Slip Preview</label></div>
   <div class="slip-scale-box" id="slipScaleBox">
-    <div id="invoiceSlip" class="slip theme-light">
+    <div id="invoiceSlip" class="slip theme-light design-classic">
       <div class="slip-watermark" id="slipWatermark" style="display:none">DRAFT</div>
       <div class="slip-header-row" id="slipHeaderRow">
-        <div class="slip-brand-box">
+        <div class="slip-brand-box" id="slipBrandBox">
           <div class="slip-title" id="slipTitle">Adnaan's Company</div>
           <div class="slip-address-box" id="slipAddressBox" style="display:none"></div>
           <div class="slip-custom-fields-box" id="slipCustomFieldsBox" style="display:none"></div>
         </div>
-        <div class="slip-header-right">
+        <div class="slip-header-right" id="slipHeaderRight">
           <div class="slip-page-counter" id="slipPageCounter">PAGE 1/1</div>
           <div class="slip-status-badge status-unpaid" id="slipStatusBadge">UNPAID</div>
           <div class="slip-doc-type-label" id="slipDocTypeLabel">TAX INVOICE</div>
@@ -1785,13 +1844,14 @@
         </div>
       </div>
       <div class="slip-meta-grid" id="slipMetaGrid">
-        <div class="slip-meta-block">
-          <div>
-            <div><span class="meta-label" id="lblSlipBillTo">Bill To: </span><span class="meta-value" id="slipCustomer">Walk-in Customer</span></div>
+        <div class="slip-meta-block" id="slipMetaBlock">
+          <div class="slip-navy-tags-row slip-navy-only" id="slipNavyTagsRow"></div>
+          <div class="slip-bill-to-card" id="slipBillToCard">
+            <div class="slip-bill-to-pill"><span class="meta-label" id="lblSlipBillTo">Bill To: </span></div><span class="meta-value slip-bill-to-name" id="slipCustomer">Walk-in Customer</span>
             <div class="slip-party-details" id="slipPartyDetails" style="display:none"></div>
           </div>
         </div>
-        <div class="slip-date-block">
+        <div class="slip-date-block" id="slipDateBlock">
           <div><span class="meta-label" id="lblSlipDate" data-i18n-slip="slipDateLabel">Date: </span><span class="meta-value" id="slipDate">-</span></div>
           <div id="slipDueDateWrapper" style="display:none"><span class="meta-label" id="lblSlipDueDate" data-i18n-slip="slipDueLabel">Due: </span><span class="meta-value" id="slipDueDate">-</span></div>
         </div>
@@ -1808,6 +1868,7 @@
         <tbody id="slipItemsBody"></tbody>
       </table>
       <div class="slip-footer-block" id="slipFooterBlock">
+        <div class="slip-navy-mid-grid slip-navy-only" id="slipNavyMidGrid"></div>
         <div class="summary-words-row" id="slipSummaryWordsRow">
           <div class="amount-words-block" id="slipAmountWordsBlock" style="display:none">
             <div class="amount-words-label" id="slipAmountWordsLabel" data-i18n-slip="amountInWordsLabel">Amount in Words:</div>
@@ -1835,11 +1896,14 @@
           </div>
         </div>
         <div id="slipPaymentHistoryWrapper" style="display:none;margin-top:14px">
-          <div style="font-size:.7rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase" data-i18n-slip="paymentHistoryTitle">Payment History</div>
-          <table class="slip-mini-table" id="slipPaymentTable">
-            <thead><tr><th id="slipPayDateCol" data-i18n-slip="dateCol">Date</th><th id="slipPayRefCol" data-i18n-slip="refNoteCol">Ref / Note</th><th class="num" id="slipPayAmtCol" data-i18n-slip="amountCol">Amount</th></tr></thead>
-            <tbody id="slipPaymentHistoryBody"></tbody>
-          </table>
+          <div id="slipPayTableSection">
+            <div class="pay-box-title" style="font-size:.7rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase" data-i18n-slip="paymentHistoryTitle">Payment History</div>
+            <table class="slip-mini-table" id="slipPaymentTable">
+              <thead><tr><th id="slipPayDateCol" data-i18n-slip="dateCol">Date</th><th id="slipPayRefCol" data-i18n-slip="refNoteCol">Ref / Note</th><th class="num" id="slipPayAmtCol" data-i18n-slip="amountCol">Amount</th></tr></thead>
+              <tbody id="slipPaymentHistoryBody"></tbody>
+            </table>
+          </div>
+          <div class="pay-status-bar slip-navy-only" id="slipPayStatusSection"></div>
         </div>
         <div class="slip-notes-box" id="slipNotesBox" style="display:none"></div>
         <div class="slip-signature-box" id="slipSignatureBlock">
@@ -1896,6 +1960,10 @@
     </div>
     <div class="official-accordion-body" id="body-slipsettings">
       <div class="slip-theme-lang-row">
+        <div class="slip-setting-col"><label data-i18n="slipDesignLabel">Output Design</label>
+          <select id="slipDesignSelect" class="theme-select" onchange="changeSlipDesign(this.value);notifySlipChanged()">
+            <option value="classic" selected data-i18n="designClassicOpt">Classic</option><option value="navy" data-i18n="designNavyOpt">Corporate Navy</option>
+          </select></div>
         <div class="slip-setting-col"><label data-i18n="slipThemeLabel">Theme</label>
           <select id="themeOption" class="theme-select" onchange="changeReceiptTheme(this.value);notifySlipChanged()">
             <option value="light" selected data-i18n="lightOpt">Light</option><option value="black" data-i18n="blackOpt">Black</option>
@@ -2196,7 +2264,7 @@ const DEFAULT_COLUMN_WIDTHS = {
 
 const DEFAULT_PREFS = {
   pageTheme:'light', pageLang:'en', screenSize:'auto',
-  slipTheme:'light', slipLang:'en', preset:'default',
+  slipDesign:'classic', slipTheme:'light', slipLang:'en', preset:'default',
   width:153, height:243, zoom:0, border:false,
   currencySymbol:'', wordsPrefix:'', fractionWord:'',
   dateFormat:'DMY', decimalPlaces:2,
@@ -2563,6 +2631,7 @@ const T = {
     saveStickyBtn:'💾 Save Sticky Bar', resetBtn:'↺ Reset', saveBtn:'💾 Save',
     saveBusinessBtn:'💾 Save Business', saveBillingBtn:'💾 Save Billing Options',
     savePaymentBtn:'💾 Save Payment Options', saveSlipBtn:'💾 Save Slip',
+    slipDesignLabel:'Design', designClassicOpt:'Classic', designNavyOpt:'Corporate Navy',
     slipThemeLabel:'Theme', slipLangLabel:'Language',
     slipHeaderDisplay:'Display',
     displayLabel:'Display',
@@ -2675,6 +2744,7 @@ const T = {
     saveStickyBtn:'💾 स्टिकी बार सहेजें', resetBtn:'↺ रीसेट', saveBtn:'💾 सहेजें',
     saveBusinessBtn:'💾 व्यवसाय सहेजें', saveBillingBtn:'💾 बिलिंग विकल्प सहेजें',
     savePaymentBtn:'💾 भुगतान विकल्प सहेजें', saveSlipBtn:'💾 स्लिप सहेजें',
+    slipDesignLabel:'डिज़ाइन', designClassicOpt:'क्लासिक', designNavyOpt:'कॉर्पोरेट नेवी',
     slipThemeLabel:'थीम', slipLangLabel:'भाषा',
     slipHeaderDisplay:'प्रदर्शन',
     displayLabel:'प्रदर्शन',
@@ -2787,6 +2857,7 @@ const T = {
     saveStickyBtn:'💾 સ્ટિકી બાર સેવ કરો', resetBtn:'↺ રીસેટ', saveBtn:'💾 સેવ',
     saveBusinessBtn:'💾 વ્યવસાય સેવ કરો', saveBillingBtn:'💾 બિલિંગ વિકલ્પો સેવ કરો',
     savePaymentBtn:'💾 ચુકવણી વિકલ્પો સેવ કરો', saveSlipBtn:'💾 સ્લિપ સેવ કરો',
+    slipDesignLabel:'ડિઝાઇન', designClassicOpt:'ક્લાસિક', designNavyOpt:'કોર્પોરેટ નેવી',
     slipThemeLabel:'થીમ', slipLangLabel:'ભાષા',
     slipHeaderDisplay:'પ્રદર્શન',
     displayLabel:'પ્રદર્શન',
@@ -3263,7 +3334,7 @@ function saveBillingPrefs(){ persistPrefs('billing'); persistSessionState(); con
 function savePaymentPrefs(){ persistPrefs('billing'); persistSessionState(); const b = $('btnSavePayment'); if(b){ b.textContent = 'Saved ✓'; b.classList.add('saved-flash'); setTimeout(()=>{ b.textContent = tPage().savePaymentBtn; b.classList.remove('saved-flash'); $('paymentSaveBar').classList.remove('show'); }, 1100); } toastKey('toastSaved','ok'); }
 function saveItemSettings(){ persistPrefs('itemsettings'); persistSessionState(); const b = $('btnSaveItemSettings'); if(b){ b.textContent = 'Saved ✓'; b.classList.add('saved-flash'); setTimeout(()=>{ b.textContent = tPage().saveItemSettingsBtn; b.classList.remove('saved-flash'); $('itemSettingsSaveBar').classList.remove('show'); }, 1100); } toastKey('toastSaved','ok'); }
 function resetItemSettings(){ AppState.meta.taxMode = 'overall'; AppState.meta.showHsn = false; AppState.meta.addDescription = false; const mo = $('modeOverall'); if(mo) mo.checked = true; const mp = $('modePerRow'); if(mp) mp.checked = false; const hsnT = $('showHsnToggle'); if(hsnT) hsnT.checked = false; const adT = $('addDescToggle'); if(adT) adT.checked = false; applyModeUI(); renderItemRows(); $('itemSettingsSaveBar').classList.add('show'); hideResetButtonIn('itemSettingsSaveBar'); markDirty(); toast('Item settings reset — press 💾 Save Item Settings to keep it','warn'); updateInvoice(); }
-function saveSlipPreferences(){ AppState.prefs.slipTheme = $('themeOption').value; AppState.prefs.slipLang = $('receiptLangSelect').value; onWidthCommit(true); onHeightCommit(true); setColumnSizesDirty(false); persistPrefs('prefs'); persistSessionState(); const b = $('btnSaveSlipPrefs'); b.textContent = 'Saved ✓'; b.classList.add('saved-flash'); setTimeout(()=>{ b.textContent = tPage().saveSlipBtn; b.classList.remove('saved-flash'); $('slipPrefSaveBar').classList.remove('show'); }, 1100); toastKey('toastSaved','ok'); }
+function saveSlipPreferences(){ AppState.prefs.slipDesign = ($('slipDesignSelect') ? $('slipDesignSelect').value : 'classic'); AppState.prefs.slipTheme = $('themeOption').value; AppState.prefs.slipLang = $('receiptLangSelect').value; onWidthCommit(true); onHeightCommit(true); setColumnSizesDirty(false); persistPrefs('prefs'); persistSessionState(); const b = $('btnSaveSlipPrefs'); b.textContent = 'Saved ✓'; b.classList.add('saved-flash'); setTimeout(()=>{ b.textContent = tPage().saveSlipBtn; b.classList.remove('saved-flash'); $('slipPrefSaveBar').classList.remove('show'); }, 1100); toastKey('toastSaved','ok'); }
 
 function resetCosmeticPrefs(){ AppState.prefs.pageTheme = 'light'; AppState.prefs.pageLang = 'en'; AppState.prefs.screenSize = 'auto'; changePageTheme('light'); $('pageThemeSelect').value = 'light'; $('pageLangSelect').value = 'en'; $('screenSizeSelect').value = 'auto'; applyScreenSize(); applyPageLanguage(); renderAll(); hideSettingsResetButton(); notifyCosmeticChanged(); toast('Reset done — press 💾 Save to keep it','warn'); }
 function resetBusinessPrefs(){ AppState.business = { companyName:'', companyAddress:'', signatoryName:'' }; AppState.customFields = []; AppState.policies = []; syncFormFromState(); renderAll(); $('businessSaveBar').classList.add('show'); hideResetButtonIn('businessSaveBar'); markDirty(); toast('Business reset — press 💾 Save Business to keep it','warn'); }
@@ -3273,7 +3344,7 @@ function resetPaymentPrefs(){ AppState.meta.includePaymentsInSlip = true; AppSta
 function resetSlipPreferences(){
   if(!confirm('⚠️ Warning: Resetting slip settings will restore defaults (light theme, English slip language, 153×243 mm dimensions, zoom 0, no border, 2 decimal places, default column widths) and PERMANENTLY REMOVE all saved custom presets.\n\nDo you want to continue?')) return;
   const defPreset = CFG.SLIP_PRESETS.default;
-  AppState.prefs.slipTheme = 'light'; AppState.prefs.slipLang = 'en'; AppState.prefs.preset = 'default';
+  AppState.prefs.slipDesign = 'classic'; AppState.prefs.slipTheme = 'light'; AppState.prefs.slipLang = 'en'; AppState.prefs.preset = 'default';
   AppState.prefs.customPresets = []; AppState.prefs.width = defPreset.width;
   AppState.prefs.height = defPreset.limits.height.recommended;
   AppState.prefs.zoom = 0; AppState.prefs.border = false;
@@ -3284,7 +3355,7 @@ function resetSlipPreferences(){
   AppState.prefs.columnWidths = JSON.parse(JSON.stringify(DEFAULT_COLUMN_WIDTHS));
   setColumnSizesDirty(false);
   syncFormFromState(); syncSlipPrefsUI(); syncColumnAdjustInputs(); applySlipPreferences();
-  changeReceiptTheme('light'); changeReceiptLanguage('en'); renderPresetButtons();
+  changeSlipDesign('classic'); changeReceiptTheme('light'); changeReceiptLanguage('en'); renderPresetButtons();
   $('slipPrefSaveBar').classList.add('show'); hideResetButtonIn('slipPrefSaveBar'); persistSessionDebounced();
   toast('Slip reset & custom presets removed — press 💾 Save Slip to keep it','warn');
 }
@@ -3978,20 +4049,35 @@ function updateInvoice(){
   if(totals.grandTotal > 0){ wEl.textContent = buildAmountInWords(totals.grandTotal, st.prefs.wordsPrefix, slipLang); if(wBlock) wBlock.style.display = 'block'; }
   else { wEl.textContent = ''; if(wBlock) wBlock.style.display = 'none'; }
 
+  const isNavy = st.prefs.slipDesign === 'navy';
+  const payWrap = $('slipPaymentHistoryWrapper');
+  const payTableSec = $('slipPayTableSection');
+  const payStatusSec = $('slipPayStatusSection');
+
   if(showBalance){
     $('slipPaidRow').style.display = 'table-row'; $('slipBalanceRow').style.display = 'table-row';
     $('slipPaidTotal').textContent = sM(totals.totalPaid);
     if(totals.balance > 0.005){ $('slipBalanceTotal').textContent = sM(totals.balance); $('slipBalanceTotal').style.color = '#dc2626'; }
     else if(totals.balance < -0.005){ $('slipBalanceTotal').textContent = sM(Math.abs(totals.balance)); $('slipBalanceTotal').style.color = '#2563eb'; }
     else { $('slipBalanceTotal').textContent = sM(0); $('slipBalanceTotal').style.color = '#15803d'; }
-    if(includePayments && st.meta.showPaymentTable && totals.validPayments.length > 0){
-      $('slipPaymentHistoryWrapper').style.display = 'block';
+  } else { $('slipPaidRow').style.display = 'none'; $('slipBalanceRow').style.display = 'none'; }
+
+  const showPayTable = includePayments && st.meta.showPaymentTable && (totals.validPayments.length > 0 || isNavy);
+  if(showPayTable && (showBalance || isNavy)){
+    if(totals.validPayments.length > 0){
       $('slipPaymentHistoryBody').innerHTML = totals.validPayments.map(p => {
         const col = p.amount < 0 ? '#dc2626' : 'inherit';
         return `<tr><td>${formatDate(p.date, true)}</td><td>${escapeHtml(p.ref||'-')}</td><td class="num" style="color:${col}">${sM(p.amount)}</td></tr>`;
       }).join('');
-    } else $('slipPaymentHistoryWrapper').style.display = 'none';
-  } else { $('slipPaidRow').style.display = 'none'; $('slipBalanceRow').style.display = 'none'; $('slipPaymentHistoryWrapper').style.display = 'none'; }
+    } else {
+      $('slipPaymentHistoryBody').innerHTML = '<tr><td colspan="3" style="text-align:center;opacity:0.65;padding:8px;">-</td></tr>';
+    }
+    if(payTableSec) payTableSec.style.display = 'block';
+    if(!isNavy) payWrap.style.display = 'block';
+  } else {
+    if(payTableSec) payTableSec.style.display = 'none';
+    if(!isNavy) payWrap.style.display = 'none';
+  }
 
   let dueSuffix = '';
   if(st.meta.dueDateEnabled && st.meta.dueDate){
@@ -4011,6 +4097,14 @@ function updateInvoice(){
     else { badge.textContent = tslip.statusPartiallyPaid + dueSuffix; badge.classList.add('status-partially-paid'); }
   }
   if(st.meta.markSent && st.meta.trackPayment) badge.textContent += ' · ' + tslip.statusSent;
+
+  if(isNavy){
+    if(payStatusSec){
+      payStatusSec.style.display = st.meta.trackPayment ? 'flex' : 'none';
+      payStatusSec.classList.toggle('no-top-border', !showPayTable);
+    }
+    payWrap.style.display = (showPayTable || st.meta.trackPayment) ? 'block' : 'none';
+  }
 
   updateCalcOverview(totals);
   renderStickyBar(totals);
@@ -4219,6 +4313,7 @@ function syncFormFromState(){
   $('pageThemeSelect').value = AppState.prefs.pageTheme;
   $('pageLangSelect').value = AppState.prefs.pageLang;
   $('screenSizeSelect').value = AppState.prefs.screenSize;
+  const sdSel = $('slipDesignSelect'); if(sdSel) sdSel.value = AppState.prefs.slipDesign || 'classic';
   $('themeOption').value = AppState.prefs.slipTheme;
   $('receiptLangSelect').value = AppState.prefs.slipLang;
   $('slipWidthInput').value = AppState.prefs.width;
@@ -4250,8 +4345,10 @@ function renderAll(){
   document.body.classList.remove('page-theme-light','page-theme-dark','page-theme-black');
   document.body.classList.add('page-theme-' + (AppState.prefs.pageTheme || 'light'));
   const slip = $('invoiceSlip');
-  slip.classList.remove('theme-light','theme-dark','theme-black');
+  slip.classList.remove('theme-light','theme-dark','theme-black','design-classic','design-navy');
   slip.classList.add('theme-' + (AppState.prefs.slipTheme || 'light'));
+  slip.classList.add('design-' + (AppState.prefs.slipDesign === 'navy' ? 'navy' : 'classic'));
+  applySlipDesignLayout(AppState.prefs.slipDesign === 'navy' ? 'navy' : 'classic');
   renderCustomFieldRows(); renderPolicyBlocks(); renderPartyExtraRows();
   renderItemRows(); renderOverallChargeRows(); renderOverallDiscountRows();
   renderAdjustmentRows(); renderPaymentRows();
@@ -4404,6 +4501,7 @@ function syncSlipPrefsUI(){
   $('slipHeightInput').value = AppState.prefs.height;
   $('slipZoomInput').value = AppState.prefs.zoom;
   $('slipBorderToggle').checked = !!AppState.prefs.border;
+  const sdSel = $('slipDesignSelect'); if(sdSel) sdSel.value = AppState.prefs.slipDesign || 'classic';
   $('themeOption').value = AppState.prefs.slipTheme;
   $('receiptLangSelect').value = AppState.prefs.slipLang;
   $('setDecimalPlaces').value = getDecimalPlaces();
@@ -4450,6 +4548,38 @@ function setPagePreset(preset){
   AppState.prefs.height = (p.limits && p.limits.height) ? p.limits.height.recommended : (p.height || CFG.DEFAULT_SLIP_HEIGHT);
   syncSlipPrefsUI(); applySlipPreferences(); renderPresetButtons(); notifySlipChanged(); persistSessionDebounced();
 }
+function applySlipDesignLayout(design){
+  const isNavy = design === 'navy';
+  const brandBox = $('slipBrandBox'), headerRight = $('slipHeaderRight');
+  const addrBox = $('slipAddressBox'), cfBox = $('slipCustomFieldsBox');
+  const docLabel = $('slipDocTypeLabel'), invNoWrap = $('slipInvNoWrapper'), badge = $('slipStatusBadge');
+  const tagsRow = $('slipNavyTagsRow'), dateBlock = $('slipDateBlock');
+  const midGrid = $('slipNavyMidGrid'), sumWordsRow = $('slipSummaryWordsRow');
+  const sumWrap = $('slipSummaryWrapper'), payWrap = $('slipPaymentHistoryWrapper'), payStatusSec = $('slipPayStatusSection');
+  const footerBlock = $('slipFooterBlock'), notesBox = $('slipNotesBox');
+  if(!brandBox || !headerRight) return;
+  if(isNavy){
+    if(addrBox) headerRight.appendChild(addrBox);
+    if(cfBox) headerRight.appendChild(cfBox);
+    if(docLabel && tagsRow) tagsRow.appendChild(docLabel);
+    if(invNoWrap && dateBlock) dateBlock.insertBefore(invNoWrap, dateBlock.firstChild);
+    if(payWrap && midGrid) midGrid.appendChild(payWrap);
+    if(sumWrap && midGrid) midGrid.appendChild(sumWrap);
+    if(badge && payStatusSec) payStatusSec.appendChild(badge);
+  } else {
+    if(addrBox) brandBox.appendChild(addrBox);
+    if(cfBox) brandBox.appendChild(cfBox);
+    if(badge) headerRight.appendChild(badge);
+    if(docLabel) headerRight.appendChild(docLabel);
+    if(invNoWrap) headerRight.appendChild(invNoWrap);
+    if(sumWrap && sumWordsRow) sumWordsRow.appendChild(sumWrap);
+    if(payWrap && footerBlock){
+      if(notesBox) footerBlock.insertBefore(payWrap, notesBox);
+      else footerBlock.appendChild(payWrap);
+    }
+  }
+}
+function changeSlipDesign(v){ const d = (v === 'navy') ? 'navy' : 'classic'; AppState.prefs.slipDesign = d; const s = $('invoiceSlip'); if(s){ s.classList.remove('design-classic','design-navy'); s.classList.add('design-'+d); } applySlipDesignLayout(d); updateInvoice(); }
 function changeReceiptTheme(v){ AppState.prefs.slipTheme = v; const s = $('invoiceSlip'); s.classList.remove('theme-light','theme-dark','theme-black'); s.classList.add('theme-'+v); updateInvoice(); }
 function changeReceiptLanguage(v){ AppState.prefs.slipLang = v; $('receiptLangSelect').value = v; updateInvoice(); }
 
@@ -4491,6 +4621,7 @@ function updateSelectOptionText(){
     ['docTypeSelect', { sales_invoice: tt.salesInvoiceOpt, purchase_bill: tt.purchaseBillOpt }],
     ['invNoMode', { time: tt.timeBasedOpt, increment: tt.incrementBasedOpt, manual: tt.manualOpt }],
     ['exportVariantSelect', { image: tt.imageOpt, pdf: tt.pdfOpt, bw: tt.printBwOpt, message: tt.messageOpt }],
+    ['slipDesignSelect', { classic: tt.designClassicOpt, navy: tt.designNavyOpt }],
     ['themeOption', { light: tt.lightOpt, dark: tt.darkOpt, black: tt.blackOpt }],
     ['receiptLangSelect', { en: tt.englishOpt, hi: tt.hindiOpt, gu: tt.gujaratiOpt }]
   ];
@@ -4538,6 +4669,8 @@ function exportAsImage(){ const slip = $('invoiceSlip'); return renderCleanCanva
 function buildPrintPages(bw){
   const container = $('printPagesContainer'); container.innerHTML = '';
   const slip = $('invoiceSlip'); if(!slip) return;
+  const designClass = ' design-' + (AppState.prefs.slipDesign === 'navy' ? 'navy' : 'classic');
+  const isNavy = AppState.prefs.slipDesign === 'navy';
   const themeClass = 'theme-' + (AppState.prefs.slipTheme || 'light');
   const bwClass = bw ? ' bw-mode' : '';
   const borderClass = AppState.prefs.border ? '' : ' no-border';
@@ -4555,26 +4688,36 @@ function buildPrintPages(bw){
   const thead = itemsTable.querySelector('thead'), tbody = itemsTable.querySelector('tbody');
   const itemRows = tbody ? Array.from(tbody.querySelectorAll('tr')) : [];
   const tableClass = itemsTable.className;
-  const summaryWordsRow = slip.querySelector('#slipSummaryWordsRow'), paymentHist = slip.querySelector('#slipPaymentHistoryWrapper'), notesBox = slip.querySelector('#slipNotesBox'), signatureBox = slip.querySelector('#slipSignatureBlock');
-  const summaryVisible = !!summaryWordsRow;
-  const paymentVisible = paymentHist && paymentHist.style.display !== 'none';
+  const navyMidGrid = slip.querySelector('#slipNavyMidGrid'), summaryWordsRow = slip.querySelector('#slipSummaryWordsRow'), paymentHist = slip.querySelector('#slipPaymentHistoryWrapper'), notesBox = slip.querySelector('#slipNotesBox'), signatureBox = slip.querySelector('#slipSignatureBlock');
+  const amountWordsBlock = slip.querySelector('#slipAmountWordsBlock');
+  const navyMidVisible = isNavy && !!navyMidGrid;
+  const summaryVisible = !isNavy && !!summaryWordsRow;
+  const wordsOnlyVisible = isNavy && amountWordsBlock && amountWordsBlock.style.display !== 'none';
+  const paymentVisible = !isNavy && paymentHist && paymentHist.style.display !== 'none';
   const notesVisible = notesBox && notesBox.style.display !== 'none';
   const signVisible = !!signatureBox;
   const measurer = document.createElement('div'); measurer.style.cssText = 'position:absolute;left:-99999px;top:0;visibility:hidden;pointer-events:none;'; document.body.appendChild(measurer);
-  function measure(build){ const shell = document.createElement('div'); shell.className = 'slip ' + themeClass + bwClass + borderClass + densityCls; shell.style.width = pageW + 'px'; shell.style.minWidth = pageW + 'px'; shell.style.transform = 'none'; shell.style.boxShadow = 'none'; shell.style.margin = '0'; shell.style.setProperty('--slip-fz', zoomVal); measurer.appendChild(shell); build(shell); const h = shell.offsetHeight; measurer.removeChild(shell); return h; }
+  function measure(build){ const shell = document.createElement('div'); shell.className = 'slip ' + themeClass + designClass + bwClass + borderClass + densityCls; shell.style.width = pageW + 'px'; shell.style.minWidth = pageW + 'px'; shell.style.transform = 'none'; shell.style.boxShadow = 'none'; shell.style.margin = '0'; shell.style.setProperty('--slip-fz', zoomVal); measurer.appendChild(shell); build(shell); const h = shell.offsetHeight; measurer.removeChild(shell); return h; }
   const pad = measure(()=>{});
   const H_HEADER = measure(p => p.appendChild(headerRow.cloneNode(true))) - pad;
   const H_META = (measure(p => { p.appendChild(headerRow.cloneNode(true)); p.appendChild(metaGrid.cloneNode(true)); }) - pad) - H_HEADER;
   const H_TABLEHEAD = measure(p => { const t = document.createElement('table'); t.className = tableClass; t.appendChild(thead.cloneNode(true)); t.appendChild(document.createElement('tbody')); p.appendChild(t); }) - pad;
   const rowHeights = itemRows.map(row => measure(p => { const t = document.createElement('table'); t.className = tableClass; t.appendChild(thead.cloneNode(true)); const tb = document.createElement('tbody'); tb.appendChild(row.cloneNode(true)); t.appendChild(tb); p.appendChild(t); }) - pad - H_TABLEHEAD);
+  const H_NAVYMID = navyMidVisible ? (measure(p => p.appendChild(navyMidGrid.cloneNode(true))) - pad) : 0;
   const H_SUBTOTAL = summaryVisible ? measure(p => { p.appendChild(summaryWordsRow.cloneNode(true)); }) - pad : 0;
+  const H_WORDS = wordsOnlyVisible ? (measure(p => { p.appendChild(summaryWordsRow.cloneNode(true)); }) - pad) : 0;
   const H_PAYMENT = paymentVisible ? (measure(p => p.appendChild(paymentHist.cloneNode(true))) - pad) : 0;
   const H_NOTES = notesVisible ? (measure(p => p.appendChild(notesBox.cloneNode(true))) - pad) : 0;
   const H_SIGN = signVisible ? (measure(p => p.appendChild(signatureBox.cloneNode(true))) - pad) : 0;
   document.body.removeChild(measurer);
-  let signatureHost = 'subtotal'; if(notesVisible) signatureHost = 'notes'; else if(paymentVisible) signatureHost = 'payment';
+  let signatureHost = isNavy ? 'navymid' : 'subtotal';
+  if(notesVisible) signatureHost = 'notes';
+  else if(wordsOnlyVisible) signatureHost = 'words';
+  else if(paymentVisible) signatureHost = 'payment';
   const footerBlocks = [];
+  if(H_NAVYMID > 0){ footerBlocks.push({ type: 'navymid', height: H_NAVYMID + (signatureHost === 'navymid' ? H_SIGN : 0), includesSignature: signatureHost === 'navymid' }); }
   if(H_SUBTOTAL > 0){ footerBlocks.push({ type: 'subtotal', height: H_SUBTOTAL + (signatureHost === 'subtotal' ? H_SIGN : 0), includesSignature: signatureHost === 'subtotal' }); }
+  if(H_WORDS > 0){ footerBlocks.push({ type: 'words', height: H_WORDS + (signatureHost === 'words' ? H_SIGN : 0), includesSignature: signatureHost === 'words' }); }
   if(paymentVisible){ footerBlocks.push({ type: 'payment', height: H_PAYMENT + (signatureHost === 'payment' ? H_SIGN : 0), includesSignature: signatureHost === 'payment' }); }
   if(notesVisible){ footerBlocks.push({ type: 'notes', height: H_NOTES + (signatureHost === 'notes' ? H_SIGN : 0), includesSignature: signatureHost === 'notes' }); }
   const pagesData = [];
@@ -4612,7 +4755,7 @@ function buildPrintPages(bw){
   const totalPages = pagesData.length;
   pagesData.forEach((pd, pageIdx) => {
     const page = document.createElement('div');
-    page.className = 'slip print-page ' + themeClass + bwClass + borderClass + densityCls;
+    page.className = 'slip print-page ' + themeClass + designClass + bwClass + borderClass + densityCls;
     page.style.width = pageW + 'px'; page.style.minWidth = pageW + 'px'; page.style.transform = 'none'; page.style.boxShadow = 'none';
     page.style.setProperty('--slip-fz', zoomVal);
     if(watermark) page.appendChild(watermark.cloneNode(true));
@@ -4625,7 +4768,9 @@ function buildPrintPages(bw){
     page.appendChild(mClone);
     if(pd.hasTable){ const table = document.createElement('table'); table.className = tableClass; table.appendChild(thead.cloneNode(true)); const tb = document.createElement('tbody'); for(let i = pd.rowStart; i < pd.rowEnd; i++) tb.appendChild(itemRows[i].cloneNode(true)); table.appendChild(tb); page.appendChild(table); }
     pd.footerBlocks.forEach(fb => {
-      if(fb.type === 'subtotal'){ if(summaryVisible) page.appendChild(summaryWordsRow.cloneNode(true)); if(fb.includesSignature && signatureBox) page.appendChild(signatureBox.cloneNode(true)); }
+      if(fb.type === 'navymid'){ if(navyMidVisible) page.appendChild(navyMidGrid.cloneNode(true)); if(fb.includesSignature && signatureBox) page.appendChild(signatureBox.cloneNode(true)); }
+      else if(fb.type === 'subtotal'){ if(summaryVisible) page.appendChild(summaryWordsRow.cloneNode(true)); if(fb.includesSignature && signatureBox) page.appendChild(signatureBox.cloneNode(true)); }
+      else if(fb.type === 'words'){ if(wordsOnlyVisible) page.appendChild(summaryWordsRow.cloneNode(true)); if(fb.includesSignature && signatureBox) page.appendChild(signatureBox.cloneNode(true)); }
       else if(fb.type === 'payment'){ if(paymentVisible) page.appendChild(paymentHist.cloneNode(true)); if(fb.includesSignature && signatureBox) page.appendChild(signatureBox.cloneNode(true)); }
       else if(fb.type === 'notes'){ if(notesVisible) page.appendChild(notesBox.cloneNode(true)); if(fb.includesSignature && signatureBox) page.appendChild(signatureBox.cloneNode(true)); }
     });
